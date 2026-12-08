@@ -33,7 +33,7 @@ class CalculatorsScreen extends StatelessWidget {
                       title: Text(s('calc.items.$key.title')),
                       subtitle: Text(s('calc.items.$key.description')),
                       trailing: const Icon(Icons.chevron_right),
-                      onTap: () => context.go('/calculate/$key'),
+                      onTap: () => context.push('/calculate/$key'),
                     )
                   // Component-list calculators are web-only in this milestone: shown, clearly labelled, not tappable.
                   : ListTile(

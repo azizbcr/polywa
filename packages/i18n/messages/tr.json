@@ -860,5 +860,11 @@
     "howBody": "Eşleşmeler, her polimer özetindeki niteliksel güçlü ve zayıf yönlerden ve bilinen grade seçeneklerinden (ör. darbe kopolimeri PP, HIPS, cam elyaf takviyeli poliamid) gelir. Sıralama bir puan değil, gruplamadır.",
     "numericNote": "Henüz sayısal sıralama yok: Polywa değerleri ancak kaynağı ve test koşullarıyla doğrulandıktan sonra sıralar. Grade’i her zaman teknik föyünden doğrulayın.",
     "draft": "Erken malzeme seçimi için taslak rehber; şartname değildir."
+  },
+  "compareMobile": {
+    "pick": "2 ile 4 arasında polimer seç.",
+    "hint": "Karşılaştırmak için en az iki polimer seç.",
+    "fits": "Niteliksel uygunluk",
+    "note": "Taslak özetlerden niteliksel karşılaştırma. Sayısal özellik sütunları, değerler kaynağıyla doğrulandığında gelir; web sürümü bunları gösterir."
   }
 }

@@ -860,5 +860,11 @@
     "howBody": "Matches come from the qualitative strengths and limitations in each polymer overview, plus well-known grade options (for example impact-copolymer PP, HIPS or glass-filled polyamide). The order is a grouping, not a score.",
     "numericNote": "No numeric ranking yet: Polywa only ranks by values once they are verified with a source and test conditions. Always confirm the grade on its datasheet.",
     "draft": "Draft guidance for early material selection, not a specification."
+  },
+  "compareMobile": {
+    "pick": "Pick 2 to 4 polymers.",
+    "hint": "Select at least two polymers to compare.",
+    "fits": "Qualitative fits",
+    "note": "Qualitative comparison from draft overviews. Numeric property columns appear once values are verified with a source; the web version shows them."
   }
 }

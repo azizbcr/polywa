@@ -60,7 +60,7 @@ abstract final class AppTheme {
       outline: border,
       outlineVariant: border,
     );
-    final radius = BorderRadius.circular(Radii.sm);
+    final radius = BorderRadius.circular(14);
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
@@ -75,7 +75,30 @@ abstract final class AppTheme {
         color: surface,
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.md), side: BorderSide(color: border)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: border)),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: surface,
+        indicatorColor: primary.withValues(alpha: 0.14),
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        height: 68,
+        iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(color: s.contains(WidgetState.selected) ? primary : textMuted)),
+        labelTextStyle: WidgetStateProperty.resolveWith(
+          (s) => TextStyle(fontSize: 11, fontWeight: s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500, color: s.contains(WidgetState.selected) ? primary : textMuted),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        shape: const StadiumBorder(),
+        side: BorderSide(color: border),
+        backgroundColor: surface,
+        selectedColor: primary.withValues(alpha: 0.16),
+        checkmarkColor: primary,
+        labelStyle: TextStyle(color: text, fontWeight: FontWeight.w500),
+        secondaryLabelStyle: TextStyle(color: primary, fontWeight: FontWeight.w700),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
       ),
       inputDecorationTheme: InputDecorationTheme(
         isDense: true,
