@@ -1,6 +1,7 @@
 import 'server-only';
 import { isSupabaseConfigured, publicEnv } from '../env';
 import { supabasePublic } from '../supabase/server';
+import type { PropertyDef } from '../compare/compare';
 
 export interface PolymerListItem {
   slug: string;
@@ -88,4 +89,29 @@ export async function getPolymerDetail(slug: string, locale: string): Promise<Co
   if (!d?.polymer) return { status: 'ok', data: null };
   if (d.polymer.is_demo && !publicEnv.showDemo) return { status: 'ok', data: null };
   return { status: 'ok', data: d };
+}
+
+export async function listPropertyDefinitions(locale: string): Promise<ContentResult<PropertyDef[]>> {
+  if (!isSupabaseConfigured()) return { status: 'not_configured' };
+  const { data, error } = await supabasePublic()
+    .from('property_definitions')
+    .select('key, property_group, value_kind, si_unit, sort_order, is_comparable, property_definition_translations(locale, name)')
+    .order('sort_order');
+  if (error) return { status: 'error', message: error.message };
+  type Tr = { locale: string; name: string };
+  return {
+    status: 'ok',
+    data: (data ?? []).map((d) => {
+      const tr = d.property_definition_translations as Tr[] | null;
+      return {
+        key: d.key,
+        group: d.property_group as PropertyDef['group'],
+        name: tr?.find((r) => r.locale === locale)?.name ?? tr?.find((r) => r.locale === 'en')?.name ?? d.key,
+        valueKind: d.value_kind as PropertyDef['valueKind'],
+        unit: d.si_unit,
+        comparable: d.is_comparable,
+        sortOrder: d.sort_order,
+      };
+    }),
+  };
 }

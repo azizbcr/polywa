@@ -12,6 +12,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
   const live = [
     { href: '/', label: t('home') },
     { href: '/polymers', label: t('polymers') },
+    { href: '/compare', label: t('compare') },
     { href: '/calculators', label: t('calculate') },
     { href: '/processes', label: t('processes') },
     { href: '/test-methods', label: t('testMethods') },

@@ -34,6 +34,7 @@ export default async function PolymerPage({ params }: Params) {
   if (!res.data) notFound();
   const { polymer, translation, properties, grades } = res.data;
   const tx = await getTranslations('polymersExtra');
+  const tcmp = await getTranslations('compare');
   const overview = getPolymerOverview(slug);
 
   const num = (n: number) => format.number(n, { maximumSignificantDigits: 6 });
@@ -64,6 +65,9 @@ export default async function PolymerPage({ params }: Params) {
         <div>
           <h1 className="font-display text-3xl font-semibold tracking-tight text-fg lg:text-4xl">{translation?.name}</h1>
           <p className="mt-1 text-fg-muted">{polymer.abbreviation} · {t(`structureClass.${polymer.structure_class}` as 'structureClass.thermoplastic')}</p>
+          <Link href={{ pathname: '/compare', query: { p: polymer.slug } }} className="mt-2 inline-block text-sm text-primary hover:underline">
+            {tcmp('compareWith')} →
+          </Link>
           {(translation?.summary || overview) && <p className="mt-3 max-w-3xl text-lg text-fg">{translation?.summary ?? (overview && pick(overview.summary, locale))}</p>}
         </div>
       </header>

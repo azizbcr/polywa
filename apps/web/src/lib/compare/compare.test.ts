@@ -1,0 +1,85 @@
+import { describe, expect, it } from 'vitest';
+import { buildComparison, parseSelection, pickValue, radarAxes, representative, type PropertyDef, type ValueRecord } from './compare';
+
+// Synthetic fixtures for logic tests only. These numbers are NOT material data.
+const def = (key: string, over: Partial<PropertyDef> = {}): PropertyDef => ({
+  key, group: 'mechanical', name: key, valueKind: 'numeric', unit: 'MPa', comparable: true, sortOrder: 0, ...over,
+});
+let n = 0;
+const val = (key: string, over: Partial<ValueRecord> = {}): ValueRecord => ({
+  id: `v${n++}`, key, is_generic: true, value_min: null, value_max: null, value_typical: 1, value_text: null, unit: 'MPa',
+  test_temperature_c: null, test_conditions: null, specimen_conditioning: null, standard: null,
+  verification_status: 'verified', is_demo: false, ...over,
+});
+const status = (defs: PropertyDef[], vals: ValueRecord[][], key: string) =>
+  buildComparison(defs, vals).flatMap((g) => g.rows).find((r) => r.def.key === key)!.status;
+
+describe('parseSelection', () => {
+  it('dedupes, lowercases, caps at 4 and drops junk', () => {
+    expect(parseSelection('pp, ABS,pp,../x,pc,pa6,pom')).toEqual(['pp', 'abs', 'pc', 'pa6']);
+  });
+  it('drops unknown slugs when a known set is given', () => {
+    expect(parseSelection(['pp,nope', 'abs'], new Set(['pp', 'abs']))).toEqual(['pp', 'abs']);
+  });
+  it('handles empty input', () => expect(parseSelection(undefined)).toEqual([]));
+});
+
+describe('representative / pickValue', () => {
+  it('uses typical, else closed-range midpoint, else null', () => {
+    expect(representative({ value_typical: 5, value_min: 1, value_max: 2 })).toBe(5);
+    expect(representative({ value_typical: null, value_min: 2, value_max: 4 })).toBe(3);
+    expect(representative({ value_typical: null, value_min: 2, value_max: null })).toBeNull();
+  });
+  it('prefers verified, ignores grade-specific and deprecated', () => {
+    const vs = [val('a', { verification_status: 'unverified' }), val('a', { verification_status: 'verified', id: 'win' }), val('a', { is_generic: false }), val('a', { verification_status: 'deprecated' })];
+    expect(pickValue(vs, 'a')!.id).toBe('win');
+    expect(pickValue([val('a', { is_generic: false })], 'a')).toBeNull();
+  });
+});
+
+describe('row status', () => {
+  const d = [def('a')];
+  it('no data / incomplete — never filled in', () => {
+    expect(status(d, [[], []], 'a')).toBe('no_data');
+    const blocks = buildComparison(d, [[val('a')], []]);
+    expect(blocks[0]!.rows[0]!.status).toBe('incomplete');
+    expect(blocks[0]!.rows[0]!.cells[1]).toEqual({ kind: 'missing' });
+  });
+  it('condition-dependent definitions are never comparable', () => {
+    expect(status([def('a', { comparable: false })], [[val('a')], [val('a')]], 'a')).toBe('condition_dependent');
+  });
+  it('unit mismatch', () => expect(status(d, [[val('a')], [val('a', { unit: 'GPa' })]], 'a')).toBe('unit_mismatch'));
+  it('different test conditions', () => {
+    expect(status(d, [[val('a', { test_temperature_c: 23 })], [val('a', { test_temperature_c: 80 })]], 'a')).toBe('conditions_differ');
+    expect(status(d, [[val('a', { standard: { body: 'ISO', designation: '527' } })], [val('a', { standard: { body: 'ASTM', designation: 'D638' } })]], 'a')).toBe('conditions_differ');
+  });
+  it('unverified values are shown but not comparable', () => {
+    expect(status(d, [[val('a')], [val('a', { verification_status: 'in_review' })]], 'a')).toBe('unverified');
+  });
+  it('text and open-ended values are qualitative', () => {
+    expect(status([def('a', { valueKind: 'rating' })], [[val('a')], [val('a')]], 'a')).toBe('qualitative');
+    expect(status(d, [[val('a', { value_typical: null, value_min: 3 })], [val('a')]], 'a')).toBe('qualitative');
+  });
+  it('comparable when everything lines up', () => expect(status(d, [[val('a')], [val('a')]], 'a')).toBe('comparable'));
+});
+
+describe('grouping and radar', () => {
+  it('orders mechanical, thermal, chemical first and counts rows with data', () => {
+    const defs = [def('p', { group: 'physical' }), def('c', { group: 'chemical', valueKind: 'rating' }), def('t', { group: 'thermal' }), def('m')];
+    const blocks = buildComparison(defs, [[val('m')], []]);
+    expect(blocks.map((b) => b.group)).toEqual(['mechanical', 'thermal', 'chemical', 'physical']);
+    expect(blocks[0]!.withData).toBe(1);
+    expect(blocks[1]!.withData).toBe(0);
+  });
+  it('plots only comparable rows, scaled within the selection', () => {
+    const defs = [def('a'), def('b'), def('c', { unit: '°C' })];
+    const vals = [
+      [val('a', { value_typical: 10 }), val('b', { value_typical: 4 }), val('c', { value_typical: -20, unit: '°C' })],
+      [val('a', { value_typical: 20 }), val('b', { verification_status: 'unverified' }), val('c', { value_typical: 80, unit: '°C' })],
+    ];
+    const axes = radarAxes(buildComparison(defs, vals));
+    expect(axes.map((a) => a.key)).toEqual(['a', 'c']);
+    expect(axes[0]!.scaled).toEqual([0.5, 1]);
+    expect(axes[1]!.scaled).toEqual([0.15, 1]);
+  });
+});

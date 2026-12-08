@@ -19,7 +19,7 @@ export function LocaleSwitcher() {
         value={locale}
         onChange={(e) =>
           // @ts-expect-error -- pathname and params always match the current route
-          router.replace({ pathname, params }, { locale: e.target.value })
+          router.replace({ pathname, params, query: Object.fromEntries(new URLSearchParams(window.location.search)) }, { locale: e.target.value })
         }
         className="rounded-sm border border-border bg-surface px-2 py-1 text-fg"
       >

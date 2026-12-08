@@ -49,3 +49,17 @@ html.dark {
   --pw-cls-elastomer: #E8899A;
   --pw-cls-tpe: #5CC4BE;
 }
+
+/* Categorical series hues for comparison charts, fixed order by selection slot (never by rank). */
+:root {
+  --pw-series-1: #257de0;
+  --pw-series-2: #f47230;
+  --pw-series-3: #00b894;
+  --pw-series-4: #f2a600;
+}
+html.dark {
+  --pw-series-1: #338ced;
+  --pw-series-2: #e76624;
+  --pw-series-3: #00a888;
+  --pw-series-4: #d28e05;
+}
