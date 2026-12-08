@@ -29,5 +29,9 @@ _Last updated: 2026-12-08_
 | Domain name, brand assets (logo) | SEO, auth redirects, store listings |
 | Initial technical editors + licensed sources | Content sourcing (critical path) |
 
+## Phase 1 progress
+- M-01 web auth: built, typecheck + build pass; needs a live Supabase project to test end to end.
+- M-06 admin: role-gated shell and polymer overview built; CRUD forms with provenance next.
+
 ## Next up (Phase 1)
 M-01 auth wiring → M-03 polymer pages on live data → M-06/M-07 admin with provenance forms → M-08 content sourcing sprint. See [docs/phase0/10-TASK-LIST.md](docs/phase0/10-TASK-LIST.md).

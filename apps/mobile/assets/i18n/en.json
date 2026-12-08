@@ -415,5 +415,37 @@
     },
     "notFound": "Polymer not found.",
     "value": "Value"
+  },
+  "auth": {
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "signOut": "Sign out",
+    "email": "Email",
+    "password": "Password",
+    "displayName": "Display name",
+    "sendMagicLink": "Email me a sign-in link",
+    "magicLinkSent": "Check your inbox for a sign-in link.",
+    "checkEmailConfirm": "Account created. Confirm your email address to finish.",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "or": "or",
+    "error": "Sign-in failed: {message}",
+    "passwordHint": "At least 8 characters"
+  },
+  "admin": {
+    "title": "Administration",
+    "forbidden": "You need an editor or admin role to view this page.",
+    "signInRequired": "Sign in to continue.",
+    "polymers": "Polymers",
+    "status": "Status",
+    "demo": "Demo",
+    "updated": "Updated",
+    "values": "Values",
+    "statusValues": {
+      "draft": "Draft",
+      "in_review": "In review",
+      "published": "Published",
+      "archived": "Archived"
+    }
   }
 }

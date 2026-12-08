@@ -3,6 +3,7 @@ import { Link } from '@/i18n/navigation';
 import { LocaleSwitcher } from './LocaleSwitcher';
 import { ThemeToggle } from './ThemeToggle';
 import { NavLink } from './NavLink';
+import { AccountMenu } from './AccountMenu';
 
 export async function AppShell({ children }: { children: React.ReactNode }) {
   const t = await getTranslations('nav');
@@ -52,6 +53,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
         <header className="flex items-center justify-end gap-2 border-b border-border bg-surface px-4 py-2 lg:px-8">
           <LocaleSwitcher />
           <ThemeToggle />
+          <AccountMenu />
         </header>
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 lg:px-8 lg:py-8">
           {children}

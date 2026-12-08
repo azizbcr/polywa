@@ -4,6 +4,11 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 
 ## [Unreleased]
 
+### Added
+- Web auth (M-01): email/password sign-in and sign-up, magic link, `/auth/callback` code exchange (same-site redirects only), sign-out, session refresh in `proxy.ts`. Account menu is client-side so public pages stay static.
+- Admin skeleton (M-06 start): `/[locale]/admin` with server-side role gate (editor/admin from `user_profiles`), polymer overview incl. drafts, demo flags and value counts.
+- i18n: `auth.*` and `admin.*` keys (EN/TR, 319 keys).
+
 ## [0.1.0] — 2026-12-08 — Phase 0 foundation
 
 ### Added
