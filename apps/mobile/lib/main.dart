@@ -12,7 +12,7 @@ Future<void> main() async {
   final prefs = await SharedPreferences.getInstance();
   if (Env.isSupabaseConfigured) {
     // Anon key only. Session persistence and refresh are handled by supabase_flutter.
-    await Supabase.initialize(url: Env.supabaseUrl, anonKey: Env.supabaseAnonKey);
+    await Supabase.initialize(url: Env.supabaseUrl, publishableKey: Env.supabaseAnonKey);
   }
   // Firebase Crashlytics/Analytics are added once the Firebase projects exist (task M-14).
   runApp(ProviderScope(overrides: [sharedPrefsProvider.overrideWithValue(prefs)], child: const PolywaApp()));

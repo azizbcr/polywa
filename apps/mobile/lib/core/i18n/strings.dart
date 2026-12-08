@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/widgets.dart';
 
-/// Looks up the shared Polywa catalogs (assets/i18n/<locale>.json, synced from packages/i18n)
+/// Looks up the shared Polywa catalogs (`assets/i18n/<locale>.json`, synced from packages/i18n)
 /// by dotted key, e.g. `s('calc.items.talc.title')`. Falls back to English, then to the key.
 class Strings {
   Strings(this.locale, this._map, this._fallback);
