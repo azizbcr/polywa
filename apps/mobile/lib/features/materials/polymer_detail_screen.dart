@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/i18n/strings.dart';
 import '../../core/theme/tokens.g.dart';
@@ -48,6 +49,16 @@ class PolymerDetailScreen extends StatelessWidget {
             block(s('polymersExtra.strengths'), o.strengths.of(locale), theme.brightness == Brightness.dark ? DarkColors.success : LightColors.success),
             block(s('polymersExtra.limitations'), o.limitations.of(locale), theme.colorScheme.error),
             block(s('polymersExtra.applications'), o.applications.of(locale), theme.colorScheme.primary),
+            if (c.additivesFor(slug).isNotEmpty || c.recyclingFor(slug) != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, 0),
+                child: Wrap(spacing: Space.s2, runSpacing: Space.s2, children: [
+                  for (final a in c.additivesFor(slug))
+                    ActionChip(avatar: const Icon(Icons.bubble_chart_outlined, size: 18), label: Text(a.name.of(locale)), onPressed: () => context.push('/additives/${a.slug}')),
+                  if (c.recyclingFor(slug) case final r?)
+                    ActionChip(avatar: const Icon(Icons.recycling, size: 18), label: Text(r.name.of(locale)), onPressed: () => context.push('/recycling/${r.slug}')),
+                ]),
+              ),
             const SizedBox(height: Space.s4),
             DraftNote(s('content.draftNote')),
           ],

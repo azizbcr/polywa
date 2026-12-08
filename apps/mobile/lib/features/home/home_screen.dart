@@ -37,6 +37,8 @@ class HomeScreen extends StatelessWidget {
         ];
         final tools = [
           ('calculators', Icons.calculate_outlined, '/calculate'),
+          ('additives', Icons.bubble_chart_outlined, '/additives'),
+          ('recycling', Icons.recycling, '/recycling'),
           ('processes', Icons.precision_manufacturing_outlined, '/processes'),
           ('glossary', Icons.menu_book_outlined, '/glossary'),
         ];

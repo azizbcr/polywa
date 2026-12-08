@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { GLOSSARY, PROCESSES, TEST_METHODS, POLYMER_OVERVIEWS, POLYMER_INDEX, POLYMER_CATEGORIES, POLYMER_TIPS, RECOMMENDER_NEEDS, POLYMER_FITS, EXAMPLE_QUERIES } from '../src';
+import { GLOSSARY, PROCESSES, TEST_METHODS, POLYMER_OVERVIEWS, POLYMER_INDEX, POLYMER_CATEGORIES, POLYMER_TIPS, RECOMMENDER_NEEDS, POLYMER_FITS, EXAMPLE_QUERIES, ADDITIVES, RECYCLING_TOPICS, RECYCLED_POLYMERS, RECYCLING_PROBLEMS, RECYCLING_QC } from '../src';
 
 /**
  * The Flutter app cannot import TypeScript, so the content ships to it as one JSON asset.
@@ -8,7 +8,7 @@ import { GLOSSARY, PROCESSES, TEST_METHODS, POLYMER_OVERVIEWS, POLYMER_INDEX, PO
  */
 it('apps/mobile/assets/content/content.json is in sync', () => {
   const url = new URL('../../../apps/mobile/assets/content/content.json', import.meta.url);
-  const json = JSON.stringify({ polymers: POLYMER_INDEX, categories: POLYMER_CATEGORIES, overviews: POLYMER_OVERVIEWS, tips: POLYMER_TIPS, testMethods: TEST_METHODS, processes: PROCESSES, glossary: GLOSSARY, needs: RECOMMENDER_NEEDS, fits: POLYMER_FITS, examples: EXAMPLE_QUERIES }) + '\n';
+  const json = JSON.stringify({ polymers: POLYMER_INDEX, categories: POLYMER_CATEGORIES, overviews: POLYMER_OVERVIEWS, tips: POLYMER_TIPS, testMethods: TEST_METHODS, processes: PROCESSES, glossary: GLOSSARY, needs: RECOMMENDER_NEEDS, fits: POLYMER_FITS, examples: EXAMPLE_QUERIES, additives: ADDITIVES, recyclingTopics: RECYCLING_TOPICS, recycledPolymers: RECYCLED_POLYMERS, recyclingProblems: RECYCLING_PROBLEMS, recyclingQc: RECYCLING_QC }) + '\n';
   if (process.env.UPDATE_MOBILE_CONTENT) {
     mkdirSync(new URL('.', url), { recursive: true });
     writeFileSync(url, json);

@@ -6,7 +6,7 @@ import { Notice } from '@/components/content/Notice';
 import { ProvenanceBadge } from '@/components/content/ProvenanceBadge';
 import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
-import { getPolymerOverview, getProcess } from '@polywa/content';
+import { additivesForPolymer, getPolymerOverview, getProcess, recyclingForPolymer } from '@polywa/content';
 import { pick } from '@/lib/content/locale';
 import { CLASS_COLOR } from '@/components/polymers/classes';
 
@@ -36,6 +36,9 @@ export default async function PolymerPage({ params }: Params) {
   const tx = await getTranslations('polymersExtra');
   const tcmp = await getTranslations('compare');
   const overview = getPolymerOverview(slug);
+  const tadd = await getTranslations('additives');
+  const trec = await getTranslations('recycling');
+  const recycled = recyclingForPolymer(slug);
 
   const num = (n: number) => format.number(n, { maximumSignificantDigits: 6 });
   const valueText = (p: PropertyValue) => {
@@ -93,6 +96,8 @@ export default async function PolymerPage({ params }: Params) {
             ))}
           </div>
           <ChipLinks label={tx('processes')} items={overview.processes.map((s) => ({ href: `/processes/${s}`, text: getProcess(s) ? pick(getProcess(s)!.name, locale) : s }))} />
+          <ChipLinks label={tadd('forPolymer')} items={additivesForPolymer(slug).map((a) => ({ href: `/additives/${a.slug}`, text: pick(a.name, locale) }))} />
+          {recycled && <ChipLinks label={trec('forPolymer')} items={[{ href: `/recycling/${recycled.slug}`, text: pick(recycled.name, locale) }]} />}
         </section>
       )}
 

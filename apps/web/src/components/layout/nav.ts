@@ -1,4 +1,4 @@
-import { IconCompare, IconHome, IconMaterials, IconRecommend, IconTesting, IconCalculator, IconFlask, IconFactory, IconBook } from './Icons';
+import { IconCompare, IconHome, IconMaterials, IconRecommend, IconTesting, IconCalculator, IconFlask, IconFactory, IconBook, IconAdditive, IconRecycle } from './Icons';
 
 /** The bottom-bar tabs (mobile) and top tabs (desktop). Add new tabs here; the bar fits up to five comfortably. */
 export const TABS = [
@@ -13,6 +13,8 @@ export const TABS = [
 export const MORE = [
   { key: 'calculators', href: '/calculators', Icon: IconCalculator },
   { key: 'formulations', href: '/formulations', Icon: IconFlask },
+  { key: 'additives', href: '/additives', Icon: IconAdditive },
+  { key: 'recycling', href: '/recycling', Icon: IconRecycle },
   { key: 'processes', href: '/processes', Icon: IconFactory },
   { key: 'glossary', href: '/glossary', Icon: IconBook },
 ] as const;

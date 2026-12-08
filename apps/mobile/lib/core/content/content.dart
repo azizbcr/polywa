@@ -98,6 +98,103 @@ class RecResult {
   final RecGroup group;
 }
 
+class AdditiveEffect {
+  AdditiveEffect(this.area, this.trend, this.note);
+  final String area;
+  final String trend;
+  final Bi note;
+}
+
+class Additive {
+  Additive.fromJson(Map<String, dynamic> j)
+      : slug = j['slug'] as String,
+        group = j['group'] as String,
+        name = Bi.from(j['name']),
+        summary = Bi.from(j['summary']),
+        whyUsed = BiList.from(j['whyUsed']),
+        effects = [for (final e in j['effects'] as List) AdditiveEffect(e['area'] as String, e['trend'] as String, Bi.from(e['note']))],
+        dependsOn = BiList.from(j['dependsOn']),
+        watchOut = BiList.from(j['watchOut']),
+        typicalPolymers = List<String>.from(j['typicalPolymers'] as List),
+        relatedTests = List<String>.from((j['relatedTests'] ?? const []) as List);
+  final String slug;
+  final String group;
+  final Bi name;
+  final Bi summary;
+  final BiList whyUsed;
+  final List<AdditiveEffect> effects;
+  final BiList dependsOn;
+  final BiList watchOut;
+  final List<String> typicalPolymers;
+  final List<String> relatedTests;
+}
+
+class RecyclingTopic {
+  RecyclingTopic.fromJson(Map<String, dynamic> j)
+      : slug = j['slug'] as String,
+        kind = j['kind'] as String,
+        name = Bi.from(j['name']),
+        summary = Bi.from(j['summary']),
+        points = BiList.from(j['points']),
+        watchOut = BiList.from(j['watchOut']);
+  final String slug;
+  final String kind;
+  final Bi name;
+  final Bi summary;
+  final BiList points;
+  final BiList watchOut;
+}
+
+class RecycledPolymer {
+  RecycledPolymer.fromJson(Map<String, dynamic> j)
+      : slug = j['slug'] as String,
+        name = Bi.from(j['name']),
+        polymers = List<String>.from(j['polymers'] as List),
+        summary = Bi.from(j['summary']),
+        sources = BiList.from(j['sources']),
+        challenges = BiList.from(j['challenges']),
+        processingTips = BiList.from(j['processingTips']),
+        qcFocus = BiList.from(j['qcFocus']),
+        relatedTests = List<String>.from(j['relatedTests'] as List);
+  final String slug;
+  final Bi name;
+  final List<String> polymers;
+  final Bi summary;
+  final BiList sources;
+  final BiList challenges;
+  final BiList processingTips;
+  final BiList qcFocus;
+  final List<String> relatedTests;
+}
+
+class RecyclingProblem {
+  RecyclingProblem.fromJson(Map<String, dynamic> j)
+      : slug = j['slug'] as String,
+        name = Bi.from(j['name']),
+        symptoms = BiList.from(j['symptoms']),
+        causes = BiList.from(j['causes']),
+        actions = BiList.from(j['actions']),
+        relatedTests = List<String>.from(j['relatedTests'] as List);
+  final String slug;
+  final Bi name;
+  final BiList symptoms;
+  final BiList causes;
+  final BiList actions;
+  final List<String> relatedTests;
+}
+
+class QcCheck {
+  QcCheck.fromJson(Map<String, dynamic> j)
+      : slug = j['slug'] as String,
+        name = Bi.from(j['name']),
+        why = Bi.from(j['why']),
+        testMethod = j['testMethod'] as String?;
+  final String slug;
+  final Bi name;
+  final Bi why;
+  final String? testMethod;
+}
+
 /// Everything from packages/content, shipped as assets/content/content.json (kept in sync by a CI test).
 class Content {
   Content.fromJson(Map<String, dynamic> j)
@@ -132,7 +229,12 @@ class Content {
           for (final e in (j['fits'] as Map<String, dynamic>).entries)
             e.key: {for (final f in (e.value as Map<String, dynamic>).entries) f.key: Fit.values.byName(f.value as String)},
         },
-        examples = [for (final e in j['examples'] as List) Bi.from(e)];
+        examples = [for (final e in j['examples'] as List) Bi.from(e)],
+        additives = [for (final a in j['additives'] as List) Additive.fromJson(a as Map<String, dynamic>)],
+        recyclingTopics = [for (final t in j['recyclingTopics'] as List) RecyclingTopic.fromJson(t as Map<String, dynamic>)],
+        recycledPolymers = [for (final r in j['recycledPolymers'] as List) RecycledPolymer.fromJson(r as Map<String, dynamic>)],
+        recyclingProblems = [for (final r in j['recyclingProblems'] as List) RecyclingProblem.fromJson(r as Map<String, dynamic>)],
+        recyclingQc = [for (final q in j['recyclingQc'] as List) QcCheck.fromJson(q as Map<String, dynamic>)];
 
   final List<PolymerEntry> polymers;
   final Map<String, Bi> categories;
@@ -144,6 +246,15 @@ class Content {
   final List<Need> needs;
   final Map<String, Map<String, Fit>> fits;
   final List<Bi> examples;
+  final List<Additive> additives;
+  final List<RecyclingTopic> recyclingTopics;
+  final List<RecycledPolymer> recycledPolymers;
+  final List<RecyclingProblem> recyclingProblems;
+  final List<QcCheck> recyclingQc;
+
+  TestMethod? testMethod(String slug) => testMethods.where((m) => m.slug == slug).firstOrNull;
+  List<Additive> additivesFor(String polymer) => additives.where((a) => a.typicalPolymers.contains(polymer)).toList();
+  RecycledPolymer? recyclingFor(String polymer) => recycledPolymers.where((r) => r.polymers.contains(polymer)).firstOrNull;
 
   PolymerEntry? polymer(String slug) => polymers.where((p) => p.slug == slug).firstOrNull;
 
