@@ -31,7 +31,9 @@ _Last updated: 2026-12-08_
 
 ## Phase 1 progress
 - M-01 web auth: built, typecheck + build pass; needs a live Supabase project to test end to end.
-- M-06 admin: role-gated shell and polymer overview built; CRUD forms with provenance next.
+- Supabase dev project live (prdjulaudvurapkcnpyi): schema, demo seed, grants verified from the browser (reads, TR search, RLS denial of anonymous writes).
+- M-06/M-07 admin: sources, polymer editing, property values with provenance and verification workflow. Built, typecheck/build pass; needs a first live run by an admin account.
+- Mobile: first CI run compiled the Flutter code with 0 errors (14 deprecation infos: Flutter is moving Material to `material_ui`; migration to schedule).
 
 ## Next up (Phase 1)
 M-01 auth wiring → M-03 polymer pages on live data → M-06/M-07 admin with provenance forms → M-08 content sourcing sprint. See [docs/phase0/10-TASK-LIST.md](docs/phase0/10-TASK-LIST.md).

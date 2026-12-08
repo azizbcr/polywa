@@ -7,7 +7,10 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 ### Added
 - Web auth (M-01): email/password sign-in and sign-up, magic link, `/auth/callback` code exchange (same-site redirects only), sign-out, session refresh in `proxy.ts`. Account menu is client-side so public pages stay static.
 - Admin skeleton (M-06 start): `/[locale]/admin` with server-side role gate (editor/admin from `user_profiles`), polymer overview incl. drafts, demo flags and value counts.
-- i18n: `auth.*` and `admin.*` keys (EN/TR, 319 keys).
+- i18n: `auth.*` and `admin.*` keys (EN/TR, 381 keys).
+- Admin content forms (M-06/M-07): sources (create/list, publish), polymer identity + EN/TR translations + publish status, property values with full provenance (scope generic/grade, min/typical/max/text, unit as reported, test temperature/conditions/conditioning, verified standard or method note, source + locator) and status workflow (review → verified/disputed/deprecated, delete). Database constraints remain the gatekeeper (e.g. no verification without a source); self-verified values are flagged.
+- Migration 0008: explicit Data API grants for new Supabase projects (with an RLS-enabled assertion).
+- CI: Flutter analyze tolerates upstream `material_ui` deprecation infos; mobile uses `publishableKey`.
 
 ## [0.1.0] — 2026-12-08 — Phase 0 foundation
 

@@ -18,7 +18,13 @@ export default async function AdminLayout({ children, params }: { children: Reac
   if (session.role !== 'editor' && session.role !== 'admin') return <Notice tone="danger">{t('forbidden')}</Notice>;
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">{t('title')}</h1>
+      <div className="flex flex-wrap items-baseline gap-4">
+        <h1 className="text-2xl font-semibold">{t('title')}</h1>
+        <nav className="flex gap-3 text-sm">
+          <Link href="/admin" className="text-primary hover:underline">{t('nav.overview')}</Link>
+          <Link href="/admin/sources" className="text-primary hover:underline">{t('nav.sources')}</Link>
+        </nav>
+      </div>
       {children}
     </div>
   );
