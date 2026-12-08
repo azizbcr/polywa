@@ -21,7 +21,8 @@
     "glossary": "Glossary",
     "testMethods": "Test methods",
     "browse": "Browse",
-    "tools": "Tools"
+    "tools": "Tools",
+    "compare": "Compare"
   },
   "common": {
     "demoBanner": "Demonstration data — identities and classifications only, pending editorial verification. Not for engineering use.",
@@ -599,5 +600,49 @@
     "legend": "Structure class",
     "gridView": "Tiles",
     "tableView": "Table"
+  },
+  "compare": {
+    "title": "Compare materials",
+    "subtitle": "Put 2 to 4 polymers side by side, grouped by property type.",
+    "pick": "Add a polymer",
+    "pickPlaceholder": "Choose…",
+    "remove": "Remove {name}",
+    "clear": "Clear",
+    "limit": "You can compare up to {max} polymers.",
+    "needMore": "Choose at least {min} polymers to compare.",
+    "compareWith": "Compare with others",
+    "property": "Property",
+    "rowsWithData": "{count, plural, =0 {no values yet} one {# property with values} other {# properties with values}}",
+    "showRows": "Show all {count} properties",
+    "missing": "Data unavailable",
+    "noValuesAtAll": "None of the selected polymers has property values in the database yet. Open a group below to see which properties will be compared once sourced, verified values are entered. Nothing is estimated or filled in.",
+    "noRanking": "Polywa does not rank materials. Values are shown side by side with their source and verification status; which one is \"better\" depends on your application.",
+    "chartTitle": "Shape comparison",
+    "chartNote": "Each axis is scaled to the selected polymers only (largest value = outer ring). Larger is not necessarily better. Only verified, generic values measured under the same conditions and in the same unit are plotted.",
+    "chartEmpty": "Not enough comparable data for a chart: it needs at least {min} properties where every selected polymer has a verified value under matching conditions ({count} now).",
+    "chartTable": "Plotted values",
+    "rangeNote": "Ranges are plotted at their midpoint.",
+    "status": {
+      "comparable": "Comparable",
+      "no_data": "No data",
+      "incomplete": "Incomplete: not every polymer has a value",
+      "condition_dependent": "Not comparable: depends strongly on test conditions and specimen",
+      "qualitative": "Qualitative or open-ended value, not plotted",
+      "unit_mismatch": "Not comparable: different units",
+      "conditions_differ": "Not comparable: different test standard or conditions",
+      "unverified": "Not plotted: includes unverified values"
+    },
+    "groups": {
+      "mechanical": "Mechanical",
+      "thermal": "Thermal",
+      "chemical": "Chemical",
+      "physical": "Physical",
+      "electrical": "Electrical",
+      "optical": "Optical",
+      "weathering": "Weathering",
+      "flammability": "Flammability",
+      "processing": "Processing",
+      "other": "Other"
+    }
   }
 }

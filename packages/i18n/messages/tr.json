@@ -21,7 +21,8 @@
     "glossary": "Sözlük",
     "testMethods": "Test yöntemleri",
     "browse": "Keşfet",
-    "tools": "Araçlar"
+    "tools": "Araçlar",
+    "compare": "Karşılaştır"
   },
   "common": {
     "demoBanner": "Gösterim verisi — yalnızca kimlik ve sınıflandırma bilgisi, editoryal doğrulama bekliyor. Mühendislik amaçlı kullanmayın.",
@@ -599,5 +600,49 @@
     "legend": "Yapı sınıfı",
     "gridView": "Kutular",
     "tableView": "Tablo"
+  },
+  "compare": {
+    "title": "Malzeme karşılaştırma",
+    "subtitle": "2 ile 4 polimeri özellik türüne göre gruplanmış olarak yan yana koyun.",
+    "pick": "Polimer ekle",
+    "pickPlaceholder": "Seçin…",
+    "remove": "{name} kaldır",
+    "clear": "Temizle",
+    "limit": "En fazla {max} polimer karşılaştırabilirsiniz.",
+    "needMore": "Karşılaştırmak için en az {min} polimer seçin.",
+    "compareWith": "Diğerleriyle karşılaştır",
+    "property": "Özellik",
+    "rowsWithData": "{count, plural, =0 {henüz değer yok} other {değeri olan # özellik}}",
+    "showRows": "{count} özelliğin tümünü göster",
+    "missing": "Veri yok",
+    "noValuesAtAll": "Seçilen polimerlerin hiçbirinin veritabanında henüz özellik değeri yok. Kaynaklı ve doğrulanmış değerler girildiğinde neyin karşılaştırılacağını görmek için aşağıdaki bir grubu açın. Hiçbir değer tahmin edilmez veya doldurulmaz.",
+    "noRanking": "Polywa malzemeleri sıralamaz. Değerler kaynağı ve doğrulama durumuyla yan yana gösterilir; hangisinin \"daha iyi\" olduğu uygulamanıza bağlıdır.",
+    "chartTitle": "Şekil karşılaştırması",
+    "chartNote": "Her eksen yalnızca seçilen polimerlere göre ölçeklenir (en büyük değer = dış halka). Büyük olan her zaman daha iyi değildir. Yalnızca aynı koşullarda ve aynı birimde ölçülmüş, doğrulanmış genel değerler çizilir.",
+    "chartEmpty": "Grafik için yeterli karşılaştırılabilir veri yok: seçilen her polimerin eşleşen koşullarda doğrulanmış değeri olan en az {min} özellik gerekir (şu an {count}).",
+    "chartTable": "Çizilen değerler",
+    "rangeNote": "Aralıklar orta noktalarından çizilir.",
+    "status": {
+      "comparable": "Karşılaştırılabilir",
+      "no_data": "Veri yok",
+      "incomplete": "Eksik: her polimerin değeri yok",
+      "condition_dependent": "Karşılaştırılamaz: test koşullarına ve numuneye çok bağlı",
+      "qualitative": "Nitel ya da açık uçlu değer, çizilmez",
+      "unit_mismatch": "Karşılaştırılamaz: birimler farklı",
+      "conditions_differ": "Karşılaştırılamaz: test standardı veya koşulları farklı",
+      "unverified": "Çizilmez: doğrulanmamış değer içeriyor"
+    },
+    "groups": {
+      "mechanical": "Mekanik",
+      "thermal": "Isıl",
+      "chemical": "Kimyasal",
+      "physical": "Fiziksel",
+      "electrical": "Elektriksel",
+      "optical": "Optik",
+      "weathering": "Hava koşullarına dayanım",
+      "flammability": "Yanmazlık",
+      "processing": "İşleme",
+      "other": "Diğer"
+    }
   }
 }
