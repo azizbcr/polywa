@@ -44,3 +44,11 @@ export const IconArrow = ({ className }: P) => (
 export const IconBulb = ({ className }: P) => (
   <svg {...base} className={className}><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" /></svg>
 );
+/** Pellets with a fibre: additives and compounding. */
+export const IconAdditive = ({ className }: P) => (
+  <svg {...base} className={className}><circle cx="7" cy="8" r="3" /><circle cx="16.5" cy="7" r="2" /><circle cx="10" cy="17" r="3.5" /><path d="M15 14.5 21 20" /><path d="M14 18l5-6" /></svg>
+);
+/** Three chasing arrows in a triangle: recycling. */
+export const IconRecycle = ({ className }: P) => (
+  <svg {...base} className={className}><path d="M7.5 19.5H4.4a1.4 1.4 0 0 1-1.2-2.1l2.3-4" /><path d="m3.6 11.8 1.9 1.6 1.7-2" /><path d="M10.5 4.6 12 2.3l1.5 2.3 2.6 4.4" /><path d="m16.8 6.8-.7 2.2-2.3-.6" /><path d="M20.8 13.4l2 3.5a1.4 1.4 0 0 1-1.2 2.1H12" /><path d="m14 21.2-2-2.2 2-1.8" /></svg>
+);

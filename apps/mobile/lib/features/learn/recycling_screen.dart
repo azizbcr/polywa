@@ -1,0 +1,191 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/content/content.dart';
+import '../../core/i18n/strings.dart';
+import '../../core/theme/tokens.g.dart';
+import '../common/ui.dart';
+
+Widget _sub(BuildContext context, String t) => Padding(
+      padding: const EdgeInsets.only(top: Space.s3, bottom: 6),
+      child: Text(t, style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+    );
+
+Color _success(BuildContext context) => Theme.of(context).brightness == Brightness.dark ? DarkColors.success : LightColors.success;
+
+Widget _testChips(BuildContext context, Content c, List<String> slugs) {
+  final locale = context.s.locale.languageCode;
+  return Wrap(spacing: Space.s2, runSpacing: Space.s2, children: [
+    for (final t in slugs) ActionChip(label: Text(c.testMethod(t)?.name.of(locale) ?? t), onPressed: () => context.go('/testing/$t')),
+  ]);
+}
+
+/// Recycling hub: routes, the mechanical recycling chain, recycled polymer guides, link to troubleshooting.
+class RecyclingScreen extends StatelessWidget {
+  const RecyclingScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.s;
+    final locale = s.locale.languageCode;
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(s('recycling.title'))),
+      body: ContentGate(builder: (context, c) {
+        final routes = c.recyclingTopics.where((t) => t.kind == 'route');
+        final steps = c.recyclingTopics.where((t) => t.kind == 'step').toList();
+        Widget tile(RecyclingTopic t, {Widget? leading}) => ExpansionTile(
+              leading: leading,
+              title: Text(t.name.of(locale), style: const TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text(t.summary.of(locale), maxLines: 2, overflow: TextOverflow.ellipsis),
+              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              expandedCrossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(t.summary.of(locale)),
+                _sub(context, s('recycling.points')),
+                Bullets(t.points.of(locale), color: _success(context)),
+                _sub(context, s('recycling.watchOut')),
+                Bullets(t.watchOut.of(locale), color: theme.colorScheme.error),
+              ],
+            );
+        return ListView(padding: const EdgeInsets.only(bottom: Space.s8), children: [
+          Padding(padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0), child: Text(s('recycling.subtitle'))),
+          DraftNote(s('content.draftNote')),
+          SectionTitle(s('recycling.routes')),
+          for (final r in routes) tile(r),
+          SectionTitle(s('recycling.chain')),
+          for (var i = 0; i < steps.length; i++)
+            tile(steps[i],
+                leading: CircleAvatar(
+                  radius: 14,
+                  backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.12),
+                  child: Text('${i + 1}', style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w800, fontSize: 13)),
+                )),
+          SectionTitle(s('recycling.polymers')),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.s4),
+            child: Wrap(spacing: Space.s2, runSpacing: Space.s2, children: [
+              for (final r in c.recycledPolymers)
+                ActionChip(
+                  avatar: const Icon(Icons.recycling, size: 18, color: BrandColors.teal),
+                  label: Text('r${r.slug.substring(1).toUpperCase()}'),
+                  onPressed: () => context.push('/recycling/${r.slug}'),
+                ),
+            ]),
+          ),
+          const SizedBox(height: Space.s6),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.s4),
+            child: Material(
+              color: BrandColors.navy,
+              borderRadius: BorderRadius.circular(18),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(18),
+                onTap: () => context.push('/recycling/troubleshooting'),
+                child: Padding(
+                  padding: const EdgeInsets.all(Space.s4),
+                  child: Row(children: [
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(s('recycling.troubleshooting'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16)),
+                        const SizedBox(height: 4),
+                        Text(s('recycling.troubleshootingLead'), style: TextStyle(color: Colors.white.withValues(alpha: 0.75))),
+                      ]),
+                    ),
+                    const Icon(Icons.arrow_forward, color: Colors.white),
+                  ]),
+                ),
+              ),
+            ),
+          ),
+        ]);
+      }),
+    );
+  }
+}
+
+class RecycledPolymerScreen extends StatelessWidget {
+  const RecycledPolymerScreen({super.key, required this.slug});
+  final String slug;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.s;
+    final locale = s.locale.languageCode;
+    final theme = Theme.of(context);
+    return Scaffold(
+      appBar: AppBar(title: Text(s('recycling.title'))),
+      body: ContentGate(builder: (context, c) {
+        final r = c.recycledPolymers.where((x) => x.slug == slug).firstOrNull;
+        if (r == null) return const SizedBox.shrink();
+        final blocks = [
+          ('sources', r.sources, theme.colorScheme.primary),
+          ('challenges', r.challenges, theme.colorScheme.error),
+          ('tips', r.processingTips, _success(context)),
+          ('qcFocus', r.qcFocus, BrandColors.teal),
+        ];
+        return ListView(padding: const EdgeInsets.all(Space.s4), children: [
+          Text(r.name.of(locale), style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+          const SizedBox(height: Space.s2),
+          Text(r.summary.of(locale), style: theme.textTheme.bodyLarge),
+          for (final (key, list, color) in blocks) ...[_sub(context, s('recycling.$key')), Bullets(list.of(locale), color: color)],
+          _sub(context, s('recycling.appliesTo')),
+          Wrap(spacing: Space.s2, runSpacing: Space.s2, children: [
+            for (final p in r.polymers) ActionChip(label: Text(c.polymer(p)?.abbreviation ?? p.toUpperCase()), onPressed: () => context.go('/materials/$p')),
+          ]),
+          _sub(context, s('recycling.tests')),
+          _testChips(context, c, r.relatedTests),
+          const SizedBox(height: Space.s3),
+          Text(s('content.draftNote'), style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+        ]);
+      }),
+    );
+  }
+}
+
+class RecyclingTroubleshootingScreen extends StatelessWidget {
+  const RecyclingTroubleshootingScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.s;
+    final locale = s.locale.languageCode;
+    return Scaffold(
+      appBar: AppBar(title: Text(s('recycling.troubleshooting'))),
+      body: ContentGate(builder: (context, c) {
+        return ListView(padding: const EdgeInsets.only(bottom: Space.s8), children: [
+          Padding(padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0), child: Text(s('recycling.troubleshootingLead'))),
+          DraftNote(s('content.draftNote')),
+          const SizedBox(height: Space.s2),
+          for (final p in c.recyclingProblems)
+            ExpansionTile(
+              title: Text(p.name.of(locale), style: const TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text(p.symptoms.of(locale).join(' · '), maxLines: 2, overflow: TextOverflow.ellipsis),
+              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              expandedCrossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _sub(context, s('recycling.symptoms')),
+                Bullets(p.symptoms.of(locale)),
+                _sub(context, s('recycling.causes')),
+                Bullets(p.causes.of(locale), color: const Color(0xFFC98A1B)),
+                _sub(context, s('recycling.actions')),
+                Bullets(p.actions.of(locale), color: _success(context)),
+                _sub(context, s('recycling.tests')),
+                _testChips(context, c, p.relatedTests),
+              ],
+            ),
+          SectionTitle(s('recycling.qc')),
+          Padding(padding: const EdgeInsets.symmetric(horizontal: Space.s4), child: Text(s('recycling.qcLead'))),
+          for (final q in c.recyclingQc)
+            ListTile(
+              leading: const Icon(Icons.check_box_outlined, color: BrandColors.teal),
+              title: Text(q.name.of(locale), style: const TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text(q.why.of(locale)),
+              trailing: q.testMethod == null ? null : const Icon(Icons.chevron_right),
+              onTap: q.testMethod == null ? null : () => context.go('/testing/${q.testMethod}'),
+            ),
+        ]);
+      }),
+    );
+  }
+}

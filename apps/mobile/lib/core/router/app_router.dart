@@ -6,8 +6,10 @@ import '../../features/calculators/calculator_screen.dart';
 import '../../features/calculators/calculators_screen.dart';
 import '../../features/compare/compare_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/learn/additives_screen.dart';
 import '../../features/learn/glossary_screen.dart';
 import '../../features/learn/processes_screen.dart';
+import '../../features/learn/recycling_screen.dart';
 import '../../features/materials/materials_screen.dart';
 import '../../features/materials/polymer_detail_screen.dart';
 import '../../features/recommend/recommend_screen.dart';
@@ -65,6 +67,19 @@ final routerProvider = Provider<GoRouter>((ref) {
         routes: [GoRoute(path: ':key', builder: (_, state) => CalculatorScreen(calcKey: state.pathParameters['key']!))],
       ),
       GoRoute(path: '/processes', builder: (_, __) => const ProcessesScreen()),
+      GoRoute(
+        path: '/additives',
+        builder: (_, __) => const AdditivesScreen(),
+        routes: [GoRoute(path: ':slug', builder: (_, state) => AdditiveDetailScreen(slug: state.pathParameters['slug']!))],
+      ),
+      GoRoute(
+        path: '/recycling',
+        builder: (_, __) => const RecyclingScreen(),
+        routes: [
+          GoRoute(path: 'troubleshooting', builder: (_, __) => const RecyclingTroubleshootingScreen()),
+          GoRoute(path: ':slug', builder: (_, state) => RecycledPolymerScreen(slug: state.pathParameters['slug']!)),
+        ],
+      ),
       GoRoute(path: '/glossary', builder: (_, __) => const GlossaryScreen()),
       GoRoute(path: '/settings', builder: (_, __) => const SettingsScreen()),
     ],

@@ -104,3 +104,89 @@ export interface RecommenderNeed {
  * weak:   listed as a limitation in its overview.
  */
 export type FitLevel = 'strong' | 'grades' | 'weak';
+
+/* ---------- Module 7: additives and compounding ---------- */
+
+export type AdditiveGroup = 'reinforcement' | 'filler' | 'impact_modifier' | 'compatibilizer' | 'stabilizer' | 'flame_retardant' | 'processing' | 'plasticizer' | 'colour';
+
+/** Property areas an additive can move. */
+export type EffectArea = 'stiffness' | 'impact' | 'tensile' | 'heat' | 'density' | 'processing' | 'dimensional' | 'chemical';
+
+/**
+ * Typical direction versus the same polymer without the additive. Qualitative only:
+ * up / down = usual tendency; mixed = can go either way depending on grade, loading or system;
+ * little = usually not the reason the additive is used and only a minor side effect.
+ */
+export type EffectTrend = 'up' | 'down' | 'mixed' | 'little';
+
+export interface AdditiveEffect {
+  area: EffectArea;
+  trend: EffectTrend;
+  note: Bi<string>;
+}
+
+export interface AdditiveGuide {
+  slug: string;
+  group: AdditiveGroup;
+  name: Bi<string>;
+  summary: Bi<string>;
+  whyUsed: Bi<string[]>;
+  effects: AdditiveEffect[];
+  /** What the real effect depends on: grade, loading, dispersion, processing, base polymer… */
+  dependsOn: Bi<string[]>;
+  watchOut: Bi<string[]>;
+  /** Polymer slugs where this additive is commonly used (qualitative association). */
+  typicalPolymers: string[];
+  relatedTests?: string[];
+  relatedCalculators?: string[];
+  relatedTerms?: string[];
+  review: ReviewState;
+}
+
+/* ---------- Module 8: recycling ---------- */
+
+export interface RecyclingTopic {
+  slug: string;
+  /** route = overall recycling route; step = a step of the mechanical recycling chain (in order). */
+  kind: 'route' | 'step';
+  name: Bi<string>;
+  summary: Bi<string>;
+  points: Bi<string[]>;
+  watchOut: Bi<string[]>;
+  relatedTests?: string[];
+  review: ReviewState;
+}
+
+/** Practical notes for one recycled polymer family (rPP, rPET…). */
+export interface RecycledPolymerGuide {
+  slug: string;
+  name: Bi<string>;
+  /** Polymer slugs this guide applies to. */
+  polymers: string[];
+  summary: Bi<string>;
+  sources: Bi<string[]>;
+  challenges: Bi<string[]>;
+  processingTips: Bi<string[]>;
+  qcFocus: Bi<string[]>;
+  relatedTests: string[];
+  review: ReviewState;
+}
+
+export interface RecyclingProblem {
+  slug: string;
+  name: Bi<string>;
+  /** What you see in the part, the pellets or the process. */
+  symptoms: Bi<string[]>;
+  causes: Bi<string[]>;
+  actions: Bi<string[]>;
+  relatedTests: string[];
+  review: ReviewState;
+}
+
+export interface RecyclingQcCheck {
+  slug: string;
+  name: Bi<string>;
+  why: Bi<string>;
+  testMethod?: string;
+  review: ReviewState;
+}

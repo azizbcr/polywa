@@ -808,7 +808,9 @@
       "calculators": "Calculators",
       "formulations": "Formulations",
       "processes": "Manufacturing",
-      "glossary": "Dictionary"
+      "glossary": "Dictionary",
+      "additives": "Additives",
+      "recycling": "Recycling"
     },
     "termTitle": "Term of the day",
     "draftNote": "Draft content, pending editorial review."
@@ -868,5 +870,73 @@
     "hint": "Select at least two polymers to compare.",
     "fits": "Qualitative fits",
     "note": "Qualitative comparison from draft overviews. Numeric property columns appear once values are verified with a source; the web version shows them."
+  },
+  "additives": {
+    "title": "Additives & compounding",
+    "subtitle": "What fillers, fibres, modifiers and stabilisers do to a polymer, and what the effect depends on.",
+    "caveat": "Arrows show typical tendencies against the same polymer without the additive. The real effect depends on grade, loading, dispersion and processing: always check the data sheet of the actual compound.",
+    "whyUsed": "Why it is used",
+    "effects": "Typical effects",
+    "dependsOn": "The effect depends on",
+    "watchOut": "Watch out for",
+    "tests": "How to check it",
+    "terms": "Glossary",
+    "calculators": "Calculators",
+    "polymers": "Commonly used in",
+    "forPolymer": "Common additives",
+    "filterAll": "All",
+    "groups": {
+      "reinforcement": "Reinforcements",
+      "filler": "Mineral fillers",
+      "impact_modifier": "Impact modifiers",
+      "compatibilizer": "Compatibilizers",
+      "stabilizer": "Stabilisers",
+      "flame_retardant": "Flame retardants",
+      "processing": "Processing additives",
+      "plasticizer": "Plasticizers",
+      "colour": "Colour & masterbatch"
+    },
+    "areas": {
+      "stiffness": "Stiffness",
+      "impact": "Impact",
+      "tensile": "Tensile",
+      "heat": "Heat resistance",
+      "density": "Density",
+      "processing": "Processing",
+      "dimensional": "Dimensional stability",
+      "chemical": "Chemical resistance"
+    },
+    "trends": {
+      "up": "usually increases",
+      "down": "usually decreases",
+      "mixed": "depends",
+      "little": "little effect"
+    }
+  },
+  "recycling": {
+    "title": "Recycling",
+    "subtitle": "How plastics are recycled, what goes wrong with recycled material, and how to check it.",
+    "routes": "Recycling routes",
+    "chain": "Mechanical recycling, step by step",
+    "polymers": "Recycled polymers",
+    "polymersLead": "Sources, typical problems, processing tips and what to test for each family.",
+    "troubleshooting": "Troubleshooting & quality control",
+    "troubleshootingLead": "Symptoms, likely causes and what to do; plus the checks every lot of recyclate should pass.",
+    "qc": "Quality control checklist",
+    "qcLead": "Checks to agree with your supplier or customer for each lot.",
+    "points": "Key points",
+    "watchOut": "Watch out for",
+    "sources": "Where it comes from",
+    "challenges": "Typical problems",
+    "tips": "Processing tips",
+    "qcFocus": "What to test",
+    "tests": "Test methods",
+    "appliesTo": "Applies to",
+    "symptoms": "What you see",
+    "causes": "Likely causes",
+    "actions": "What to do",
+    "forPolymer": "Recycling",
+    "openGuide": "Recycling guide",
+    "readGuide": "Read guide"
   }
 }

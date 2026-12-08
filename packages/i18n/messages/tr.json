@@ -808,7 +808,9 @@
       "calculators": "Hesaplayıcılar",
       "formulations": "Formülasyonlar",
       "processes": "Üretim yöntemleri",
-      "glossary": "Sözlük"
+      "glossary": "Sözlük",
+      "additives": "Katkı maddeleri",
+      "recycling": "Geri dönüşüm"
     },
     "termTitle": "Günün terimi",
     "draftNote": "Taslak içerik, editör kontrolü bekliyor."
@@ -868,5 +870,73 @@
     "hint": "Karşılaştırmak için en az iki polimer seç.",
     "fits": "Niteliksel uygunluk",
     "note": "Taslak özetlerden niteliksel karşılaştırma. Sayısal özellik sütunları, değerler kaynağıyla doğrulandığında gelir; web sürümü bunları gösterir."
+  },
+  "additives": {
+    "title": "Katkı maddeleri ve kompaundlama",
+    "subtitle": "Dolgu, elyaf, modifiyer ve stabilizanların polimere ne yaptığı ve etkinin nelere bağlı olduğu.",
+    "caveat": "Oklar, aynı polimerin katkısız haline göre tipik eğilimleri gösterir. Gerçek etki grade, oran, dağılım ve prosese bağlıdır: her zaman gerçek kompaundun teknik veri föyünü kontrol edin.",
+    "whyUsed": "Neden kullanılır",
+    "effects": "Tipik etkiler",
+    "dependsOn": "Etki nelere bağlı",
+    "watchOut": "Dikkat edilecekler",
+    "tests": "Nasıl kontrol edilir",
+    "terms": "Sözlük",
+    "calculators": "Hesaplayıcılar",
+    "polymers": "Yaygın kullanıldığı polimerler",
+    "forPolymer": "Yaygın katkılar",
+    "filterAll": "Tümü",
+    "groups": {
+      "reinforcement": "Takviyeler",
+      "filler": "Mineral dolgular",
+      "impact_modifier": "Darbe modifiyerleri",
+      "compatibilizer": "Uyumlaştırıcılar",
+      "stabilizer": "Stabilizanlar",
+      "flame_retardant": "Alev geciktiriciler",
+      "processing": "Proses katkıları",
+      "plasticizer": "Plastifiyanlar",
+      "colour": "Renk ve masterbatch"
+    },
+    "areas": {
+      "stiffness": "Rijitlik",
+      "impact": "Darbe",
+      "tensile": "Çekme",
+      "heat": "Isı direnci",
+      "density": "Yoğunluk",
+      "processing": "İşlenebilirlik",
+      "dimensional": "Boyutsal kararlılık",
+      "chemical": "Kimyasal direnç"
+    },
+    "trends": {
+      "up": "genellikle artar",
+      "down": "genellikle azalır",
+      "mixed": "duruma bağlı",
+      "little": "az etki"
+    }
+  },
+  "recycling": {
+    "title": "Geri dönüşüm",
+    "subtitle": "Plastikler nasıl geri dönüştürülür, geri dönüşüm malzemesinde neler ters gider ve nasıl kontrol edilir.",
+    "routes": "Geri dönüşüm yolları",
+    "chain": "Adım adım mekanik geri dönüşüm",
+    "polymers": "Geri dönüştürülmüş polimerler",
+    "polymersLead": "Her aile için kaynaklar, tipik sorunlar, işleme ipuçları ve test edilmesi gerekenler.",
+    "troubleshooting": "Sorun giderme ve kalite kontrol",
+    "troubleshootingLead": "Belirtiler, olası nedenler ve yapılacaklar; ayrıca her geri dönüşüm partisinin geçmesi gereken kontroller.",
+    "qc": "Kalite kontrol listesi",
+    "qcLead": "Her parti için tedarikçiniz veya müşterinizle anlaşmanız gereken kontroller.",
+    "points": "Önemli noktalar",
+    "watchOut": "Dikkat edilecekler",
+    "sources": "Nereden gelir",
+    "challenges": "Tipik sorunlar",
+    "tips": "İşleme ipuçları",
+    "qcFocus": "Neler test edilmeli",
+    "tests": "Test yöntemleri",
+    "appliesTo": "Kapsadığı polimerler",
+    "symptoms": "Ne görürsünüz",
+    "causes": "Olası nedenler",
+    "actions": "Ne yapmalı",
+    "forPolymer": "Geri dönüşüm",
+    "openGuide": "Geri dönüşüm rehberi",
+    "readGuide": "Rehberi oku"
   }
 }
