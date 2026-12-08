@@ -1,0 +1,18 @@
+import { IconCompare, IconHome, IconMaterials, IconRecommend, IconTesting, IconCalculator, IconFlask, IconFactory, IconBook } from './Icons';
+
+/** The bottom-bar tabs (mobile) and top tabs (desktop). Add new tabs here; the bar fits up to five comfortably. */
+export const TABS = [
+  { key: 'home', href: '/', Icon: IconHome },
+  { key: 'materials', href: '/polymers', Icon: IconMaterials },
+  { key: 'testing', href: '/test-methods', Icon: IconTesting },
+  { key: 'compare', href: '/compare', Icon: IconCompare },
+  { key: 'recommend', href: '/recommend', Icon: IconRecommend },
+] as const;
+
+/** Everything else stays one tap away: "More" menu and the home screen. */
+export const MORE = [
+  { key: 'calculators', href: '/calculators', Icon: IconCalculator },
+  { key: 'formulations', href: '/formulations', Icon: IconFlask },
+  { key: 'processes', href: '/processes', Icon: IconFactory },
+  { key: 'glossary', href: '/glossary', Icon: IconBook },
+] as const;

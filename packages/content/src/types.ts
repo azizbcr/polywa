@@ -46,6 +46,9 @@ export interface TestMethodGuide {
   useItFor: Bi<string[]>;
   /** Things that change the result: conditions to always report alongside it. */
   report: Bi<string[]>;
+  /** The test device(s) used, by generic name (no brands, no standard numbers). */
+  instrument: Bi<string>;
+  category: TestCategory;
   review: ReviewState;
 }
 
@@ -59,3 +62,45 @@ export interface PolymerOverview {
   processes: string[];
   review: ReviewState;
 }
+
+export type StructureClass = 'thermoplastic' | 'thermoset' | 'elastomer' | 'thermoplastic_elastomer';
+export type CategorySlug = 'commodity-plastics' | 'engineering-plastics' | 'high-performance-polymers' | 'thermosets' | 'elastomers' | 'biopolymers';
+
+/** Polymer identity only (abbreviation, names, class). Never property values. */
+export interface PolymerIndexEntry {
+  slug: string;
+  abbreviation: string;
+  category: CategorySlug;
+  structureClass: StructureClass;
+  name: Bi<string>;
+}
+
+export type TestCategory = 'rheological' | 'physical' | 'mechanical' | 'thermal' | 'analytical' | 'optical';
+
+/** A short, qualitative polymer fact or practical tip for the home screen. */
+export interface PolymerTip {
+  slug: string;
+  kind: 'fact' | 'tip';
+  title: Bi<string>;
+  body: Bi<string>;
+  /** Where to read more inside Polywa. */
+  link?: { type: 'polymer' | 'process' | 'test' | 'term'; slug: string };
+  review: ReviewState;
+}
+
+/** A need a user can ask the material recommender for (qualitative). */
+export interface RecommenderNeed {
+  key: string;
+  label: Bi<string>;
+  /** Lower-case words or word starts (TR and EN) that map free text to this need. */
+  keywords: string[];
+  /** Extra caution shown with results, e.g. that MFI is a grade property. */
+  caveat?: Bi<string>;
+}
+
+/**
+ * strong: a recognised strength of the polymer family (stated in its overview).
+ * grades: reachable with specific grades or modification (impact-modified, filled, stabilised, flow grades).
+ * weak:   listed as a limitation in its overview.
+ */
+export type FitLevel = 'strong' | 'grades' | 'weak';

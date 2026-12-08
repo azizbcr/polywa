@@ -1,14 +1,22 @@
+import 'package:flutter/widgets.dart' show ValueKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/calculators/calculator_screen.dart';
 import '../../features/calculators/calculators_screen.dart';
-import '../../features/discover/polymers_screen.dart';
+import '../../features/compare/compare_screen.dart';
 import '../../features/home/home_screen.dart';
+import '../../features/learn/glossary_screen.dart';
+import '../../features/learn/processes_screen.dart';
+import '../../features/materials/materials_screen.dart';
+import '../../features/materials/polymer_detail_screen.dart';
+import '../../features/recommend/recommend_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/shell/app_shell.dart';
+import '../../features/testing/test_method_screen.dart';
+import '../../features/testing/testing_screen.dart';
 
-/// Tabs only exist for features that work. Learn and Workspace tabs are added when built (Phase 1).
+/// Five bottom tabs (see AppShell); calculators, manufacturing, glossary and settings open on top.
 final routerProvider = Provider<GoRouter>((ref) {
   return GoRouter(
     initialLocation: '/home',
@@ -17,18 +25,47 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state, shell) => AppShell(shell: shell),
         branches: [
           StatefulShellBranch(routes: [GoRoute(path: '/home', builder: (_, __) => const HomeScreen())]),
-          StatefulShellBranch(routes: [GoRoute(path: '/discover', builder: (_, __) => const PolymersScreen())]),
           StatefulShellBranch(routes: [
             GoRoute(
-              path: '/calculate',
-              builder: (_, __) => const CalculatorsScreen(),
-              routes: [
-                GoRoute(path: ':key', builder: (_, state) => CalculatorScreen(calcKey: state.pathParameters['key']!)),
-              ],
+              path: '/materials',
+              builder: (_, __) => const MaterialsScreen(),
+              routes: [GoRoute(path: ':slug', builder: (_, state) => PolymerDetailScreen(slug: state.pathParameters['slug']!))],
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/testing',
+              builder: (_, __) => const TestingScreen(),
+              routes: [GoRoute(path: ':slug', builder: (_, state) => TestMethodScreen(slug: state.pathParameters['slug']!))],
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/compare',
+              builder: (_, state) => CompareScreen(
+                initial: (state.uri.queryParameters['p'] ?? '').split(',').where((x) => x.isNotEmpty).toList(),
+              ),
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: '/recommend',
+              // key: a new ?q= from the home search box starts a fresh recommender
+              builder: (_, state) {
+                final q = state.uri.queryParameters['q'] ?? '';
+                return RecommendScreen(key: ValueKey(q), initialQuery: q);
+              },
             ),
           ]),
         ],
       ),
+      GoRoute(
+        path: '/calculate',
+        builder: (_, __) => const CalculatorsScreen(),
+        routes: [GoRoute(path: ':key', builder: (_, state) => CalculatorScreen(calcKey: state.pathParameters['key']!))],
+      ),
+      GoRoute(path: '/processes', builder: (_, __) => const ProcessesScreen()),
+      GoRoute(path: '/glossary', builder: (_, __) => const GlossaryScreen()),
       GoRoute(path: '/settings', builder: (_, __) => const SettingsScreen()),
     ],
   );

@@ -760,5 +760,111 @@
       "total": "Toplam",
       "amount": "Miktar"
     }
+  },
+  "tabs": {
+    "home": "Ana Sayfa",
+    "materials": "Malzemeler",
+    "testing": "Test Cihazları",
+    "compare": "Karşılaştır",
+    "recommend": "Önerici",
+    "more": "Diğer",
+    "moreTitle": "Diğer araçlar",
+    "mainNav": "Ana menü",
+    "tabNav": "Sekmeler"
+  },
+  "home2": {
+    "greeting": "Polimer mühendisliği cebinde",
+    "lead": "Kısa bilgiler, malzemeler, test cihazları, karşılaştırma ve malzeme önerici. Türkçe ve İngilizce.",
+    "searchPlaceholder": "Ne lazım? ör. yüksek MFI’lı, darbe dayanımı iyi",
+    "searchCta": "Öner",
+    "tipsTitle": "Biliyor muydun?",
+    "tipKind": {
+      "fact": "Bilgi",
+      "tip": "İpucu"
+    },
+    "readMore": "Devamını oku",
+    "quickTitle": "Keşfet",
+    "quick": {
+      "materials": {
+        "title": "Malzemeler",
+        "body": "{count} polimer: özet, güçlü ve zayıf yönler"
+      },
+      "testing": {
+        "title": "Test cihazları",
+        "body": "{count} test ve kullanılan cihazlar"
+      },
+      "compare": {
+        "title": "Karşılaştır",
+        "body": "2–4 polimeri yan yana koy"
+      },
+      "recommend": {
+        "title": "Malzeme önerici",
+        "body": "İhtiyacını yaz, aday polimerleri gör"
+      }
+    },
+    "toolsTitle": "Diğer araçlar",
+    "tools": {
+      "calculators": "Hesaplayıcılar",
+      "formulations": "Formülasyonlar",
+      "processes": "Üretim yöntemleri",
+      "glossary": "Sözlük"
+    },
+    "termTitle": "Günün terimi",
+    "draftNote": "Taslak içerik, editör kontrolü bekliyor."
+  },
+  "materials": {
+    "title": "Malzemeler",
+    "subtitle": "Polimerlere aile ve yapı sınıfına göre göz at. Özetini görmek için birine dokun.",
+    "search": "Ad veya kısaltma ile ara",
+    "all": "Tümü",
+    "count": "{count} polimer",
+    "empty": "Aramana uyan polimer yok.",
+    "fallback": "Yerleşik liste gösteriliyor; veritabanına şu an ulaşılamıyor."
+  },
+  "testing2": {
+    "title": "Test cihazları",
+    "subtitle": "Polimer laboratuvarlarında kullanılan cihazlar, neyi ölçtükleri ve hangi testi yaptıkları.",
+    "instrument": "Cihaz",
+    "categories": {
+      "rheological": "Akış ve reoloji",
+      "physical": "Fiziksel",
+      "mechanical": "Mekanik",
+      "thermal": "Termal",
+      "analytical": "Analitik",
+      "optical": "Renk ve görünüm"
+    }
+  },
+  "recommend": {
+    "title": "Malzeme önerici",
+    "subtitle": "Parçanın neye ihtiyacı olduğunu yaz. Aday polimer ailelerini ve her birinin gerekçesini gör.",
+    "inputLabel": "Neye ihtiyacın var?",
+    "placeholder": "ör. yüksek MFI’lı, darbe dayanımı iyi bir malzeme",
+    "examples": "Dene",
+    "needsTitle": "İhtiyaçlar",
+    "needsHint": "Yazdığından seçildi. Eklemek veya çıkarmak için dokun.",
+    "noNeeds": "En az bir ihtiyaç seç ya da yukarıya ne istediğini yaz.",
+    "results": "Adaylar",
+    "groupAll": "Tüm ihtiyaçlara uyuyor",
+    "groupPartial": "Bazı ihtiyaçlara uyuyor",
+    "groupConflict": "Bazılarına uyuyor ama bilinen bir zayıflığı var",
+    "fit": {
+      "strong": "Bilinen güçlü yön",
+      "grades": "Uygun grade ile",
+      "weak": "Bilinen zayıflık",
+      "none": "Bilgi yok"
+    },
+    "metOf": "{total} ihtiyaçtan {met}",
+    "compareTop": "Bunları karşılaştır",
+    "none": "Bu kombinasyon için aday yok.",
+    "how": "Nasıl çalışır",
+    "howBody": "Eşleşmeler, her polimer özetindeki niteliksel güçlü ve zayıf yönlerden ve bilinen grade seçeneklerinden (ör. darbe kopolimeri PP, HIPS, cam elyaf takviyeli poliamid) gelir. Sıralama bir puan değil, gruplamadır.",
+    "numericNote": "Henüz sayısal sıralama yok: Polywa değerleri ancak kaynağı ve test koşullarıyla doğrulandıktan sonra sıralar. Grade’i her zaman teknik föyünden doğrulayın.",
+    "draft": "Erken malzeme seçimi için taslak rehber; şartname değildir."
+  },
+  "compareMobile": {
+    "pick": "2 ile 4 arasında polimer seç.",
+    "hint": "Karşılaştırmak için en az iki polimer seç.",
+    "fits": "Niteliksel uygunluk",
+    "note": "Taslak özetlerden niteliksel karşılaştırma. Sayısal özellik sütunları, değerler kaynağıyla doğrulandığında gelir; web sürümü bunları gösterir."
   }
 }

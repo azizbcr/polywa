@@ -760,5 +760,111 @@
       "total": "Total",
       "amount": "Amount"
     }
+  },
+  "tabs": {
+    "home": "Home",
+    "materials": "Materials",
+    "testing": "Test equipment",
+    "compare": "Compare",
+    "recommend": "Recommender",
+    "more": "More",
+    "moreTitle": "More tools",
+    "mainNav": "Main",
+    "tabNav": "Tabs"
+  },
+  "home2": {
+    "greeting": "Polymer engineering, in your pocket",
+    "lead": "Short facts, materials, test equipment, comparison and a material recommender. In Turkish and English.",
+    "searchPlaceholder": "What do you need? e.g. high MFI with good impact",
+    "searchCta": "Recommend",
+    "tipsTitle": "Did you know?",
+    "tipKind": {
+      "fact": "Fact",
+      "tip": "Tip"
+    },
+    "readMore": "Read more",
+    "quickTitle": "Explore",
+    "quick": {
+      "materials": {
+        "title": "Materials",
+        "body": "{count} polymers with overviews, strengths and limits"
+      },
+      "testing": {
+        "title": "Test equipment",
+        "body": "{count} tests and the instruments behind them"
+      },
+      "compare": {
+        "title": "Compare",
+        "body": "Put 2 to 4 polymers side by side"
+      },
+      "recommend": {
+        "title": "Material recommender",
+        "body": "Describe your needs, get candidate polymers"
+      }
+    },
+    "toolsTitle": "More tools",
+    "tools": {
+      "calculators": "Calculators",
+      "formulations": "Formulations",
+      "processes": "Manufacturing",
+      "glossary": "Dictionary"
+    },
+    "termTitle": "Term of the day",
+    "draftNote": "Draft content, pending editorial review."
+  },
+  "materials": {
+    "title": "Materials",
+    "subtitle": "Browse polymers by family and structure class. Open one for its overview.",
+    "search": "Search by name or abbreviation",
+    "all": "All",
+    "count": "{count} polymers",
+    "empty": "No polymer matches your search.",
+    "fallback": "Showing the built-in list; the database is not reachable right now."
+  },
+  "testing2": {
+    "title": "Test equipment",
+    "subtitle": "The instruments used in polymer labs, what each one measures and which test it runs.",
+    "instrument": "Instrument",
+    "categories": {
+      "rheological": "Flow and rheology",
+      "physical": "Physical",
+      "mechanical": "Mechanical",
+      "thermal": "Thermal",
+      "analytical": "Analytical",
+      "optical": "Colour and appearance"
+    }
+  },
+  "recommend": {
+    "title": "Material recommender",
+    "subtitle": "Describe what the part needs. You get candidate polymer families and the reason for each.",
+    "inputLabel": "What do you need?",
+    "placeholder": "e.g. high MFI with good impact strength",
+    "examples": "Try",
+    "needsTitle": "Needs",
+    "needsHint": "Picked from your text. Tap to add or remove.",
+    "noNeeds": "Pick at least one need, or type what you need above.",
+    "results": "Candidates",
+    "groupAll": "Fits every need",
+    "groupPartial": "Fits some needs",
+    "groupConflict": "Fits some, but has a known limitation",
+    "fit": {
+      "strong": "Known strength",
+      "grades": "With the right grade",
+      "weak": "Known limitation",
+      "none": "No statement"
+    },
+    "metOf": "{met} of {total} needs",
+    "compareTop": "Compare these",
+    "none": "No candidates for this combination.",
+    "how": "How this works",
+    "howBody": "Matches come from the qualitative strengths and limitations in each polymer overview, plus well-known grade options (for example impact-copolymer PP, HIPS or glass-filled polyamide). The order is a grouping, not a score.",
+    "numericNote": "No numeric ranking yet: Polywa only ranks by values once they are verified with a source and test conditions. Always confirm the grade on its datasheet.",
+    "draft": "Draft guidance for early material selection, not a specification."
+  },
+  "compareMobile": {
+    "pick": "Pick 2 to 4 polymers.",
+    "hint": "Select at least two polymers to compare.",
+    "fits": "Qualitative fits",
+    "note": "Qualitative comparison from draft overviews. Numeric property columns appear once values are verified with a source; the web version shows them."
   }
 }
