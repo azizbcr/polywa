@@ -18,8 +18,13 @@
   --color-danger: var(--pw-danger);
   --color-navy: var(--pw-brand-navy);
   --color-teal: var(--pw-brand-teal);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-sans), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+  --color-cls-thermoplastic: var(--pw-cls-thermoplastic);
+  --color-cls-thermoset: var(--pw-cls-thermoset);
+  --color-cls-elastomer: var(--pw-cls-elastomer);
+  --color-cls-tpe: var(--pw-cls-tpe);
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
@@ -30,3 +35,17 @@ html.dark { color-scheme: dark; }
 body { background: var(--pw-bg); color: var(--pw-text); }
 .tnum { font-variant-numeric: tabular-nums; }
 :focus-visible { outline: 2px solid var(--pw-focus); outline-offset: 2px; }
+
+/* Structure-class hues used by the polymer chart (thermoplastic / thermoset / elastomer / TPE). */
+:root {
+  --pw-cls-thermoplastic: #2463A6;
+  --pw-cls-thermoset: #A86B00;
+  --pw-cls-elastomer: #B5475B;
+  --pw-cls-tpe: #2B8A85;
+}
+html.dark {
+  --pw-cls-thermoplastic: #6FA3DD;
+  --pw-cls-thermoset: #E0A84A;
+  --pw-cls-elastomer: #E8899A;
+  --pw-cls-tpe: #5CC4BE;
+}

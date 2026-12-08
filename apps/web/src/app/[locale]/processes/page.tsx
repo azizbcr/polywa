@@ -1,0 +1,36 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { PROCESSES } from '@polywa/content';
+import { Link } from '@/i18n/navigation';
+import { DraftNote } from '@/components/content/DraftNote';
+import { pick } from '@/lib/content/locale';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'processes' });
+  return { title: t('title'), description: t('subtitle') };
+}
+
+export default async function ProcessesPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations('processes');
+  return (
+    <div className="space-y-6">
+      <header className="max-w-3xl">
+        <h1 className="font-display text-3xl font-semibold tracking-tight text-fg">{t('title')}</h1>
+        <p className="mt-1 text-fg-muted">{t('subtitle')}</p>
+      </header>
+      <DraftNote />
+      <ul className="divide-y divide-border border-y border-border">
+        {PROCESSES.map((p) => (
+          <li key={p.slug}>
+            <Link href={`/processes/${p.slug}`} className="group grid gap-1 py-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
+              <span className="font-display text-lg font-semibold text-fg group-hover:text-primary">{pick(p.name, locale)}</span>
+              <span className="max-w-[70ch] text-fg-muted">{pick(p.summary, locale)}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

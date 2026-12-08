@@ -4,19 +4,21 @@ import { LocaleSwitcher } from './LocaleSwitcher';
 import { ThemeToggle } from './ThemeToggle';
 import { NavLink } from './NavLink';
 import { AccountMenu } from './AccountMenu';
+import { Logo } from './Logo';
 
 export async function AppShell({ children }: { children: React.ReactNode }) {
   const t = await getTranslations('nav');
   const th = await getTranslations('home');
   const live = [
-    { href: '/', label: t('home'), icon: '⌂' },
-    { href: '/polymers', label: t('polymers'), icon: '⬡' },
-    { href: '/calculators', label: t('calculate'), icon: '∑' },
+    { href: '/', label: t('home') },
+    { href: '/polymers', label: t('polymers') },
+    { href: '/calculators', label: t('calculate') },
+    { href: '/processes', label: t('processes') },
+    { href: '/test-methods', label: t('testMethods') },
+    { href: '/glossary', label: t('glossary') },
   ];
   // Not built yet: shown as plain text with their phase so nothing looks clickable that isn't.
   const planned = [
-    { label: t('learn'), phase: 1 },
-    { label: t('dictionary'), phase: 1 },
     { label: t('workspace'), phase: 1 },
     { label: t('assistant'), phase: 2 },
   ];
@@ -27,15 +29,15 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
       </a>
       <aside className="border-b border-border bg-navy text-white lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between px-4 py-3 lg:block lg:px-5 lg:py-5">
-          <Link href="/" className="text-lg font-semibold tracking-tight">
-            POLYWA
+          <Link href="/" className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
+            <Logo />
+            Polywa
           </Link>
           <p className="hidden text-xs text-white/70 lg:mt-1 lg:block">{th('tagline')}</p>
         </div>
         <nav aria-label="Main" className="flex gap-1 overflow-x-auto px-2 pb-2 lg:flex-col lg:px-3 lg:pb-0">
           {live.map((l) => (
             <NavLink key={l.href} href={l.href}>
-              <span aria-hidden className="w-4 text-center">{l.icon}</span>
               {l.label}
             </NavLink>
           ))}
@@ -43,7 +45,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             {planned.map((p) => (
               <div key={p.label} className="flex items-center justify-between rounded-sm px-3 py-1.5 text-sm text-white/55">
                 <span>{p.label}</span>
-                <span className="text-[10px] uppercase tracking-wide">{t('plannedPhase', { phase: p.phase })}</span>
+                <span className="text-[11px]">{t('plannedPhase', { phase: p.phase })}</span>
               </div>
             ))}
           </div>

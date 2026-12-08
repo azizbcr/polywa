@@ -247,7 +247,7 @@ export function CalculatorView({ calcKey }: { calcKey: string }) {
       <section aria-live="polite" className="space-y-4">
         <div className="rounded-md border border-border bg-surface p-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">{t('common.result')}</h2>
+            <h2 className="font-display text-lg font-semibold text-fg">{t('common.result')}</h2>
             <button type="button" onClick={copy} disabled={!result.ok} className="rounded-sm border border-border px-3 py-1 text-xs text-fg hover:bg-surface-muted disabled:opacity-40">
               {copied ? t('common.copied') : t('common.copy')}
             </button>
@@ -294,7 +294,7 @@ export function CalculatorView({ calcKey }: { calcKey: string }) {
 
         {result.ok && result.steps.length > 0 && (
           <details open className="rounded-md border border-border bg-surface p-4">
-            <summary className="cursor-pointer text-sm font-semibold uppercase tracking-wide text-fg-muted">{t('common.steps')}</summary>
+            <summary className="cursor-pointer font-display text-lg font-semibold text-fg">{t('common.steps')}</summary>
             <ol className="mt-3 space-y-2 text-sm">
               {result.steps.map((s, i) => (
                 <li key={i}>
@@ -307,7 +307,7 @@ export function CalculatorView({ calcKey }: { calcKey: string }) {
         )}
 
         <div className="rounded-md border border-border bg-surface-muted/50 p-4 text-sm">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-fg-muted">{t('common.formula')}</h2>
+          <h2 className="font-display text-lg font-semibold text-fg">{t('common.formula')}</h2>
           <p className="mt-2 text-fg">{tl(`calc.items.${calcKey}.formula`)}</p>
         </div>
       </section>

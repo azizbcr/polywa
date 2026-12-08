@@ -19,6 +19,8 @@ jobs:
         run: pnpm --filter @polywa/i18n test
       - name: Calculator engine tests
         run: pnpm --filter @polywa/calc typecheck && pnpm --filter @polywa/calc test
+      - name: Content (bilingual, no numeric values, links resolve)
+        run: pnpm --filter @polywa/content typecheck && pnpm --filter @polywa/content test
       - name: Web typecheck, tests, build
         run: pnpm --filter @polywa/web typecheck && pnpm --filter @polywa/web test && pnpm --filter @polywa/web build
 

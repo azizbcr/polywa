@@ -4,6 +4,11 @@ import { Link } from '@/i18n/navigation';
 import { getPolymerDetail, type PropertyValue } from '@/lib/content/polymers';
 import { Notice } from '@/components/content/Notice';
 import { ProvenanceBadge } from '@/components/content/ProvenanceBadge';
+import { DraftNote } from '@/components/content/DraftNote';
+import { ChipLinks } from '@/components/content/ChipLinks';
+import { getPolymerOverview, getProcess } from '@polywa/content';
+import { pick } from '@/lib/content/locale';
+import { CLASS_COLOR } from '@/components/polymers/classes';
 
 export const revalidate = 3600;
 
@@ -28,6 +33,8 @@ export default async function PolymerPage({ params }: Params) {
   if (res.status === 'error') return <Notice tone="danger">{res.message}</Notice>;
   if (!res.data) notFound();
   const { polymer, translation, properties, grades } = res.data;
+  const tx = await getTranslations('polymersExtra');
+  const overview = getPolymerOverview(slug);
 
   const num = (n: number) => format.number(n, { maximumSignificantDigits: 6 });
   const valueText = (p: PropertyValue) => {
@@ -45,21 +52,48 @@ export default async function PolymerPage({ params }: Params) {
         ← {t('title')}
       </Link>
       {polymer.is_demo && <Notice>{tc('demoBanner')}</Notice>}
-      <header>
-        <h1 className="text-3xl font-semibold text-fg">
-          {translation?.name} <span className="text-fg-muted">({polymer.abbreviation})</span>
-        </h1>
-        {translation?.summary && <p className="mt-2 max-w-3xl text-fg-muted">{translation.summary}</p>}
+      <header className="flex items-start gap-4">
+        <span
+          aria-hidden
+          className="relative flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-border bg-surface font-display text-2xl font-semibold text-fg"
+          style={{ ['--cls' as string]: CLASS_COLOR[polymer.structure_class] ?? 'var(--pw-border)' }}
+        >
+          <span className="absolute inset-x-0 top-0 h-1.5 bg-[var(--cls)]" />
+          {polymer.abbreviation}
+        </span>
+        <div>
+          <h1 className="font-display text-3xl font-semibold tracking-tight text-fg lg:text-4xl">{translation?.name}</h1>
+          <p className="mt-1 text-fg-muted">{polymer.abbreviation} · {t(`structureClass.${polymer.structure_class}` as 'structureClass.thermoplastic')}</p>
+          {(translation?.summary || overview) && <p className="mt-3 max-w-3xl text-lg text-fg">{translation?.summary ?? (overview && pick(overview.summary, locale))}</p>}
+        </div>
       </header>
 
       <dl className="grid gap-3 rounded-md border border-border bg-surface p-4 sm:grid-cols-3">
-        <div><dt className="text-xs uppercase text-fg-muted">{t('family')}</dt><dd className="mt-0.5">{polymer.polymer_family ?? tc('noVerifiedData')}</dd></div>
-        <div><dt className="text-xs uppercase text-fg-muted">{t('class')}</dt><dd className="mt-0.5">{t(`structureClass.${polymer.structure_class}` as 'structureClass.thermoplastic')}</dd></div>
-        <div><dt className="text-xs uppercase text-fg-muted">{t('morphology')}</dt><dd className="mt-0.5">{t(`morphologyValues.${polymer.morphology}` as 'morphologyValues.amorphous')}</dd></div>
+        <div><dt className="text-sm text-fg-muted">{t('family')}</dt><dd className="mt-0.5">{polymer.polymer_family ?? tc('noVerifiedData')}</dd></div>
+        <div><dt className="text-sm text-fg-muted">{t('class')}</dt><dd className="mt-0.5">{t(`structureClass.${polymer.structure_class}` as 'structureClass.thermoplastic')}</dd></div>
+        <div><dt className="text-sm text-fg-muted">{t('morphology')}</dt><dd className="mt-0.5">{t(`morphologyValues.${polymer.morphology}` as 'morphologyValues.amorphous')}</dd></div>
       </dl>
 
+      {overview && (
+        <section className="space-y-4">
+          <h2 className="font-display text-xl font-semibold">{tx('overview')}</h2>
+          {overview.review === 'draft' && <DraftNote />}
+          <div className="grid gap-6 md:grid-cols-3">
+            {([['strengths', overview.strengths, 'text-success', '+'], ['limitations', overview.limitations, 'text-warning', '−'], ['applications', overview.applications, 'text-primary', '•']] as const).map(([key, list, tone, mark]) => (
+              <div key={key}>
+                <h3 className="mb-2 font-semibold text-fg">{tx(key)}</h3>
+                <ul className="space-y-1.5 text-sm">
+                  {pick(list, locale).map((s) => <li key={s} className="flex gap-2"><span aria-hidden className={`${tone} w-3 shrink-0 font-semibold`}>{mark}</span>{s}</li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <ChipLinks label={tx('processes')} items={overview.processes.map((s) => ({ href: `/processes/${s}`, text: getProcess(s) ? pick(getProcess(s)!.name, locale) : s }))} />
+        </section>
+      )}
+
       <section>
-        <h2 className="mb-2 text-lg font-semibold">{t('properties')}</h2>
+        <h2 className="mb-2 font-display text-xl font-semibold">{t('properties')}</h2>
         {properties.length === 0 ? (
           <p className="rounded-md border border-dashed border-border bg-surface p-4 text-sm text-fg-muted">{tc('noVerifiedData')}</p>
         ) : (
@@ -96,7 +130,7 @@ export default async function PolymerPage({ params }: Params) {
       </section>
 
       <section>
-        <h2 className="mb-2 text-lg font-semibold">{t('grades')}</h2>
+        <h2 className="mb-2 font-display text-xl font-semibold">{t('grades')}</h2>
         {grades.length === 0 ? (
           <p className="text-sm text-fg-muted">{t('noGrades')}</p>
         ) : (

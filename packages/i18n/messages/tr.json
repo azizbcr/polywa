@@ -17,7 +17,11 @@
     "settings": "Ayarlar",
     "skipToContent": "İçeriğe geç",
     "menu": "Menü",
-    "plannedPhase": "Planlandı · Faz {phase}"
+    "plannedPhase": "Planlandı · Faz {phase}",
+    "glossary": "Sözlük",
+    "testMethods": "Test yöntemleri",
+    "browse": "Keşfet",
+    "tools": "Araçlar"
   },
   "common": {
     "demoBanner": "Gösterim verisi — yalnızca kimlik ve sınıflandırma bilgisi, editoryal doğrulama bekliyor. Mühendislik amaçlı kullanmayın.",
@@ -63,6 +67,33 @@
       "engineer": {
         "title": "Mühendislik",
         "body": "Formülasyonlar, malzeme karşılaştırma ve kaynağa dayalı yapay zekâ asistanı."
+      }
+    },
+    "heroTitle": "Polimer mühendisliği, tek bir yerde",
+    "heroBody": "Polimerleri inceleyin, reçete ve dozajları birimleri açıkça belirterek hesaplayın, plastiklerin nasıl işlendiğini ve test edildiğini öğrenin. Türkçe ve İngilizce.",
+    "chartTitle": "Ailelerine göre {count} polimer",
+    "chartHint": "Renk yapı sınıfını gösterir. Özet için herhangi bir kutuyu açın.",
+    "sectionsTitle": "Burada neler yapabilirsiniz",
+    "sections": {
+      "polymers": {
+        "title": "Polimerler",
+        "body": "{count} polimer için özet, güçlü yönler, sınırlar ve tipik kullanımlar."
+      },
+      "calculators": {
+        "title": "Hesaplayıcılar",
+        "body": "Karışım, dolgu, masterbatch, parti, nem ve çekme için {count} hesaplayıcı; her biri adımlarını gösterir."
+      },
+      "processes": {
+        "title": "Üretim",
+        "body": "{count} proses adım adım, dikkat edilmesi gereken hatalarla birlikte."
+      },
+      "testing": {
+        "title": "Test yöntemleri",
+        "body": "{count} test yöntemi: neyi ölçtüğü ve sonuçla birlikte neyin raporlanacağı."
+      },
+      "glossary": {
+        "title": "Sözlük",
+        "body": "Sade tanımlarıyla {count} Türkçe–İngilizce terim."
       }
     }
   },
@@ -517,5 +548,56 @@
     "errors": {
       "generic": "Kaydedilemedi: {message}"
     }
+  },
+  "content": {
+    "draft": "Taslak",
+    "draftNote": "Yön göstermek için yazılmış taslak metin. Henüz bir editör tarafından kaynağa göre kontrol edilmedi. Özellik değeri içermez.",
+    "polymersLink": "Tipik polimerler",
+    "calculatorsLink": "İlgili hesaplayıcılar",
+    "search": "Ara",
+    "noResults": "“{q}” ile eşleşen bir şey yok. Daha kısa bir kelime ya da diğer dili deneyin.",
+    "all": "Tümü"
+  },
+  "glossary": {
+    "title": "Sözlük",
+    "subtitle": "Kısa tanımlarıyla Türkçe ve İngilizce polimer terimleri. Arama iki dilde de çalışır.",
+    "searchPlaceholder": "Terim arayın, örn. masterbatch veya glass transition",
+    "related": "Ayrıca bakın",
+    "otherLanguage": "İngilizcesi",
+    "categories": {
+      "polymer_science": "Polimer bilimi",
+      "thermal": "Isıl",
+      "rheology": "Reoloji",
+      "testing": "Test",
+      "additives": "Katkılar",
+      "processing": "İşleme",
+      "recycling": "Geri dönüşüm"
+    }
+  },
+  "processes": {
+    "title": "Üretim prosesleri",
+    "subtitle": "Plastik parçalar nasıl üretilir: çevrim, her prosesin uygun olduğu işler ve sık görülen hatalar.",
+    "steps": "Nasıl çalışır",
+    "goodFor": "Uygun olduğu işler",
+    "watchOut": "Dikkat edilecekler"
+  },
+  "testing": {
+    "title": "Test yöntemleri",
+    "subtitle": "Yaygın testlerin neyi ölçtüğü, nasıl çalıştığı ve sonuçların karşılaştırılabilmesi için hangi koşulların raporlanması gerektiği.",
+    "measures": "Ölçtüğü",
+    "principle": "Nasıl çalışır",
+    "useItFor": "Ne için kullanılır",
+    "report": "Mutlaka raporlayın",
+    "standardsNote": "İlgili ISO ve ASTM standartları bir editör doğruladıktan sonra burada bağlantılanacak."
+  },
+  "polymersExtra": {
+    "overview": "Genel bakış",
+    "strengths": "Güçlü yönler",
+    "limitations": "Sınırlar",
+    "applications": "Tipik uygulamalar",
+    "processes": "Yaygın prosesler",
+    "legend": "Yapı sınıfı",
+    "gridView": "Kutular",
+    "tableView": "Tablo"
   }
 }

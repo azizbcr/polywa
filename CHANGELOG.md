@@ -5,6 +5,9 @@ All notable changes to this project. Format: [Keep a Changelog](https://keepacha
 ## [Unreleased]
 
 ### Added
+- `packages/content`: bilingual starter content, all labelled *draft* until editor review: 60 glossary terms, 9 manufacturing process guides, 15 test-method guides, overviews for all 32 seed polymers. Qualitative only; a test rejects numbers with property units and checks EN/TR parity and cross-links. Standard numbers intentionally omitted.
+- Web: new sections Glossary (bilingual search, category filter, A–Z incl. Turkish letters), Manufacturing (`/processes`), Test methods (`/test-methods`); polymer pages show overview, strengths, limits, applications and processes.
+- Web design refresh: IBM Plex Sans / Plex Sans Condensed, polymer "chart" of element-style tiles coloured by structure class (home + /polymers), section index on home, placeholder chain logo, no all-caps labels.
 - Web auth (M-01): email/password sign-in and sign-up, magic link, `/auth/callback` code exchange (same-site redirects only), sign-out, session refresh in `proxy.ts`. Account menu is client-side so public pages stay static.
 - Admin skeleton (M-06 start): `/[locale]/admin` with server-side role gate (editor/admin from `user_profiles`), polymer overview incl. drafts, demo flags and value counts.
 - i18n: `auth.*` and `admin.*` keys (EN/TR, 381 keys).

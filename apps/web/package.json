@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@polywa/calc": "workspace:*",
+    "@polywa/content": "workspace:*",
     "@polywa/design-tokens": "workspace:*",
     "@polywa/i18n": "workspace:*",
     "@supabase/ssr": "^0.12.7",

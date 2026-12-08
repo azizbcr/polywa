@@ -11,7 +11,7 @@ const securityHeaders = [
 ];
 
 const config: NextConfig = {
-  transpilePackages: ['@polywa/calc', '@polywa/i18n'],
+  transpilePackages: ['@polywa/calc', '@polywa/content', '@polywa/i18n'],
   poweredByHeader: false,
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];

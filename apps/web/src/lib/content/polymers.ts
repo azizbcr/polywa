@@ -85,6 +85,7 @@ export async function getPolymerDetail(slug: string, locale: string): Promise<Co
   const { data, error } = await supabasePublic().rpc('get_polymer_detail', { p_slug: slug, p_locale: locale });
   if (error) return { status: 'error', message: error.message };
   const d = data as PolymerDetail | null;
-  if (d && d.polymer.is_demo && !publicEnv.showDemo) return { status: 'ok', data: null };
+  if (!d?.polymer) return { status: 'ok', data: null };
+  if (d.polymer.is_demo && !publicEnv.showDemo) return { status: 'ok', data: null };
   return { status: 'ok', data: d };
 }

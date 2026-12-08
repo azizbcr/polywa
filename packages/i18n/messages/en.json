@@ -17,7 +17,11 @@
     "settings": "Settings",
     "skipToContent": "Skip to content",
     "menu": "Menu",
-    "plannedPhase": "Planned · Phase {phase}"
+    "plannedPhase": "Planned · Phase {phase}",
+    "glossary": "Glossary",
+    "testMethods": "Test methods",
+    "browse": "Browse",
+    "tools": "Tools"
   },
   "common": {
     "demoBanner": "Demonstration data — identities and classifications only, pending editorial verification. Not for engineering use.",
@@ -63,6 +67,33 @@
       "engineer": {
         "title": "Engineer",
         "body": "Formulations, material comparison and a source-grounded AI assistant."
+      }
+    },
+    "heroTitle": "Polymer engineering, in one place",
+    "heroBody": "Look up polymers, work through recipes and dosages with explicit units, and learn how plastics are processed and tested. In Turkish and English.",
+    "chartTitle": "{count} polymers, grouped by family",
+    "chartHint": "Colour shows the structure class. Open any tile for an overview.",
+    "sectionsTitle": "What you can do here",
+    "sections": {
+      "polymers": {
+        "title": "Polymers",
+        "body": "Overviews, strengths, limits and typical uses for {count} polymers."
+      },
+      "calculators": {
+        "title": "Calculators",
+        "body": "{count} calculators for blends, fillers, masterbatch, batches, moisture and shrinkage, each showing its steps."
+      },
+      "processes": {
+        "title": "Manufacturing",
+        "body": "{count} processes explained step by step, with the defects to watch for."
+      },
+      "testing": {
+        "title": "Test methods",
+        "body": "{count} test methods: what each measures and what to report with the result."
+      },
+      "glossary": {
+        "title": "Glossary",
+        "body": "{count} Turkish–English terms with plain-language definitions."
       }
     }
   },
@@ -517,5 +548,56 @@
     "errors": {
       "generic": "Could not save: {message}"
     }
+  },
+  "content": {
+    "draft": "Draft",
+    "draftNote": "Draft text written for orientation. An editor has not checked it against a source yet. It contains no property values.",
+    "polymersLink": "Typical polymers",
+    "calculatorsLink": "Related calculators",
+    "search": "Search",
+    "noResults": "Nothing matches “{q}”. Try a shorter word or the other language.",
+    "all": "All"
+  },
+  "glossary": {
+    "title": "Glossary",
+    "subtitle": "Polymer terms in Turkish and English, with short definitions. Search works in both languages.",
+    "searchPlaceholder": "Search a term, e.g. masterbatch or camsı geçiş",
+    "related": "See also",
+    "otherLanguage": "In Turkish",
+    "categories": {
+      "polymer_science": "Polymer science",
+      "thermal": "Thermal",
+      "rheology": "Rheology",
+      "testing": "Testing",
+      "additives": "Additives",
+      "processing": "Processing",
+      "recycling": "Recycling"
+    }
+  },
+  "processes": {
+    "title": "Manufacturing processes",
+    "subtitle": "How plastic parts are made: the cycle, what each process suits and what typically goes wrong.",
+    "steps": "How it works",
+    "goodFor": "Good for",
+    "watchOut": "Watch out for"
+  },
+  "testing": {
+    "title": "Test methods",
+    "subtitle": "What each common test measures, how it works and which conditions to report so results can be compared.",
+    "measures": "Measures",
+    "principle": "How it works",
+    "useItFor": "Use it for",
+    "report": "Always report",
+    "standardsNote": "Applicable ISO and ASTM standards will be linked here once an editor has verified them."
+  },
+  "polymersExtra": {
+    "overview": "Overview",
+    "strengths": "Strengths",
+    "limitations": "Limitations",
+    "applications": "Typical applications",
+    "processes": "Common processes",
+    "legend": "Structure class",
+    "gridView": "Tiles",
+    "tableView": "Table"
   }
 }

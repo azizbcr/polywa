@@ -1,0 +1,130 @@
+import type { TestMethodGuide } from './types';
+
+const d = 'draft' as const;
+
+/**
+ * Qualitative guides. Standard numbers (ISO/ASTM) are deliberately NOT listed here:
+ * they are added in the database by an editor with a verified source.
+ */
+export const TEST_METHODS: TestMethodGuide[] = [
+  {
+    slug: 'mfi-mfr', review: d,
+    name: { en: 'Melt flow rate (MFI/MFR)', tr: 'Eriyik akış hızı (MFI/MFR)' },
+    measures: { en: 'How easily a molten thermoplastic flows through a standard capillary under a fixed load and temperature.', tr: 'Eriyik bir termoplastiğin sabit yük ve sıcaklıkta standart bir kapilerden ne kadar kolay aktığı.' },
+    principle: { en: 'Material is melted in a heated barrel and a weighted piston pushes it through a small die. The extrudate is cut at fixed intervals and weighed (MFR, g/10 min) or its volume is recorded (MVR, cm³/10 min).', tr: 'Malzeme ısıtılan bir silindirde eritilir ve ağırlıklı bir piston onu küçük bir kalıptan iter. Çıkan malzeme belirli aralıklarla kesilip tartılır (MFR, g/10 dk) veya hacmi kaydedilir (MVR, cm³/10 dk).' },
+    useItFor: { en: ['Incoming goods control and batch-to-batch consistency', 'Spotting degradation: a rising MFR after processing often means chain scission', 'Rough grade selection (moulding vs extrusion grades)'], tr: ['Giriş kalite kontrolü ve partiden partiye tutarlılık', 'Bozunmayı tespit: işleme sonrası artan MFR çoğu zaman zincir kopması demektir', 'Kaba grade seçimi (enjeksiyon ve ekstrüzyon grade’leri)'] },
+    report: { en: ['Test temperature and load', 'Moisture state (dried or not)', 'MFR or MVR'], tr: ['Test sıcaklığı ve yük', 'Nem durumu (kurutuldu mu)', 'MFR mi MVR mi'] },
+  },
+  {
+    slug: 'density', review: d,
+    name: { en: 'Density', tr: 'Yoğunluk' },
+    measures: { en: 'Mass per unit volume of a solid sample.', tr: 'Katı bir numunenin birim hacim başına kütlesi.' },
+    principle: { en: 'Usually by immersion (Archimedes): the sample is weighed in air and in a liquid of known density. Density-gradient columns and gas pycnometers are alternatives.', tr: 'Genellikle daldırma (Arşimet) yöntemiyle: numune havada ve yoğunluğu bilinen bir sıvıda tartılır. Yoğunluk gradyan kolonları ve gaz piknometresi alternatiflerdir.' },
+    useItFor: { en: ['Estimating filler or glass content', 'Checking voids in moulded parts', 'Part weight and cost estimates'], tr: ['Dolgu veya cam oranını tahmin etmek', 'Kalıplanmış parçalarda boşluk kontrolü', 'Parça ağırlığı ve maliyet hesabı'] },
+    report: { en: ['Test temperature', 'Immersion liquid', 'Sample conditioning'], tr: ['Test sıcaklığı', 'Daldırma sıvısı', 'Numune kondisyonlama'] },
+  },
+  {
+    slug: 'tensile', review: d,
+    name: { en: 'Tensile test', tr: 'Çekme testi' },
+    measures: { en: 'Stiffness (modulus), yield and break stress, and elongation of a specimen pulled at constant speed.', tr: 'Sabit hızla çekilen bir numunenin rijitliği (modül), akma ve kopma gerilmesi ve uzaması.' },
+    principle: { en: 'A dog-bone specimen is clamped in a universal testing machine and pulled apart. Force and extension are recorded to give a stress–strain curve.', tr: 'Köpek kemiği şeklindeki numune universal test cihazına bağlanır ve çekilir. Kuvvet ve uzama kaydedilerek gerilme–uzama eğrisi elde edilir.' },
+    useItFor: { en: ['Comparing grades and formulations', 'Checking the effect of fillers, fibres or recycled content', 'Quality control of moulded specimens'], tr: ['Grade ve formülasyonları karşılaştırmak', 'Dolgu, elyaf veya geri dönüşüm oranının etkisini görmek', 'Kalıplanmış numunelerin kalite kontrolü'] },
+    report: { en: ['Specimen type and how it was made', 'Test speed', 'Conditioning (temperature, humidity)', 'Yield or break values'], tr: ['Numune tipi ve nasıl üretildiği', 'Test hızı', 'Kondisyonlama (sıcaklık, nem)', 'Akma mı kopma mı değerleri'] },
+  },
+  {
+    slug: 'flexural', review: d,
+    name: { en: 'Flexural test', tr: 'Eğilme testi' },
+    measures: { en: 'Stiffness and strength in bending.', tr: 'Eğilmedeki rijitlik ve mukavemet.' },
+    principle: { en: 'A rectangular bar rests on two supports and is loaded in the middle (three-point bending). The force–deflection curve gives flexural modulus and strength.', tr: 'Dikdörtgen bir çubuk iki mesnede yerleştirilir ve ortasından yüklenir (üç nokta eğme). Kuvvet–sehim eğrisinden eğilme modülü ve dayanımı bulunur.' },
+    useItFor: { en: ['Stiffness of rigid plastics and composites', 'Parts loaded in bending such as panels, housings and clips'], tr: ['Rijit plastik ve kompozitlerin rijitliği', 'Panel, gövde ve klips gibi eğilmeye maruz parçalar'] },
+    report: { en: ['Span and specimen size', 'Test speed', 'Conditioning'], tr: ['Mesnet açıklığı ve numune boyutu', 'Test hızı', 'Kondisyonlama'] },
+  },
+  {
+    slug: 'izod', review: d,
+    name: { en: 'Izod impact test', tr: 'Izod darbe testi' },
+    measures: { en: 'Energy absorbed when a pendulum breaks a vertically clamped, usually notched, bar.', tr: 'Dikey olarak sıkıştırılmış, genellikle çentikli bir çubuğun sarkaçla kırılırken soğurduğu enerji.' },
+    principle: { en: 'The specimen is clamped at one end like a cantilever. A pendulum strikes the free end; the energy lost by the pendulum is the impact energy.', tr: 'Numune bir ucundan konsol gibi sıkıştırılır. Sarkaç serbest uca çarpar; sarkacın kaybettiği enerji darbe enerjisidir.' },
+    useItFor: { en: ['Ranking toughness of grades', 'Checking impact modifiers and notch sensitivity'], tr: ['Grade’lerin tokluğunu sıralamak', 'Darbe modifiye edicileri ve çentik hassasiyetini kontrol etmek'] },
+    report: { en: ['Notched or unnotched, and notch type', 'Test temperature', 'Break type (complete, hinge, partial, no break)'], tr: ['Çentikli mi çentiksiz mi, çentik tipi', 'Test sıcaklığı', 'Kırılma tipi (tam, menteşe, kısmi, kırılmadı)'] },
+  },
+  {
+    slug: 'charpy', review: d,
+    name: { en: 'Charpy impact test', tr: 'Charpy darbe testi' },
+    measures: { en: 'Energy absorbed when a pendulum breaks a bar supported at both ends.', tr: 'İki ucundan desteklenen bir çubuğun sarkaçla kırılırken soğurduğu enerji.' },
+    principle: { en: 'The bar lies horizontally on two supports and the pendulum strikes it in the middle, opposite the notch if there is one.', tr: 'Çubuk iki mesnet üzerinde yatay durur ve sarkaç ortasına, çentik varsa çentiğin karşı tarafına çarpar.' },
+    useItFor: { en: ['Toughness ranking, including at low temperature', 'Ductile-to-brittle transition studies'], tr: ['Düşük sıcaklık dahil tokluk sıralaması', 'Sünek–gevrek geçiş çalışmaları'] },
+    report: { en: ['Notch type', 'Test temperature', 'Edgewise or flatwise impact'], tr: ['Çentik tipi', 'Test sıcaklığı', 'Kenardan mı yüzeyden mi darbe'] },
+  },
+  {
+    slug: 'shore-a', review: d,
+    name: { en: 'Shore A hardness', tr: 'Shore A sertliği' },
+    measures: { en: 'Indentation hardness of soft materials such as rubbers, soft TPEs and flexible PVC.', tr: 'Kauçuk, yumuşak TPE ve esnek PVC gibi yumuşak malzemelerin batma sertliği.' },
+    principle: { en: 'A spring-loaded blunt indenter is pressed into the sample; the depth of penetration is read on a 0–100 scale.', tr: 'Yaylı, küt uçlu bir batıcı numuneye bastırılır; batma derinliği 0–100 skalasında okunur.' },
+    useItFor: { en: ['Quick incoming and production checks', 'Specifying seals, grips and soft-touch parts'], tr: ['Hızlı giriş ve üretim kontrolleri', 'Conta, tutamak ve yumuşak dokunuşlu parçaların tanımlanması'] },
+    report: { en: ['Reading time after contact', 'Sample thickness (stacked or single)', 'Temperature'], tr: ['Temastan sonra okuma süresi', 'Numune kalınlığı (üst üste mi tek mi)', 'Sıcaklık'] },
+  },
+  {
+    slug: 'shore-d', review: d,
+    name: { en: 'Shore D hardness', tr: 'Shore D sertliği' },
+    measures: { en: 'Indentation hardness of harder plastics and hard elastomers.', tr: 'Daha sert plastiklerin ve sert elastomerlerin batma sertliği.' },
+    principle: { en: 'Same principle as Shore A, but with a sharper indenter and a stiffer spring.', tr: 'Shore A ile aynı prensip, ancak daha sivri bir batıcı ve daha sert bir yay ile.' },
+    useItFor: { en: ['Hard TPEs, TPU, PE and PP', 'Checking surface cure of thermosets'], tr: ['Sert TPE, TPU, PE ve PP', 'Termosetlerde yüzey kürünü kontrol etmek'] },
+    report: { en: ['Reading time', 'Sample thickness', 'Temperature'], tr: ['Okuma süresi', 'Numune kalınlığı', 'Sıcaklık'] },
+  },
+  {
+    slug: 'dsc', review: d,
+    name: { en: 'Differential scanning calorimetry (DSC)', tr: 'Diferansiyel taramalı kalorimetri (DSC)' },
+    measures: { en: 'Heat flow into or out of a sample as it is heated or cooled: glass transition, melting, crystallisation and curing.', tr: 'Numune ısıtılırken veya soğutulurken numuneye giren veya çıkan ısı akışı: camsı geçiş, erime, kristalleşme ve kürlenme.' },
+    principle: { en: 'A few milligrams of sample and an empty reference pan are heated at a controlled rate. The difference in heat flow reveals thermal transitions.', tr: 'Birkaç miligram numune ve boş bir referans kap kontrollü bir hızla ısıtılır. Isı akışındaki fark ısıl geçişleri ortaya koyar.' },
+    useItFor: { en: ['Identifying polymers by their transitions', 'Degree of crystallinity', 'Degree of cure of thermosets', 'Detecting blends and contamination'], tr: ['Polimerleri geçişlerinden tanımlamak', 'Kristallik derecesi', 'Termosetlerde kür derecesi', 'Karışım ve kirliliği tespit etmek'] },
+    report: { en: ['Heating and cooling rate', 'First or second heating', 'Atmosphere (nitrogen or air)', 'Sample mass'], tr: ['Isıtma ve soğutma hızı', 'Birinci mi ikinci mi ısıtma', 'Atmosfer (azot veya hava)', 'Numune kütlesi'] },
+  },
+  {
+    slug: 'tga', review: d,
+    name: { en: 'Thermogravimetric analysis (TGA)', tr: 'Termogravimetrik analiz (TGA)' },
+    measures: { en: 'Mass change of a sample as temperature increases.', tr: 'Sıcaklık arttıkça numunenin kütlesindeki değişim.' },
+    principle: { en: 'The sample sits on a microbalance in a furnace. Mass loss steps show moisture, volatiles, polymer decomposition and the inorganic residue.', tr: 'Numune bir fırın içinde mikroterazi üzerinde durur. Kütle kaybı basamakları nemi, uçucuları, polimer bozunmasını ve inorganik kalıntıyı gösterir.' },
+    useItFor: { en: ['Filler and glass-fibre content', 'Thermal stability comparison', 'Moisture and volatile content'], tr: ['Dolgu ve cam elyaf oranı', 'Isıl kararlılık karşılaştırması', 'Nem ve uçucu madde içeriği'] },
+    report: { en: ['Heating rate', 'Atmosphere and any gas switch', 'Temperature range'], tr: ['Isıtma hızı', 'Atmosfer ve varsa gaz değişimi', 'Sıcaklık aralığı'] },
+  },
+  {
+    slug: 'ftir', review: d,
+    name: { en: 'FTIR spectroscopy', tr: 'FTIR spektroskopisi' },
+    measures: { en: 'Infrared absorption spectrum, a chemical fingerprint of the material.', tr: 'Malzemenin kimyasal parmak izi olan kızılötesi soğurma spektrumu.' },
+    principle: { en: 'Infrared light passes through or reflects off the sample (often with an ATR crystal). Chemical bonds absorb at characteristic wavenumbers.', tr: 'Kızılötesi ışık numuneden geçer veya yansır (çoğu zaman ATR kristali ile). Kimyasal bağlar karakteristik dalga sayılarında soğurma yapar.' },
+    useItFor: { en: ['Identifying an unknown polymer', 'Finding contamination or the wrong material', 'Detecting oxidation'], tr: ['Bilinmeyen bir polimeri tanımlamak', 'Kirlilik veya yanlış malzemeyi bulmak', 'Oksidasyonu tespit etmek'] },
+    report: { en: ['Technique (ATR or transmission)', 'Spectral range and resolution', 'Library used for matching'], tr: ['Teknik (ATR veya geçirgenlik)', 'Spektral aralık ve çözünürlük', 'Eşleştirmede kullanılan kütüphane'] },
+  },
+  {
+    slug: 'sem', review: d,
+    name: { en: 'Scanning electron microscopy (SEM)', tr: 'Taramalı elektron mikroskobu (SEM)' },
+    measures: { en: 'High-magnification images of surfaces and fracture faces; with EDS, elemental composition.', tr: 'Yüzeylerin ve kırılma yüzeylerinin yüksek büyütmeli görüntüleri; EDS ile elementel bileşim.' },
+    principle: { en: 'A focused electron beam scans the sample, usually coated with a thin conductive layer, and detectors build an image from the emitted electrons.', tr: 'Odaklanmış bir elektron demeti, genellikle ince iletken bir tabakayla kaplanmış numuneyi tarar; dedektörler yayılan elektronlardan görüntü oluşturur.' },
+    useItFor: { en: ['Failure analysis of fracture surfaces', 'Filler dispersion and fibre–matrix adhesion', 'Blend morphology'], tr: ['Kırılma yüzeylerinin hasar analizi', 'Dolgu dağılımı ve elyaf–matris yapışması', 'Karışım morfolojisi'] },
+    report: { en: ['Magnification and scale bar', 'Coating', 'Sample preparation (cryo-fracture, etching)'], tr: ['Büyütme ve ölçek çubuğu', 'Kaplama', 'Numune hazırlama (kriyo-kırma, dağlama)'] },
+  },
+  {
+    slug: 'ash-content', review: d,
+    name: { en: 'Ash content', tr: 'Kül içeriği' },
+    measures: { en: 'Inorganic residue left after the polymer is burned off.', tr: 'Polimer yakıldıktan sonra kalan inorganik kalıntı.' },
+    principle: { en: 'A weighed sample is burned in a crucible in a muffle furnace and the residue is weighed.', tr: 'Tartılmış numune bir kroze içinde kül fırınında yakılır ve kalıntı tartılır.' },
+    useItFor: { en: ['Checking filler or glass-fibre percentage against the specification', 'Quick incoming control of compounds'], tr: ['Dolgu veya cam elyaf yüzdesini spesifikasyonla karşılaştırmak', 'Kompaundların hızlı giriş kontrolü'] },
+    report: { en: ['Furnace temperature and time', 'Whether some fillers (e.g. carbonates) partly decompose at that temperature'], tr: ['Fırın sıcaklığı ve süresi', 'Bazı dolguların (örn. karbonatlar) o sıcaklıkta kısmen bozunup bozunmadığı'] },
+  },
+  {
+    slug: 'color-measurement', review: d,
+    name: { en: 'Colour measurement', tr: 'Renk ölçümü' },
+    measures: { en: 'Colour coordinates of a sample (commonly CIELAB L*, a*, b*) and the difference ΔE from a standard.', tr: 'Numunenin renk koordinatları (genellikle CIELAB L*, a*, b*) ve bir standarttan farkı ΔE.' },
+    principle: { en: 'A spectrophotometer illuminates the sample and measures reflected or transmitted light across the visible spectrum.', tr: 'Bir spektrofotometre numuneyi aydınlatır ve görünür spektrum boyunca yansıyan veya geçen ışığı ölçer.' },
+    useItFor: { en: ['Approving masterbatch and production batches', 'Tracking colour drift and degradation'], tr: ['Masterbatch ve üretim partilerini onaylamak', 'Renk kaymasını ve bozunmayı izlemek'] },
+    report: { en: ['Illuminant and observer', 'Geometry (with or without specular)', 'Sample thickness and background'], tr: ['Aydınlatıcı ve gözlemci', 'Geometri (parlaklık dahil mi hariç mi)', 'Numune kalınlığı ve arka plan'] },
+  },
+  {
+    slug: 'rheology', review: d,
+    name: { en: 'Rheology (capillary and rotational)', tr: 'Reoloji (kapiler ve dönel)' },
+    measures: { en: 'Viscosity across a range of shear rates and temperatures, and viscoelastic behaviour.', tr: 'Bir kayma hızı ve sıcaklık aralığında viskozite ile viskoelastik davranış.' },
+    principle: { en: 'Capillary rheometers push melt through a die at several speeds (processing shear rates). Rotational rheometers shear the melt between plates at low rates or in oscillation.', tr: 'Kapiler reometreler eriyiği farklı hızlarda bir kalıptan iter (işleme kayma hızları). Dönel reometreler eriyiği plakalar arasında düşük hızlarda veya salınımlı olarak keser.' },
+    useItFor: { en: ['Simulation input for mould-filling software', 'Comparing grades beyond a single MFR point', 'Studying molecular weight distribution and branching'], tr: ['Kalıp dolum yazılımları için girdi', 'Grade’leri tek bir MFR noktasının ötesinde karşılaştırmak', 'Molekül ağırlığı dağılımı ve dallanmayı incelemek'] },
+    report: { en: ['Temperatures', 'Shear rate range', 'Corrections applied (Bagley, Rabinowitsch)'], tr: ['Sıcaklıklar', 'Kayma hızı aralığı', 'Uygulanan düzeltmeler (Bagley, Rabinowitsch)'] },
+  },
+];
