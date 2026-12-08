@@ -63,3 +63,9 @@ html.dark {
   --pw-series-3: #00a888;
   --pw-series-4: #d28e05;
 }
+
+/* Printing (formulation sheets): plain black on white regardless of theme. */
+@media print {
+  body { background: #fff; color: #000; }
+  @page { margin: 15mm; }
+}
