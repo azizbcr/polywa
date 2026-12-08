@@ -5,7 +5,7 @@ export function Notice({ tone = 'warning', children }: { tone?: 'warning' | 'inf
     danger: 'border-danger/40 bg-danger/10 text-danger',
   }[tone];
   return (
-    <div role={tone === 'danger' ? 'alert' : 'note'} className={`rounded-sm border px-3 py-2 text-sm ${styles}`}>
+    <div role={tone === 'danger' ? 'alert' : 'note'} className={`rounded-xl border px-3.5 py-2.5 text-sm ${styles}`}>
       {children}
     </div>
   );

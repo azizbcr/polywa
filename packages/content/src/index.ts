@@ -3,6 +3,10 @@ export { GLOSSARY } from './glossary';
 export { PROCESSES } from './processes';
 export { TEST_METHODS } from './test-methods';
 export { POLYMER_OVERVIEWS } from './polymers';
+export { POLYMER_INDEX, POLYMER_CATEGORIES } from './polymer-index';
+export { POLYMER_TIPS } from './tips';
+export { RECOMMENDER_NEEDS, POLYMER_FITS, EXAMPLE_QUERIES, recommend, parseNeeds } from './recommender';
+export type { RecommendResult } from './recommender';
 
 import { GLOSSARY } from './glossary';
 import { PROCESSES } from './processes';

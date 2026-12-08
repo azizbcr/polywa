@@ -1,0 +1,30 @@
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { POLYMER_INDEX } from '@polywa/content';
+import { pick } from '@/lib/content/locale';
+import { Recommender } from '@/components/recommend/Recommender';
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'recommend' });
+  return { title: t('title'), description: t('subtitle') };
+}
+
+export default async function RecommendPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ q?: string | string[] }> }) {
+  const { locale } = await params;
+  const { q } = await searchParams;
+  setRequestLocale(locale);
+  const t = await getTranslations('recommend');
+  const polymers = POLYMER_INDEX.map((p) => ({ slug: p.slug, abbreviation: p.abbreviation, name: pick(p.name, locale), structureClass: p.structureClass }));
+  const initial = (Array.isArray(q) ? q[0] : q) ?? '';
+
+  return (
+    <div className="space-y-5">
+      <header className="max-w-3xl">
+        <h1 className="font-display text-3xl font-extrabold tracking-[-0.015em] text-fg">{t('title')}</h1>
+        <p className="mt-1 text-fg-muted">{t('subtitle')}</p>
+      </header>
+      {/* key: a new ?q= from the home search box remounts with fresh state */}
+      <Recommender key={initial} polymers={polymers} initialQuery={initial.slice(0, 300)} />
+    </div>
+  );
+}
