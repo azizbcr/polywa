@@ -618,6 +618,7 @@
     "missing": "Veri yok",
     "noValuesAtAll": "Seçilen polimerlerin hiçbirinin veritabanında henüz özellik değeri yok. Kaynaklı ve doğrulanmış değerler girildiğinde neyin karşılaştırılacağını görmek için aşağıdaki bir grubu açın. Hiçbir değer tahmin edilmez veya doldurulmaz.",
     "noRanking": "Polywa malzemeleri sıralamaz. Değerler kaynağı ve doğrulama durumuyla yan yana gösterilir; hangisinin \"daha iyi\" olduğu uygulamanıza bağlıdır.",
+    "gradeFallback": "Bu polimerlerin bazı özellikleri için genel değer yok; boşluklar her polimer için tek bir üretici grade’inin teknik föy değerleriyle dolduruldu (\"grade\" etiketiyle). Grade verisi tüm polimer ailesini değil yalnızca o ürünü tanımlar:",
     "chartTitle": "Şekil karşılaştırması",
     "chartNote": "Her eksen yalnızca seçilen polimerlere göre ölçeklenir (en büyük değer = dış halka). Büyük olan her zaman daha iyi değildir. Yalnızca aynı koşullarda ve aynı birimde ölçülmüş, doğrulanmış genel değerler çizilir.",
     "chartEmpty": "Grafik için yeterli karşılaştırılabilir veri yok: seçilen her polimerin eşleşen koşullarda doğrulanmış değeri olan en az {min} özellik gerekir (şu an {count}).",
@@ -858,8 +859,9 @@
     "none": "Bu kombinasyon için aday yok.",
     "how": "Nasıl çalışır",
     "howBody": "Eşleşmeler, her polimer özetindeki niteliksel güçlü ve zayıf yönlerden ve bilinen grade seçeneklerinden (ör. darbe kopolimeri PP, HIPS, cam elyaf takviyeli poliamid) gelir. Sıralama bir puan değil, gruplamadır.",
-    "numericNote": "Henüz sayısal sıralama yok: Polywa değerleri ancak kaynağı ve test koşullarıyla doğrulandıktan sonra sıralar. Grade’i her zaman teknik föyünden doğrulayın.",
-    "draft": "Erken malzeme seçimi için taslak rehber; şartname değildir."
+    "numericNote": "Eşleşmelerin altındaki değerler, grade ve test koşuluyla birlikte kaynak gösterilen teknik föy veya literatürden gelir. Polywa bunlara göre sıralama yapmaz: aynı polimerin grade’leri çok farklı olabilir ve farklı test yöntemleriyle ölçülen değerler karşılaştırılamaz. Editör kontrolü bekleyen değerler \"inceleniyor\" olarak işaretlenir. Grade’i her zaman teknik föyünden doğrulayın.",
+    "draft": "Erken malzeme seçimi için taslak rehber; şartname değildir.",
+    "evidenceTitle": "Kaynaklı değerler (sıralama değildir)"
   },
   "compareMobile": {
     "pick": "2 ile 4 arasında polimer seç.",

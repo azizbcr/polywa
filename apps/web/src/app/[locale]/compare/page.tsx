@@ -1,7 +1,7 @@
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { getPolymerDetail, listPolymers, listPropertyDefinitions } from '@/lib/content/polymers';
-import { buildComparison, MIN_RADAR_AXES, MIN_SELECTION, parseSelection, radarAxes, valueText, type RowStatus } from '@/lib/compare/compare';
+import { buildComparison, MIN_RADAR_AXES, MIN_SELECTION, parseSelection, radarAxes, referenceGrade, valueText, type RowStatus } from '@/lib/compare/compare';
 import { Notice } from '@/components/content/Notice';
 import { ProvenanceBadge } from '@/components/content/ProvenanceBadge';
 import { CompareSelector } from '@/components/compare/CompareSelector';
@@ -34,7 +34,8 @@ export default async function ComparePage({ params, searchParams }: Props) {
   const t = await getTranslations('compare');
   const tc = await getTranslations('common');
   const format = await getFormatter();
-  const num = (n: number) => format.number(n, { maximumSignificantDigits: 6 });
+  // Very large values (e.g. volume resistivity) read better as 1E15 than as a 16-digit number.
+  const num = (n: number) => format.number(n, Math.abs(n) >= 1e6 ? { notation: 'scientific', maximumSignificantDigits: 3 } : { maximumSignificantDigits: 6 });
 
   const list = await listPolymers(locale);
   const header = (
@@ -77,6 +78,12 @@ export default async function ComparePage({ params, searchParams }: Props) {
       {enough && !failed && defs?.status === 'ok' && (() => {
         const values = details.map((d) => (d?.status === 'ok' && d.data ? d.data.properties : []));
         const blocks = buildComparison(defs.data, values);
+        // Which manufacturer grade fills the gaps where a polymer has no generic value (one grade per column).
+        const gradeLabels = details.map((d, i) => {
+          const id = referenceGrade(values[i] ?? []);
+          const g = id && d?.status === 'ok' && d.data ? d.data.grades.find((x) => x.id === id) : null;
+          return g ? `${g.grade_code} (${g.manufacturer})` : null;
+        });
         const axes = radarAxes(blocks);
         const anyValue = blocks.some((b) => b.withData > 0);
         const hasRange = axes.length >= MIN_RADAR_AXES && blocks.some((b) => b.rows.some((r) => r.status === 'comparable' && r.cells.some((c) => c.kind === 'value' && c.value.value_typical === null)));
@@ -85,6 +92,14 @@ export default async function ComparePage({ params, searchParams }: Props) {
         return (
           <>
             <p className="text-sm text-fg-muted">{t('noRanking')}</p>
+            {gradeLabels.some(Boolean) && (
+              <Notice tone="info">
+                {t('gradeFallback')}
+                <ul className="mt-1 list-disc pl-5">
+                  {chosen.map((p, i) => gradeLabels[i] && <li key={p.slug}><strong>{p.abbreviation}</strong>: {gradeLabels[i]}</li>)}
+                </ul>
+              </Notice>
+            )}
             {!anyValue && <Notice tone="info">{t('noValuesAtAll')}</Notice>}
 
             <section className="space-y-3">
@@ -165,6 +180,16 @@ export default async function ComparePage({ params, searchParams }: Props) {
                               <td key={i} className="px-3 py-2">
                                 <div className="tnum">{valueText(c.value, num)} {c.value.unit !== r.def.unit && c.value.unit}</div>
                                 <div className="mt-1"><ProvenanceBadge status={c.value.verification_status} generic={c.value.is_generic} /></div>
+                                {c.value.test_conditions && <div className="mt-1 text-[11px] leading-snug text-fg-muted">{c.value.test_conditions}</div>}
+                                {c.value.source && (
+                                  <div className="mt-0.5 text-[11px] leading-snug">
+                                    {c.value.source.url ? (
+                                      <a href={c.value.source.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{c.value.source.title}</a>
+                                    ) : (
+                                      <span className="text-fg-muted">{c.value.source.title}</span>
+                                    )}
+                                  </div>
+                                )}
                               </td>
                             ),
                           )}

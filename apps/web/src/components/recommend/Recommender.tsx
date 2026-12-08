@@ -1,7 +1,8 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { EXAMPLE_QUERIES, RECOMMENDER_NEEDS, parseNeeds, recommend, type FitLevel, type RecommendResult } from '@polywa/content';
+import { EXAMPLE_QUERIES, NEED_PROPERTIES, RECOMMENDER_NEEDS, parseNeeds, recommend, type FitLevel, type RecommendResult } from '@polywa/content';
+import type { EvidenceItem } from '@/lib/content/evidence';
 import { Link } from '@/i18n/navigation';
 import { pick } from '@/lib/content/locale';
 import { CLASS_COLOR } from '@/components/polymers/classes';
@@ -22,9 +23,21 @@ const FIT_STYLE: Record<FitLevel | 'none', string> = {
 };
 const FIT_MARK: Record<FitLevel | 'none', string> = { strong: '●', grades: '○', weak: '✕', none: '–' };
 
-export function Recommender({ polymers, initialQuery }: { polymers: RecPolymer[]; initialQuery: string }) {
+const STATUS_STYLE: Record<EvidenceItem['status'], string> = {
+  verified: 'text-success',
+  in_review: 'text-warning',
+  unverified: 'text-warning',
+  disputed: 'text-danger',
+};
+
+export function Recommender({ polymers, evidence = {}, initialQuery }: { polymers: RecPolymer[]; evidence?: Record<string, EvidenceItem[]>; initialQuery: string }) {
   const t = useTranslations('recommend');
+  const tp = useTranslations('polymers');
   const locale = useLocale();
+  const fmt = (n: number) => new Intl.NumberFormat(locale, Math.abs(n) >= 1e6 ? { notation: 'scientific', maximumSignificantDigits: 3 } : { maximumSignificantDigits: 6 }).format(n);
+  const valueOf = (e: EvidenceItem) =>
+    e.value_text ??
+    (e.value_min !== null && e.value_max !== null ? `${fmt(e.value_min)} – ${fmt(e.value_max)}` : e.value_typical !== null ? fmt(e.value_typical) : e.value_min !== null ? `≥ ${fmt(e.value_min)}` : e.value_max !== null ? `≤ ${fmt(e.value_max)}` : '');
   const [text, setText] = useState(initialQuery);
   const [needs, setNeeds] = useState<string[]>(() => parseNeeds(initialQuery));
   const bySlug = useMemo(() => new Map(polymers.map((p) => [p.slug, p])), [polymers]);
@@ -50,6 +63,8 @@ export function Recommender({ polymers, initialQuery }: { polymers: RecPolymer[]
     { key: 'conflict', title: t('groupConflict') },
   ];
   const compareSlugs = results.slice(0, 4).map((r) => r.slug);
+  const wantedKeys = new Set(needs.flatMap((n) => NEED_PROPERTIES[n] ?? []));
+  const evidenceFor = (slug: string) => (evidence[slug] ?? []).filter((e) => wantedKeys.has(e.key));
   const caveats = RECOMMENDER_NEEDS.filter((n) => needs.includes(n.key) && n.caveat);
 
   return (
@@ -164,6 +179,22 @@ export function Recommender({ polymers, initialQuery }: { polymers: RecPolymer[]
                                   );
                                 })}
                               </span>
+                              {evidenceFor(r.slug).length > 0 && (
+                                <span className="mt-2.5 block border-t border-border pt-2">
+                                  <span className="block text-[11px] font-semibold uppercase tracking-wide text-fg-muted">{t('evidenceTitle')}</span>
+                                  <span className="mt-1 block space-y-1">
+                                    {evidenceFor(r.slug).map((e, i) => (
+                                      <span key={i} className="block text-xs leading-snug text-fg">
+                                        <span className="text-fg-muted">{e.name}: </span>
+                                        <span className="tnum font-semibold">{valueOf(e)}{e.unit ? ` ${e.unit}` : ''}</span>
+                                        <span className="text-fg-muted"> · {e.grade ?? tp('generic')}</span>
+                                        {e.conditions && <span className="text-fg-muted"> · {e.conditions}</span>}
+                                        <span className={`ml-1 ${STATUS_STYLE[e.status]}`}>· {tp(`verification.${e.status}` as 'verification.verified')}</span>
+                                      </span>
+                                    ))}
+                                  </span>
+                                </span>
+                              )}
                             </span>
                           </Link>
                         </li>

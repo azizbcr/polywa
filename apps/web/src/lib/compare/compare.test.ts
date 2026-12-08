@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildComparison, parseSelection, pickValue, radarAxes, representative, type PropertyDef, type ValueRecord } from './compare';
+import { buildComparison, parseSelection, pickValue, radarAxes, referenceGrade, representative, type PropertyDef, type ValueRecord } from './compare';
 
 // Synthetic fixtures for logic tests only. These numbers are NOT material data.
 const def = (key: string, over: Partial<PropertyDef> = {}): PropertyDef => ({
@@ -34,6 +34,22 @@ describe('representative / pickValue', () => {
     const vs = [val('a', { verification_status: 'unverified' }), val('a', { verification_status: 'verified', id: 'win' }), val('a', { is_generic: false }), val('a', { verification_status: 'deprecated' })];
     expect(pickValue(vs, 'a')!.id).toBe('win');
     expect(pickValue([val('a', { is_generic: false })], 'a')).toBeNull();
+  });
+});
+
+describe('grade fallback', () => {
+  it('picks the grade with the most values as the reference grade', () => {
+    const vs = [val('a', { is_generic: false, grade_id: 'g2' }), val('a', { is_generic: false, grade_id: 'g1' }), val('b', { is_generic: false, grade_id: 'g1' }), val('c')];
+    expect(referenceGrade(vs)).toBe('g1');
+    expect(referenceGrade([val('a')])).toBeNull();
+  });
+  it('uses the reference grade only when there is no generic value, and never another grade', () => {
+    const vs = [val('a', { id: 'gen' }), val('a', { is_generic: false, grade_id: 'g1', id: 'g1a' }), val('b', { is_generic: false, grade_id: 'g1', id: 'g1b' }), val('c', { is_generic: false, grade_id: 'g2', id: 'g2c' })];
+    expect(pickValue(vs, 'a', 'g1')!.id).toBe('gen');
+    expect(pickValue(vs, 'b', 'g1')!.id).toBe('g1b');
+    expect(pickValue(vs, 'c', 'g1')).toBeNull();
+    const cells = buildComparison([def('b'), def('c')], [vs]).flatMap((g) => g.rows).map((r) => r.cells[0]);
+    expect(cells.map((c) => (c!.kind === 'value' ? c!.value.id : 'missing'))).toEqual(['g1b', 'missing']);
   });
 });
 

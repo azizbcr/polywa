@@ -1,0 +1,17 @@
+# Sourced property data batches
+
+Each batch is a Python file that holds the values exactly as printed by their source, plus the SQL it
+generates. The SQL is run by hand in the Supabase SQL Editor after the migrations and seed.
+
+- `property_batch_001.py` → `property_batch_001.sql` (2026-12-08): 13 manufacturer grades
+  (Ensinger stock shapes: PEEK, POM-C, POM-H, PA 6, PA 66, PET, PEI, PPS, PTFE, PP; LyondellBasell:
+  Moplen HP500N PP, Lupolen 1800S LDPE, Hostalen GC 7260 HDPE) and generic literature Tg/Tm values
+  (Sigma-Aldrich table). 184 values.
+
+Rules: grade values stay on their grade; generic values only from sources that describe the polymer family;
+every value cites source URL and table; nothing is converted or rounded; ambiguous rows are listed as skipped
+at the end of the batch file. All rows go in as `in_review`. An editor checks each against its source and
+marks it verified in the admin panel (verification needs a signed-in editor, by database rule).
+
+Regenerate: `python3 supabase/data/property_batch_001.py > supabase/data/property_batch_001.sql`.
+Test locally: run `supabase/tests/run.sh`, then `psql -d polywa_test -f supabase/data/property_batch_001.sql`.

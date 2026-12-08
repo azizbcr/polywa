@@ -35,6 +35,8 @@ export interface ValueRecord {
   id: string;
   key: string;
   is_generic: boolean;
+  /** Set for manufacturer-grade values. */
+  grade_id?: string | null;
   value_min: number | null;
   value_max: number | null;
   value_typical: number | null;
@@ -44,6 +46,7 @@ export interface ValueRecord {
   test_conditions: string | null;
   specimen_conditioning: string | null;
   standard: { body: string; designation: string } | null;
+  source?: { title: string; url: string | null } | null;
   verification_status: VerificationStatus;
   is_demo: boolean;
 }
@@ -96,9 +99,27 @@ export function representative(v: Pick<ValueRecord, 'value_min' | 'value_max' | 
   return null;
 }
 
-/** Best generic value for a property: verified first, deprecated never. Grade-specific values are excluded. */
-export function pickValue(values: ValueRecord[], key: string): ValueRecord | null {
-  const candidates = values.filter((v) => v.key === key && v.is_generic && v.verification_status !== 'deprecated');
+/**
+ * The one manufacturer grade whose datasheet values stand in for a polymer when it has no generic value.
+ * We take the grade with the most (non-deprecated) values, ties broken by grade id, so a column never mixes
+ * two grades. Returns null when the polymer has no grade values.
+ */
+export function referenceGrade(values: ValueRecord[]): string | null {
+  const counts = new Map<string, number>();
+  for (const v of values) if (!v.is_generic && v.grade_id && v.verification_status !== 'deprecated') counts.set(v.grade_id, (counts.get(v.grade_id) ?? 0) + 1);
+  let best: string | null = null;
+  for (const [id, n] of counts) if (best === null || n > counts.get(best)! || (n === counts.get(best)! && id < best)) best = id;
+  return best;
+}
+
+/**
+ * Best value for a property: a generic value first (verified before in-review, deprecated never); when the polymer
+ * has none, the value of its reference grade (see referenceGrade). Values of other grades are never used.
+ */
+export function pickValue(values: ValueRecord[], key: string, gradeId: string | null = null): ValueRecord | null {
+  const live = values.filter((v) => v.key === key && v.verification_status !== 'deprecated');
+  const generic = live.filter((v) => v.is_generic);
+  const candidates = generic.length > 0 ? generic : gradeId ? live.filter((v) => !v.is_generic && v.grade_id === gradeId) : [];
   if (candidates.length === 0) return null;
   return [...candidates].sort((a, b) => STATUS_RANK[a.verification_status] - STATUS_RANK[b.verification_status])[0]!;
 }
@@ -123,11 +144,12 @@ export function rowStatus(def: PropertyDef, cells: Cell[]): RowStatus {
 }
 
 export function buildComparison(defs: PropertyDef[], perPolymer: ValueRecord[][]): GroupBlock[] {
+  const grades = perPolymer.map(referenceGrade);
   const rows: Row[] = [...defs]
     .sort((a, b) => a.sortOrder - b.sortOrder)
     .map((def) => {
-      const cells: Cell[] = perPolymer.map((vals) => {
-        const v = pickValue(vals, def.key);
+      const cells: Cell[] = perPolymer.map((vals, i) => {
+        const v = pickValue(vals, def.key, grades[i]);
         return v ? { kind: 'value', value: v, representative: representative(v) } : { kind: 'missing' };
       });
       return { def, cells, status: rowStatus(def, cells) };

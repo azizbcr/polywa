@@ -102,6 +102,22 @@ set('barrier', 'strong', ['hdpe', 'pet']);
 
 set('bio', 'strong', ['pla', 'pha', 'pbs']);
 
+/**
+ * Which sourced property values are shown as evidence for each need (keys of property_definitions).
+ * The recommender lists these values next to each match, with grade and source; it does not rank by them.
+ */
+export const NEED_PROPERTIES: Readonly<Record<string, readonly string[]>> = {
+  high_flow: ['melt_flow_rate'],
+  impact: ['impact_charpy_notched', 'impact_izod_notched'],
+  stiffness: ['tensile_modulus', 'flexural_modulus'],
+  heat: ['hdt_1_8mpa', 'hdt_0_45mpa', 'continuous_use_temperature'],
+  low_density: ['density'],
+  flexibility: ['elongation_at_break', 'hardness_shore_d'],
+  dimensional: ['water_absorption_24h', 'clte'],
+  electrical: ['volume_resistivity', 'dielectric_strength'],
+  flame: ['flammability_rating'],
+};
+
 /** Qualitative fit of each polymer (by slug) to each need. Missing = no statement either way. */
 export const POLYMER_FITS: Readonly<FitMap> = fits;
 
