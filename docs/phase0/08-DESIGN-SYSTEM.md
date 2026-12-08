@@ -26,7 +26,7 @@ Source of truth: `packages/design-tokens/tokens.json` → generated CSS variable
 | `warning` | #9A6200 | #E0A84A | Unverified / demo |
 | `danger` | #B42318 | #F07167 | Errors, disputed |
 
-Contrast checked for text pairs at ≥ 4.5:1 (body) and ≥ 3:1 (large/UI). Engineering blue #2463A6 on white = 5.9:1.
+Contrast checked for text pairs at ≥ 4.5:1 (body) and ≥ 3:1 (large/UI). Engineering blue #2463A6 on white = 6.2:1 (checked by `pnpm --filter @polywa/design-tokens test` in CI). Brand teal #38A6A0 is below 3:1 on white, so it is used only for fills and icons; teal text uses the darker `accent` token #2B8A85 (4.1:1, large/UI text only).
 
 ## Typography
 - UI: **Inter** (variable), fallback system-ui. Numeric: Inter with `font-feature-settings: "tnum"` (tabular figures) in all tables and results.

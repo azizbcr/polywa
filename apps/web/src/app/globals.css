@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+@import '@polywa/design-tokens/tokens.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-bg: var(--pw-bg);
+  --color-surface: var(--pw-surface);
+  --color-surface-muted: var(--pw-surface-muted);
+  --color-border: var(--pw-border);
+  --color-fg: var(--pw-text);
+  --color-fg-muted: var(--pw-text-muted);
+  --color-primary: var(--pw-primary);
+  --color-on-primary: var(--pw-primary-text);
+  --color-accent: var(--pw-accent);
+  --color-success: var(--pw-success);
+  --color-warning: var(--pw-warning);
+  --color-danger: var(--pw-danger);
+  --color-navy: var(--pw-brand-navy);
+  --color-teal: var(--pw-brand-teal);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body { background: var(--pw-bg); color: var(--pw-text); }
+.tnum { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--pw-focus); outline-offset: 2px; }

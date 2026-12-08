@@ -1,0 +1,11 @@
+{
+  "name": "@polywa/i18n",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { "./messages/*": "./messages/*" },
+  "scripts": {
+    "test": "node scripts/check-parity.mjs",
+    "arb": "node scripts/to-arb.mjs"
+  }
+}

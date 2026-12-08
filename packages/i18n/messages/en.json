@@ -1,0 +1,419 @@
+{
+  "meta": {
+    "title": "Polywa — The Digital Hub for Polymer Engineering",
+    "description": "Polymer database, engineering calculators, testing and manufacturing knowledge, in English and Turkish."
+  },
+  "nav": {
+    "home": "Home",
+    "discover": "Discover",
+    "polymers": "Polymers",
+    "calculate": "Calculate",
+    "learn": "Learn",
+    "testing": "Testing",
+    "processes": "Manufacturing",
+    "dictionary": "Dictionary",
+    "workspace": "Workspace",
+    "assistant": "Assistant",
+    "settings": "Settings",
+    "skipToContent": "Skip to content",
+    "menu": "Menu",
+    "plannedPhase": "Planned · Phase {phase}"
+  },
+  "common": {
+    "demoBanner": "Demonstration data — identities and classifications only, pending editorial verification. Not for engineering use.",
+    "noVerifiedData": "No verified data yet",
+    "copy": "Copy result",
+    "copied": "Copied",
+    "reset": "Reset",
+    "result": "Result",
+    "steps": "Intermediate steps",
+    "formula": "Formula",
+    "language": "Language",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "unit": "Unit",
+    "add": "Add component",
+    "remove": "Remove",
+    "label": "Name",
+    "resin": "Resin",
+    "back": "Back",
+    "optional": "optional",
+    "backendNotConfigured": "The content database is not connected in this environment. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to load content."
+  },
+  "home": {
+    "tagline": "The Digital Hub for Polymer Engineering",
+    "intro": "Look up polymers with traceable data, run engineering calculations with explicit units and percentage bases, and learn testing and processing — in English and Turkish.",
+    "openCalculators": "Open calculators",
+    "browsePolymers": "Browse polymers",
+    "pillars": {
+      "learn": {
+        "title": "Learn",
+        "body": "Testing methods, manufacturing processes and a Turkish–English technical dictionary."
+      },
+      "discover": {
+        "title": "Discover",
+        "body": "Polymers, grades and additives. Every value shows its source and test conditions."
+      },
+      "calculate": {
+        "title": "Calculate",
+        "body": "Fifteen calculators with validation, formula explanations and intermediate steps."
+      },
+      "engineer": {
+        "title": "Engineer",
+        "body": "Formulations, material comparison and a source-grounded AI assistant."
+      }
+    }
+  },
+  "basis": {
+    "label": "Percentage basis",
+    "percent_of_total": "% of total mixture",
+    "phr": "phr (parts per 100 resin)",
+    "help": "% of total: all components add up to 100 %. phr: parts per 100 parts of base resin; resin parts add up to 100."
+  },
+  "errors": {
+    "required": "Required",
+    "not_a_number": "Enter a number",
+    "must_be_positive": "Must be greater than zero",
+    "must_be_non_negative": "Must be zero or greater",
+    "percent_out_of_range": "Percentage out of valid range",
+    "sum_not_100": "Components must add up to 100 (resin parts for phr)",
+    "sum_exceeds_100": "Total exceeds 100 %",
+    "no_components": "Add at least one component",
+    "base_resin_required": "Mark at least one component as resin",
+    "single_base_resin": "Only one base resin allowed",
+    "mold_smaller_than_part": "Part dimension is larger than the mould dimension — check inputs",
+    "dry_exceeds_wet": "Dry mass cannot exceed wet mass",
+    "unit_mismatch": "Provide exactly two of the three values",
+    "unknown_unit": "Unknown unit"
+  },
+  "calc": {
+    "title": "Engineering calculators",
+    "subtitle": "All calculations run on your device. Mixture arithmetic is mass bookkeeping; it does not predict compound properties.",
+    "groups": {
+      "mixtures": "Mixtures & fillers",
+      "color": "Colour & masterbatch",
+      "production": "Production",
+      "process_qc": "Process & QC",
+      "units": "Units"
+    },
+    "fields": {
+      "batchMass": "Batch mass",
+      "massUnit": "Mass unit",
+      "density": "Density",
+      "percentOfTotal": "% of total",
+      "amount": "Amount",
+      "resinMass": "Resin mass",
+      "fillerMass": "Filler mass",
+      "resinDensity": "Resin density",
+      "fillerDensity": "Filler density",
+      "target": "Target loading",
+      "knownKind": "I know the",
+      "knownTotal": "total batch mass",
+      "knownResin": "resin mass",
+      "knownMass": "Known mass",
+      "mode": "Mode",
+      "targetActivePercent": "Target active content in product (% of total)",
+      "masterbatchActivePercent": "Active content of masterbatch (%)",
+      "dosage": "Dosage",
+      "numberOfBatches": "Number of batches",
+      "lossPercent": "Process loss (%)",
+      "resolution": "Weighing resolution",
+      "mass": "Mass",
+      "volume": "Volume",
+      "part": "Part",
+      "whole": "Whole",
+      "percent": "Percent",
+      "value": "Value",
+      "from": "From",
+      "to": "To",
+      "wetMass": "Wet mass",
+      "dryMass": "Dry mass",
+      "moldDimension": "Mould cavity dimension",
+      "partDimension": "Part dimension",
+      "shrinkagePercent": "Shrinkage (%)",
+      "mvr": "MVR (cm³/10 min)",
+      "mfr": "MFR (g/10 min)",
+      "meltDensity": "Melt density at test temperature (g/cm³)",
+      "cutMasses": "Cut masses (g), separated by spaces or semicolons",
+      "cutIntervalSeconds": "Cut interval (s)",
+      "quantity": "Quantity",
+      "fromUnit": "From unit",
+      "toUnit": "To unit",
+      "initialPercent": "Initial moisture, wet basis (%)",
+      "targetPercent": "Target moisture, wet basis (%)",
+      "lengthUnit": "Length unit",
+      "densityUnit": "Density unit",
+      "calculate": "Calculate"
+    },
+    "modes": {
+      "analyse": "Analyse masses",
+      "target": "Calculate for a target",
+      "part_of_whole": "Part of whole",
+      "percent_of_value": "Percent of value",
+      "change": "Percent change",
+      "measure": "Measure shrinkage",
+      "mold_size": "Size the mould",
+      "mvr_to_mfr": "MVR → MFR",
+      "mfr_to_mvr": "MFR → MVR",
+      "from_cuts": "MFR from cuts",
+      "solve_mass": "Solve mass",
+      "solve_volume": "Solve volume",
+      "solve_density": "Solve density"
+    },
+    "outputs": {
+      "density": "Theoretical density",
+      "volumePercent": "Volume share",
+      "percentOfTotal": "% of total",
+      "phr": "phr",
+      "mass": "Mass",
+      "volume": "Volume",
+      "fillerMass": "Filler mass",
+      "resinMass": "Resin mass",
+      "totalMass": "Total mass",
+      "theoreticalDensity": "Theoretical compound density",
+      "dosagePercentOfTotal": "Masterbatch dosage (% of total)",
+      "dosagePerHundredResin": "Masterbatch per 100 resin",
+      "letDownRatio": "Let-down ratio (natural : MB)",
+      "masterbatchMass": "Masterbatch mass",
+      "naturalResinMass": "Natural resin mass",
+      "chargePerBatch": "Charge per batch",
+      "totalCharge": "Total charge",
+      "perBatch": "Per batch",
+      "total": "Total",
+      "result": "Result",
+      "wetBasisPercent": "Moisture, wet basis",
+      "dryBasisPercent": "Moisture, dry basis",
+      "ppm": "Moisture (ppm, wet basis)",
+      "waterMass": "Water mass",
+      "shrinkagePercent": "Shrinkage",
+      "moldDimension": "Required mould dimension",
+      "mfr": "MFR",
+      "mvr": "MVR",
+      "solved": "Solved value",
+      "water": "Water to remove",
+      "finalMass": "Mass after drying",
+      "component": "Component"
+    },
+    "steps": {
+      "mix": {
+        "step": {
+          "sum_percent": "Sum of percentages",
+          "resin_share": "Resin share of total",
+          "total_parts": "Total parts",
+          "phr_to_percent": "phr → % of total"
+        }
+      },
+      "density": {
+        "step": {
+          "specific_volume_sum": "Σ wᵢ/ρᵢ (specific volume)",
+          "invert": "ρ = 1 / Σ"
+        }
+      },
+      "formulation": {
+        "step": {
+          "component_mass": "Component mass"
+        }
+      },
+      "filler": {
+        "step": {
+          "total_mass": "Total mass",
+          "percent_of_total": "Filler % of total",
+          "phr": "Filler phr",
+          "volume_percent": "Filler volume share",
+          "theoretical_density": "Theoretical density",
+          "phr_to_percent": "phr → % of total",
+          "percent_to_phr": "% of total → phr",
+          "filler_from_total": "Filler from total mass",
+          "filler_from_resin": "Filler from resin mass"
+        }
+      },
+      "batch": {
+        "step": {
+          "charge_with_loss": "Charge incl. loss",
+          "rounded_charge": "Charge after rounding"
+        }
+      },
+      "massvolume": {
+        "step": {
+          "mass": "m = ρ × V",
+          "volume": "V = m / ρ",
+          "density": "ρ = m / V"
+        }
+      },
+      "percentage": {
+        "step": {
+          "part_of_whole": "part / whole × 100",
+          "percent_of_value": "p / 100 × value",
+          "change": "(new − old) / |old| × 100"
+        }
+      },
+      "mb": {
+        "step": {
+          "dosage": "Dosage = target / MB active × 100",
+          "per_hundred_resin": "Per 100 natural resin",
+          "let_down_ratio": "Let-down ratio",
+          "mb_mass": "Masterbatch mass",
+          "phr_to_percent": "phr → % of total"
+        }
+      },
+      "moisture": {
+        "step": {
+          "water": "Water mass",
+          "wet_basis": "Wet basis",
+          "dry_basis": "Dry basis",
+          "water_to_remove": "Water to remove"
+        }
+      },
+      "shrinkage": {
+        "step": {
+          "percent": "Shrinkage",
+          "mold": "Mould dimension"
+        }
+      },
+      "mfr": {
+        "step": {
+          "mean_cut": "Mean cut mass",
+          "mfr_from_cuts": "MFR = 600 × m / t",
+          "mvr_to_mfr": "MFR = MVR × ρ_melt",
+          "mfr_to_mvr": "MVR = MFR / ρ_melt"
+        }
+      },
+      "unit": {
+        "step": {
+          "to_si": "Convert to SI base unit",
+          "to_kelvin": "Convert to kelvin",
+          "result": "Convert to target unit"
+        }
+      }
+    },
+    "quantities": {
+      "length": "Length",
+      "mass": "Mass",
+      "temperature": "Temperature",
+      "pressure": "Pressure / stress",
+      "density": "Density",
+      "volume": "Volume",
+      "force": "Force",
+      "energy": "Energy",
+      "notched_impact": "Notched impact (per notch width)",
+      "viscosity": "Viscosity"
+    },
+    "items": {
+      "density": {
+        "title": "Density (rule of mixtures)",
+        "description": "Theoretical density of a mixture from mass fractions and component densities.",
+        "formula": "1/ρ = Σ (wᵢ / ρᵢ). Assumes no voids and additive volumes; measured density is usually lower if voids are present."
+      },
+      "formulation": {
+        "title": "Formulation",
+        "description": "Component masses for a batch from % of total or phr.",
+        "formula": "mᵢ = M × wᵢ / 100, where wᵢ is % of total. phr is converted with wᵢ = phrᵢ / Σphr × 100."
+      },
+      "filler": {
+        "title": "Filler percentage",
+        "description": "Analyse or target a filler loading, with % of total and phr side by side.",
+        "formula": "% of total = m_f / (m_r + m_f) × 100; phr = m_f / m_r × 100; vol % = (m_f/ρ_f) / Σ(mᵢ/ρᵢ) × 100."
+      },
+      "glass-fiber": {
+        "title": "Glass fiber percentage",
+        "description": "Glass fiber loading by mass, phr and (with densities) volume.",
+        "formula": "Same mass balance as the filler calculator. Enter the densities from your supplier's data sheets."
+      },
+      "talc": {
+        "title": "Talc percentage",
+        "description": "Talc loading by mass, phr and (with densities) volume.",
+        "formula": "Same mass balance as the filler calculator. Enter the densities from your supplier's data sheets."
+      },
+      "calcium-carbonate": {
+        "title": "Calcium carbonate percentage",
+        "description": "CaCO₃ loading by mass, phr and (with densities) volume.",
+        "formula": "Same mass balance as the filler calculator. Enter the densities from your supplier's data sheets."
+      },
+      "masterbatch": {
+        "title": "Masterbatch",
+        "description": "Dosage and let-down ratio for a target active content.",
+        "formula": "Dosage (% of total) = target active % / masterbatch active % × 100. Let-down ratio = (100 − d) / d : 1."
+      },
+      "color": {
+        "title": "Colour percentage",
+        "description": "Turn a colour dosage into masses, without the % vs phr ambiguity.",
+        "formula": "With phr: % of total = phr / (100 + phr) × 100. Masterbatch mass = M × d / 100."
+      },
+      "batch": {
+        "title": "Batch production",
+        "description": "Weigh-out sheet for several batches, with loss allowance and scale rounding.",
+        "formula": "Charge = output / (1 − loss/100). Component = charge × wᵢ / 100, rounded to scale resolution."
+      },
+      "mass-volume": {
+        "title": "Mass and volume",
+        "description": "Solve mass, volume or density from the other two.",
+        "formula": "m = ρ × V"
+      },
+      "percentage": {
+        "title": "Percentage",
+        "description": "Part of whole, percent of a value, and percent change.",
+        "formula": "p = part / whole × 100; change = (new − old) / |old| × 100"
+      },
+      "moisture": {
+        "title": "Moisture",
+        "description": "Moisture content on wet and dry basis from weighing before and after drying.",
+        "formula": "Wet basis = (m_wet − m_dry) / m_wet × 100; dry basis = (m_wet − m_dry) / m_dry × 100."
+      },
+      "shrinkage": {
+        "title": "Shrinkage",
+        "description": "Linear mould shrinkage, or the mould dimension needed for a part.",
+        "formula": "S = (L_mould − L_part) / L_mould × 100; L_mould = L_part / (1 − S/100)."
+      },
+      "mfr": {
+        "title": "MFI / MFR utilities",
+        "description": "MVR ⇄ MFR conversion and MFR from timed cuts. Always report test temperature and load.",
+        "formula": "MFR = MVR × ρ_melt; cut method: MFR = 600 × mean cut mass (g) / interval (s)."
+      },
+      "units": {
+        "title": "Unit converter",
+        "description": "Engineering units with exact conversion factors.",
+        "formula": "Values convert through SI base units. kJ/m² (Charpy, per area) and J/m (Izod, per width) are different quantities and are not inter-converted."
+      }
+    }
+  },
+  "polymers": {
+    "title": "Polymer database",
+    "subtitle": "Generic polymer families. Grade-specific data is always labelled with the manufacturer and grade.",
+    "abbreviation": "Abbreviation",
+    "name": "Name",
+    "family": "Family",
+    "class": "Class",
+    "morphology": "Morphology",
+    "category": "Category",
+    "properties": "Technical properties",
+    "grades": "Manufacturer grades",
+    "noGrades": "No manufacturer grades added yet.",
+    "generic": "Generic",
+    "grade": "Grade-specific",
+    "source": "Source",
+    "conditions": "Conditions",
+    "structureClass": {
+      "thermoplastic": "Thermoplastic",
+      "thermoset": "Thermoset",
+      "elastomer": "Elastomer",
+      "thermoplastic_elastomer": "Thermoplastic elastomer"
+    },
+    "morphologyValues": {
+      "amorphous": "Amorphous",
+      "semi_crystalline": "Semi-crystalline",
+      "variable": "Grade-dependent",
+      "not_applicable": "Not applicable (cross-linked)"
+    },
+    "verification": {
+      "unverified": "Unverified",
+      "in_review": "In review",
+      "verified": "Verified",
+      "disputed": "Disputed",
+      "deprecated": "Deprecated"
+    },
+    "notFound": "Polymer not found.",
+    "value": "Value"
+  }
+}

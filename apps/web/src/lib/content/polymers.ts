@@ -1,0 +1,90 @@
+import 'server-only';
+import { isSupabaseConfigured, publicEnv } from '../env';
+import { supabasePublic } from '../supabase/server';
+
+export interface PolymerListItem {
+  slug: string;
+  abbreviation: string;
+  name: string;
+  family: string | null;
+  structureClass: string;
+  morphology: string;
+  categorySlug: string;
+  categoryName: string;
+  categoryOrder: number;
+  isDemo: boolean;
+}
+
+export type ContentResult<T> = { status: 'ok'; data: T } | { status: 'not_configured' } | { status: 'error'; message: string };
+
+export async function listPolymers(locale: string): Promise<ContentResult<PolymerListItem[]>> {
+  if (!isSupabaseConfigured()) return { status: 'not_configured' };
+  const db = supabasePublic();
+  let q = db
+    .from('polymers')
+    .select('slug, abbreviation, polymer_family, structure_class, morphology, is_demo, polymer_translations(locale, name), polymer_categories(slug, sort_order, polymer_category_translations(locale, name))')
+    .order('abbreviation');
+  if (!publicEnv.showDemo) q = q.eq('is_demo', false);
+  const { data, error } = await q;
+  if (error) return { status: 'error', message: error.message };
+  type Tr = { locale: string; name: string };
+  const pick = (rows: Tr[] | null | undefined) => rows?.find((r) => r.locale === locale)?.name ?? rows?.find((r) => r.locale === 'en')?.name ?? '';
+  return {
+    status: 'ok',
+    data: (data ?? []).map((p) => {
+      const cat = p.polymer_categories as unknown as { slug: string; sort_order: number; polymer_category_translations: Tr[] };
+      return {
+        slug: p.slug,
+        abbreviation: p.abbreviation,
+        name: pick(p.polymer_translations as Tr[]),
+        family: p.polymer_family,
+        structureClass: p.structure_class,
+        morphology: p.morphology,
+        categorySlug: cat?.slug ?? '',
+        categoryName: pick(cat?.polymer_category_translations),
+        categoryOrder: cat?.sort_order ?? 0,
+        isDemo: p.is_demo,
+      };
+    }),
+  };
+}
+
+export interface PropertyValue {
+  id: string;
+  key: string;
+  group: string;
+  name: string;
+  is_generic: boolean;
+  grade_id: string | null;
+  value_min: number | null;
+  value_max: number | null;
+  value_typical: number | null;
+  value_text: string | null;
+  unit: string | null;
+  test_temperature_c: number | null;
+  test_conditions: string | null;
+  specimen_conditioning: string | null;
+  test_method_note: string | null;
+  standard: { body: string; designation: string } | null;
+  source: { id: string; type: string; title: string; year: number | null; url: string | null } | null;
+  source_locator: string | null;
+  verification_status: 'unverified' | 'in_review' | 'verified' | 'disputed' | 'deprecated';
+  revision: number;
+  is_demo: boolean;
+}
+
+export interface PolymerDetail {
+  polymer: { slug: string; abbreviation: string; polymer_family: string | null; structure_class: string; morphology: string; repeat_unit_formula: string | null; is_demo: boolean };
+  translation: { locale: string; name: string; summary: string | null; applications: string[]; advantages: string[]; disadvantages: string[]; processing_notes: string | null; recycling_notes: string | null } | null;
+  properties: PropertyValue[];
+  grades: { id: string; manufacturer: string; trade_name: string | null; grade_code: string }[];
+}
+
+export async function getPolymerDetail(slug: string, locale: string): Promise<ContentResult<PolymerDetail | null>> {
+  if (!isSupabaseConfigured()) return { status: 'not_configured' };
+  const { data, error } = await supabasePublic().rpc('get_polymer_detail', { p_slug: slug, p_locale: locale });
+  if (error) return { status: 'error', message: error.message };
+  const d = data as PolymerDetail | null;
+  if (d && d.polymer.is_demo && !publicEnv.showDemo) return { status: 'ok', data: null };
+  return { status: 'ok', data: d };
+}
