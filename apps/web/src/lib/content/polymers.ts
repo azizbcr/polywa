@@ -78,7 +78,7 @@ export interface PolymerDetail {
   polymer: { slug: string; abbreviation: string; polymer_family: string | null; structure_class: string; morphology: string; repeat_unit_formula: string | null; is_demo: boolean };
   translation: { locale: string; name: string; summary: string | null; applications: string[]; advantages: string[]; disadvantages: string[]; processing_notes: string | null; recycling_notes: string | null } | null;
   properties: PropertyValue[];
-  grades: { id: string; manufacturer: string; trade_name: string | null; grade_code: string }[];
+  grades: { id: string; manufacturer: string; trade_name: string | null; grade_code: string; description: string | null }[];
 }
 
 export async function getPolymerDetail(slug: string, locale: string): Promise<ContentResult<PolymerDetail | null>> {
