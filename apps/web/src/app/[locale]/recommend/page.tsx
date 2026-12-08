@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { POLYMER_INDEX } from '@polywa/content';
+import { NEED_PROPERTIES, POLYMER_INDEX } from '@polywa/content';
+import { listEvidence } from '@/lib/content/evidence';
 import { pick } from '@/lib/content/locale';
 import { Recommender } from '@/components/recommend/Recommender';
 
@@ -16,6 +17,8 @@ export default async function RecommendPage({ params, searchParams }: { params: 
   const t = await getTranslations('recommend');
   const polymers = POLYMER_INDEX.map((p) => ({ slug: p.slug, abbreviation: p.abbreviation, name: pick(p.name, locale), structureClass: p.structureClass }));
   const initial = (Array.isArray(q) ? q[0] : q) ?? '';
+  // Sourced values for every property any need can show; the client picks the ones for the chosen needs.
+  const evidence = await listEvidence([...new Set(Object.values(NEED_PROPERTIES).flat())], locale);
 
   return (
     <div className="space-y-5">
@@ -24,7 +27,7 @@ export default async function RecommendPage({ params, searchParams }: { params: 
         <p className="mt-1 text-fg-muted">{t('subtitle')}</p>
       </header>
       {/* key: a new ?q= from the home search box remounts with fresh state */}
-      <Recommender key={initial} polymers={polymers} initialQuery={initial.slice(0, 300)} />
+      <Recommender key={initial} polymers={polymers} evidence={evidence} initialQuery={initial.slice(0, 300)} />
     </div>
   );
 }
