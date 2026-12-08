@@ -14,6 +14,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
     { href: '/polymers', label: t('polymers') },
     { href: '/compare', label: t('compare') },
     { href: '/calculators', label: t('calculate') },
+    { href: '/formulations', label: t('formulations') },
     { href: '/processes', label: t('processes') },
     { href: '/test-methods', label: t('testMethods') },
     { href: '/glossary', label: t('glossary') },
@@ -28,7 +29,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-sm focus:bg-surface focus:px-3 focus:py-2">
         {t('skipToContent')}
       </a>
-      <aside className="border-b border-border bg-navy text-white lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r">
+      <aside className="print:hidden border-b border-border bg-navy text-white lg:sticky lg:top-0 lg:h-screen lg:w-60 lg:shrink-0 lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between px-4 py-3 lg:block lg:px-5 lg:py-5">
           <Link href="/" className="flex items-center gap-2 font-display text-xl font-semibold tracking-tight">
             <Logo />
@@ -53,12 +54,12 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-end gap-2 border-b border-border bg-surface px-4 py-2 lg:px-8">
+        <header className="print:hidden flex items-center justify-end gap-2 border-b border-border bg-surface px-4 py-2 lg:px-8">
           <LocaleSwitcher />
           <ThemeToggle />
           <AccountMenu />
         </header>
-        <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 lg:px-8 lg:py-8">
+        <main id="main" className="print:max-w-none print:p-0 mx-auto w-full max-w-6xl flex-1 px-4 py-6 lg:px-8 lg:py-8">
           {children}
         </main>
       </div>
