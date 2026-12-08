@@ -6,6 +6,6 @@
   "exports": { "./messages/*": "./messages/*" },
   "scripts": {
     "test": "node scripts/check-parity.mjs",
-    "arb": "node scripts/to-arb.mjs"
+    "sync-mobile": "node scripts/sync-mobile.mjs"
   }
 }

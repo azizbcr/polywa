@@ -9,7 +9,7 @@
     "typecheck": "pnpm -r typecheck",
     "lint": "pnpm -r lint",
     "tokens": "pnpm --filter @polywa/design-tokens build",
-    "i18n:arb": "node packages/i18n/scripts/to-arb.mjs",
+    "i18n:mobile": "node packages/i18n/scripts/sync-mobile.mjs",
     "db:test": "supabase/tests/run.sh"
   }
 }

@@ -1,0 +1,419 @@
+{
+  "meta": {
+    "title": "Polywa — Polimer Mühendisliğinin Dijital Merkezi",
+    "description": "Polimer veritabanı, mühendislik hesaplayıcıları, test ve üretim bilgisi; Türkçe ve İngilizce."
+  },
+  "nav": {
+    "home": "Ana sayfa",
+    "discover": "Keşfet",
+    "polymers": "Polimerler",
+    "calculate": "Hesapla",
+    "learn": "Öğren",
+    "testing": "Testler",
+    "processes": "Üretim",
+    "dictionary": "Sözlük",
+    "workspace": "Çalışma alanı",
+    "assistant": "Asistan",
+    "settings": "Ayarlar",
+    "skipToContent": "İçeriğe geç",
+    "menu": "Menü",
+    "plannedPhase": "Planlandı · Faz {phase}"
+  },
+  "common": {
+    "demoBanner": "Gösterim verisi — yalnızca kimlik ve sınıflandırma bilgisi, editoryal doğrulama bekliyor. Mühendislik amaçlı kullanmayın.",
+    "noVerifiedData": "Henüz doğrulanmış veri yok",
+    "copy": "Sonucu kopyala",
+    "copied": "Kopyalandı",
+    "reset": "Sıfırla",
+    "result": "Sonuç",
+    "steps": "Ara adımlar",
+    "formula": "Formül",
+    "language": "Dil",
+    "theme": "Tema",
+    "themeLight": "Açık",
+    "themeDark": "Koyu",
+    "themeSystem": "Sistem",
+    "unit": "Birim",
+    "add": "Bileşen ekle",
+    "remove": "Kaldır",
+    "label": "Ad",
+    "resin": "Reçine",
+    "back": "Geri",
+    "optional": "isteğe bağlı",
+    "backendNotConfigured": "İçerik veritabanı bu ortamda bağlı değil. İçeriği yüklemek için NEXT_PUBLIC_SUPABASE_URL ve NEXT_PUBLIC_SUPABASE_ANON_KEY değerlerini tanımlayın."
+  },
+  "home": {
+    "tagline": "Polimer Mühendisliğinin Dijital Merkezi",
+    "intro": "İzlenebilir verilerle polimerleri inceleyin, birimleri ve yüzde tabanı açıkça belirtilmiş mühendislik hesapları yapın, test ve üretim yöntemlerini öğrenin — Türkçe ve İngilizce.",
+    "openCalculators": "Hesaplayıcıları aç",
+    "browsePolymers": "Polimerlere göz at",
+    "pillars": {
+      "learn": {
+        "title": "Öğren",
+        "body": "Test yöntemleri, üretim prosesleri ve Türkçe–İngilizce teknik sözlük."
+      },
+      "discover": {
+        "title": "Keşfet",
+        "body": "Polimerler, ticari kaliteler ve katkılar. Her değer kaynağını ve test koşullarını gösterir."
+      },
+      "calculate": {
+        "title": "Hesapla",
+        "body": "Doğrulama, formül açıklaması ve ara adımlar içeren on beş hesaplayıcı."
+      },
+      "engineer": {
+        "title": "Mühendislik",
+        "body": "Formülasyonlar, malzeme karşılaştırma ve kaynağa dayalı yapay zekâ asistanı."
+      }
+    }
+  },
+  "basis": {
+    "label": "Yüzde tabanı",
+    "percent_of_total": "Toplam karışımın %'si",
+    "phr": "phr (100 reçine başına kısım)",
+    "help": "Toplamın %'si: tüm bileşenlerin toplamı %100'dür. phr: 100 kısım ana reçine başına kısım; reçine kısımlarının toplamı 100'dür."
+  },
+  "errors": {
+    "required": "Zorunlu",
+    "not_a_number": "Bir sayı girin",
+    "must_be_positive": "Sıfırdan büyük olmalı",
+    "must_be_non_negative": "Sıfır veya daha büyük olmalı",
+    "percent_out_of_range": "Yüzde geçerli aralığın dışında",
+    "sum_not_100": "Bileşenlerin toplamı 100 olmalı (phr için reçine kısımları)",
+    "sum_exceeds_100": "Toplam %100'ü aşıyor",
+    "no_components": "En az bir bileşen ekleyin",
+    "base_resin_required": "En az bir bileşeni reçine olarak işaretleyin",
+    "single_base_resin": "Yalnızca bir ana reçineye izin verilir",
+    "mold_smaller_than_part": "Parça ölçüsü kalıp ölçüsünden büyük — girdileri kontrol edin",
+    "dry_exceeds_wet": "Kuru kütle yaş kütleden büyük olamaz",
+    "unit_mismatch": "Üç değerden tam olarak ikisini girin",
+    "unknown_unit": "Bilinmeyen birim"
+  },
+  "calc": {
+    "title": "Mühendislik hesaplayıcıları",
+    "subtitle": "Tüm hesaplamalar cihazınızda yapılır. Karışım hesapları kütle dengesidir; kompaundun özelliklerini tahmin etmez.",
+    "groups": {
+      "mixtures": "Karışımlar ve dolgular",
+      "color": "Renk ve masterbatch",
+      "production": "Üretim",
+      "process_qc": "Proses ve kalite kontrol",
+      "units": "Birimler"
+    },
+    "fields": {
+      "batchMass": "Parti kütlesi",
+      "massUnit": "Kütle birimi",
+      "density": "Yoğunluk",
+      "percentOfTotal": "Toplamın %'si",
+      "amount": "Miktar",
+      "resinMass": "Reçine kütlesi",
+      "fillerMass": "Dolgu kütlesi",
+      "resinDensity": "Reçine yoğunluğu",
+      "fillerDensity": "Dolgu yoğunluğu",
+      "target": "Hedef oran",
+      "knownKind": "Bildiğim değer",
+      "knownTotal": "toplam parti kütlesi",
+      "knownResin": "reçine kütlesi",
+      "knownMass": "Bilinen kütle",
+      "mode": "Mod",
+      "targetActivePercent": "Üründe hedef aktif madde (toplamın %'si)",
+      "masterbatchActivePercent": "Masterbatch aktif madde oranı (%)",
+      "dosage": "Dozaj",
+      "numberOfBatches": "Parti sayısı",
+      "lossPercent": "Proses kaybı (%)",
+      "resolution": "Tartım hassasiyeti",
+      "mass": "Kütle",
+      "volume": "Hacim",
+      "part": "Kısım",
+      "whole": "Bütün",
+      "percent": "Yüzde",
+      "value": "Değer",
+      "from": "İlk değer",
+      "to": "Son değer",
+      "wetMass": "Yaş kütle",
+      "dryMass": "Kuru kütle",
+      "moldDimension": "Kalıp boşluğu ölçüsü",
+      "partDimension": "Parça ölçüsü",
+      "shrinkagePercent": "Çekme (%)",
+      "mvr": "MVR (cm³/10 dk)",
+      "mfr": "MFR (g/10 dk)",
+      "meltDensity": "Test sıcaklığında eriyik yoğunluğu (g/cm³)",
+      "cutMasses": "Kesit kütleleri (g), boşluk veya noktalı virgülle ayrılmış",
+      "cutIntervalSeconds": "Kesim aralığı (s)",
+      "quantity": "Büyüklük",
+      "fromUnit": "Kaynak birim",
+      "toUnit": "Hedef birim",
+      "initialPercent": "Başlangıç nemi, yaş baz (%)",
+      "targetPercent": "Hedef nem, yaş baz (%)",
+      "lengthUnit": "Uzunluk birimi",
+      "densityUnit": "Yoğunluk birimi",
+      "calculate": "Hesapla"
+    },
+    "modes": {
+      "analyse": "Kütleleri analiz et",
+      "target": "Hedefe göre hesapla",
+      "part_of_whole": "Bütünün yüzdesi",
+      "percent_of_value": "Değerin yüzdesi",
+      "change": "Yüzde değişim",
+      "measure": "Çekmeyi ölç",
+      "mold_size": "Kalıp ölçüsünü bul",
+      "mvr_to_mfr": "MVR → MFR",
+      "mfr_to_mvr": "MFR → MVR",
+      "from_cuts": "Kesitlerden MFR",
+      "solve_mass": "Kütleyi bul",
+      "solve_volume": "Hacmi bul",
+      "solve_density": "Yoğunluğu bul"
+    },
+    "outputs": {
+      "density": "Teorik yoğunluk",
+      "volumePercent": "Hacim payı",
+      "percentOfTotal": "Toplamın %'si",
+      "phr": "phr",
+      "mass": "Kütle",
+      "volume": "Hacim",
+      "fillerMass": "Dolgu kütlesi",
+      "resinMass": "Reçine kütlesi",
+      "totalMass": "Toplam kütle",
+      "theoreticalDensity": "Teorik kompaund yoğunluğu",
+      "dosagePercentOfTotal": "Masterbatch dozajı (toplamın %'si)",
+      "dosagePerHundredResin": "100 reçine başına masterbatch",
+      "letDownRatio": "Seyreltme oranı (natürel : MB)",
+      "masterbatchMass": "Masterbatch kütlesi",
+      "naturalResinMass": "Natürel reçine kütlesi",
+      "chargePerBatch": "Parti başına şarj",
+      "totalCharge": "Toplam şarj",
+      "perBatch": "Parti başına",
+      "total": "Toplam",
+      "result": "Sonuç",
+      "wetBasisPercent": "Nem, yaş baz",
+      "dryBasisPercent": "Nem, kuru baz",
+      "ppm": "Nem (ppm, yaş baz)",
+      "waterMass": "Su kütlesi",
+      "shrinkagePercent": "Çekme",
+      "moldDimension": "Gerekli kalıp ölçüsü",
+      "mfr": "MFR",
+      "mvr": "MVR",
+      "solved": "Bulunan değer",
+      "water": "Uzaklaştırılacak su",
+      "finalMass": "Kurutma sonrası kütle",
+      "component": "Bileşen"
+    },
+    "steps": {
+      "mix": {
+        "step": {
+          "sum_percent": "Yüzdelerin toplamı",
+          "resin_share": "Reçinenin toplamdaki payı",
+          "total_parts": "Toplam kısım",
+          "phr_to_percent": "phr → toplamın %'si"
+        }
+      },
+      "density": {
+        "step": {
+          "specific_volume_sum": "Σ wᵢ/ρᵢ (özgül hacim)",
+          "invert": "ρ = 1 / Σ"
+        }
+      },
+      "formulation": {
+        "step": {
+          "component_mass": "Bileşen kütlesi"
+        }
+      },
+      "filler": {
+        "step": {
+          "total_mass": "Toplam kütle",
+          "percent_of_total": "Dolgunun toplamdaki %'si",
+          "phr": "Dolgu phr",
+          "volume_percent": "Dolgunun hacim payı",
+          "theoretical_density": "Teorik yoğunluk",
+          "phr_to_percent": "phr → toplamın %'si",
+          "percent_to_phr": "toplamın %'si → phr",
+          "filler_from_total": "Toplam kütleden dolgu",
+          "filler_from_resin": "Reçine kütlesinden dolgu"
+        }
+      },
+      "batch": {
+        "step": {
+          "charge_with_loss": "Kayıp dahil şarj",
+          "rounded_charge": "Yuvarlama sonrası şarj"
+        }
+      },
+      "massvolume": {
+        "step": {
+          "mass": "m = ρ × V",
+          "volume": "V = m / ρ",
+          "density": "ρ = m / V"
+        }
+      },
+      "percentage": {
+        "step": {
+          "part_of_whole": "kısım / bütün × 100",
+          "percent_of_value": "p / 100 × değer",
+          "change": "(yeni − eski) / |eski| × 100"
+        }
+      },
+      "mb": {
+        "step": {
+          "dosage": "Dozaj = hedef / MB aktif × 100",
+          "per_hundred_resin": "100 natürel reçine başına",
+          "let_down_ratio": "Seyreltme oranı",
+          "mb_mass": "Masterbatch kütlesi",
+          "phr_to_percent": "phr → toplamın %'si"
+        }
+      },
+      "moisture": {
+        "step": {
+          "water": "Su kütlesi",
+          "wet_basis": "Yaş baz",
+          "dry_basis": "Kuru baz",
+          "water_to_remove": "Uzaklaştırılacak su"
+        }
+      },
+      "shrinkage": {
+        "step": {
+          "percent": "Çekme",
+          "mold": "Kalıp ölçüsü"
+        }
+      },
+      "mfr": {
+        "step": {
+          "mean_cut": "Ortalama kesit kütlesi",
+          "mfr_from_cuts": "MFR = 600 × m / t",
+          "mvr_to_mfr": "MFR = MVR × ρ_eriyik",
+          "mfr_to_mvr": "MVR = MFR / ρ_eriyik"
+        }
+      },
+      "unit": {
+        "step": {
+          "to_si": "SI temel birimine çevir",
+          "to_kelvin": "Kelvin'e çevir",
+          "result": "Hedef birime çevir"
+        }
+      }
+    },
+    "quantities": {
+      "length": "Uzunluk",
+      "mass": "Kütle",
+      "temperature": "Sıcaklık",
+      "pressure": "Basınç / gerilme",
+      "density": "Yoğunluk",
+      "volume": "Hacim",
+      "force": "Kuvvet",
+      "energy": "Enerji",
+      "notched_impact": "Çentikli darbe (çentik genişliği başına)",
+      "viscosity": "Viskozite"
+    },
+    "items": {
+      "density": {
+        "title": "Yoğunluk (karışım kuralı)",
+        "description": "Kütle oranları ve bileşen yoğunluklarından karışımın teorik yoğunluğu.",
+        "formula": "1/ρ = Σ (wᵢ / ρᵢ). Boşluk olmadığı ve hacimlerin toplanabilir olduğu varsayılır; boşluk varsa ölçülen yoğunluk genellikle daha düşüktür."
+      },
+      "formulation": {
+        "title": "Formülasyon",
+        "description": "Toplamın %'si veya phr'den parti için bileşen kütleleri.",
+        "formula": "mᵢ = M × wᵢ / 100; wᵢ toplamın %'sidir. phr, wᵢ = phrᵢ / Σphr × 100 ile çevrilir."
+      },
+      "filler": {
+        "title": "Dolgu yüzdesi",
+        "description": "Dolgu oranını analiz edin veya hedefleyin; toplamın %'si ve phr yan yana.",
+        "formula": "Toplamın %'si = m_d / (m_r + m_d) × 100; phr = m_d / m_r × 100; hacim % = (m_d/ρ_d) / Σ(mᵢ/ρᵢ) × 100."
+      },
+      "glass-fiber": {
+        "title": "Cam elyaf yüzdesi",
+        "description": "Kütle, phr ve (yoğunluklarla) hacim bazında cam elyaf oranı.",
+        "formula": "Dolgu hesaplayıcısıyla aynı kütle dengesi. Yoğunlukları tedarikçinizin teknik föylerinden girin."
+      },
+      "talc": {
+        "title": "Talk yüzdesi",
+        "description": "Kütle, phr ve (yoğunluklarla) hacim bazında talk oranı.",
+        "formula": "Dolgu hesaplayıcısıyla aynı kütle dengesi. Yoğunlukları tedarikçinizin teknik föylerinden girin."
+      },
+      "calcium-carbonate": {
+        "title": "Kalsiyum karbonat yüzdesi",
+        "description": "Kütle, phr ve (yoğunluklarla) hacim bazında CaCO₃ oranı.",
+        "formula": "Dolgu hesaplayıcısıyla aynı kütle dengesi. Yoğunlukları tedarikçinizin teknik föylerinden girin."
+      },
+      "masterbatch": {
+        "title": "Masterbatch",
+        "description": "Hedef aktif madde oranı için dozaj ve seyreltme oranı.",
+        "formula": "Dozaj (toplamın %'si) = hedef aktif % / masterbatch aktif % × 100. Seyreltme oranı = (100 − d) / d : 1."
+      },
+      "color": {
+        "title": "Renk yüzdesi",
+        "description": "Renk dozajını kütlelere çevirin; % ve phr karışıklığı olmadan.",
+        "formula": "phr ile: toplamın %'si = phr / (100 + phr) × 100. Masterbatch kütlesi = M × d / 100."
+      },
+      "batch": {
+        "title": "Parti üretimi",
+        "description": "Kayıp payı ve terazi yuvarlaması ile birden çok parti için tartım listesi.",
+        "formula": "Şarj = çıktı / (1 − kayıp/100). Bileşen = şarj × wᵢ / 100, terazi hassasiyetine yuvarlanır."
+      },
+      "mass-volume": {
+        "title": "Kütle ve hacim",
+        "description": "Diğer ikisinden kütle, hacim veya yoğunluğu bulun.",
+        "formula": "m = ρ × V"
+      },
+      "percentage": {
+        "title": "Yüzde",
+        "description": "Bütünün yüzdesi, bir değerin yüzdesi ve yüzde değişim.",
+        "formula": "p = kısım / bütün × 100; değişim = (yeni − eski) / |eski| × 100"
+      },
+      "moisture": {
+        "title": "Nem",
+        "description": "Kurutma öncesi ve sonrası tartımdan yaş ve kuru baz nem içeriği.",
+        "formula": "Yaş baz = (m_yaş − m_kuru) / m_yaş × 100; kuru baz = (m_yaş − m_kuru) / m_kuru × 100."
+      },
+      "shrinkage": {
+        "title": "Çekme",
+        "description": "Doğrusal kalıp çekmesi veya bir parça için gereken kalıp ölçüsü.",
+        "formula": "S = (L_kalıp − L_parça) / L_kalıp × 100; L_kalıp = L_parça / (1 − S/100)."
+      },
+      "mfr": {
+        "title": "MFI / MFR araçları",
+        "description": "MVR ⇄ MFR dönüşümü ve zamanlı kesitlerden MFR. Test sıcaklığını ve yükü her zaman belirtin.",
+        "formula": "MFR = MVR × ρ_eriyik; kesit yöntemi: MFR = 600 × ortalama kesit kütlesi (g) / aralık (s)."
+      },
+      "units": {
+        "title": "Birim çevirici",
+        "description": "Tam dönüşüm katsayılarıyla mühendislik birimleri.",
+        "formula": "Değerler SI temel birimleri üzerinden çevrilir. kJ/m² (Charpy, alan başına) ve J/m (Izod, genişlik başına) farklı büyüklüklerdir ve birbirine çevrilmez."
+      }
+    }
+  },
+  "polymers": {
+    "title": "Polimer veritabanı",
+    "subtitle": "Genel polimer aileleri. Ticari kaliteye özgü veriler her zaman üretici ve kalite adıyla etiketlenir.",
+    "abbreviation": "Kısaltma",
+    "name": "Ad",
+    "family": "Aile",
+    "class": "Sınıf",
+    "morphology": "Morfoloji",
+    "category": "Kategori",
+    "properties": "Teknik özellikler",
+    "grades": "Üretici kaliteleri",
+    "noGrades": "Henüz üretici kalitesi eklenmedi.",
+    "generic": "Genel",
+    "grade": "Kaliteye özgü",
+    "source": "Kaynak",
+    "conditions": "Koşullar",
+    "structureClass": {
+      "thermoplastic": "Termoplastik",
+      "thermoset": "Termoset",
+      "elastomer": "Elastomer",
+      "thermoplastic_elastomer": "Termoplastik elastomer"
+    },
+    "morphologyValues": {
+      "amorphous": "Amorf",
+      "semi_crystalline": "Yarı kristalin",
+      "variable": "Kaliteye bağlı",
+      "not_applicable": "Uygulanamaz (çapraz bağlı)"
+    },
+    "verification": {
+      "unverified": "Doğrulanmadı",
+      "in_review": "İncelemede",
+      "verified": "Doğrulandı",
+      "disputed": "İtirazlı",
+      "deprecated": "Geçersiz"
+    },
+    "notFound": "Polimer bulunamadı.",
+    "value": "Değer"
+  }
+}
