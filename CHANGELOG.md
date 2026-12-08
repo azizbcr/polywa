@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to this project. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+## [0.1.0] — 2026-12-08 — Phase 0 foundation
+
+### Added
+- Phase 0 deliverables in `docs/phase0/` (PRD, architecture, app structure, ERD, API, user journeys, navigation, design system, MVP breakdown, task list).
+- Monorepo (pnpm workspaces) with CI workflow for packages, web, database and mobile.
+- Supabase schema: 7 migrations covering identity, organizations, provenance-first catalog, knowledge, workspace, AI and billing readiness, full-text search (EN/TR), storage policies; RLS on every table.
+- SQL test suite (`supabase/tests`) for RLS isolation, provenance constraints, search and the demo release guard.
+- `@polywa/calc`: 15 calculators with validation, explicit percentage basis, intermediate steps; 40 unit tests and shared vectors.
+- `@polywa/design-tokens` with CSS/Dart generation and WCAG contrast check; `@polywa/i18n` EN/TR catalogs (293 keys) with parity check.
+- Web: Next.js 16 app with `/en` and `/tr` routes, light/dark theme, all 15 calculators, polymer list/detail pages reading Supabase.
+- Mobile: Flutter app shell (Riverpod, GoRouter, tokens theme, shared catalogs), Dart engine port tested against the same vectors, 12 calculators, polymer list.
+- Demo seed (clearly labelled, no property values).

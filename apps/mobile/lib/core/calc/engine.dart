@@ -281,7 +281,10 @@ CalcResult batchProduction(Json input) {
   if (norm is! CalcOk) return norm;
   final charge = m! / (1 - loss! / 100);
   final steps = [...norm.steps, CalcStep('calc.batch.step.charge_with_loss', '${fmt(m)} / (1 − ${fmt(loss)}/100)', charge)];
-  double q(double x) => res == null ? x : (x / res).round() * res;
+  double q(double x) {
+    final r0 = res;
+    return r0 == null ? x : (x / r0).round() * r0;
+  }
   final lines = (norm.value as List).cast<Json>().map((c) {
     final per = q(charge * (c['percentOfTotal'] as double) / 100);
     return {'label': c['label'], 'percentOfTotal': c['percentOfTotal'], 'perBatch': per, 'total': per * nb!};
@@ -295,25 +298,28 @@ CalcResult batchProduction(Json input) {
 CalcResult percentage(Json input) {
   final v = _V();
   switch (input['mode']) {
-    case 'part_of_whole':
+    case 'part_of_whole': {
       final p = v.number('part', input['part']);
       final w = v.positive('whole', input['whole']);
       if (!v.ok) return v.fail();
       final r = p! / w! * 100;
       return CalcOk(r, [CalcStep('calc.percentage.step.part_of_whole', '${fmt(p)} / ${fmt(w)} × 100', r, '%')]);
-    case 'percent_of_value':
+    }
+    case 'percent_of_value': {
       final p = v.number('percent', input['percent']);
       final x = v.number('value', input['value']);
       if (!v.ok) return v.fail();
       final r = p! / 100 * x!;
       return CalcOk(r, [CalcStep('calc.percentage.step.percent_of_value', '${fmt(p)} / 100 × ${fmt(x)}', r)]);
-    default:
+    }
+    default: {
       final a = v.number('from', input['from']);
       final b = v.number('to', input['to']);
       if (v.ok && a == 0) v.push('from', 'must_be_positive');
       if (!v.ok) return v.fail();
       final r = (b! - a!) / a.abs() * 100;
       return CalcOk(r, [CalcStep('calc.percentage.step.change', '(${fmt(b)} − ${fmt(a)}) / |${fmt(a)}| × 100', r, '%')]);
+    }
   }
 }
 
@@ -444,12 +450,12 @@ CalcResult shrinkage(Json input) {
     return CalcOk({'shrinkagePercent': s, 'moldDimension': lm, 'partDimension': lp},
         [CalcStep('calc.shrinkage.step.percent', '(${fmt(lm)} − ${fmt(lp)}) / ${fmt(lm)} × 100', s, '%')]);
   }
-  final lp = v.positive('partDimension', input['partDimension']);
-  final s = v.percent('shrinkagePercent', input['shrinkagePercent'], allowZero: true, allow100: false);
+  final part = v.positive('partDimension', input['partDimension']);
+  final pct = v.percent('shrinkagePercent', input['shrinkagePercent'], allowZero: true, allow100: false);
   if (!v.ok) return v.fail();
-  final lm = lp! / (1 - s! / 100);
-  return CalcOk({'shrinkagePercent': s, 'moldDimension': lm, 'partDimension': lp},
-      [CalcStep('calc.shrinkage.step.mold', '${fmt(lp)} / (1 − ${fmt(s)}/100)', lm)]);
+  final mold = part! / (1 - pct! / 100);
+  return CalcOk({'shrinkagePercent': pct, 'moldDimension': mold, 'partDimension': part},
+      [CalcStep('calc.shrinkage.step.mold', '${fmt(part)} / (1 − ${fmt(pct)}/100)', mold)]);
 }
 
 CalcResult mfr(Json input) {

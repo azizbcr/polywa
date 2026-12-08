@@ -67,7 +67,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
       if (v == null || !v.isFinite) return '—';
       // 6 significant digits, localized separators
       final sig = double.parse(v.toStringAsPrecision(6));
-      return nf.format(sig).replaceFirst(RegExp(r'([.,]\d*?)0+$'), r'$1').replaceFirst(RegExp(r'[.,]$'), '');
+      return nf.format(sig).replaceFirstMapped(RegExp(r'([.,]\d*?)0+$'), (m) => m[1]!).replaceFirst(RegExp(r'[.,]$'), '');
     }
 
     final run = f.run(values, mode);
