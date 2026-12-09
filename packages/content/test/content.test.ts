@@ -60,7 +60,7 @@ describe('starter content', () => {
       for (const s of o.processes) expect(processSlugs.has(s), `${o.slug} -> ${s}`).toBe(true);
     }
     // Every polymer in the index has an overview.
-    expect(POLYMER_OVERVIEWS.length).toBe(133);
+    expect(POLYMER_OVERVIEWS.length).toBe(257);
     expect(new Set(POLYMER_OVERVIEWS.map((o) => o.slug)).size).toBe(POLYMER_OVERVIEWS.length);
   });
 });
