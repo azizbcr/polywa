@@ -23,7 +23,8 @@
     "browse": "Keşfet",
     "tools": "Araçlar",
     "compare": "Karşılaştır",
-    "formulations": "Formülasyonlar"
+    "formulations": "Formülasyonlar",
+    "search": "Ara"
   },
   "common": {
     "demoBanner": "Gösterim verisi — yalnızca kimlik ve sınıflandırma bilgisi, editoryal doğrulama bekliyor. Mühendislik amaçlı kullanmayın.",
@@ -999,5 +1000,22 @@
   "notFound": {
     "title": "Sayfa bulunamadı",
     "body": "Bu sayfa yok ya da taşındı. Devam etmek için bir bölüm seç."
+  },
+  "search": {
+    "title": "Ara",
+    "label": "Polywa’da ara",
+    "placeholder": "Polimer, test, proses, katkı, terim…",
+    "hint": "Polimerleri (naylon, pleksi gibi günlük adlarla da), hesaplayıcıları, testleri, prosesleri, katkıları, geri dönüşüm rehberlerini ve sözlük terimlerini ara.",
+    "none": "“{q}” için sonuç yok.",
+    "more": "ve {count} sonuç daha",
+    "kinds": {
+      "polymer": "Polimerler",
+      "calculator": "Hesaplayıcılar",
+      "test": "Test cihazları",
+      "process": "Üretim yöntemleri",
+      "additive": "Katkı maddeleri",
+      "recycling": "Geri dönüşüm",
+      "term": "Sözlük"
+    }
   }
 }

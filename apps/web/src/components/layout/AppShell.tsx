@@ -5,7 +5,8 @@ import { ThemeToggle } from './ThemeToggle';
 import { AccountMenu } from './AccountMenu';
 import { Logo } from './Logo';
 import { BottomTab, TopTab } from './TabLink';
-import { IconMore } from './Icons';
+import { IconMore, IconSearch } from './Icons';
+import { SearchHotkey } from '@/components/search/SearchHotkey';
 import { MORE, TABS } from './nav';
 import { MoreMenu } from './MoreMenu';
 
@@ -45,6 +46,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <SearchHotkey />
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-sm focus:bg-surface focus:px-3 focus:py-2">
         {t('skipToContent')}
       </a>
@@ -66,6 +68,9 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
               <LocaleSwitcher />
               <ThemeToggle />
             </div>
+            <Link href="/search" aria-label={t('search')} title={`${t('search')} (Ctrl+K)`} className="rounded-full p-2 text-white/80 hover:bg-white/10 hover:text-white">
+              <IconSearch className="size-5" />
+            </Link>
             <AccountMenu />
             {moreMenu}
           </div>

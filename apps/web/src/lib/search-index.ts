@@ -1,0 +1,37 @@
+import { ADDITIVES, GLOSSARY, POLYMER_INDEX, PROCESSES, RECYCLED_POLYMERS, TEST_METHODS, foldSearch, getPolymerOverview, polymerSearchText } from '@polywa/content';
+import { CALCULATORS } from '@polywa/calc';
+import { pick } from '@/lib/content/locale';
+
+export type SearchKind = 'polymer' | 'test' | 'process' | 'additive' | 'recycling' | 'term' | 'calculator';
+
+export interface SearchEntry {
+  kind: SearchKind;
+  title: string;
+  /** Short line under the title (summary or definition), already clipped. */
+  subtitle: string;
+  href: string;
+  /** Folded text matched against the query (both languages, aliases). */
+  search: string;
+}
+
+const clip = (s: string, n = 110) => (s.length > n ? `${s.slice(0, n - 1).replace(/[\s,;:.]+\S*$/, '')}…` : s);
+const both = (b: { en: string; tr: string }) => foldSearch(`${b.en} ${b.tr}`);
+
+/** Everything the app can open, in one list, for the global search page. Static content only (no DB call). */
+export function buildSearchIndex(locale: string, calcTitle: (key: string) => { title: string; description: string }): SearchEntry[] {
+  return [
+    ...POLYMER_INDEX.map((p) => {
+      const ov = getPolymerOverview(p.slug);
+      return { kind: 'polymer' as const, title: `${p.abbreviation} · ${pick(p.name, locale)}`, subtitle: ov ? clip(pick(ov.summary, locale)) : '', href: `/polymers/${p.slug}`, search: polymerSearchText(p.slug) };
+    }),
+    ...TEST_METHODS.map((m) => ({ kind: 'test' as const, title: pick(m.name, locale), subtitle: clip(pick(m.measures, locale)), href: `/test-methods/${m.slug}`, search: both(m.name) })),
+    ...PROCESSES.map((p) => ({ kind: 'process' as const, title: pick(p.name, locale), subtitle: clip(pick(p.summary, locale)), href: `/processes/${p.slug}`, search: both(p.name) })),
+    ...ADDITIVES.map((a) => ({ kind: 'additive' as const, title: pick(a.name, locale), subtitle: clip(pick(a.summary, locale)), href: `/additives/${a.slug}`, search: both(a.name) })),
+    ...RECYCLED_POLYMERS.map((r) => ({ kind: 'recycling' as const, title: pick(r.name, locale), subtitle: clip(pick(r.summary, locale)), href: `/recycling/${r.slug}`, search: both(r.name) })),
+    ...CALCULATORS.map((c) => {
+      const { title, description } = calcTitle(c.key);
+      return { kind: 'calculator' as const, title, subtitle: clip(description), href: `/calculators/${c.key}`, search: foldSearch(title) };
+    }),
+    ...GLOSSARY.map((g) => ({ kind: 'term' as const, title: pick(g.term, locale), subtitle: clip(pick(g.definition, locale)), href: `/glossary#${g.slug}`, search: both(g.term) })),
+  ];
+}
