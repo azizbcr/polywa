@@ -27,6 +27,12 @@ void main() {
     }
   });
 
+  test('thermoplastics carry a morphology', () {
+    for (final p in c.polymers.where((p) => p.structureClass == 'thermoplastic')) {
+      expect(['amorphous', 'semi_crystalline', 'variable'], contains(p.morphology), reason: p.slug);
+    }
+  });
+
   test('MFI shift guide loads with both directions and known tests', () {
     expect(c.mfiShifts, isNotEmpty);
     expect(c.mfiRules.tr.length, c.mfiRules.en.length);
