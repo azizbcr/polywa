@@ -8,6 +8,8 @@ import { CompareSelector } from '@/components/compare/CompareSelector';
 import { RadarChart } from '@/components/compare/RadarChart';
 import { SeriesKey } from '@/components/compare/series';
 import { ShareButton } from '@/components/compare/ShareButton';
+import { CsvButton } from '@/components/compare/CsvButton';
+import { buildCompareCsv } from '@/lib/compare/csv';
 import { pageMeta } from '@/lib/seo';
 import { formatValue } from '@/lib/format';
 
@@ -36,6 +38,7 @@ export default async function ComparePage({ params, searchParams }: Props) {
   const { p: rawSelection, only } = await searchParams;
   const diffOnly = only === 'diff';
   const t = await getTranslations('compare');
+  const tp = await getTranslations('polymers');
   const tc = await getTranslations('common');
   // Very large values (e.g. volume resistivity) read as 10¹⁵ rather than a 16-digit number.
   const num = (n: number) => formatValue(n, locale);
@@ -93,6 +96,22 @@ export default async function ComparePage({ params, searchParams }: Props) {
         const anyValue = allBlocks.some((b) => b.withData > 0);
         const hasRange = axes.length >= MIN_RADAR_AXES && allBlocks.some((b) => b.rows.some((r) => r.status === 'comparable' && r.cells.some((c) => c.kind === 'value' && c.value.value_typical === null)));
         const names = chosen.map((p) => p.abbreviation);
+        const csv = buildCompareCsv(blocks, names, {
+          locale,
+          labels: {
+            groupHeader: t('csv.group'),
+            group: (g) => t(`groups.${g}` as 'groups.mechanical'),
+            status: (st) => tp(`verification.${st}` as 'verification.verified'),
+            property: t('property'),
+            unit: t('csv.unit'),
+            value: t('csv.value'),
+            verification: t('csv.verification'),
+            conditions: t('csv.conditions'),
+            source: t('csv.source'),
+            missing: t('missing'),
+            disclaimer: t('csv.disclaimer'),
+          },
+        });
 
         return (
           <>
@@ -160,6 +179,7 @@ export default async function ComparePage({ params, searchParams }: Props) {
                 ))}
               </div>
               <ShareButton title={`${t('title')}: ${names.join(', ')}`} />
+              <CsvButton csv={csv} fileName={`polywa-${selected.join('-')}${diffOnly ? '-diff' : ''}.csv`} />
             </div>
             {diffOnly && blocks.length === 0 && <Notice tone="info">{t('noDifferences')}</Notice>}
 
