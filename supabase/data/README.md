@@ -7,6 +7,8 @@ generates. The SQL is run by hand in the Supabase SQL Editor after the migration
   (Ensinger stock shapes: PEEK, POM-C, POM-H, PA 6, PA 66, PET, PEI, PPS, PTFE, PP; LyondellBasell:
   Moplen HP500N PP, Lupolen 1800S LDPE, Hostalen GC 7260 HDPE) and generic literature Tg/Tm values
   (Sigma-Aldrich table). 184 values.
+- `property_batch_002.py` → `property_batch_002.sql` (2026-12-09): PC (TECANAT natural), ABS (TECARAN ABS
+  grey), PSU (TECASON S natural) from Ensinger product pages. 43 values. Run after batch 001.
 
 Rules: grade values stay on their grade; generic values only from sources that describe the polymer family;
 every value cites source URL and table; nothing is converted or rounded; ambiguous rows are listed as skipped
