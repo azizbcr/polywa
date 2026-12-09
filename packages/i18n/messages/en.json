@@ -522,7 +522,15 @@
       "deprecated": "Deprecated"
     },
     "notFound": "Polymer not found.",
-    "value": "Value"
+    "value": "Value",
+    "onThisPage": "On this page",
+    "sourcedValues": "Sourced values",
+    "gradeCount": "Manufacturer grades",
+    "manufacturer": "Manufacturer",
+    "gradeCode": "Grade",
+    "description": "Description",
+    "related": "Related",
+    "sheetNote": "Each value shows the grade it was measured on, the test standard and conditions, and its source."
   },
   "auth": {
     "signIn": "Sign in",

@@ -43,7 +43,7 @@ export default async function RecycledPolymerPage({ params }: Params) {
     <article className="space-y-8">
       <Link href="/recycling" className="text-sm text-primary hover:underline">← {t('title')}</Link>
       <header className="max-w-3xl">
-        <h1 className="font-display text-4xl font-semibold tracking-tight text-fg">{pick(r.name, locale)}</h1>
+        <h1 className="font-display text-[2.2rem] font-bold leading-tight text-fg sm:text-5xl">{pick(r.name, locale)}</h1>
         <p className="mt-3 text-lg text-fg-muted">{pick(r.summary, locale)}</p>
       </header>
       <DraftNote />

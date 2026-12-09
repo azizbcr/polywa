@@ -4,7 +4,7 @@ export function ChipLinks({ label, items }: { label: string; items: { href: stri
   if (items.length === 0) return null;
   return (
     <div>
-      <h2 className="mb-2 font-display text-base font-semibold text-fg">{label}</h2>
+      <h3 className="mb-2 text-sm font-semibold text-fg">{label}</h3>
       <ul className="flex flex-wrap gap-1.5">
         {items.map((i) => (
           <li key={i.href}>

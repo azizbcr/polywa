@@ -9,7 +9,7 @@ export function UnitToggle() {
   const system = useUnitSystem();
   const t = useTranslations('units');
   return (
-    <div role="group" aria-label={t('label')} className="flex rounded-full border border-border bg-surface p-0.5 text-sm">
+    <div role="group" aria-label={t('label')} className="flex rounded-md border border-border bg-surface p-0.5 text-sm">
       {(['si', 'us'] as UnitSystem[]).map((u) => (
         <button
           key={u}
@@ -17,7 +17,7 @@ export function UnitToggle() {
           aria-pressed={system === u}
           onClick={() => setUnitSystem(u)}
           title={t(`${u}Hint`)}
-          className={`rounded-full px-3 py-1 font-semibold ${system === u ? 'bg-primary text-on-primary' : 'text-fg hover:text-primary'}`}
+          className={`rounded-[4px] px-3 py-1 font-semibold ${system === u ? 'bg-fg text-bg' : 'text-fg hover:text-primary'}`}
         >
           {t(u)}
         </button>

@@ -25,7 +25,7 @@ export default async function MfiGuidePage({ params }: { params: Promise<{ local
     <div className="space-y-8">
       <Link href="/recycling/troubleshooting" className="text-sm text-primary hover:underline">← {tr('troubleshooting')}</Link>
       <header className="max-w-3xl">
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-fg">{t('title')}</h1>
+        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
         <p className="mt-1 text-fg-muted">{t('lead')}</p>
       </header>
       <DraftNote />

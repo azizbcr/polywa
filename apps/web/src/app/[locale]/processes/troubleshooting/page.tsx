@@ -45,7 +45,7 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
     <div className="space-y-8">
       <Link href="/processes" className="text-sm text-primary hover:underline">← {t('title')}</Link>
       <header className="max-w-3xl">
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-fg">{t('troubleshooting')}</h1>
+        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('troubleshooting')}</h1>
         <p className="mt-1 text-fg-muted">{t('troubleshootingLead')}</p>
       </header>
       <DraftNote />

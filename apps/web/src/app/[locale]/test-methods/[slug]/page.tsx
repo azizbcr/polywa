@@ -32,7 +32,7 @@ export default async function TestMethodPage({ params }: Params) {
     <article className="space-y-8">
       <Link href="/test-methods" className="text-sm text-primary hover:underline">← {t2('title')}</Link>
       <header className="max-w-3xl">
-        <h1 className="font-display text-4xl font-extrabold tracking-[-0.015em] text-fg">{pick(m.name, locale)}</h1>
+        <h1 className="font-display text-[2.2rem] font-bold leading-tight text-fg sm:text-5xl">{pick(m.name, locale)}</h1>
         <p className="mt-3 text-lg text-fg">
           <span className="font-semibold">{t('measures')}: </span>
           <span className="text-fg-muted">{pick(m.measures, locale)}</span>

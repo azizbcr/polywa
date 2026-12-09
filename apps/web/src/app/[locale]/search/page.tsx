@@ -22,7 +22,7 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
   const initial = ((Array.isArray(q) ? q[0] : q) ?? '').slice(0, 100);
   return (
     <div className="mx-auto max-w-2xl space-y-4">
-      <h1 className="font-display text-3xl font-extrabold tracking-[-0.015em] text-fg">{t('title')}</h1>
+      <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
       <SearchBrowser key={initial} entries={entries} initialQuery={initial} />
     </div>
   );

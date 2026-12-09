@@ -17,7 +17,7 @@ export default async function FormulationsPage({ params }: Props) {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-fg">{t('title')}</h1>
+        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
         <p className="mt-1 text-fg-muted">{t('subtitle')}</p>
       </header>
       <FormulationList />

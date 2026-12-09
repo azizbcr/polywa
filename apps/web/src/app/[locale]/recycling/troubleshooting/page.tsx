@@ -27,7 +27,7 @@ export default async function RecyclingTroubleshootingPage({ params }: { params:
     <div className="space-y-10">
       <Link href="/recycling" className="text-sm text-primary hover:underline">← {t('title')}</Link>
       <header className="max-w-3xl">
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-fg">{t('troubleshooting')}</h1>
+        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('troubleshooting')}</h1>
         <p className="mt-1 text-fg-muted">{t('troubleshootingLead')}</p>
       </header>
       <DraftNote />
