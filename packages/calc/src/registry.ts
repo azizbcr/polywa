@@ -1,4 +1,4 @@
-/** The 15 MVP calculators. UI metadata (titles, help) lives in i18n under `calc.<key>.*`. */
+/** The MVP calculators. UI metadata (titles, help) lives in i18n under `calc.<key>.*`. */
 export type CalculatorGroup = 'mixtures' | 'color' | 'production' | 'process_qc' | 'units';
 
 export interface CalculatorMeta {
@@ -20,6 +20,8 @@ export const CALCULATORS: CalculatorMeta[] = [
   { key: 'batch', group: 'production', engine: ['batchProduction'] },
   { key: 'mass-volume', group: 'production', engine: ['massVolume'] },
   { key: 'percentage', group: 'production', engine: ['percentage'] },
+  { key: 'scrap', group: 'production', engine: ['scrapRate'] },
+  { key: 'part-weight', group: 'production', engine: ['partWeight'] },
   { key: 'moisture', group: 'process_qc', engine: ['moisture', 'waterToRemove'] },
   { key: 'shrinkage', group: 'process_qc', engine: ['shrinkage'] },
   { key: 'mfr', group: 'process_qc', engine: ['mfr'] },

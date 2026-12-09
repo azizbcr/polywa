@@ -1,5 +1,5 @@
 /**
- * Declarative UI definitions for the 15 calculators. The engine (@polywa/calc) does the maths;
+ * Declarative UI definitions for the calculators. The engine (@polywa/calc) does the maths;
  * this file maps form values → engine inputs and engine results → output rows.
  * Labels are i18n keys under `calc.*`; nothing user-facing is hardcoded here.
  */
@@ -19,7 +19,9 @@ import {
   mfr,
   mixtureDensity,
   moisture,
+  partWeight,
   percentage,
+  scrapRate,
   shrinkage,
   unitsFor,
   waterToRemove,
@@ -319,6 +321,72 @@ export const FORMS: Record<string, CalculatorForm> = {
       return {
         result: percentage(input as Parameters<typeof percentage>[0]),
         outputs: ((r: number) => ({ rows: [{ label: 'calc.outputs.result', value: r, ...(mode === 'percent_of_value' ? {} : { unit: '%' }) }] })) as never,
+      };
+    },
+  },
+
+  scrap: {
+    key: 'scrap',
+    modes: ['measure', 'required_input'],
+    fields: [
+      { kind: 'number', name: 'good', label: 'calc.fields.good', modes: ['measure'] },
+      { kind: 'number', name: 'scrap', label: 'calc.fields.scrap', modes: ['measure'] },
+      { kind: 'number', name: 'goodTarget', label: 'calc.fields.goodTarget', modes: ['required_input'] },
+      { kind: 'number', name: 'scrapPercent', label: 'calc.fields.scrapPercent', unit: '%', modes: ['required_input'] },
+    ],
+    defaults: () => ({ good: '', scrap: '', goodTarget: '', scrapPercent: '' }),
+    run: (v, mode) => {
+      const input = mode === 'measure'
+        ? { mode: 'measure' as const, good: n(v, 'good'), scrap: n(v, 'scrap') }
+        : { mode: 'required_input' as const, goodTarget: n(v, 'goodTarget'), scrapPercent: n(v, 'scrapPercent') };
+      return {
+        result: scrapRate(input),
+        outputs: ((r: { scrapPercent: number; yieldPercent: number; total: number; scrap: number }) => ({
+          rows: mode === 'measure'
+            ? [
+                { label: 'calc.outputs.scrapPercent', value: r.scrapPercent, unit: '%' },
+                { label: 'calc.outputs.yieldPercent', value: r.yieldPercent, unit: '%' },
+                { label: 'calc.outputs.totalProduced', value: r.total },
+              ]
+            : [
+                { label: 'calc.outputs.requiredInput', value: r.total },
+                { label: 'calc.outputs.expectedScrap', value: r.scrap },
+              ],
+        })) as never,
+      };
+    },
+  },
+
+  'part-weight': {
+    key: 'part-weight',
+    modes: ['from_mass', 'from_volume'],
+    fields: [
+      { kind: 'number', name: 'partMass', label: 'calc.fields.partMass', unit: 'g', modes: ['from_mass'] },
+      { kind: 'number', name: 'partVolume', label: 'calc.fields.partVolume', unit: 'cm³', modes: ['from_volume'] },
+      { kind: 'number', name: 'density', label: 'calc.fields.density', unit: 'g/cm³', modes: ['from_volume'] },
+      { kind: 'number', name: 'cavities', label: 'calc.fields.cavities' },
+      { kind: 'number', name: 'runnerMass', label: 'calc.fields.runnerMass', unit: 'g', optional: true },
+      { kind: 'number', name: 'orderQuantity', label: 'calc.fields.orderQuantity', optional: true },
+    ],
+    defaults: () => ({ partMass: '', partVolume: '', density: '', cavities: '1', runnerMass: '', orderQuantity: '' }),
+    run: (v, mode) => {
+      const runner = opt(v, 'runnerMass');
+      const qty = opt(v, 'orderQuantity');
+      const common = { cavities: n(v, 'cavities'), ...(runner !== undefined ? { runnerMass: runner } : {}), ...(qty !== undefined ? { quantity: qty } : {}) };
+      const input = mode === 'from_mass'
+        ? { mode: 'from_mass' as const, partMass: n(v, 'partMass'), ...common }
+        : { mode: 'from_volume' as const, partVolume: n(v, 'partVolume'), density: n(v, 'density'), ...common };
+      return {
+        result: partWeight(input),
+        outputs: ((r: { partMass: number; shotMass: number; runnerPercent: number; shots: number | null; materialMass: number | null }) => ({
+          rows: [
+            ...(mode === 'from_volume' ? [{ label: 'calc.outputs.partMass', value: r.partMass, unit: 'g' }] : []),
+            { label: 'calc.outputs.shotMass', value: r.shotMass, unit: 'g' },
+            { label: 'calc.outputs.runnerPercent', value: r.runnerPercent, unit: '%' },
+            ...(r.shots !== null ? [{ label: 'calc.outputs.shots', value: r.shots }] : []),
+            ...(r.materialMass !== null ? [{ label: 'calc.outputs.materialMass', value: r.materialMass / 1000, unit: 'kg' }] : []),
+          ],
+        })) as never,
       };
     },
   },

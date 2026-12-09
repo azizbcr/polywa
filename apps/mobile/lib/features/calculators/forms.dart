@@ -7,7 +7,7 @@ import '../../core/calc/engine.dart';
 const calculatorGroups = <String, List<String>>{
   'mixtures': ['density', 'formulation', 'filler', 'glass-fiber', 'talc', 'calcium-carbonate'],
   'color': ['masterbatch', 'color'],
-  'production': ['batch', 'mass-volume', 'percentage'],
+  'production': ['batch', 'mass-volume', 'percentage', 'scrap', 'part-weight'],
   'process_qc': ['moisture', 'shrinkage', 'mfr'],
   'units': ['units'],
 };
@@ -84,6 +84,8 @@ Map<String, Object?> _nums(Map<String, String> v, List<String> keys, {List<Strin
       for (final k in keys)
         if (!optional.contains(k) || parseNum(v[k]) != null) k: parseNum(v[k]),
     };
+
+double _d(Object? v) => (v as num).toDouble();
 
 List<OutputRow> Function(Object) _map(List<OutputRow> Function(Map<String, dynamic>) f) => (o) => f(o as Map<String, dynamic>);
 
@@ -207,6 +209,63 @@ final Map<String, CalculatorForm> mobileForms = {
       percentage({'mode': mode, ..._nums(v, ['part', 'whole', 'percent', 'value', 'from', 'to'])}),
       (r) => [OutputRow('calc.outputs.result', (r as num).toDouble(), mode == 'percent_of_value' ? null : '%')],
     ),
+  ),
+  'scrap': CalculatorForm(
+    key: 'scrap',
+    modes: const ['measure', 'required_input'],
+    fields: const [
+      NumberField('good', 'calc.fields.good', modes: ['measure']),
+      NumberField('scrap', 'calc.fields.scrap', modes: ['measure']),
+      NumberField('goodTarget', 'calc.fields.goodTarget', modes: ['required_input']),
+      NumberField('scrapPercent', 'calc.fields.scrapPercent', unit: '%', modes: ['required_input']),
+    ],
+    defaults: const {},
+    run: (v, mode) => CalcRun(
+      scrapRate({'mode': mode, ...(mode == 'measure' ? _nums(v, ['good', 'scrap']) : _nums(v, ['goodTarget', 'scrapPercent']))}),
+      _map((r) => mode == 'measure'
+          ? [
+              OutputRow('calc.outputs.scrapPercent', _d(r['scrapPercent']), '%'),
+              OutputRow('calc.outputs.yieldPercent', _d(r['yieldPercent']), '%'),
+              OutputRow('calc.outputs.totalProduced', _d(r['total'])),
+            ]
+          : [
+              OutputRow('calc.outputs.requiredInput', _d(r['total'])),
+              OutputRow('calc.outputs.expectedScrap', _d(r['scrap'])),
+            ]),
+    ),
+  ),
+  'part-weight': CalculatorForm(
+    key: 'part-weight',
+    modes: const ['from_mass', 'from_volume'],
+    fields: const [
+      NumberField('partMass', 'calc.fields.partMass', unit: 'g', modes: ['from_mass']),
+      NumberField('partVolume', 'calc.fields.partVolume', unit: 'cm³', modes: ['from_volume']),
+      NumberField('density', 'calc.fields.density', unit: 'g/cm³', modes: ['from_volume']),
+      NumberField('cavities', 'calc.fields.cavities'),
+      NumberField('runnerMass', 'calc.fields.runnerMass', unit: 'g', optional: true),
+      NumberField('orderQuantity', 'calc.fields.orderQuantity', optional: true),
+    ],
+    defaults: const {'cavities': '1'},
+    run: (v, mode) {
+      final n = _nums(v, ['partMass', 'partVolume', 'density', 'cavities', 'runnerMass', 'orderQuantity'], optional: ['runnerMass', 'orderQuantity']);
+      final input = <String, Object?>{
+        'mode': mode,
+        if (mode == 'from_mass') 'partMass': n['partMass'] else ...{'partVolume': n['partVolume'], 'density': n['density']},
+        'cavities': n['cavities'],
+        if (n.containsKey('runnerMass')) 'runnerMass': n['runnerMass'],
+        if (n.containsKey('orderQuantity')) 'quantity': n['orderQuantity'],
+      };
+      return CalcRun(
+        partWeight(input),
+        _map((r) => [
+              if (mode == 'from_volume') OutputRow('calc.outputs.partMass', _d(r['partMass']), 'g'),
+              OutputRow('calc.outputs.shotMass', _d(r['shotMass']), 'g'),
+              OutputRow('calc.outputs.runnerPercent', _d(r['runnerPercent']), '%'),
+              if (r['shots'] != null) OutputRow('calc.outputs.shots', _d(r['shots'])),
+              if (r['materialMass'] != null) OutputRow('calc.outputs.materialMass', _d(r['materialMass']) / 1000, 'kg'),
+            ]),
+      );
+    },
   ),
   'moisture': CalculatorForm(
     key: 'moisture',

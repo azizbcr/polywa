@@ -542,6 +542,75 @@ CalcResult convert(Json input) {
 
 double convertValue(String q, double value, String from, String to) => value * units[q]![from]! / units[q]![to]!;
 
+// ------------------------------------------------------------------ scrap rate / part weight
+CalcResult scrapRate(Json input) {
+  final v = _V();
+  if (input['mode'] == 'measure') {
+    final good = v.nonNegative('good', input['good']);
+    final scrap = v.nonNegative('scrap', input['scrap']);
+    if (!v.ok) return v.fail();
+    final total = good! + scrap!;
+    if (total <= 0) {
+      v.push('good', 'must_be_positive');
+      return v.fail();
+    }
+    final s = scrap / total * 100;
+    return CalcOk({'scrapPercent': s, 'yieldPercent': 100 - s, 'total': total, 'good': good, 'scrap': scrap}, [
+      CalcStep('calc.scrap.step.total', '${fmt(good)} + ${fmt(scrap)}', total),
+      CalcStep('calc.scrap.step.percent', '${fmt(scrap)} / ${fmt(total)} × 100', s, '%'),
+    ]);
+  }
+  final good = v.positive('goodTarget', input['goodTarget']);
+  final pct = v.percent('scrapPercent', input['scrapPercent'], allowZero: true, allow100: false);
+  if (!v.ok) return v.fail();
+  final total = good! / (1 - pct! / 100);
+  final scrap = total - good;
+  return CalcOk({'scrapPercent': pct, 'yieldPercent': 100 - pct, 'total': total, 'good': good, 'scrap': scrap}, [
+    CalcStep('calc.scrap.step.required', '${fmt(good)} / (1 − ${fmt(pct)}/100)', total),
+    CalcStep('calc.scrap.step.scrap_amount', '${fmt(total)} − ${fmt(good)}', scrap),
+  ]);
+}
+
+CalcResult partWeight(Json input) {
+  final v = _V();
+  final fromMass = input['mode'] == 'from_mass';
+  double? pm, pv, rho;
+  if (fromMass) {
+    pm = v.positive('partMass', input['partMass']);
+  } else {
+    pv = v.positive('partVolume', input['partVolume']);
+    rho = v.positive('density', input['density']);
+  }
+  final cav = v.positive('cavities', input['cavities']);
+  if (cav != null && cav != cav.roundToDouble()) v.push('cavities', 'must_be_integer');
+  final runner = v.nonNegative('runnerMass', input['runnerMass'] ?? 0);
+  final hasQty = input['quantity'] != null;
+  final qty = hasQty ? v.positive('quantity', input['quantity']) : null;
+  if (!v.ok) return v.fail();
+  final steps = <CalcStep>[];
+  final double partMass;
+  if (fromMass) {
+    partMass = pm!;
+  } else {
+    partMass = pv! * rho!;
+    steps.add(CalcStep('calc.partweight.step.part_mass', '${fmt(pv)} × ${fmt(rho)}', partMass, 'g'));
+  }
+  final shot = partMass * cav! + runner!;
+  final rp = runner / shot * 100;
+  steps
+    ..add(CalcStep('calc.partweight.step.shot_mass', '${fmt(partMass)} × ${fmt(cav)} + ${fmt(runner)}', shot, 'g'))
+    ..add(CalcStep('calc.partweight.step.runner_share', '${fmt(runner)} / ${fmt(shot)} × 100', rp, '%'));
+  double? shots, material;
+  if (qty != null) {
+    shots = (qty / cav - 1e-9).ceilToDouble();
+    material = shots * shot;
+    steps
+      ..add(CalcStep('calc.partweight.step.shots', '⌈${fmt(qty)} / ${fmt(cav)}⌉', shots))
+      ..add(CalcStep('calc.partweight.step.material', '${fmt(shots)} × ${fmt(shot)}', material, 'g'));
+  }
+  return CalcOk({'partMass': partMass, 'shotMass': shot, 'runnerPercent': rp, 'shots': shots, 'materialMass': material}, steps);
+}
+
 /// Dispatch table used by the shared-vector tests and the calculator screens.
 final Map<String, CalcResult Function(Json)> engine = {
   'normalizeComposition': normalizeComposition,
@@ -559,4 +628,6 @@ final Map<String, CalcResult Function(Json)> engine = {
   'shrinkage': shrinkage,
   'mfr': mfr,
   'convert': convert,
+  'scrapRate': scrapRate,
+  'partWeight': partWeight,
 };
