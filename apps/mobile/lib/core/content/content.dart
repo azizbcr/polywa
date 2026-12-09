@@ -21,11 +21,13 @@ class BiList {
 }
 
 class PolymerEntry {
-  PolymerEntry(this.slug, this.abbreviation, this.category, this.structureClass, this.name);
+  PolymerEntry(this.slug, this.abbreviation, this.category, this.structureClass, this.name, [this.morphology]);
   final String slug;
   final String abbreviation;
   final String category;
   final String structureClass;
+  /// amorphous | semi_crystalline | variable (null for thermosets/elastomers without one).
+  final String? morphology;
   final Bi name;
 }
 
@@ -238,7 +240,8 @@ class Content {
   Content.fromJson(Map<String, dynamic> j)
       : polymers = [
           for (final p in j['polymers'] as List)
-            PolymerEntry(p['slug'] as String, p['abbreviation'] as String, p['category'] as String, p['structureClass'] as String, Bi.from(p['name'])),
+            PolymerEntry(p['slug'] as String, p['abbreviation'] as String, p['category'] as String, p['structureClass'] as String, Bi.from(p['name']),
+                p['morphology'] as String?),
         ],
         categories = {for (final c in j['categories'] as List) c['slug'] as String: Bi.from(c['name'])},
         overviews = {

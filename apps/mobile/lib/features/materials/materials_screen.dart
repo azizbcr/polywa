@@ -16,6 +16,8 @@ class MaterialsScreen extends StatefulWidget {
 class _MaterialsScreenState extends State<MaterialsScreen> {
   String _q = '';
   String? _cat;
+  String? _morph;
+  static const _morphOrder = ['amorphous', 'semi_crystalline', 'variable'];
 
   @override
   Widget build(BuildContext context) {
@@ -27,7 +29,7 @@ class _MaterialsScreenState extends State<MaterialsScreen> {
       body: ContentGate(builder: (context, c) {
         final q = _q.trim().toLowerCase();
         final shown = c.polymers
-            .where((p) => (_cat == null || p.category == _cat) && (q.isEmpty || p.abbreviation.toLowerCase().contains(q) || p.name.of(locale).toLowerCase().contains(q)))
+            .where((p) => (_cat == null || p.category == _cat) && (_morph == null || p.morphology == _morph) && (q.isEmpty || p.abbreviation.toLowerCase().contains(q) || p.name.of(locale).toLowerCase().contains(q)))
             .toList();
         return ListView(
           padding: const EdgeInsets.only(bottom: Space.s8),
@@ -53,6 +55,30 @@ class _MaterialsScreenState extends State<MaterialsScreen> {
                 ],
               ),
             ),
+            SizedBox(
+              height: 44,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: Space.s4),
+                children: [
+                  Center(
+                    child: Padding(
+                      padding: const EdgeInsets.only(right: Space.s2),
+                      child: Text(s('polymers.morphology'), style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant, fontWeight: FontWeight.w700)),
+                    ),
+                  ),
+                  for (final m in _morphOrder.where((m) => c.polymers.any((p) => p.morphology == m)))
+                    Padding(
+                      padding: const EdgeInsets.only(right: Space.s2),
+                      child: FilterChip(
+                        label: Text(s('polymers.morphologyValues.$m')),
+                        selected: _morph == m,
+                        onSelected: (_) => setState(() => _morph = _morph == m ? null : m),
+                      ),
+                    ),
+                ],
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.fromLTRB(Space.s4, Space.s2, Space.s4, Space.s2),
               child: Text(s('materials.count', {'count': shown.length}), style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
@@ -73,7 +99,9 @@ class _MaterialsScreenState extends State<MaterialsScreen> {
                         Expanded(
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text(p.name.of(locale), style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
-                            Text(s('polymers.structureClass.${p.structureClass}'), style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                            Text(
+                              [s('polymers.structureClass.${p.structureClass}'), if (p.morphology != null) s('polymers.morphologyValues.${p.morphology}')].join(' · '),
+                              style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
                             if (c.overviews[p.slug] case final o?)
                               Padding(
                                 padding: const EdgeInsets.only(top: 4),
