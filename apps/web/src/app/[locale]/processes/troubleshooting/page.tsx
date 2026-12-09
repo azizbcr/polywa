@@ -62,7 +62,7 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
           <details key={x.slug} id={x.slug} className="group scroll-mt-24 rounded-2xl border border-border bg-surface open:shadow-sm">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
               <span className="min-w-0">
-                <span className="block text-xs font-semibold uppercase tracking-wide text-fg-muted">{processName(x.process)}</span>
+                <span className="block text-xs font-semibold text-fg-muted">{processName(x.process)}</span>
                 <span className="block font-display text-lg font-bold text-fg group-hover:text-primary">{pick(x.name, locale)}</span>
                 <span className="mt-0.5 block text-sm text-fg-muted">{pick(x.symptoms, locale)[0]}</span>
               </span>

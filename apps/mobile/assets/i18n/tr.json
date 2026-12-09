@@ -917,7 +917,12 @@
       "recycling": "Geri dönüşüm"
     },
     "termTitle": "Günün terimi",
-    "draftNote": "Taslak içerik, editör kontrolü bekliyor."
+    "draftNote": "Taslak içerik, editör kontrolü bekliyor.",
+    "heroTitle": "Polimer mühendisliğinin başvuru rafı",
+    "heroLead": "{polymers} polimer ailesi, {tests} test yöntemi, kaynağı belli özellik değerleri ve üretim hesaplayıcıları. Türkçe ve İngilizce.",
+    "recommendLabel": "Parçanın neye ihtiyacı olduğunu yazın",
+    "sampleCase": "Sık kullanılan polimerler",
+    "allMaterials": "Tüm {count} polimer"
   },
   "materials": {
     "title": "Malzemeler",
@@ -1133,5 +1138,11 @@
     "family": "Aile",
     "all": "Tümü",
     "noNumbers": "Bu rehber nitelikseldir. Olası nedenleri verir, limit vermez; değişimin büyüklüğünü kendi spesifikasyonuna göre değerlendir."
+  },
+  "footer": {
+    "reference": "Başvuru",
+    "tools": "Araçlar",
+    "principles": "Türkçe ve İngilizce polimer mühendisliği başvuru kaynağı. Her özellik değeri kaynağını ve test standardını gösterir, editör onayı bekleyen değerler işaretlidir, eksik veriler tahminle doldurulmaz.",
+    "note": "Değerler yön göstermek içindir. Satın aldığınız kalitenin güncel veri sayfasıyla mutlaka doğrulayın."
   }
 }

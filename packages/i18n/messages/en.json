@@ -917,7 +917,12 @@
       "recycling": "Recycling"
     },
     "termTitle": "Term of the day",
-    "draftNote": "Draft content, pending editorial review."
+    "draftNote": "Draft content, pending editorial review.",
+    "heroTitle": "The reference shelf for polymer engineering",
+    "heroLead": "{polymers} polymer families, {tests} test methods, sourced property values and plant-floor calculators, in English and Turkish.",
+    "recommendLabel": "Describe what the part needs",
+    "sampleCase": "Common polymers",
+    "allMaterials": "All {count} polymers"
   },
   "materials": {
     "title": "Materials",
@@ -1133,5 +1138,11 @@
     "family": "Family",
     "all": "All",
     "noNumbers": "This guide is qualitative. It gives likely causes, not limits; judge the size of a change against your own specification."
+  },
+  "footer": {
+    "reference": "Reference",
+    "tools": "Tools",
+    "principles": "An engineering reference for polymers in English and Turkish. Every property value names its source and test standard, values awaiting an editor are marked, and gaps stay empty rather than estimated.",
+    "note": "Values are for orientation. Always confirm with the current datasheet of the grade you buy."
   }
 }

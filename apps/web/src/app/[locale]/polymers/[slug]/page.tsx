@@ -124,7 +124,7 @@ export default async function PolymerPage({ params }: Params) {
         ) : (
           groups.map((g) => (
             <div key={g.group}>
-              <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-fg-muted">{tcmp(`groups.${g.group}` as 'groups.mechanical')}</h3>
+              <h3 className="mb-2 text-sm font-semibold text-fg-muted">{tcmp(`groups.${g.group}` as 'groups.mechanical')}</h3>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {g.items.map((vals) => (
                   <div key={vals[0]!.key} className="rounded-md border border-border bg-surface p-3.5">

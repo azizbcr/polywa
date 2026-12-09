@@ -14,7 +14,7 @@ export function Field({ label, children, hint }: { label: string; children: Reac
 export function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-md border border-border bg-surface p-4">
-      <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-fg-muted">{title}</h2>
+      <h2 className="mb-3 text-sm font-semibold text-fg-muted">{title}</h2>
       {children}
     </section>
   );

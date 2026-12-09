@@ -49,7 +49,7 @@ export default async function TestEquipmentPage({ params }: { params: Promise<{ 
             {items.map((m) => (
               <li key={m.slug}>
                 <Link href={`/test-methods/${m.slug}`} className="group flex h-full flex-col rounded-2xl border border-border bg-surface p-4 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-md">
-                  <span className={`w-fit rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${TONE[c]}`}>{t('instrument')}</span>
+                  <span className={`w-fit rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${TONE[c]}`}>{t('instrument')}</span>
                   <span className="mt-2 font-display text-base font-bold leading-snug text-fg">{pick(m.instrument, locale)}</span>
                   <span className="mt-2 text-sm font-semibold text-primary">{pick(m.name, locale)}</span>
                   <span className="mt-1 flex-1 text-sm leading-snug text-fg-muted">{pick(m.measures, locale)}</span>

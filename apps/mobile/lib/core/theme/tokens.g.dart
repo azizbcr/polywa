@@ -2,47 +2,47 @@
 import 'package:flutter/painting.dart';
 
 abstract final class BrandColors {
-  static const navy = Color(0xFF101C32);
-  static const blue = Color(0xFF2463A6);
-  static const teal = Color(0xFF38A6A0);
-  static const light = Color(0xFFF3F5F8);
-  static const dark = Color(0xFF202A38);
+  static const navy = Color(0xFF13242B);
+  static const blue = Color(0xFF1F4E9C);
+  static const teal = Color(0xFF3E8F86);
+  static const light = Color(0xFFF6F7F5);
+  static const dark = Color(0xFF16242B);
 }
 
 abstract final class LightColors {
-  static const bg = Color(0xFFF3F5F8);
+  static const bg = Color(0xFFF6F7F5);
   static const surface = Color(0xFFFFFFFF);
-  static const surfaceMuted = Color(0xFFE9EDF3);
-  static const border = Color(0xFFD9DEE7);
-  static const text = Color(0xFF101C32);
-  static const textMuted = Color(0xFF4A5568);
-  static const primary = Color(0xFF2463A6);
+  static const surfaceMuted = Color(0xFFECEFEC);
+  static const border = Color(0xFFD6DCD8);
+  static const text = Color(0xFF13242B);
+  static const textMuted = Color(0xFF4F5E64);
+  static const primary = Color(0xFF1F4E9C);
   static const primaryText = Color(0xFFFFFFFF);
-  static const accent = Color(0xFF237873);
-  static const success = Color(0xFF1F7A4D);
-  static const warning = Color(0xFF855400);
+  static const accent = Color(0xFF2C6E67);
+  static const success = Color(0xFF21734A);
+  static const warning = Color(0xFF8A5300);
   static const danger = Color(0xFFB42318);
-  static const focus = Color(0xFF2463A6);
+  static const focus = Color(0xFF1F4E9C);
 }
 
 abstract final class DarkColors {
-  static const bg = Color(0xFF141B27);
-  static const surface = Color(0xFF202A38);
-  static const surfaceMuted = Color(0xFF2A3546);
-  static const border = Color(0xFF334155);
-  static const text = Color(0xFFE6EAF0);
-  static const textMuted = Color(0xFFA0AEC0);
-  static const primary = Color(0xFF6FA3DD);
-  static const primaryText = Color(0xFF0B1424);
-  static const accent = Color(0xFF5CC4BE);
-  static const success = Color(0xFF4FBF87);
-  static const warning = Color(0xFFE0A84A);
+  static const bg = Color(0xFF0E181C);
+  static const surface = Color(0xFF16242B);
+  static const surfaceMuted = Color(0xFF1F3038);
+  static const border = Color(0xFF2B3F47);
+  static const text = Color(0xFFE3E9E8);
+  static const textMuted = Color(0xFF9DADB0);
+  static const primary = Color(0xFF86A9E8);
+  static const primaryText = Color(0xFF0B1730);
+  static const accent = Color(0xFF6CC0B5);
+  static const success = Color(0xFF5DBE8B);
+  static const warning = Color(0xFFE3AB52);
   static const danger = Color(0xFFF07167);
-  static const focus = Color(0xFF6FA3DD);
+  static const focus = Color(0xFF86A9E8);
 }
 
 abstract final class ChartColors {
-  static const series = <Color>[Color(0xFF2463A6), Color(0xFF38A6A0), Color(0xFFC98A1B), Color(0xFF5B6B82), Color(0xFFB5475B)];
+  static const series = <Color>[Color(0xFF1F4E9C), Color(0xFF3E8F86), Color(0xFFB97A12), Color(0xFF5A6970), Color(0xFFA8455A)];
 }
 
 abstract final class Space {
@@ -57,7 +57,7 @@ abstract final class Space {
 }
 
 abstract final class Radii {
-  static const double sm = 4;
-  static const double md = 8;
-  static const double lg = 12;
+  static const double sm = 3;
+  static const double md = 6;
+  static const double lg = 10;
 }

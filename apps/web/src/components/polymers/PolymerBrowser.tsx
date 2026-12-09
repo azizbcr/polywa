@@ -54,7 +54,7 @@ export function PolymerBrowser({ items, categories }: { items: BrowserItem[]; ca
           ))}
         </div>
         <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0" role="group" aria-label={tp('morphology')}>
-          <span className="shrink-0 text-xs font-semibold uppercase tracking-wide text-fg-muted">{tp('morphology')}</span>
+          <span className="shrink-0 text-xs font-semibold text-fg-muted">{tp('morphology')}</span>
           {morphs.map((m) => (
             <button key={m} type="button" onClick={() => setMorph(morph === m ? null : m)} className={small(morph === m)} aria-pressed={morph === m}>
               {tp(`morphologyValues.${m}` as 'morphologyValues.amorphous')}

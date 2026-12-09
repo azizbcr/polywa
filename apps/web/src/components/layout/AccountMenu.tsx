@@ -31,7 +31,7 @@ export function AccountMenu() {
 
   if (!isSupabaseConfigured() || state.status === 'loading') return null;
   if (state.status === 'anon') {
-    return <Link href="/auth/sign-in" className="rounded-sm bg-primary px-3 py-1 text-sm font-medium text-on-primary">{t('signIn')}</Link>;
+    return <Link href="/auth/sign-in" className="whitespace-nowrap rounded-sm border border-white/25 px-3 py-1.5 text-sm font-medium text-white hover:border-white/60 hover:bg-white/5">{t('signIn')}</Link>;
   }
   return (
     <div className="flex items-center gap-2 text-sm">
