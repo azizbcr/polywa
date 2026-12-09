@@ -34,7 +34,7 @@ export function SearchBrowser({ entries, initialQuery }: { entries: SearchEntry[
 
   return (
     <div className="space-y-5">
-      <label className="flex items-center gap-2 rounded-2xl border border-border bg-surface px-4 py-3 shadow-sm focus-within:border-primary">
+      <label className="flex items-center gap-2 rounded-md border border-fg/30 bg-surface px-4 py-3 focus-within:border-primary">
         <IconSearch className="size-5 shrink-0 text-fg-muted" />
         <span className="sr-only">{t('label')}</span>
         <input ref={input} type="search" value={q} onChange={(e) => onChange(e.target.value)} placeholder={t('placeholder')} className="min-w-0 flex-1 bg-transparent text-[16px] text-fg placeholder:text-fg-muted focus:outline-none" />
@@ -46,7 +46,7 @@ export function SearchBrowser({ entries, initialQuery }: { entries: SearchEntry[
           <h2 className="mb-2 text-xs font-semibold text-fg-muted">
             {t(`kinds.${g.kind}`)} <span className="font-normal">({g.items.length})</span>
           </h2>
-          <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
+          <ul className="divide-y divide-border border-b border-border border-t-2 border-t-fg">
             {g.items.slice(0, MAX_PER_KIND).map((e) => (
               <li key={e.href}>
                 <Link href={e.href} className="block px-4 py-3 hover:bg-surface-muted">

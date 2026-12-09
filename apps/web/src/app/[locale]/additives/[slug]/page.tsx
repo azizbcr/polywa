@@ -57,7 +57,7 @@ export default async function AdditivePage({ params }: Params) {
       <section className="max-w-4xl">
         <h2 className="font-display text-xl font-semibold text-fg">{t('effects')}</h2>
         <p className="mb-3 mt-1 text-sm text-fg-muted">{t('caveat')}</p>
-        <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
+        <ul className="divide-y divide-border border-b border-border border-t-2 border-t-fg">
           {a.effects.map((e) => (
             <li key={e.area} className="grid grid-cols-[auto_1fr] items-start gap-3 px-4 py-3 sm:grid-cols-[auto_12rem_1fr]">
               <TrendMark trend={e.trend} label={t(`trends.${e.trend}` as 'trends.up')} />

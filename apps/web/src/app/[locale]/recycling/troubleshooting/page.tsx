@@ -34,17 +34,17 @@ export default async function RecyclingTroubleshootingPage({ params }: { params:
       <DraftNote />
       <OpenHashDetails />
 
-      <section className="space-y-3">
+      <section className="border-t-2 border-fg">
         {RECYCLING_PROBLEMS.map((p) => (
-          <details key={p.slug} id={p.slug} className="group rounded-2xl border border-border bg-surface open:shadow-sm">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
+          <details key={p.slug} id={p.slug} className="group border-b border-border">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 [&::-webkit-details-marker]:hidden">
               <span>
                 <span className="block font-display text-lg font-bold text-fg group-hover:text-primary">{pick(p.name, locale)}</span>
-                <span className="mt-0.5 block text-sm text-fg-muted">{pick(p.symptoms, locale).join(' · ')}</span>
+                <span className="mt-0.5 block text-sm text-fg-muted">{pick(p.symptoms, locale)[0]}</span>
               </span>
               <span aria-hidden className="text-xl text-fg-muted transition group-open:rotate-45">+</span>
             </summary>
-            <div className="grid gap-5 border-t border-border p-4 text-sm md:grid-cols-3">
+            <div className="grid gap-5 pb-5 text-sm md:grid-cols-3">
               <div><h3 className="mb-1.5 font-semibold text-fg">{t('symptoms')}</h3><MarkList items={pick(p.symptoms, locale)} mark="•" tone="text-primary" /></div>
               <div><h3 className="mb-1.5 font-semibold text-fg">{t('causes')}</h3><MarkList items={pick(p.causes, locale)} mark="?" tone="text-warning" /></div>
               <div><h3 className="mb-1.5 font-semibold text-fg">{t('actions')}</h3><MarkList items={pick(p.actions, locale)} mark="→" tone="text-success" /></div>
@@ -61,7 +61,7 @@ export default async function RecyclingTroubleshootingPage({ params }: { params:
         <p className="mb-3 mt-1 text-sm text-fg-muted">{t('qcLead')}</p>
         <RuledLink href="/recycling/qc-form" title={tq('cta')} body={tq('ctaBody')} className="mb-4" />
         <RuledLink href="/recycling/mfi-guide" title={tm('cta')} body={tm('ctaBody')} className="mb-4" />
-        <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
+        <ul className="divide-y divide-border border-b border-border border-t-2 border-t-fg">
           {RECYCLING_QC.map((q) => (
             <li key={q.slug} className="flex items-start gap-3 px-4 py-3">
               <span aria-hidden className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded border-2 border-teal text-xs font-bold text-teal">✓</span>
