@@ -60,45 +60,79 @@ abstract final class AppTheme {
       outline: border,
       outlineVariant: border,
     );
-    final radius = BorderRadius.circular(14);
+    final radius = BorderRadius.circular(Radii.md);
+    final base = (brightness == Brightness.light ? Typography.material2021().black : Typography.material2021().white)
+        .apply(bodyColor: text, displayColor: text, fontFamily: AppFonts.text);
+    // Display styles use the semi-condensed Archivo cut, like the web headings.
+    TextStyle? display(TextStyle? t, FontWeight w) => t?.copyWith(fontFamily: AppFonts.display, fontWeight: w, letterSpacing: -0.2);
+    final textTheme = base.copyWith(
+      displayLarge: display(base.displayLarge, FontWeight.w700),
+      displayMedium: display(base.displayMedium, FontWeight.w700),
+      displaySmall: display(base.displaySmall, FontWeight.w700),
+      headlineLarge: display(base.headlineLarge, FontWeight.w700),
+      headlineMedium: display(base.headlineMedium, FontWeight.w700),
+      headlineSmall: display(base.headlineSmall, FontWeight.w700),
+      titleLarge: display(base.titleLarge, FontWeight.w700),
+      titleMedium: display(base.titleMedium, FontWeight.w600),
+    );
+    final sharp = RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.sm));
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      fontFamily: AppFonts.text,
       scaffoldBackgroundColor: bg,
       dividerColor: border,
+      dividerTheme: DividerThemeData(color: border, thickness: 1, space: 1),
       appBarTheme: AppBarTheme(
         backgroundColor: brightness == Brightness.light ? BrandColors.navy : surface,
         foregroundColor: Colors.white,
         elevation: 0,
+        scrolledUnderElevation: 0,
+        titleTextStyle: const TextStyle(fontFamily: AppFonts.display, fontWeight: FontWeight.w700, fontSize: 20, color: Colors.white),
       ),
       cardTheme: CardThemeData(
         color: surface,
         elevation: 0,
         margin: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: border)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.md), side: BorderSide(color: border)),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: surface,
-        indicatorColor: primary.withValues(alpha: 0.14),
+        indicatorColor: text.withValues(alpha: 0.08),
+        indicatorShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.md)),
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        height: 68,
-        iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(color: s.contains(WidgetState.selected) ? primary : textMuted)),
+        height: 66,
+        iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(color: s.contains(WidgetState.selected) ? text : textMuted)),
         labelTextStyle: WidgetStateProperty.resolveWith(
-          (s) => TextStyle(fontSize: 11, fontWeight: s.contains(WidgetState.selected) ? FontWeight.w700 : FontWeight.w500, color: s.contains(WidgetState.selected) ? primary : textMuted),
+          (s) => TextStyle(fontFamily: AppFonts.text, fontSize: 11, fontWeight: s.contains(WidgetState.selected) ? FontWeight.w600 : FontWeight.w500, color: s.contains(WidgetState.selected) ? text : textMuted),
         ),
       ),
       chipTheme: ChipThemeData(
-        shape: const StadiumBorder(),
+        shape: sharp,
         side: BorderSide(color: border),
         backgroundColor: surface,
-        selectedColor: primary.withValues(alpha: 0.16),
-        checkmarkColor: primary,
-        labelStyle: TextStyle(color: text, fontWeight: FontWeight.w500),
-        secondaryLabelStyle: TextStyle(color: primary, fontWeight: FontWeight.w700),
+        selectedColor: text,
+        checkmarkColor: bg,
+        showCheckmark: false,
+        labelStyle: WidgetStateTextStyle.resolveWith(
+          (s) => TextStyle(fontFamily: AppFonts.text, color: s.contains(WidgetState.selected) ? bg : text, fontWeight: FontWeight.w500),
+        ),
+        secondaryLabelStyle: TextStyle(color: bg, fontWeight: FontWeight.w600),
       ),
       filledButtonTheme: FilledButtonThemeData(
-        style: FilledButton.styleFrom(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
+        style: FilledButton.styleFrom(shape: sharp, textStyle: const TextStyle(fontFamily: AppFonts.text, fontWeight: FontWeight.w600)),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(shape: sharp, foregroundColor: text, side: BorderSide(color: border)),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          shape: WidgetStatePropertyAll(sharp),
+          backgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? text : surface),
+          foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? bg : text),
+          iconColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? bg : text),
+        ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         isDense: true,
@@ -108,8 +142,23 @@ abstract final class AppTheme {
         enabledBorder: OutlineInputBorder(borderRadius: radius, borderSide: BorderSide(color: border)),
         focusedBorder: OutlineInputBorder(borderRadius: radius, borderSide: BorderSide(color: primary, width: 2)),
       ),
-      textTheme: (brightness == Brightness.light ? Typography.material2021().black : Typography.material2021().white)
-          .apply(bodyColor: text, displayColor: text),
+      expansionTileTheme: ExpansionTileThemeData(
+        shape: const Border(),
+        collapsedShape: const Border(),
+        iconColor: textMuted,
+        collapsedIconColor: textMuted,
+      ),
+      listTileTheme: ListTileThemeData(
+        titleTextStyle: TextStyle(fontFamily: AppFonts.text, fontSize: 16, fontWeight: FontWeight.w500, color: text),
+        subtitleTextStyle: TextStyle(fontFamily: AppFonts.text, fontSize: 13.5, color: textMuted, height: 1.35),
+      ),
+      textTheme: textTheme,
     );
   }
+}
+
+/// Font families bundled in pubspec.yaml.
+abstract final class AppFonts {
+  static const display = 'Archivo';
+  static const text = 'IBMPlexSans';
 }

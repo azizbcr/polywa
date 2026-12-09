@@ -6,6 +6,7 @@ import '../../core/calc/engine.dart';
 import '../../core/i18n/strings.dart';
 import '../../core/theme/tokens.g.dart';
 import 'forms.dart';
+import '../common/ui.dart';
 
 class CalculatorScreen extends StatefulWidget {
   const CalculatorScreen({super.key, required this.calcKey});
@@ -119,12 +120,13 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
             OutlinedButton(onPressed: _reset, child: Text(s('common.reset'))),
           ]),
           const SizedBox(height: Space.s6),
-          Card(
+          Container(
+            decoration: BoxDecoration(color: BrandColors.navy, borderRadius: BorderRadius.circular(Radii.lg)),
             child: Padding(
               padding: const EdgeInsets.all(Space.s4),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  Expanded(child: Text(s('common.result').toUpperCase(), style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600))),
+                  Expanded(child: Text(s('common.result'), style: const TextStyle(fontFamily: 'Archivo', color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700))),
                   TextButton.icon(
                     onPressed: result is CalcOk
                         ? () async {
@@ -133,18 +135,20 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                             if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(s('common.copied'))));
                           }
                         : null,
+                    style: TextButton.styleFrom(foregroundColor: Colors.white, disabledForegroundColor: Colors.white38),
                     icon: const Icon(Icons.copy, size: 16),
                     label: Text(s('common.copy')),
                   ),
                 ]),
-                if (outputs.isEmpty) const Text('—'),
+                Divider(color: Colors.white.withValues(alpha: 0.15)),
+                if (outputs.isEmpty) const Text('—', style: TextStyle(color: Colors.white60)),
                 for (final o in outputs)
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: Space.s1),
                     child: Row(children: [
-                      Expanded(child: Text(s(o.label), style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant))),
+                      Expanded(child: Text(s(o.label), style: TextStyle(color: Colors.white.withValues(alpha: 0.72)))),
                       Text('${fmtNum(o.value)} ${o.unit ?? ''}',
-                          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600, fontFeatures: const [FontFeature.tabularFigures()])),
+                          style: const TextStyle(fontFamily: 'Archivo', color: Colors.white, fontSize: 22, fontWeight: FontWeight.w600, fontFeatures: [FontFeature.tabularFigures()])),
                     ]),
                   ),
               ]),
@@ -172,11 +176,11 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
             ),
           ],
           const SizedBox(height: Space.s3),
-          Card(
+          RuledNote(
             child: Padding(
-              padding: const EdgeInsets.all(Space.s4),
+              padding: const EdgeInsets.symmetric(vertical: Space.s1),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(s('common.formula').toUpperCase(), style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600)),
+                Text(s('common.formula'), style: theme.textTheme.titleMedium),
                 const SizedBox(height: Space.s1),
                 Text(s('calc.items.${f.key}.formula')),
               ]),

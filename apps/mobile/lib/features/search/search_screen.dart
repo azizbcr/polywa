@@ -97,7 +97,7 @@ class _SearchScreenState extends State<SearchScreen> {
           for (final g in groups) ...[
             Padding(
               padding: const EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, Space.s1),
-              child: Text('${s('search.kinds.${g.key}').toUpperCase()} (${g.value.length})',
+              child: Text('${s('search.kinds.${g.key}')} (${g.value.length})',
                   style: theme.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700, color: muted)),
             ),
             for (final e in g.value.take(_maxPerKind))
