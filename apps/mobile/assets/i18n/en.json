@@ -725,7 +725,17 @@
     "onlyDiff": "Only differences",
     "share": "Share",
     "linkCopied": "Link copied",
-    "noDifferences": "No differences: every row with data has the same value for all selected polymers."
+    "noDifferences": "No differences: every row with data has the same value for all selected polymers.",
+    "csv": {
+      "download": "Download CSV",
+      "group": "Group",
+      "unit": "Unit",
+      "value": "Value",
+      "verification": "Status",
+      "conditions": "Conditions",
+      "source": "Source",
+      "disclaimer": "Values as printed by their sources; most are not yet verified. This is not a ranking."
+    }
   },
   "formulations": {
     "title": "Formulations",

@@ -725,7 +725,17 @@
     "onlyDiff": "Yalnızca farklar",
     "share": "Paylaş",
     "linkCopied": "Bağlantı kopyalandı",
-    "noDifferences": "Fark yok: verisi olan her satırda seçilen polimerlerin değeri aynı."
+    "noDifferences": "Fark yok: verisi olan her satırda seçilen polimerlerin değeri aynı.",
+    "csv": {
+      "download": "CSV indir",
+      "group": "Grup",
+      "unit": "Birim",
+      "value": "Değer",
+      "verification": "Durum",
+      "conditions": "Koşullar",
+      "source": "Kaynak",
+      "disclaimer": "Değerler kaynaklarında yazıldığı gibidir; çoğu henüz doğrulanmadı. Bu bir sıralama değildir."
+    }
   },
   "formulations": {
     "title": "Formülasyonlar",
