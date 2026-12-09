@@ -26,7 +26,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Check the cushion and increase the shot size', 'Raise injection speed, then pressure', 'Raise melt or mould temperature step by step', 'Clean the vents and check that air can escape at the last-filled area', 'Check the check ring for back-flow', 'If nothing helps, review gate size and wall thickness with the mould maker'],
       tr: ['Yastığı kontrol et, dozajı artır', 'Önce enjeksiyon hızını, sonra basıncı artır', 'Eriyik veya kalıp sıcaklığını kademeli artır', 'Hava tahliyelerini temizle, son dolan bölgede havanın çıkabildiğini kontrol et', 'Çek valf (geri dönüş halkası) kaçağını kontrol et', 'Sonuç alınamazsa giriş ölçüsünü ve et kalınlığını kalıpçıyla gözden geçir'],
     },
-    relatedTests: ['mfi-mfr'], relatedTerms: ['viscosity', 'gate'], relatedCalculators: [],
+    relatedTests: ['mfi-mfr'], relatedTerms: ['viscosity', 'gate', 'short-shot', 'vent', 'cushion'], relatedCalculators: [],
   },
   {
     slug: 'flash', process: im, review: d,
@@ -43,7 +43,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Clean the parting line', 'Switch over to holding pressure earlier', 'Lower injection speed or holding pressure', 'Lower melt temperature', 'Check that clamp force suits the part, then check the mould for wear'],
       tr: ['Ayırma çizgisini temizle', 'Ütüleme basıncına daha erken geç', 'Enjeksiyon hızını veya ütüleme basıncını düşür', 'Eriyik sıcaklığını düşür', 'Kapama kuvvetinin parçaya uygunluğunu, ardından kalıp aşınmasını kontrol et'],
     },
-    relatedTests: ['mfi-mfr'], relatedTerms: ['viscosity'], relatedCalculators: [],
+    relatedTests: ['mfi-mfr'], relatedTerms: ['viscosity', 'flash'], relatedCalculators: [],
   },
   {
     slug: 'sink-marks', process: im, review: d,
@@ -60,7 +60,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Increase holding pressure and holding time', 'Make sure a cushion remains at the end of holding', 'Cool the area better or lower mould temperature locally', 'Move the gate towards the thick section', 'In design: core out thick sections and keep ribs thinner than the main wall'],
       tr: ['Ütüleme basıncını ve süresini artır', 'Ütüleme sonunda yastık kaldığından emin ol', 'Bölgeyi daha iyi soğut veya kalıp sıcaklığını yerel olarak düşür', 'Girişi kalın bölgeye yaklaştır', 'Tasarımda: kalın bölgeleri boşalt, nervürleri ana etten ince tut'],
     },
-    relatedTests: ['density'], relatedTerms: ['shrinkage', 'gate'], relatedCalculators: ['shrinkage'],
+    relatedTests: ['density'], relatedTerms: ['shrinkage', 'gate', 'sink-mark', 'holding-pressure', 'cushion'], relatedCalculators: ['shrinkage'],
   },
   {
     slug: 'warpage', process: im, review: d,
@@ -77,7 +77,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Balance the cooling of both mould halves', 'Extend cooling time', 'Adjust holding pressure; try a profile instead of a single value', 'For fibre-filled grades, review gate position and flow direction', 'Use a cooling fixture only as a temporary measure'],
       tr: ['İki kalıp yarısının soğutmasını dengele', 'Soğuma süresini uzat', 'Ütüleme basıncını ayarla; tek değer yerine profil dene', 'Elyaf katkılı grade’lerde giriş konumunu ve akış yönünü gözden geçir', 'Soğutma fikstürünü yalnızca geçici çözüm olarak kullan'],
     },
-    relatedTests: ['dsc'], relatedTerms: ['warpage', 'shrinkage', 'anisotropy', 'crystallinity'], relatedCalculators: ['shrinkage'],
+    relatedTests: ['dsc'], relatedTerms: ['warpage', 'shrinkage', 'anisotropy', 'crystallinity', 'residual-stress', 'orientation', 'annealing'], relatedCalculators: ['shrinkage'],
   },
   {
     slug: 'weld-lines', process: im, review: d,
@@ -94,7 +94,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Raise injection speed and melt temperature', 'Raise mould temperature', 'Add or clean a vent at the weld line', 'Move the gate or add an overflow well so the weld line sits in a less critical area'],
       tr: ['Enjeksiyon hızını ve eriyik sıcaklığını artır', 'Kalıp sıcaklığını artır', 'Birleşme izine hava tahliyesi ekle veya temizle', 'Birleşme izi kritik olmayan bölgeye düşsün diye girişi taşı veya taşma cebi ekle'],
     },
-    relatedTests: ['tensile'], relatedTerms: ['weld-line', 'gate'], relatedCalculators: [],
+    relatedTests: ['tensile'], relatedTerms: ['weld-line', 'gate', 'vent'], relatedCalculators: [],
   },
   {
     slug: 'burn-marks', process: im, review: d,
@@ -111,7 +111,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Clean or add vents where the burn appears', 'Slow down the last stage of injection (speed profile)', 'Lower clamp force if it is far above what the part needs, since it can close vents'],
       tr: ['Yanığın görüldüğü yerde hava tahliyelerini temizle veya ekle', 'Enjeksiyonun son kademesini yavaşlat (hız profili)', 'Kapama kuvveti gerekenden çok yüksekse düşür; tahliyeleri kapatabilir'],
     },
-    relatedTests: [], relatedTerms: [], relatedCalculators: [],
+    relatedTests: [], relatedTerms: ['vent'], relatedCalculators: [],
   },
   {
     slug: 'splay', process: im, review: d,
@@ -128,7 +128,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Check drying: dryer temperature, time, dew point and hopper residence time against the material data sheet', 'Keep dried material covered and use it quickly', 'Lower melt temperature or residence time if the material is degrading', 'Raise back pressure slightly and reduce decompression'],
       tr: ['Kurutmayı malzeme bilgi föyüne göre kontrol et: sıcaklık, süre, çiy noktası ve hunide kalma süresi', 'Kurutulmuş malzemeyi kapalı tut ve hızlı kullan', 'Malzeme bozunuyorsa eriyik sıcaklığını veya kalma süresini düşür', 'Karşı basıncı biraz artır, geri çekmeyi azalt'],
     },
-    relatedTests: ['tga'], relatedTerms: ['hygroscopic', 'drying', 'residence-time'], relatedCalculators: ['moisture'],
+    relatedTests: ['tga'], relatedTerms: ['hygroscopic', 'drying', 'residence-time', 'splay', 'hydrolysis', 'back-pressure'], relatedCalculators: ['moisture'],
   },
   {
     slug: 'jetting-flow-marks', process: im, review: d,
@@ -145,7 +145,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Use a speed profile: start slow through the gate, then speed up', 'Raise mould and melt temperature', 'Make the melt hit a wall or pin right after the gate (change gate type or position)'],
       tr: ['Hız profili kullan: girişten yavaş başla, sonra hızlan', 'Kalıp ve eriyik sıcaklığını artır', 'Eriyiğin girişten hemen sonra bir duvara veya pime çarpmasını sağla (giriş tipini veya yerini değiştir)'],
     },
-    relatedTests: [], relatedTerms: ['gate'], relatedCalculators: [],
+    relatedTests: [], relatedTerms: ['gate', 'jetting'], relatedCalculators: [],
   },
   {
     slug: 'brittle-parts', process: im, review: d,
@@ -162,7 +162,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Dry the material properly and check moisture', 'Lower melt temperature and residence time (barrel size vs shot size)', 'Limit regrind share and the number of passes', 'Compare MFR of pellets and parts: a large rise points to degradation', 'Add radii at sharp corners'],
       tr: ['Malzemeyi doğru kurut, nemi ölç', 'Eriyik sıcaklığını ve kalma süresini düşür (kovan hacmi / atım oranı)', 'Kırma oranını ve tekrar sayısını sınırla', 'Granül ve parçanın MFR’sini karşılaştır: belirgin artış bozunmaya işaret eder', 'Keskin köşelere radyus ver'],
     },
-    relatedTests: ['mfi-mfr', 'izod', 'charpy', 'tensile'], relatedTerms: ['thermal-degradation', 'regrind', 'notch-sensitivity', 'residence-time'], relatedCalculators: ['moisture'],
+    relatedTests: ['mfi-mfr', 'izod', 'charpy', 'tensile'], relatedTerms: ['thermal-degradation', 'regrind', 'notch-sensitivity', 'residence-time', 'hydrolysis', 'residual-stress', 'toughness'], relatedCalculators: ['moisture'],
   },
   {
     slug: 'black-specks-molding', process: im, review: d,
@@ -179,7 +179,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Purge thoroughly, ideally with a purging compound', 'Inspect and clean the screw, check ring and nozzle', 'Check incoming material and regrind for contamination', 'Lower barrel temperatures during stops'],
       tr: ['İyice temizle (pürjle), tercihen temizleme kompaundu ile', 'Vida, çek valf ve memeyi kontrol edip temizle', 'Gelen malzemeyi ve kırmayı kirlilik için kontrol et', 'Duruşlarda kovan sıcaklıklarını düşür'],
     },
-    relatedTests: ['ash-content', 'ftir'], relatedTerms: ['thermal-degradation', 'residence-time'], relatedCalculators: [],
+    relatedTests: ['ash-content', 'ftir'], relatedTerms: ['thermal-degradation', 'residence-time', 'purging', 'hot-runner'], relatedCalculators: [],
   },
   // ── Extrusion ─────────────────────────────────────────────────────────
   {
@@ -197,7 +197,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Check feeding: hopper level, flow of the material, regrind share and particle size', 'Check feed throat cooling', 'Adjust the temperature profile in the feed and compression zones', 'Change the screen pack; consider a melt pump for tight tolerances'],
       tr: ['Beslemeyi kontrol et: huni seviyesi, malzeme akışı, kırma oranı ve tane boyutu', 'Besleme boğazı soğutmasını kontrol et', 'Besleme ve sıkıştırma bölgelerinde sıcaklık profilini ayarla', 'Elek paketini değiştir; dar tolerans için eriyik pompası düşün'],
     },
-    relatedTests: ['mfi-mfr'], relatedTerms: ['extruder', 'screw-l-d', 'regrind'], relatedCalculators: [],
+    relatedTests: ['mfi-mfr'], relatedTerms: ['extruder', 'screw-l-d', 'regrind', 'back-pressure'], relatedCalculators: [],
   },
   {
     slug: 'melt-fracture', process: ex, review: d,
@@ -214,7 +214,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Reduce output or open the die gap', 'Raise die and melt temperature', 'Use a processing aid (fluoropolymer additive) where allowed', 'Consider a grade with broader molecular weight distribution'],
       tr: ['Kapasiteyi düşür veya kalıp aralığını aç', 'Kalıp ve eriyik sıcaklığını artır', 'İzin verilen yerlerde proses yardımcısı (floropolimer katkı) kullan', 'Daha geniş molekül ağırlığı dağılımlı bir grade düşün'],
     },
-    relatedTests: ['rheology', 'mfi-mfr'], relatedTerms: ['viscosity', 'shear-thinning', 'polydispersity'], relatedCalculators: [],
+    relatedTests: ['rheology', 'mfi-mfr'], relatedTerms: ['viscosity', 'shear-thinning', 'polydispersity', 'melt-fracture', 'die-swell'], relatedCalculators: [],
   },
   {
     slug: 'die-lines', process: ex, review: d,
@@ -231,7 +231,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Clean the die lips with soft brass tools', 'Inspect the lips for scratches and polish if needed', 'Check for degradation upstream (temperatures, dead spots)'],
       tr: ['Kalıp dudaklarını yumuşak pirinç aletlerle temizle', 'Dudakları çizik için kontrol et, gerekirse parlat', 'Öncesinde bozunma olup olmadığını kontrol et (sıcaklıklar, ölü bölgeler)'],
     },
-    relatedTests: [], relatedTerms: ['thermal-degradation'], relatedCalculators: [],
+    relatedTests: [], relatedTerms: ['thermal-degradation', 'purging'], relatedCalculators: [],
   },
   {
     slug: 'gels', process: ex, review: d,
@@ -248,7 +248,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Use a finer screen pack', 'Improve mixing (back pressure, mixing elements)', 'Remove dead spots and purge regularly', 'Check the masterbatch carrier suits the base polymer'],
       tr: ['Daha ince elek paketi kullan', 'Karıştırmayı iyileştir (karşı basınç, karıştırma elemanları)', 'Ölü bölgeleri gider ve düzenli temizle', 'Masterbatch taşıyıcısının ana polimere uygun olduğunu kontrol et'],
     },
-    relatedTests: ['ftir', 'mfi-mfr'], relatedTerms: ['cross-linking', 'carrier-resin', 'masterbatch'], relatedCalculators: ['masterbatch'],
+    relatedTests: ['ftir', 'mfi-mfr'], relatedTerms: ['cross-linking', 'carrier-resin', 'masterbatch', 'purging'], relatedCalculators: ['masterbatch'],
   },
   {
     slug: 'bubbles-extrusion', process: ex, review: d,
@@ -282,7 +282,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Stabilise output first (see surging), then adjust haul-off speed', 'Centre the die using wall-thickness measurements around the circumference', 'Check cooling water and calibrator vacuum', 'Compare MFR of the new lot with the previous one'],
       tr: ['Önce çıkışı sabitle (bkz. dalgalanma), sonra çekici hızını ayarla', 'Çevre boyunca et kalınlığı ölçerek kalıbı merkezle', 'Soğutma suyunu ve kalibratör vakumunu kontrol et', 'Yeni partinin MFR’sini öncekiyle karşılaştır'],
     },
-    relatedTests: ['mfi-mfr', 'density'], relatedTerms: ['shrinkage'], relatedCalculators: ['mfr'],
+    relatedTests: ['mfi-mfr', 'density'], relatedTerms: ['shrinkage', 'die-swell', 'draw-down', 'melt-volume-rate'], relatedCalculators: ['mfr'],
   },
 ];
 

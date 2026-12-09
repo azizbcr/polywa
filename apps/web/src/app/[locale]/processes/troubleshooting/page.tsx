@@ -74,7 +74,7 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
               <div><h3 className="mb-1.5 font-semibold text-fg">{t('actions')}</h3><MarkList items={pick(x.actions, locale)} mark="→" tone="text-success" /></div>
               <div className="space-y-4 md:col-span-3">
                 <ChipLinks label={t('tests')} items={x.relatedTests.map((s) => ({ href: `/test-methods/${s}`, text: testName(s) }))} />
-                <ChipLinks label={t('terms')} items={x.relatedTerms.map((s) => ({ href: `/glossary#${s}`, text: termName(s) }))} />
+                <ChipLinks label={t('terms')} items={x.relatedTerms.map((s) => ({ href: `/glossary/${s}`, text: termName(s) }))} />
                 <ChipLinks label={t('calculators')} items={x.relatedCalculators.map((k) => ({ href: `/calculators/${k}`, text: tcalc(`items.${k}.title` as 'items.density.title') }))} />
               </div>
             </div>

@@ -33,6 +33,6 @@ export function buildSearchIndex(locale: string, calcTitle: (key: string) => { t
       const { title, description } = calcTitle(c.key);
       return { kind: 'calculator' as const, title, subtitle: clip(description), href: `/calculators/${c.key}`, search: foldSearch(title) };
     }),
-    ...GLOSSARY.map((g) => ({ kind: 'term' as const, title: pick(g.term, locale), subtitle: clip(pick(g.definition, locale)), href: `/glossary#${g.slug}`, search: both(g.term) })),
+    ...GLOSSARY.map((g) => ({ kind: 'term' as const, title: pick(g.term, locale), subtitle: clip(pick(g.definition, locale)), href: `/glossary/${g.slug}`, search: both(g.term) })),
   ];
 }

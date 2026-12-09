@@ -6,7 +6,7 @@ export function tipHref(link: NonNullable<PolymerTip['link']>): string {
     case 'polymer': return `/polymers/${link.slug}`;
     case 'process': return `/processes/${link.slug}`;
     case 'test': return `/test-methods/${link.slug}`;
-    case 'term': return `/glossary#${link.slug}`;
+    case 'term': return `/glossary/${link.slug}`;
   }
 }
 

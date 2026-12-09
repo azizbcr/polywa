@@ -649,7 +649,9 @@
       "additives": "Additives",
       "processing": "Processing",
       "recycling": "Recycling"
-    }
+    },
+    "usedInDefects": "In the troubleshooting guide",
+    "usedInAdditives": "Related additives"
   },
   "processes": {
     "title": "Manufacturing processes",
