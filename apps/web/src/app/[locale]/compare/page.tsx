@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { getPolymerDetail, listPolymers, listPropertyDefinitions } from '@/lib/content/polymers';
-import { buildComparison, onlyDifferences, MIN_RADAR_AXES, MIN_SELECTION, parseSelection, radarAxes, referenceGrade, valueText, type RowStatus } from '@/lib/compare/compare';
+import { buildComparison, onlyDifferences, MIN_RADAR_AXES, MIN_SELECTION, parseSelection, radarAxes, referenceGrade, type RowStatus } from '@/lib/compare/compare';
 import { Notice } from '@/components/content/Notice';
 import { ProvenanceBadge } from '@/components/content/ProvenanceBadge';
 import { CompareSelector } from '@/components/compare/CompareSelector';
@@ -12,6 +12,8 @@ import { CsvButton } from '@/components/compare/CsvButton';
 import { buildCompareCsv } from '@/lib/compare/csv';
 import { pageMeta } from '@/lib/seo';
 import { formatValue } from '@/lib/format';
+import { UnitLabel, UnitNote, Val } from '@/components/units/Val';
+import { UnitToggle } from '@/components/units/UnitToggle';
 
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ p?: string | string[]; only?: string | string[] }> };
 
@@ -153,8 +155,8 @@ export default async function ComparePage({ params, searchParams }: Props) {
                       <tbody>
                         {axes.map((a) => (
                           <tr key={a.key} className="border-t border-border">
-                            <td className="py-1 pr-3">{a.name}{a.unit && <span className="text-fg-muted"> ({a.unit})</span>}</td>
-                            {a.raw.map((v, i) => <td key={i} className="tnum py-1 pr-3 text-right">{num(v)}</td>)}
+                            <td className="py-1 pr-3">{a.name}{a.unit && <span className="text-fg-muted"> (<UnitLabel unit={a.unit} />)</span>}</td>
+                            {a.raw.map((v, i) => <td key={i} className="tnum py-1 pr-3 text-right"><Val value={{ value_min: null, value_max: null, value_typical: v }} unit={a.unit ?? null} locale={locale} showUnit={false} /></td>)}
                           </tr>
                         ))}
                       </tbody>
@@ -179,8 +181,10 @@ export default async function ComparePage({ params, searchParams }: Props) {
                 ))}
               </div>
               <ShareButton title={`${t('title')}: ${names.join(', ')}`} />
+              <UnitToggle />
               <CsvButton csv={csv} fileName={`polywa-${selected.join('-')}${diffOnly ? '-diff' : ''}.csv`} />
             </div>
+            <UnitNote />
             {diffOnly && blocks.length === 0 && <Notice tone="info">{t('noDifferences')}</Notice>}
 
             {blocks.map((b) => (
@@ -214,14 +218,14 @@ export default async function ComparePage({ params, searchParams }: Props) {
                         <tr key={r.def.key} className="border-t border-border align-top">
                           <td className="px-3 py-2">
                             {r.def.name}
-                            {r.def.unit && <span className="text-fg-muted"> ({r.def.unit})</span>}
+                            {r.def.unit && <span className="text-fg-muted"> (<UnitLabel unit={r.def.unit} />)</span>}
                           </td>
                           {r.cells.map((c, i) =>
                             c.kind === 'missing' ? (
                               <td key={i} className="px-3 py-2 italic text-fg-muted">{t('missing')}</td>
                             ) : (
                               <td key={i} className="px-3 py-2">
-                                <div className="tnum">{valueText(c.value, num)} {c.value.unit !== r.def.unit && c.value.unit}</div>
+                                <div className="tnum"><Val value={c.value} unit={c.value.unit} locale={locale} showUnit={c.value.unit !== r.def.unit} /></div>
                                 <div className="mt-1"><ProvenanceBadge status={c.value.verification_status} generic={c.value.is_generic} /></div>
                                 {c.value.test_conditions && <div className="mt-1 text-[11px] leading-snug text-fg-muted">{c.value.test_conditions}</div>}
                                 {c.value.source && (

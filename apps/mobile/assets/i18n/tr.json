@@ -1064,5 +1064,14 @@
       "term": "Sözlük",
       "defect": "Proses hataları"
     }
+  },
+  "units": {
+    "label": "Birimler",
+    "si": "SI",
+    "us": "US",
+    "siHint": "Kaynağın yazdığı metrik birimler",
+    "usHint": "ABD birimleri, gösterim için dönüştürülür (3 anlamlı basamak)",
+    "convertedFrom": "Kaynak değerden dönüştürüldü: {value}",
+    "note": "US değerleri gösterim için kaynaktan dönüştürülür ve 3 anlamlı basamağa yuvarlanır. Grafik ve CSV dışa aktarımı kaynak birimlerini kullanır."
   }
 }
