@@ -28,8 +28,8 @@ export default async function MaterialsPage({ params }: { params: Promise<{ loca
   // The database is the source of truth; the built-in index (same identities as the seed) is a fallback.
   const fromDb = res.status === 'ok' && res.data.length > 0;
   const items: BrowserItem[] = fromDb
-    ? res.data.map((p) => ({ slug: p.slug, abbreviation: p.abbreviation, name: p.name, structureClass: p.structureClass, categorySlug: p.categorySlug, highlight: highlight(p.slug), search: polymerSearchText(p.slug, [p.abbreviation, p.name]) }))
-    : POLYMER_INDEX.map((p) => ({ slug: p.slug, abbreviation: p.abbreviation, name: pick(p.name, locale), structureClass: p.structureClass, categorySlug: p.category, highlight: highlight(p.slug), search: polymerSearchText(p.slug) }));
+    ? res.data.map((p) => ({ slug: p.slug, abbreviation: p.abbreviation, name: p.name, structureClass: p.structureClass, morphology: p.morphology, categorySlug: p.categorySlug, highlight: highlight(p.slug), search: polymerSearchText(p.slug, [p.abbreviation, p.name]) }))
+    : POLYMER_INDEX.map((p) => ({ slug: p.slug, abbreviation: p.abbreviation, name: pick(p.name, locale), structureClass: p.structureClass, morphology: p.morphology, categorySlug: p.category, highlight: highlight(p.slug), search: polymerSearchText(p.slug) }));
   const categories = POLYMER_CATEGORIES.filter((c) => items.some((i) => i.categorySlug === c.slug)).map((c) => ({ slug: c.slug, name: pick(c.name, locale) }));
 
   return (

@@ -64,6 +64,7 @@ export interface PolymerOverview {
 }
 
 export type StructureClass = 'thermoplastic' | 'thermoset' | 'elastomer' | 'thermoplastic_elastomer';
+export type Morphology = 'amorphous' | 'semi_crystalline' | 'variable' | 'not_applicable';
 export type CategorySlug = 'commodity-plastics' | 'engineering-plastics' | 'high-performance-polymers' | 'thermosets' | 'elastomers' | 'biopolymers';
 
 /** Polymer identity only (abbreviation, names, class). Never property values. */
@@ -72,6 +73,8 @@ export interface PolymerIndexEntry {
   abbreviation: string;
   category: CategorySlug;
   structureClass: StructureClass;
+  /** Mirrors polymers.morphology in the seed. */
+  morphology: Morphology;
   name: Bi<string>;
 }
 
