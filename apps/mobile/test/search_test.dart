@@ -15,15 +15,15 @@ void main() {
     expect(find('Nylon'), ['pa6', 'pa66']);
     expect(find('pleksi'), ['pmma']);
     expect(find('teflon'), ['ptfe']);
-    expect(find('polycarbonate'), ['pc']);
-    expect(find('polikarbonat'), ['pc']);
+    expect(find('polycarbonate').first, 'pc'); // PC blends match too
+    expect(find('polikarbonat').first, 'pc');
   });
 
   test('ignores Turkish letters, case and spaces', () {
     expect(foldSearch('POLİSÜLFON'), 'polisulfon');
     expect(find('POLİSÜLFON'), ['psu']);
     expect(find('pa 66'), contains('pa66'));
-    expect(find('kaucuk'), ['epdm', 'nbr', 'sbr']);
+    expect(find('kaucuk'), containsAll(['epdm', 'nbr', 'sbr', 'nr', 'vmq']));
   });
 
   test('global index groups results by kind, prefix matches first', () {

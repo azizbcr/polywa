@@ -1,7 +1,8 @@
 import type { PolymerIndexEntry } from './types';
+import { POLYMER_INDEX_EXTRA } from './polymer-index-extra';
 
-/** Identity of the 32 seeded polymers (mirrors supabase/seed.sql; a test keeps them in sync). Identity only: no property values. */
-export const POLYMER_INDEX: PolymerIndexEntry[] = [
+/** Identity of the first 32 seeded polymers (mirrors supabase/seed.sql; a test keeps them in sync). Identity only: no property values. */
+const BASE_INDEX: PolymerIndexEntry[] = [
   { slug: 'pp', abbreviation: 'PP', category: 'commodity-plastics', structureClass: 'thermoplastic', morphology: 'semi_crystalline', name: { en: 'Polypropylene', tr: 'Polipropilen' } },
   { slug: 'pe', abbreviation: 'PE', category: 'commodity-plastics', structureClass: 'thermoplastic', morphology: 'semi_crystalline', name: { en: 'Polyethylene', tr: 'Polietilen' } },
   { slug: 'hdpe', abbreviation: 'HDPE', category: 'commodity-plastics', structureClass: 'thermoplastic', morphology: 'semi_crystalline', name: { en: 'High-density polyethylene', tr: 'Yüksek yoğunluklu polietilen' } },
@@ -35,6 +36,9 @@ export const POLYMER_INDEX: PolymerIndexEntry[] = [
   { slug: 'pha', abbreviation: 'PHA', category: 'biopolymers', structureClass: 'thermoplastic', morphology: 'semi_crystalline', name: { en: 'Polyhydroxyalkanoates', tr: 'Polihidroksialkanoatlar' } },
   { slug: 'pbs', abbreviation: 'PBS', category: 'biopolymers', structureClass: 'thermoplastic', morphology: 'semi_crystalline', name: { en: 'Polybutylene succinate', tr: 'Polibütilen süksinat' } },
 ];
+
+/** Every polymer identity: the first 32 plus later batches (supabase/data/polymer_batch_*.py). */
+export const POLYMER_INDEX: PolymerIndexEntry[] = [...BASE_INDEX, ...POLYMER_INDEX_EXTRA];
 
 export const POLYMER_CATEGORIES: { slug: PolymerIndexEntry['category']; name: { en: string; tr: string } }[] = [
   { slug: 'commodity-plastics', name: { en: 'Commodity plastics', tr: 'Genel amaçlı plastikler' } },
