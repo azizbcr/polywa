@@ -86,7 +86,8 @@ class Need {
 
 enum Fit { strong, grades, weak }
 
-enum RecGroup { all, partial, conflict }
+/// all: every need is a known strength; grades: every need met, some only with suitable grades.
+enum RecGroup { all, grades, partial, conflict }
 
 class RecResult {
   RecResult(this.slug, this.fits, this.met, this.strong, this.weak, this.group);
@@ -279,6 +280,34 @@ class Content {
     return found;
   }
 
+  static final _stopwords = ('ve ile bir için icin iyi yüksek yuksek düşük dusuk çok cok daha az olan olmalı olmali gerek gerekli lazım lazim malzeme malzemesi polimer plastik parça parca '
+          'dayanım dayanim dayanımı dayanimi dayanımlı dayanimli dayanıklı dayanikli istiyorum arıyorum ariyorum bana uygun uyumlu olsun temas temaslı temasli temasa'
+          ' and with high low good very for the material polymer plastic part resistant resistance need want contact')
+      .split(' ')
+      .map(_norm)
+      .toSet();
+
+  /// Same rules as unmatchedWords() in packages/content: words that matched no need and are not filler words.
+  List<String> unmatchedWords(String text) {
+    final keys = needs.expand((n) => n.keywords.map(_norm)).toList();
+    final words = _norm(text).split(RegExp('[^a-zçğöşü0-9]+')).where((w) => w.length >= 3).toList();
+    bool used(int i) {
+      final w = words[i];
+      return keys.any((k) {
+        if (!k.contains(' ')) return w.startsWith(k);
+        final next = i + 1 < words.length ? words[i + 1] : '';
+        final prev = i > 0 ? words[i - 1] : '';
+        return '$w $next'.startsWith(k) || '$prev $w'.startsWith(k);
+      });
+    }
+
+    final out = <String>[];
+    for (var i = 0; i < words.length; i++) {
+      if (!_stopwords.contains(words[i]) && !used(i) && !out.contains(words[i])) out.add(words[i]);
+    }
+    return out;
+  }
+
   /// Same grouping as recommend() in packages/content. Qualitative grouping, not a numeric ranking.
   List<RecResult> recommend(List<String> wanted) {
     if (wanted.isEmpty) return [];
@@ -300,7 +329,11 @@ class Content {
         }
       }
       if (met == 0) continue;
-      final group = weak > 0 ? RecGroup.conflict : (met == wanted.length ? RecGroup.all : RecGroup.partial);
+      final group = weak > 0
+          ? RecGroup.conflict
+          : met < wanted.length
+              ? RecGroup.partial
+              : (strong == wanted.length ? RecGroup.all : RecGroup.grades);
       out.add(RecResult(p.slug, row, met, strong, weak, group));
     }
     out.sort((a, b) {

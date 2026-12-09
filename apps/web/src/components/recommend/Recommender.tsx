@@ -1,7 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { EXAMPLE_QUERIES, NEED_PROPERTIES, RECOMMENDER_NEEDS, parseNeeds, recommend, type FitLevel, type RecommendResult } from '@polywa/content';
+import { EXAMPLE_QUERIES, NEED_PROPERTIES, RECOMMENDER_NEEDS, parseNeeds, recommend, unmatchedWords, type FitLevel, type RecommendResult } from '@polywa/content';
 import type { EvidenceItem } from '@/lib/content/evidence';
 import { Link } from '@/i18n/navigation';
 import { pick } from '@/lib/content/locale';
@@ -60,6 +60,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery }: { polymer
 
   const groups: { key: RecommendResult['group']; title: string }[] = [
     { key: 'all', title: t('groupAll') },
+    { key: 'grades', title: t('groupGrades') },
     { key: 'partial', title: t('groupPartial') },
     { key: 'conflict', title: t('groupConflict') },
   ];
@@ -67,6 +68,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery }: { polymer
   const wantedKeys = new Set(needs.flatMap((n) => NEED_PROPERTIES[n] ?? []));
   const evidenceFor = (slug: string) => (evidence[slug] ?? []).filter((e) => wantedKeys.has(e.key));
   const caveats = RECOMMENDER_NEEDS.filter((n) => needs.includes(n.key) && n.caveat);
+  const unknown = unmatchedWords(text);
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start">
@@ -119,6 +121,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery }: { polymer
           <div className="flex flex-col items-center rounded-2xl border border-dashed border-border px-6 py-12 text-center text-fg-muted">
             <IconRecommend className="size-10 text-primary" />
             <p className="mt-3 max-w-sm">{t('noNeeds')}</p>
+            {unknown.length > 0 && <p className="mt-2 max-w-sm text-sm">{t('unknownWords', { words: unknown.join(', ') })}</p>}
           </div>
         ) : (
           <>
@@ -132,6 +135,9 @@ export function Recommender({ polymers, evidence = {}, initialQuery }: { polymer
                 </Link>
               )}
             </div>
+            {unknown.length > 0 && (
+              <p className="rounded-xl border border-border bg-surface-muted/60 px-3.5 py-2.5 text-sm text-fg-muted">{t('unknownWords', { words: unknown.join(', ') })}</p>
+            )}
             {caveats.map((n) => (
               <p key={n.key} className="rounded-xl border border-warning/40 bg-warning/10 px-3.5 py-2.5 text-sm text-fg">
                 <span className="font-semibold">{pick(n.label, locale)}: </span>
@@ -142,8 +148,9 @@ export function Recommender({ polymers, evidence = {}, initialQuery }: { polymer
             {groups.map((g) => {
               const rows = results.filter((r) => r.group === g.key);
               if (!rows.length) return null;
-              const hasAll = results.some((r) => r.group === 'all');
-              const open = g.key === 'all' || (g.key === 'partial' && !hasAll);
+              // Open the best non-empty group (and 'grades' too when it directly follows 'all').
+              const firstGroup = results[0]?.group;
+              const open = g.key === firstGroup || (g.key === 'grades' && firstGroup === 'all');
               return (
                 <details key={g.key} open={open} className="group/g space-y-2.5">
                   <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold uppercase tracking-wide text-fg-muted [&::-webkit-details-marker]:hidden">

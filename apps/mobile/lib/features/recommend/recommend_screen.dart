@@ -43,8 +43,8 @@ class _RecommendScreenState extends State<RecommendScreen> {
       body: ContentGate(builder: (context, c) {
         final needs = _needs ??= c.parseNeeds(widget.initialQuery);
         final results = c.recommend(needs);
-        final groups = [(RecGroup.all, s('recommend.groupAll')), (RecGroup.partial, s('recommend.groupPartial')), (RecGroup.conflict, s('recommend.groupConflict'))];
-        final hasAll = results.any((r) => r.group == RecGroup.all);
+        final groups = [(RecGroup.all, s('recommend.groupAll')), (RecGroup.grades, s('recommend.groupGrades')), (RecGroup.partial, s('recommend.groupPartial')), (RecGroup.conflict, s('recommend.groupConflict'))];
+        final firstGroup = results.isEmpty ? null : results.first.group;
         final compare = results.take(4).map((r) => r.slug).toList();
         String label(String k) => c.needs.firstWhere((n) => n.key == k).label.of(locale);
 
@@ -123,6 +123,11 @@ class _RecommendScreenState extends State<RecommendScreen> {
                 if (compare.length >= 2) FilledButton.tonal(onPressed: () => context.go('/compare?p=${compare.join(',')}'), child: Text(s('recommend.compareTop'))),
               ]),
             ),
+            if (c.unmatchedWords(_ctrl.text).isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s2),
+                child: Text(s('recommend.unknownWords', {'words': c.unmatchedWords(_ctrl.text).join(', ')}), style: theme.textTheme.bodySmall),
+              ),
             for (final n in c.needs.where((n) => needs.contains(n.key) && n.caveat != null))
               Container(
                 margin: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s2),
@@ -133,7 +138,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
             for (final (g, title) in groups)
               if (results.any((r) => r.group == g))
                 ExpansionTile(
-                  initiallyExpanded: g == RecGroup.all || (g == RecGroup.partial && !hasAll),
+                  initiallyExpanded: g == firstGroup || (g == RecGroup.grades && firstGroup == RecGroup.all),
                   title: Text('$title (${results.where((r) => r.group == g).length})', style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
                   children: [
                     for (final r in results.where((r) => r.group == g))

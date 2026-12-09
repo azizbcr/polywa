@@ -5,7 +5,7 @@ export { TEST_METHODS } from './test-methods';
 export { POLYMER_OVERVIEWS } from './polymers';
 export { POLYMER_INDEX, POLYMER_CATEGORIES } from './polymer-index';
 export { POLYMER_TIPS } from './tips';
-export { RECOMMENDER_NEEDS, POLYMER_FITS, EXAMPLE_QUERIES, recommend, parseNeeds, NEED_PROPERTIES } from './recommender';
+export { RECOMMENDER_NEEDS, POLYMER_FITS, EXAMPLE_QUERIES, recommend, parseNeeds, unmatchedWords, NEED_PROPERTIES } from './recommender';
 export type { RecommendResult } from './recommender';
 export { ADDITIVES, ADDITIVE_GROUPS, EFFECT_AREAS } from './additives';
 export { POLYMER_ALIASES, foldSearch, polymerSearchText, matchesSearch } from './search';
