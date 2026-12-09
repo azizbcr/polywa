@@ -26,13 +26,29 @@ void main() {
 
   test('groups full fits first', () {
     final r = c.recommend(['high_flow', 'impact']);
-    expect(r.first.group, RecGroup.all);
-    final all = r.where((x) => x.group == RecGroup.all).map((x) => x.slug).toList();
-    expect(all, containsAll(['pp', 'abs', 'pc', 'ps']));
-    expect(all, isNot(contains('ptfe')));
+    // MFI is a grade property: matches come through suitable grades, not unconditionally.
+    expect(r.first.group, RecGroup.grades);
+    final viaGrades = r.where((x) => x.group == RecGroup.grades).map((x) => x.slug).toList();
+    expect(viaGrades, containsAll(['pp', 'abs', 'pc', 'ps']));
+    expect(viaGrades, isNot(contains('ptfe')));
+    final all = c.recommend(['impact', 'transparency']).where((x) => x.group == RecGroup.all).map((x) => x.slug).toList();
+    expect(all, containsAll(['pc', 'petg']));
     for (var i = 1; i < r.length; i++) {
       expect(r[i - 1].group.index <= r[i].group.index, isTrue);
     }
     expect(c.recommend([]), isEmpty);
+  });
+
+  test('heat + transparent + food contact: PSU first via grades, PLA a conflict', () {
+    final r = c.recommend(['heat', 'transparency', 'food_contact']);
+    expect(r.first.slug, 'psu');
+    expect(r.first.group, RecGroup.grades);
+    expect(r.firstWhere((x) => x.slug == 'pla').group, RecGroup.conflict);
+  });
+
+  test('unmatched words', () {
+    expect(c.unmatchedWords('Darbeye dayanıklı ve şeffaf bir malzeme'), isEmpty);
+    expect(c.unmatchedWords('şeffaf ve kokusuz bir parça'), ['kokusuz']);
+    expect(c.unmatchedWords('geri dönüştürülebilir'), isEmpty);
   });
 }

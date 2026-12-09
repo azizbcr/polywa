@@ -918,7 +918,9 @@
     "howBody": "Eşleşmeler, her polimer özetindeki niteliksel güçlü ve zayıf yönlerden ve bilinen grade seçeneklerinden (ör. darbe kopolimeri PP, HIPS, cam elyaf takviyeli poliamid) gelir. Sıralama bir puan değil, gruplamadır.",
     "numericNote": "Eşleşmelerin altındaki değerler, grade ve test koşuluyla birlikte kaynak gösterilen teknik föy veya literatürden gelir. Polywa bunlara göre sıralama yapmaz: aynı polimerin grade’leri çok farklı olabilir ve farklı test yöntemleriyle ölçülen değerler karşılaştırılamaz. Editör kontrolü bekleyen değerler \"inceleniyor\" olarak işaretlenir. Grade’i her zaman teknik föyünden doğrulayın.",
     "draft": "Erken malzeme seçimi için taslak rehber; şartname değildir.",
-    "evidenceTitle": "Kaynaklı değerler (sıralama değildir)"
+    "evidenceTitle": "Kaynaklı değerler (sıralama değildir)",
+    "groupGrades": "Uygun grade ile tüm ihtiyaçlara uyuyor",
+    "unknownWords": "Anlaşılmadı, dikkate alınmadı: {words}. Bunun yerine listeden bir ihtiyaç seçin."
   },
   "compareMobile": {
     "pick": "2 ile 4 arasında polimer seç.",

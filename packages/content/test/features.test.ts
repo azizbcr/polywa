@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { GLOSSARY, PROCESSES, TEST_METHODS, POLYMER_INDEX, POLYMER_TIPS, RECOMMENDER_NEEDS, POLYMER_FITS, EXAMPLE_QUERIES, recommend, parseNeeds, POLYMER_ALIASES, matchesSearch, polymerSearchText } from '../src';
+import { GLOSSARY, PROCESSES, TEST_METHODS, POLYMER_INDEX, POLYMER_TIPS, RECOMMENDER_NEEDS, POLYMER_FITS, EXAMPLE_QUERIES, recommend, parseNeeds, unmatchedWords, POLYMER_ALIASES, matchesSearch, polymerSearchText } from '../src';
 
 const seed = readFileSync(new URL('../../../supabase/seed.sql', import.meta.url), 'utf8');
 const NUMERIC_WITH_UNIT = /\d+(?:[.,]\d+)?\s?(?:°C|°F|MPa|GPa|kJ|J\/m|g\/cm|kg\/m|%|g\/10)/;
@@ -66,12 +66,15 @@ describe('recommender', () => {
 
   it('groups full fits first and never lists polymers with no fit', () => {
     const r = recommend(['high_flow', 'impact'], slugs);
-    expect(r[0]!.group).toBe('all');
-    const all = r.filter((x) => x.group === 'all').map((x) => x.slug);
-    expect(all).toEqual(expect.arrayContaining(['pp', 'abs', 'pc', 'ps']));
-    expect(all).not.toContain('ptfe');
+    // MFI is a grade property, so no family is an unconditional match: everything that fits is in 'grades'.
+    expect(r[0]!.group).toBe('grades');
+    const viaGrades = r.filter((x) => x.group === 'grades').map((x) => x.slug);
+    expect(viaGrades).toEqual(expect.arrayContaining(['pp', 'abs', 'pc', 'ps']));
+    expect(viaGrades).not.toContain('ptfe');
     expect(r.every((x) => x.met > 0)).toBe(true);
-    const order = { all: 0, partial: 1, conflict: 2 };
+    const all = recommend(['impact', 'transparency'], slugs).filter((x) => x.group === 'all').map((x) => x.slug);
+    expect(all).toEqual(expect.arrayContaining(['pc', 'petg']));
+    const order = { all: 0, grades: 1, partial: 2, conflict: 3 };
     for (let i = 1; i < r.length; i++) expect(order[r[i - 1]!.group]).toBeLessThanOrEqual(order[r[i]!.group]);
     expect(recommend([], slugs)).toEqual([]);
   });
@@ -103,5 +106,31 @@ describe('polymer search', () => {
   it('every alias key is a known polymer', () => {
     const slugs = new Set(POLYMER_INDEX.map((p) => p.slug));
     for (const k of Object.keys(POLYMER_ALIASES)) expect(slugs.has(k), k).toBe(true);
+  });
+});
+
+describe('recommender: new needs and unmatched words', () => {
+  const slugs = POLYMER_INDEX.map((p) => p.slug);
+  it('recognises food contact, sterilisation, cost and recycling', () => {
+    expect(parseNeeds('gıda temaslı, otoklavlanabilir, ucuz ve geri dönüştürülebilir')).toEqual(['food_contact', 'sterilization', 'low_cost', 'recyclable']);
+    expect(parseNeeds('food contact, autoclave, low cost, recyclable')).toEqual(['food_contact', 'sterilization', 'low_cost', 'recyclable']);
+  });
+  it('never makes food contact an unconditional match', () => {
+    const r = recommend(['food_contact'], slugs);
+    expect(r.length).toBeGreaterThan(0);
+    expect(r.every((x) => x.group === 'grades')).toBe(true);
+  });
+  it('heat + transparent + food contact puts PSU first via grades and keeps PLA out of full matches', () => {
+    const r = recommend(['heat', 'transparency', 'food_contact'], slugs);
+    expect(r[0]!.slug).toBe('psu');
+    expect(r[0]!.group).toBe('grades');
+    expect(r.find((x) => x.slug === 'pla')!.group).toBe('conflict');
+  });
+  it('reports words it did not understand, ignoring filler words and keyword stems', () => {
+    expect(unmatchedWords('Darbeye dayanıklı ve şeffaf bir malzeme')).toEqual([]);
+    expect(unmatchedWords('şeffaf ve kokusuz bir parça')).toEqual(['kokusuz']);
+    expect(unmatchedWords('gıda temaslı, food contact')).toEqual([]);
+    expect(unmatchedWords('geri dönüştürülebilir')).toEqual([]);
+    expect(unmatchedWords('')).toEqual([]);
   });
 });

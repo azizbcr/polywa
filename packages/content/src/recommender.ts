@@ -41,6 +41,42 @@ export const RECOMMENDER_NEEDS: RecommenderNeed[] = [
   { key: 'electrical', label: { en: 'Electrical insulation', tr: 'Elektriksel yalıtım' }, keywords: ['elektrik', 'yalıtım', 'yalitim', 'izolasyon', 'electrical', 'insulat'] },
   { key: 'barrier', label: { en: 'Moisture / gas barrier', tr: 'Nem / gaz bariyeri' }, keywords: ['bariyer', 'barrier', 'gaz geçir', 'gaz gecir', 'nem geçir', 'nem gecir'] },
   { key: 'bio', label: { en: 'Bio-based / biodegradable', tr: 'Biyo bazlı / biyobozunur' }, keywords: ['biyo', 'bio', 'doğada', 'dogada', 'kompost', 'compost', 'çevreci', 'cevreci', 'sürdürülebilir', 'surdurulebilir', 'sustainab'] },
+  {
+    key: 'food_contact',
+    label: { en: 'Food contact', tr: 'Gıda teması' },
+    keywords: ['gıda', 'gida', 'food', 'yiyecek', 'içecek', 'icecek', 'beverage', 'mutfak', 'kitchen'],
+    caveat: {
+      en: 'Food-contact suitability belongs to a specific grade and its declaration of compliance (e.g. EU 10/2011, FDA 21 CFR), never to the polymer family. Ask the supplier for the declaration.',
+      tr: 'Gıda temasına uygunluk polimer ailesinin değil, belirli bir grade’in ve uygunluk beyanının (ör. AB 10/2011, FDA 21 CFR) özelliğidir. Tedarikçiden beyanı isteyin.',
+    },
+  },
+  {
+    key: 'sterilization',
+    label: { en: 'Sterilisation (steam / autoclave)', tr: 'Sterilizasyon (buhar / otoklav)' },
+    keywords: ['steril', 'otoklav', 'autoclav'],
+    caveat: {
+      en: 'Depends on the method (steam, ethylene oxide, gamma, e-beam) and on the number of cycles. Check the grade for the method you use.',
+      tr: 'Yönteme (buhar, etilen oksit, gama, elektron ışını) ve döngü sayısına bağlıdır. Kullandığınız yöntem için grade’i kontrol edin.',
+    },
+  },
+  {
+    key: 'low_cost',
+    label: { en: 'Low material cost', tr: 'Düşük malzeme maliyeti' },
+    keywords: ['ucuz', 'maliyet', 'ekonomik', 'fiyat', 'cheap', 'cost', 'inexpensive', 'budget'],
+    caveat: {
+      en: 'Relative price class of the polymer family only; real prices move with market, grade and volume.',
+      tr: 'Yalnızca polimer ailesinin göreli fiyat sınıfı; gerçek fiyat piyasaya, grade’e ve miktara göre değişir.',
+    },
+  },
+  {
+    key: 'recyclable',
+    label: { en: 'Recyclability', tr: 'Geri dönüştürülebilirlik' },
+    keywords: ['geri dönüş', 'geri donus', 'geri kazanım', 'geri kazanim', 'recycl'],
+    caveat: {
+      en: 'Means an established mechanical recycling stream exists for the family. Whether a part is recycled depends on local collection, colour, fillers and multi-material design.',
+      tr: 'Aile için yerleşik bir mekanik geri dönüşüm akışı olduğunu anlatır. Parçanın gerçekten geri dönüşmesi yerel toplamaya, renge, dolgulara ve çok malzemeli tasarıma bağlıdır.',
+    },
+  },
 ];
 
 const MELT_PROCESSABLE = ['pp', 'pe', 'hdpe', 'ldpe', 'lldpe', 'pvc', 'ps', 'pet', 'abs', 'pa6', 'pa66', 'pc', 'pom', 'pmma', 'pbt', 'petg', 'peek', 'pps', 'pei', 'psu', 'tpu', 'tpe', 'pla', 'pha', 'pbs'];
@@ -104,6 +140,22 @@ set('barrier', 'strong', ['hdpe', 'pet']);
 
 set('bio', 'strong', ['pla', 'pha', 'pbs']);
 
+// Food contact: grade + compliance declaration; listed only for families widely sold in food-contact grades.
+set('food_contact', 'grades', ['pp', 'pe', 'hdpe', 'ldpe', 'lldpe', 'pet', 'petg', 'ps', 'pc', 'pa6', 'pa66', 'pom', 'pmma', 'pbt', 'peek', 'psu', 'pei', 'ptfe', 'pla']);
+
+// Repeated steam sterilisation: high-Tg amorphous / high-performance polymers; PP and PC only in suitable grades / limited cycles.
+set('sterilization', 'strong', ['psu', 'pei', 'peek', 'ptfe', 'pps']);
+set('sterilization', 'grades', ['pp', 'pc']);
+set('sterilization', 'weak', ['pe', 'ldpe', 'lldpe', 'ps', 'pla', 'pet']);
+
+// Price class of the family (commodity vs high-performance).
+set('low_cost', 'strong', ['pp', 'pe', 'hdpe', 'ldpe', 'lldpe', 'pvc', 'ps']);
+set('low_cost', 'weak', ['peek', 'pei', 'pps', 'psu', 'ptfe']);
+
+// Established mechanical recycling streams vs crosslinked materials that cannot be remelted.
+set('recyclable', 'strong', ['pet', 'hdpe', 'pp', 'ldpe', 'pe']);
+set('recyclable', 'weak', ['epoxy', 'phenolic', 'unsaturated-polyester', 'epdm', 'nbr', 'sbr']);
+
 /**
  * Which sourced property values are shown as evidence for each need (keys of property_definitions).
  * The recommender lists these values next to each match, with grade and source; it does not rank by them.
@@ -130,7 +182,8 @@ export interface RecommendResult {
   met: number;
   strong: number;
   weak: number;
-  group: 'all' | 'partial' | 'conflict';
+  /** all: every need is a known strength; grades: every need is met, some only by suitable grades. */
+  group: 'all' | 'grades' | 'partial' | 'conflict';
 }
 
 /**
@@ -154,10 +207,10 @@ export function recommend(needs: string[], slugs: string[]): RecommendResult[] {
       else if (lv === 'weak') weak++;
     }
     if (met === 0) continue;
-    const group = weak > 0 ? 'conflict' : met === needs.length ? 'all' : 'partial';
+    const group = weak > 0 ? 'conflict' : met < needs.length ? 'partial' : strong === needs.length ? 'all' : 'grades';
     out.push({ slug, fits: row, met, strong, weak, group });
   }
-  const g = { all: 0, partial: 1, conflict: 2 } as const;
+  const g = { all: 0, grades: 1, partial: 2, conflict: 3 } as const;
   return out.sort((a, b) => g[a.group] - g[b.group] || b.met - a.met || b.strong - a.strong || a.slug.localeCompare(b.slug));
 }
 
@@ -185,10 +238,35 @@ export function parseNeeds(text: string): string[] {
   return found;
 }
 
+const STOPWORDS = new Set(
+  ('ve ile bir için icin iyi yüksek yuksek düşük dusuk çok cok daha az olan olmalı olmali gerek gerekli lazım lazim malzeme malzemesi polimer plastik parça parca ' +
+    'dayanım dayanim dayanımı dayanimi dayanımlı dayanimli dayanıklı dayanikli istiyorum arıyorum ariyorum bana uygun uyumlu olsun temas temaslı temasli temasa' +
+    ' and with high low good very for the material polymer plastic part resistant resistance need want contact')
+    .split(' ')
+    .map((w) => norm(w)),
+);
+
+/**
+ * Words of the query that matched no need and are not filler words, so the UI can say what it did not understand
+ * (e.g. "şok" or a typo). Keyword starts count as matched ("darbeye" ← "darbe").
+ */
+export function unmatchedWords(text: string): string[] {
+  const keys = RECOMMENDER_NEEDS.flatMap((n) => n.keywords.map(norm));
+  const words = norm(text).split(/[^a-zçğöşü0-9]+/).filter((w) => w.length >= 3);
+  const used = (w: string, i: number, all: string[]) =>
+    keys.some((k) => {
+      if (!k.includes(' ')) return w.startsWith(k);
+      // multi-word keywords ("geri dönüş"): this word and the next together
+      return `${w} ${all[i + 1] ?? ''}`.startsWith(k) || `${all[i - 1] ?? ''} ${w}`.startsWith(k);
+    });
+  return [...new Set(words.filter((w, i, all) => !STOPWORDS.has(w) && !used(w, i, all)))];
+}
+
 export const EXAMPLE_QUERIES = [
   { en: 'High MFI with good impact strength', tr: 'Yüksek MFI’lı, darbe dayanımı iyi bir malzeme' },
   { en: 'Transparent and tough', tr: 'Şeffaf ve tok' },
   { en: 'Gear: low friction, dimensionally stable', tr: 'Dişli için: düşük sürtünme, boyutsal kararlı' },
   { en: 'Outdoor seal, flexible and UV resistant', tr: 'Dış ortam contası: esnek ve UV dayanımlı' },
   { en: 'Under-hood: heat, oil and fuel resistance', tr: 'Motor altı: ısı, yağ ve yakıt dayanımı' },
+  { en: 'Food contact, transparent, autoclavable', tr: 'Gıda temaslı, şeffaf, otoklavlanabilir' },
 ];
