@@ -69,6 +69,25 @@
     { "name": "ft·lbf/in to J/m", "fn": "convert",
       "input": { "quantity": "notched_impact", "value": 1, "from": "ft·lbf/in", "to": "J/m" }, "expect": { "": 53.378659383126 } },
     { "name": "g/cm³ to lb/ft³", "fn": "convert",
-      "input": { "quantity": "density", "value": 1, "from": "g/cm³", "to": "lb/ft³" }, "expect": { "": 62.42796057614 } }
+      "input": { "quantity": "density", "value": 1, "from": "g/cm³", "to": "lb/ft³" }, "expect": { "": 62.42796057614 } },
+    { "name": "scrap measure 950 good 50 scrap", "fn": "scrapRate",
+      "input": { "mode": "measure", "good": 950, "scrap": 50 }, "expect": { "scrapPercent": 5, "yieldPercent": 95, "total": 1000 } },
+    { "name": "scrap measure by mass", "fn": "scrapRate",
+      "input": { "mode": "measure", "good": 48.5, "scrap": 1.5 }, "expect": { "scrapPercent": 3, "total": 50 } },
+    { "name": "scrap measure nothing produced", "fn": "scrapRate",
+      "input": { "mode": "measure", "good": 0, "scrap": 0 }, "error": "must_be_positive" },
+    { "name": "scrap required input 1000 good at 4 %", "fn": "scrapRate",
+      "input": { "mode": "required_input", "goodTarget": 1000, "scrapPercent": 4 }, "expect": { "total": 1041.6666666667, "scrap": 41.6666666667 } },
+    { "name": "scrap 100 % rejected", "fn": "scrapRate",
+      "input": { "mode": "required_input", "goodTarget": 1000, "scrapPercent": 100 }, "error": "percent_out_of_range" },
+    { "name": "part weight 4 cavities with runner and order", "fn": "partWeight",
+      "input": { "mode": "from_mass", "partMass": 12.5, "cavities": 4, "runnerMass": 6, "quantity": 10002 },
+      "expect": { "shotMass": 56, "runnerPercent": 10.7142857143, "shots": 2501, "materialMass": 140056 } },
+    { "name": "part weight from volume", "fn": "partWeight",
+      "input": { "mode": "from_volume", "partVolume": 20, "density": 0.905, "cavities": 2 }, "expect": { "partMass": 18.1, "shotMass": 36.2, "runnerPercent": 0 } },
+    { "name": "part weight exact multiple of cavities", "fn": "partWeight",
+      "input": { "mode": "from_mass", "partMass": 10, "cavities": 8, "quantity": 800 }, "expect": { "shots": 100, "materialMass": 8000 } },
+    { "name": "part weight fractional cavities", "fn": "partWeight",
+      "input": { "mode": "from_mass", "partMass": 10, "cavities": 2.5 }, "error": "must_be_integer" }
   ]
 }

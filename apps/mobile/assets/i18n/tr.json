@@ -119,7 +119,8 @@
     "mold_smaller_than_part": "Parça ölçüsü kalıp ölçüsünden büyük — girdileri kontrol edin",
     "dry_exceeds_wet": "Kuru kütle yaş kütleden büyük olamaz",
     "unit_mismatch": "Üç değerden tam olarak ikisini girin",
-    "unknown_unit": "Bilinmeyen birim"
+    "unknown_unit": "Bilinmeyen birim",
+    "must_be_integer": "Tam sayı olmalı"
   },
   "calc": {
     "title": "Mühendislik hesaplayıcıları",
@@ -178,7 +179,16 @@
       "targetPercent": "Hedef nem, yaş baz (%)",
       "lengthUnit": "Uzunluk birimi",
       "densityUnit": "Yoğunluk birimi",
-      "calculate": "Hesapla"
+      "calculate": "Hesapla",
+      "good": "Sağlam (adet veya kütle)",
+      "scrap": "Fire (aynı birim)",
+      "goodTarget": "Gereken sağlam çıktı (adet veya kütle)",
+      "scrapPercent": "Beklenen fire oranı",
+      "partMass": "Parça kütlesi",
+      "partVolume": "Parça hacmi",
+      "cavities": "Göz sayısı",
+      "runnerMass": "Baskı başına yolluk / meme kütlesi",
+      "orderQuantity": "Sipariş adedi (parça)"
     },
     "modes": {
       "analyse": "Kütleleri analiz et",
@@ -193,7 +203,10 @@
       "from_cuts": "Kesitlerden MFR",
       "solve_mass": "Kütleyi bul",
       "solve_volume": "Hacmi bul",
-      "solve_density": "Yoğunluğu bul"
+      "solve_density": "Yoğunluğu bul",
+      "required_input": "Gereken girdi",
+      "from_mass": "Parça kütlesinden",
+      "from_volume": "Hacim × yoğunluktan"
     },
     "outputs": {
       "density": "Teorik yoğunluk",
@@ -227,7 +240,17 @@
       "solved": "Bulunan değer",
       "water": "Uzaklaştırılacak su",
       "finalMass": "Kurutma sonrası kütle",
-      "component": "Bileşen"
+      "component": "Bileşen",
+      "scrapPercent": "Fire oranı",
+      "yieldPercent": "Verim (sağlam payı)",
+      "totalProduced": "Toplam üretim",
+      "requiredInput": "Üretilecek / beslenecek (fire dahil)",
+      "expectedScrap": "Beklenen fire",
+      "partMass": "Parça kütlesi",
+      "shotMass": "Baskı kütlesi",
+      "runnerPercent": "Yolluğun baskıdaki payı",
+      "shots": "Gereken baskı sayısı",
+      "materialMass": "Gereken malzeme (fire hariç)"
     },
     "steps": {
       "mix": {
@@ -319,6 +342,23 @@
           "to_kelvin": "Kelvin'e çevir",
           "result": "Hedef birime çevir"
         }
+      },
+      "scrap": {
+        "step": {
+          "total": "Toplam = sağlam + fire",
+          "percent": "Fire oranı",
+          "required": "Girdi = sağlam / (1 − fire)",
+          "scrap_amount": "Fire = girdi − sağlam"
+        }
+      },
+      "partweight": {
+        "step": {
+          "part_mass": "Parça kütlesi = V × ρ",
+          "shot_mass": "Baskı = parça × göz + yolluk",
+          "runner_share": "Yolluk payı",
+          "shots": "Baskı = ⌈adet / göz⌉",
+          "material": "Malzeme = baskı × baskı kütlesi"
+        }
       }
     },
     "quantities": {
@@ -408,6 +448,16 @@
         "title": "Birim çevirici",
         "description": "Tam dönüşüm katsayılarıyla mühendislik birimleri.",
         "formula": "Değerler SI temel birimleri üzerinden çevrilir. kJ/m² (Charpy, alan başına) ve J/m (Izod, genişlik başına) farklı büyüklüklerdir ve birbirine çevrilmez."
+      },
+      "scrap": {
+        "title": "Fire oranı",
+        "description": "Üretimdeki fire payı ya da hedef sağlam çıktı için ne kadar üretilmesi gerektiği.",
+        "formula": "Fire % = fire / (sağlam + fire) × 100; girdi = sağlam / (1 − fire%/100)."
+      },
+      "part-weight": {
+        "title": "Parça ve baskı ağırlığı",
+        "description": "Enjeksiyonda baskı kütlesi, yolluk payı, sipariş için baskı sayısı ve malzeme.",
+        "formula": "Baskı = parça × göz + yolluk; baskı sayısı = ⌈adet / göz⌉; malzeme = baskı sayısı × baskı kütlesi."
       }
     }
   },

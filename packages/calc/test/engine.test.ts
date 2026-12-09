@@ -96,8 +96,8 @@ describe('units', () => {
 });
 
 describe('registry', () => {
-  it('lists the 15 MVP calculators with unique keys', () => {
-    expect(CALCULATORS).toHaveLength(15);
-    expect(new Set(CALCULATORS.map((c) => c.key)).size).toBe(15);
+  it('lists the 17 MVP calculators with unique keys', () => {
+    expect(CALCULATORS).toHaveLength(17);
+    expect(new Set(CALCULATORS.map((c) => c.key)).size).toBe(17);
   });
 });
