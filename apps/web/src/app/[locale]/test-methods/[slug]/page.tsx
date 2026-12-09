@@ -41,7 +41,7 @@ export default async function TestMethodPage({ params }: Params) {
       <section className="flex max-w-3xl items-start gap-4 rounded-2xl bg-navy p-4 text-white sm:p-5">
         <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-teal"><IconTesting className="size-7" /></span>
         <span>
-          <span className="block text-xs font-semibold uppercase tracking-wide text-white/60">{t2('instrument')} · {t2(`categories.${m.category}`)}</span>
+          <span className="block text-xs font-semibold text-white/60">{t2('instrument')} · {t2(`categories.${m.category}`)}</span>
           <span className="mt-1 block font-display text-lg font-bold">{pick(m.instrument, locale)}</span>
         </span>
       </section>

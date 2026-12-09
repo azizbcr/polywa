@@ -32,3 +32,27 @@ export function LocaleSwitcher() {
     </label>
   );
 }
+
+/** Compact header switch: shows the other language's code, e.g. "EN" on Turkish pages. */
+export function LocaleToggle() {
+  const t = useTranslations('common');
+  const locale = useLocale();
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useParams();
+  const other = routing.locales.find((l) => l !== locale) ?? locale;
+  return (
+    <button
+      type="button"
+      lang={other}
+      title={`${t('language')}: ${NAMES[other] ?? other}`}
+      onClick={() =>
+        // @ts-expect-error -- pathname and params always match the current route
+        router.replace({ pathname, params, query: Object.fromEntries(new URLSearchParams(window.location.search)) }, { locale: other })
+      }
+      className="rounded-sm px-2 py-1.5 text-sm font-semibold text-white/75 hover:bg-white/10 hover:text-white"
+    >
+      {other.toUpperCase()}
+    </button>
+  );
+}

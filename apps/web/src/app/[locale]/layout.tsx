@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Sans, IBM_Plex_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { Archivo, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider, hasLocale } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -8,9 +8,10 @@ import { publicEnv } from '@/lib/env';
 import { AppShell } from '@/components/layout/AppShell';
 import '../globals.css';
 
-// Plex Sans for reading (full Turkish coverage), Plus Jakarta Sans for friendlier, app-like headings.
+// Plex Sans for reading (engineered, full Turkish coverage); Archivo, set semi-condensed, for headings:
+// an industrial grotesque in the spirit of technical catalogues and stamped resin sacks.
 const sans = IBM_Plex_Sans({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '600'], variable: '--font-sans', display: 'swap' });
-const display = Plus_Jakarta_Sans({ subsets: ['latin', 'latin-ext'], weight: ['500', '600', '700', '800'], variable: '--font-display', display: 'swap' });
+const display = Archivo({ subsets: ['latin', 'latin-ext'], axes: ['wdth'], variable: '--font-display', display: 'swap' });
 const mono = IBM_Plex_Mono({ subsets: ['latin', 'latin-ext'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
 
 export function generateStaticParams() {

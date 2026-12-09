@@ -25,40 +25,43 @@
   --color-cls-thermoset: var(--pw-cls-thermoset);
   --color-cls-elastomer: var(--pw-cls-elastomer);
   --color-cls-tpe: var(--pw-cls-tpe);
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
-  --radius-2xl: 22px;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
 }
 
 html { color-scheme: light; }
 html.dark { color-scheme: dark; }
 body { background: var(--pw-bg); color: var(--pw-text); }
 .tnum { font-variant-numeric: tabular-nums; }
+/* Archivo is variable in width: headings run semi-condensed, which keeps long Turkish words on one line. */
+.font-display { font-stretch: 88%; letter-spacing: -0.01em; }
+h1.font-display, .display-xl { font-stretch: 82%; letter-spacing: -0.02em; }
 :focus-visible { outline: 2px solid var(--pw-focus); outline-offset: 2px; }
 
 /* Structure-class hues used by the polymer chart (thermoplastic / thermoset / elastomer / TPE). */
 :root {
-  --pw-cls-thermoplastic: #2463A6;
-  --pw-cls-thermoset: #8F5B00;
-  --pw-cls-elastomer: #B5475B;
-  --pw-cls-tpe: #237873;
+  --pw-cls-thermoplastic: #2B5C8F;
+  --pw-cls-thermoset: #80561A;
+  --pw-cls-elastomer: #8E3E52;
+  --pw-cls-tpe: #2C6E67;
 }
 /* Used as badge backgrounds under white text, so dark mode keeps mid tones (WCAG AA with white). */
 html.dark {
-  --pw-cls-thermoplastic: #2F6CAF;
-  --pw-cls-thermoset: #8F5B00;
-  --pw-cls-elastomer: #B5475B;
-  --pw-cls-tpe: #237873;
+  --pw-cls-thermoplastic: #34679C;
+  --pw-cls-thermoset: #80561A;
+  --pw-cls-elastomer: #94445A;
+  --pw-cls-tpe: #2F7169;
 }
 
 /* Categorical series hues for comparison charts, fixed order by selection slot (never by rank). */
 :root {
-  --pw-series-1: #257de0;
-  --pw-series-2: #f47230;
-  --pw-series-3: #00b894;
-  --pw-series-4: #f2a600;
+  --pw-series-1: #1F4E9C;
+  --pw-series-2: #C4581F;
+  --pw-series-3: #2C8A6E;
+  --pw-series-4: #B08300;
 }
 html.dark {
   --pw-series-1: #338ced;

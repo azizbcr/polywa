@@ -80,7 +80,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery }: { polymer
             placeholder={t('placeholder')}
             className="mt-2 w-full resize-none rounded-xl bg-white px-3.5 py-2.5 text-[15px] text-[#101C32] placeholder:text-[#4A5568]/80 focus:outline-none focus:ring-2 focus:ring-teal"
           />
-          <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-white/60">{t('examples')}</p>
+          <p className="mt-3 text-xs font-semibold text-white/60">{t('examples')}</p>
           <div className="-mx-4 mt-1.5 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0">
             {EXAMPLE_QUERIES.map((q) => (
               <button key={q.en} type="button" onClick={() => onText(pick(q, locale))} className="shrink-0 rounded-full bg-white/10 px-3 py-1 text-left text-xs text-white hover:bg-white/20">
@@ -149,7 +149,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery }: { polymer
               const open = g.key === firstGroup || (g.key === 'grades' && firstGroup === 'all');
               return (
                 <details key={g.key} open={open} className="group/g space-y-2.5">
-                  <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold uppercase tracking-wide text-fg-muted [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-semibold text-fg-muted [&::-webkit-details-marker]:hidden">
                     <span aria-hidden className="transition-transform group-open/g:rotate-90">›</span>
                     {g.title} <span className="font-normal">({rows.length})</span>
                   </summary>
@@ -185,7 +185,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery }: { polymer
                               </span>
                               {evidenceFor(r.slug).length > 0 && (
                                 <span className="mt-2.5 block border-t border-border pt-2">
-                                  <span className="block text-[11px] font-semibold uppercase tracking-wide text-fg-muted">{t('evidenceTitle')}</span>
+                                  <span className="block text-[11px] font-semibold text-fg-muted">{t('evidenceTitle')}</span>
                                   <span className="mt-1 block space-y-1">
                                     {evidenceFor(r.slug).map((e, i) => (
                                       <span key={i} className="block text-xs leading-snug text-fg">

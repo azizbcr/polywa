@@ -81,7 +81,7 @@ export default async function AdminPolymerPage({ params, searchParams }: Params)
           </Field>
           {(['en', 'tr'] as const).map((loc) => (
             <fieldset key={loc} className="space-y-2 rounded-sm border border-border p-3">
-              <legend className="px-1 text-xs font-semibold uppercase text-fg-muted">{loc}</legend>
+              <legend className="px-1 text-xs font-semibold text-fg-muted">{loc}</legend>
               <Field label={t('form.name')}><input name={`name_${loc}`} defaultValue={trans(loc)?.name ?? ''} className={inputCls} /></Field>
               <Field label={t('form.summary')}><textarea name={`summary_${loc}`} rows={3} defaultValue={trans(loc)?.summary ?? ''} className={inputCls} /></Field>
             </fieldset>

@@ -41,7 +41,7 @@ export default async function GlossaryTermPage({ params }: Params) {
     <article className="space-y-8">
       <Link href="/glossary" className="text-sm text-primary hover:underline">← {t('title')}</Link>
       <header className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-wide text-fg-muted">{t(`categories.${g.category}` as 'categories.testing')}</p>
+        <p className="text-xs font-semibold text-fg-muted">{t(`categories.${g.category}` as 'categories.testing')}</p>
         <h1 className="mt-1 font-display text-4xl font-semibold tracking-tight text-fg">{g.term[l]}</h1>
         {g.term[o].toLocaleLowerCase(l) !== g.term[l].toLocaleLowerCase(l) && (
           <p className="mt-1 text-fg-muted">

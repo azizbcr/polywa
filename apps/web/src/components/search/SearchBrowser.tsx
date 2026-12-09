@@ -43,7 +43,7 @@ export function SearchBrowser({ entries, initialQuery }: { entries: SearchEntry[
       {foldSearch(q) && groups.length === 0 && <p className="text-fg-muted">{t('none', { q })}</p>}
       {groups.map((g) => (
         <section key={g.kind}>
-          <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-fg-muted">
+          <h2 className="mb-2 text-xs font-semibold text-fg-muted">
             {t(`kinds.${g.kind}`)} <span className="font-normal">({g.items.length})</span>
           </h2>
           <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
