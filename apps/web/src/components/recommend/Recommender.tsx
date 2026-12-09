@@ -7,7 +7,7 @@ import { Link } from '@/i18n/navigation';
 import { pick } from '@/lib/content/locale';
 import { CLASS_COLOR } from '@/components/polymers/classes';
 import { IconRecommend } from '@/components/layout/Icons';
-import { formatValue } from '@/lib/format';
+import { Val } from '@/components/units/Val';
 
 export interface RecPolymer {
   slug: string;
@@ -35,10 +35,6 @@ export function Recommender({ polymers, evidence = {}, initialQuery }: { polymer
   const t = useTranslations('recommend');
   const tp = useTranslations('polymers');
   const locale = useLocale();
-  const fmt = (n: number) => formatValue(n, locale);
-  const valueOf = (e: EvidenceItem) =>
-    e.value_text ??
-    (e.value_min !== null && e.value_max !== null ? `${fmt(e.value_min)} – ${fmt(e.value_max)}` : e.value_typical !== null ? fmt(e.value_typical) : e.value_min !== null ? `≥ ${fmt(e.value_min)}` : e.value_max !== null ? `≤ ${fmt(e.value_max)}` : '');
   const [text, setText] = useState(initialQuery);
   const [needs, setNeeds] = useState<string[]>(() => parseNeeds(initialQuery));
   const bySlug = useMemo(() => new Map(polymers.map((p) => [p.slug, p])), [polymers]);
@@ -194,7 +190,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery }: { polymer
                                     {evidenceFor(r.slug).map((e, i) => (
                                       <span key={i} className="block text-xs leading-snug text-fg">
                                         <span className="text-fg-muted">{e.name}: </span>
-                                        <span className="tnum font-semibold">{valueOf(e)}{e.unit ? ` ${e.unit}` : ''}</span>
+                                        <span className="tnum font-semibold"><Val value={e} unit={e.unit} locale={locale} /></span>
                                         <span className="text-fg-muted"> · {e.grade ?? tp('generic')}</span>
                                         {e.conditions && <span className="text-fg-muted"> · {e.conditions}</span>}
                                         <span className={`ml-1 ${STATUS_STYLE[e.status]}`}>· {tp(`verification.${e.status}` as 'verification.verified')}</span>

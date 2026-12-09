@@ -1064,5 +1064,14 @@
       "term": "Glossary",
       "defect": "Process defects"
     }
+  },
+  "units": {
+    "label": "Units",
+    "si": "SI",
+    "us": "US",
+    "siHint": "Metric units as printed by the source",
+    "usHint": "US customary units, converted for display (3 significant digits)",
+    "convertedFrom": "Converted from the source value {value}",
+    "note": "US values are converted from the source for display and rounded to 3 significant digits. The chart and CSV export use the source units."
   }
 }

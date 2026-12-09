@@ -12,7 +12,8 @@ import { GROUP_ORDER } from '@/lib/compare/compare';
 import { pick } from '@/lib/content/locale';
 import { CLASS_COLOR } from '@/components/polymers/classes';
 import { pageMeta } from '@/lib/seo';
-import { formatValue } from '@/lib/format';
+import { UnitNote, Val } from '@/components/units/Val';
+import { UnitToggle } from '@/components/units/UnitToggle';
 
 export const revalidate = 3600;
 
@@ -52,7 +53,6 @@ export default async function PolymerPage({ params }: Params) {
   const trec = await getTranslations('recycling');
   const recycled = recyclingForPolymer(slug);
 
-  const num = (n: number) => formatValue(n, locale);
   const gradeName = new Map(grades.map((g) => [g.id, `${g.grade_code} (${g.manufacturer})`]));
   // Properties grouped by type (mechanical, thermal, ...), several values of one property kept together.
   const groups = GROUP_ORDER.map((group) => {
@@ -61,14 +61,6 @@ export default async function PolymerPage({ params }: Params) {
     for (const p of rows) byKey.set(p.key, [...(byKey.get(p.key) ?? []), p]);
     return { group, items: [...byKey.values()] };
   }).filter((g) => g.items.length > 0);
-  const valueText = (p: PropertyValue) => {
-    if (p.value_text) return p.value_text;
-    if (p.value_min !== null && p.value_max !== null) return `${num(p.value_min)} – ${num(p.value_max)}`;
-    if (p.value_typical !== null) return num(p.value_typical);
-    if (p.value_min !== null) return `≥ ${num(p.value_min)}`;
-    if (p.value_max !== null) return `≤ ${num(p.value_max)}`;
-    return '';
-  };
 
   return (
     <article className="space-y-6">
@@ -122,7 +114,11 @@ export default async function PolymerPage({ params }: Params) {
       )}
 
       <section className="space-y-4">
-        <h2 className="font-display text-xl font-semibold">{t('properties')}</h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-display text-xl font-semibold">{t('properties')}</h2>
+          {properties.length > 0 && <UnitToggle />}
+        </div>
+        <UnitNote />
         {properties.length === 0 ? (
           <p className="rounded-md border border-dashed border-border bg-surface p-4 text-sm text-fg-muted">{tc('noVerifiedData')}</p>
         ) : (
@@ -139,7 +135,7 @@ export default async function PolymerPage({ params }: Params) {
                         return (
                           <li key={p.id}>
                             <div className="tnum font-display text-xl font-semibold text-fg">
-                              {valueText(p)} {p.unit && <span className="text-base font-normal text-fg-muted">{p.unit}</span>}
+                              <Val value={p} unit={p.unit} locale={locale} unitClassName="text-base font-normal text-fg-muted" />
                             </div>
                             <div className="text-xs font-medium text-fg">{p.grade_id ? gradeName.get(p.grade_id) ?? t('grade') : t('generic')}</div>
                             {cond && <div className="mt-0.5 text-xs leading-snug text-fg-muted">{cond}</div>}
