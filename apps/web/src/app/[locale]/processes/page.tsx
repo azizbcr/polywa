@@ -22,6 +22,13 @@ export default async function ProcessesPage({ params }: { params: Promise<{ loca
         <p className="mt-1 text-fg-muted">{t('subtitle')}</p>
       </header>
       <DraftNote />
+      <Link href="/processes/troubleshooting" className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface p-4 hover:border-primary">
+        <span className="min-w-0">
+          <span className="block font-display text-lg font-semibold text-fg group-hover:text-primary">{t('troubleshootingCta')}</span>
+          <span className="block text-sm text-fg-muted">{t('troubleshootingCtaBody')}</span>
+        </span>
+        <span aria-hidden className="text-xl text-primary">→</span>
+      </Link>
       <ul className="divide-y divide-border border-y border-border">
         {PROCESSES.map((p) => (
           <li key={p.slug}>

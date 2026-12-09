@@ -184,6 +184,24 @@ class RecyclingProblem {
   final List<String> relatedTests;
 }
 
+class ProcessDefect {
+  ProcessDefect.fromJson(Map<String, dynamic> j)
+      : slug = j['slug'] as String,
+        process = j['process'] as String,
+        name = Bi.from(j['name']),
+        symptoms = BiList.from(j['symptoms']),
+        causes = BiList.from(j['causes']),
+        actions = BiList.from(j['actions']),
+        relatedTests = List<String>.from(j['relatedTests'] as List);
+  final String slug;
+  final String process;
+  final Bi name;
+  final BiList symptoms;
+  final BiList causes;
+  final BiList actions;
+  final List<String> relatedTests;
+}
+
 class QcCheck {
   QcCheck.fromJson(Map<String, dynamic> j)
       : slug = j['slug'] as String,
@@ -235,7 +253,8 @@ class Content {
         recyclingTopics = [for (final t in j['recyclingTopics'] as List) RecyclingTopic.fromJson(t as Map<String, dynamic>)],
         recycledPolymers = [for (final r in j['recycledPolymers'] as List) RecycledPolymer.fromJson(r as Map<String, dynamic>)],
         recyclingProblems = [for (final r in j['recyclingProblems'] as List) RecyclingProblem.fromJson(r as Map<String, dynamic>)],
-        recyclingQc = [for (final q in j['recyclingQc'] as List) QcCheck.fromJson(q as Map<String, dynamic>)];
+        recyclingQc = [for (final q in j['recyclingQc'] as List) QcCheck.fromJson(q as Map<String, dynamic>)],
+        defects = [for (final d in j['defects'] as List) ProcessDefect.fromJson(d as Map<String, dynamic>)];
 
   final List<PolymerEntry> polymers;
   final Map<String, Bi> categories;
@@ -252,6 +271,7 @@ class Content {
   final List<RecycledPolymer> recycledPolymers;
   final List<RecyclingProblem> recyclingProblems;
   final List<QcCheck> recyclingQc;
+  final List<ProcessDefect> defects;
 
   TestMethod? testMethod(String slug) => testMethods.where((m) => m.slug == slug).firstOrNull;
   List<Additive> additivesFor(String polymer) => additives.where((a) => a.typicalPolymers.contains(polymer)).toList();

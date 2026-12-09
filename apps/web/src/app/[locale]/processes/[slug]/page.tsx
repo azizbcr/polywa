@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { PROCESSES, getProcess } from '@polywa/content';
+import { PROCESSES, PROCESS_DEFECTS, getProcess } from '@polywa/content';
 import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { DraftNote } from '@/components/content/DraftNote';
@@ -32,6 +32,7 @@ export default async function ProcessPage({ params }: Params) {
   const tc = await getTranslations('content');
   const tcalc = await getTranslations('calc');
   const name = await polymerNames(locale);
+  const defects = PROCESS_DEFECTS.filter((x) => x.process === p.slug);
 
   return (
     <article className="space-y-8">
@@ -70,6 +71,13 @@ export default async function ProcessPage({ params }: Params) {
           </ul>
         </section>
       </div>
+
+      {defects.length > 0 && (
+        <ChipLinks
+          label={t('troubleshooting')}
+          items={defects.map((x) => ({ href: `/processes/troubleshooting?p=${p.slug}#${x.slug}`, text: pick(x.name, locale) }))}
+        />
+      )}
 
       <div className="max-w-4xl space-y-5">
         <ChipLinks label={tc('polymersLink')} items={p.typicalPolymers.map((s) => ({ href: `/polymers/${s}`, text: name(s).abbreviation, title: name(s).name }))} />

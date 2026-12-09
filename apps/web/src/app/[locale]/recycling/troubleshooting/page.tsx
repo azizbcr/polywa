@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
 import { MarkList } from '@/components/additives/Lists';
+import { OpenHashDetails } from '@/components/content/OpenHashDetails';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
 
@@ -28,6 +29,7 @@ export default async function RecyclingTroubleshootingPage({ params }: { params:
         <p className="mt-1 text-fg-muted">{t('troubleshootingLead')}</p>
       </header>
       <DraftNote />
+      <OpenHashDetails />
 
       <section className="space-y-3">
         {RECYCLING_PROBLEMS.map((p) => (

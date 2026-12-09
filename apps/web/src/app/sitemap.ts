@@ -19,6 +19,7 @@ export function sitemapPaths(): PagePath[] {
     ...CALCULATORS.map((c) => `/calculators/${c.key}` as const),
     '/formulations',
     '/processes',
+    '/processes/troubleshooting',
     ...PROCESSES.map((p) => `/processes/${p.slug}` as const),
     '/additives',
     ...ADDITIVES.map((a) => `/additives/${a.slug}` as const),
