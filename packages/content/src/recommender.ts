@@ -67,8 +67,10 @@ set('stiffness', 'grades', ['pp', 'pa6', 'pbt', 'pps', 'unsaturated-polyester'])
 set('stiffness', 'weak', ['pe', 'ldpe', 'pbs']);
 
 set('heat', 'strong', ['peek', 'pei', 'pps', 'psu', 'phenolic', 'ptfe']);
-set('heat', 'grades', ['pa66', 'pla']); // glass-filled PA66, crystallised PLA
-set('heat', 'weak', ['pe', 'ldpe', 'ps']);
+set('heat', 'grades', ['pa66']); // glass-filled PA66
+// PLA: standard (amorphous) grades soften at low temperature; crystallised grades resist more heat but lose clarity,
+// so 'grades' here would wrongly make PLA a full match for heat + transparency.
+set('heat', 'weak', ['pe', 'ldpe', 'ps', 'pla']);
 
 set('chemical', 'strong', ['pe', 'hdpe', 'pp', 'ptfe', 'peek', 'pps', 'epoxy']);
 set('chemical', 'weak', ['ps', 'abs', 'pmma', 'pc']);
