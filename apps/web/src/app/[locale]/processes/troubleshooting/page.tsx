@@ -35,7 +35,7 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
       key={href}
       href={href}
       aria-current={on ? 'page' : undefined}
-      className={`inline-block rounded-full border px-3 py-1 text-sm ${on ? 'border-primary bg-primary text-on-primary' : 'border-border bg-surface text-fg hover:border-primary hover:text-primary'}`}
+      className={`inline-block rounded-md border px-3 py-1 text-sm ${on ? 'border-primary bg-primary text-on-primary' : 'border-border bg-surface text-fg hover:border-primary hover:text-primary'}`}
     >
       {label}
     </Link>

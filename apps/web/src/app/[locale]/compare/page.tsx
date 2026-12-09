@@ -129,13 +129,13 @@ export default async function ComparePage({ params, searchParams }: Props) {
             {!anyValue && <Notice tone="info">{t('noValuesAtAll')}</Notice>}
 
             <section className="space-y-3">
-              <h2 className="font-display text-xl font-semibold">{t('chartTitle')}</h2>
+              <h2 className="border-b border-fg/80 pb-2 font-display text-2xl font-bold text-fg">{t('chartTitle')}</h2>
               {axes.length < MIN_RADAR_AXES ? (
-                <p className="rounded-md border border-dashed border-border bg-surface p-4 text-sm text-fg-muted">
+                <p className="border-b border-border pb-4 text-sm text-fg-muted">
                   {t('chartEmpty', { min: MIN_RADAR_AXES, count: axes.length })}
                 </p>
               ) : (
-                <div className="space-y-3 rounded-md border border-border bg-surface p-4">
+                <div className="space-y-3 border-b border-border pb-5">
                   <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
                     {names.map((n, i) => (
                       <li key={n} className="flex items-center gap-1.5"><SeriesKey slot={i} />{n}</li>
@@ -167,14 +167,14 @@ export default async function ComparePage({ params, searchParams }: Props) {
             </section>
 
             <div className="flex flex-wrap items-center gap-2" role="toolbar">
-              <div className="flex rounded-full border border-border bg-surface p-0.5 text-sm">
+              <div className="flex rounded-md border border-border bg-surface p-0.5 text-sm">
                 {([false, true] as const).map((d) => (
                   <Link
                     key={String(d)}
                     href={{ pathname: '/compare', query: d ? { p: selected.join(','), only: 'diff' } : { p: selected.join(',') } }}
                     scroll={false}
                     aria-current={d === diffOnly ? 'true' : undefined}
-                    className={`rounded-full px-3 py-1 font-semibold ${d === diffOnly ? 'bg-primary text-on-primary' : 'text-fg hover:text-primary'}`}
+                    className={`rounded-[4px] px-3 py-1 font-semibold ${d === diffOnly ? 'bg-fg text-bg' : 'text-fg hover:text-primary'}`}
                   >
                     {d ? t('onlyDiff') : t('allRows')}
                   </Link>
@@ -188,19 +188,19 @@ export default async function ComparePage({ params, searchParams }: Props) {
             {diffOnly && blocks.length === 0 && <Notice tone="info">{t('noDifferences')}</Notice>}
 
             {blocks.map((b) => (
-              <details key={b.group} open={b.withData > 0} className="group rounded-md border border-border bg-surface">
-                <summary className="flex cursor-pointer items-baseline justify-between gap-3 px-4 py-3">
-                  <h2 className="font-display text-lg font-semibold">{t(`groups.${b.group}`)}</h2>
+              <details key={b.group} open={b.withData > 0} className="group">
+                <summary className="flex cursor-pointer items-baseline justify-between gap-3 border-b border-fg/80 py-2.5 [&::-webkit-details-marker]:hidden">
+                  <h2 className="flex items-center gap-2 font-display text-xl font-bold text-fg"><span aria-hidden className="text-fg-muted transition-transform group-open:rotate-90">›</span>{t(`groups.${b.group}`)}</h2>
                   <span className="text-sm text-fg-muted">{t('rowsWithData', { count: b.withData })}</span>
                 </summary>
-                <div className="overflow-x-auto border-t border-border">
+                <div className="overflow-x-auto">
                   <table className="w-full min-w-[40rem] table-fixed text-sm">
                     <colgroup>
                       <col className="w-[26%]" />
                       {chosen.map((p) => <col key={p.slug} />)}
                       <col className="w-[20%]" />
                     </colgroup>
-                    <thead className="bg-surface-muted text-left text-fg-muted">
+                    <thead className="border-b border-border text-left text-fg-muted">
                       <tr>
                         <th className="px-3 py-2 font-medium">{t('property')}</th>
                         {chosen.map((p, i) => (

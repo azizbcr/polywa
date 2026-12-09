@@ -29,35 +29,49 @@ export default async function TestMethodPage({ params }: Params) {
   const t2 = await getTranslations('testing2');
 
   return (
-    <article className="space-y-8">
-      <Link href="/test-methods" className="text-sm text-primary hover:underline">← {t2('title')}</Link>
+    <article className="space-y-10">
+      <nav aria-label="breadcrumb" className="text-sm text-fg-muted">
+        <Link href="/test-methods" className="hover:text-primary hover:underline">{t2('title')}</Link>
+        <span aria-hidden className="mx-2">/</span>
+        <span>{t2(`categories.${m.category}`)}</span>
+      </nav>
       <header className="max-w-3xl">
-        <h1 className="font-display text-[2.2rem] font-bold leading-tight text-fg sm:text-5xl">{pick(m.name, locale)}</h1>
-        <p className="mt-3 text-lg text-fg">
-          <span className="font-semibold">{t('measures')}: </span>
-          <span className="text-fg-muted">{pick(m.measures, locale)}</span>
-        </p>
+        <h1 className="font-display text-[2.2rem] font-bold leading-[1.05] text-fg sm:text-5xl">{pick(m.name, locale)}</h1>
+        <p className="mt-4 text-lg leading-relaxed text-fg sm:text-xl">{pick(m.measures, locale)}</p>
       </header>
-      <section className="flex max-w-3xl items-start gap-4 rounded-2xl bg-navy p-4 text-white sm:p-5">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white/10 text-teal"><IconTesting className="size-7" /></span>
-        <span>
-          <span className="block text-xs font-semibold text-white/60">{t2('instrument')} · {t2(`categories.${m.category}`)}</span>
-          <span className="mt-1 block font-display text-lg font-bold">{pick(m.instrument, locale)}</span>
-        </span>
-      </section>
+      <dl className="grid max-w-4xl border-y border-border sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="flex gap-3 py-4 sm:pr-6">
+          <IconTesting className="mt-0.5 size-6 shrink-0 text-fg-muted" />
+          <div>
+            <dt className="text-[13px] text-fg-muted">{t2('instrument')}</dt>
+            <dd className="mt-0.5 font-medium text-fg">{pick(m.instrument, locale)}</dd>
+          </div>
+        </div>
+        <div className="border-t border-border py-4 sm:border-l sm:border-t-0 sm:pl-6">
+          <dt className="text-[13px] text-fg-muted">{t2('category')}</dt>
+          <dd className="mt-0.5 font-medium text-fg">{t2(`categories.${m.category}`)}</dd>
+        </div>
+      </dl>
       <DraftNote />
       <section className="max-w-3xl">
-        <h2 className="mb-2 font-display text-xl font-semibold text-fg">{t('principle')}</h2>
-        <p className="text-fg">{pick(m.principle, locale)}</p>
+        <h2 className="font-display text-2xl font-bold text-fg">{t('principle')}</h2>
+        <p className="mt-3 text-[17px] leading-relaxed text-fg">{pick(m.principle, locale)}</p>
       </section>
-      <div className="grid max-w-4xl gap-6 md:grid-cols-2">
+      <div className="grid max-w-4xl gap-10 md:grid-cols-2">
         <section>
-          <h2 className="mb-2 font-display text-xl font-semibold text-fg">{t('useItFor')}</h2>
-          <ul className="list-disc space-y-1.5 pl-5 marker:text-primary">{pick(m.useItFor, locale).map((s) => <li key={s}>{s}</li>)}</ul>
+          <h2 className="border-b border-fg/80 pb-2 font-display text-xl font-bold text-fg">{t('useItFor')}</h2>
+          <ul>{pick(m.useItFor, locale).map((x) => <li key={x} className="border-b border-border py-3 text-[15px] leading-snug">{x}</li>)}</ul>
         </section>
-        <section className="rounded-2xl border border-border bg-surface p-4">
-          <h2 className="mb-2 font-display text-xl font-semibold text-fg">{t('report')}</h2>
-          <ul className="space-y-1.5">{pick(m.report, locale).map((s) => <li key={s} className="flex gap-2"><span aria-hidden className="text-primary">☐</span>{s}</li>)}</ul>
+        <section>
+          <h2 className="border-b border-fg/80 pb-2 font-display text-xl font-bold text-fg">{t('report')}</h2>
+          <ul>
+            {pick(m.report, locale).map((x) => (
+              <li key={x} className="flex gap-3 border-b border-border py-3 text-[15px] leading-snug">
+                <span aria-hidden className="mt-1 size-3.5 shrink-0 rounded-[2px] border-[1.5px] border-fg/60" />
+                {x}
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
       <p className="max-w-3xl text-sm text-fg-muted">{t('standardsNote')}</p>

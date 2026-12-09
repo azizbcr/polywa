@@ -21,7 +21,7 @@ export function ShareButton({ title }: { title: string }) {
     }
   };
   return (
-    <button type="button" onClick={share} className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm font-semibold text-fg hover:border-primary hover:text-primary" aria-live="polite">
+    <button type="button" onClick={share} className="rounded-md border border-border bg-surface px-3.5 py-1.5 text-sm font-semibold text-fg hover:border-primary hover:text-primary" aria-live="polite">
       {copied ? t('linkCopied') : t('share')}
     </button>
   );
