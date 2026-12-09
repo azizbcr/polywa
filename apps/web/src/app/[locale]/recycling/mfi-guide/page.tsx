@@ -31,7 +31,7 @@ export default async function MfiGuidePage({ params }: { params: Promise<{ local
       <DraftNote />
       <p className="max-w-3xl text-sm text-fg-muted">{t('noNumbers')}</p>
 
-      <section aria-labelledby="rules-h" className="max-w-4xl rounded-2xl border border-border bg-surface p-4">
+      <section aria-labelledby="rules-h" className="max-w-4xl border-t-2 border-fg pt-4">
         <h2 id="rules-h" className="mb-2 font-display text-lg font-semibold text-fg">{t('rules')}</h2>
         <MarkList items={pick(MFI_TESTING_RULES, locale)} mark="✓" tone="text-success" />
       </section>
@@ -46,15 +46,15 @@ export default async function MfiGuidePage({ params }: { params: Promise<{ local
 
       <div className="space-y-6">
         {MFI_SHIFTS.map((g) => (
-          <section key={g.slug} id={g.slug} aria-labelledby={`${g.slug}-h`} className="max-w-5xl scroll-mt-20 rounded-2xl border border-border bg-surface p-4">
+          <section key={g.slug} id={g.slug} aria-labelledby={`${g.slug}-h`} className="max-w-5xl scroll-mt-20 border-t-2 border-fg pt-4">
             <h2 id={`${g.slug}-h`} className="font-display text-xl font-bold text-fg">{pick(g.name, locale)}</h2>
             <div className="mt-3 grid gap-4 md:grid-cols-2">
-              <div className="rounded-xl border border-border p-3">
+              <div className="border-l-2 border-border pl-3">
                 <h3 className="font-semibold text-fg">↑ {t('up')}</h3>
                 <p className="mb-2 text-xs text-fg-muted">{t('upHint')}</p>
                 <MarkList items={pick(g.up, locale)} mark="?" tone="text-warning" />
               </div>
-              <div className="rounded-xl border border-border p-3">
+              <div className="border-l-2 border-border pl-3">
                 <h3 className="font-semibold text-fg">↓ {t('down')}</h3>
                 <p className="mb-2 text-xs text-fg-muted">{t('downHint')}</p>
                 <MarkList items={pick(g.down, locale)} mark="?" tone="text-warning" />

@@ -50,7 +50,7 @@ export default async function RecycledPolymerPage({ params }: Params) {
 
       <div className="grid max-w-4xl gap-6 md:grid-cols-2">
         {blocks.map(([key, list, mark, tone]) => (
-          <section key={key} className="rounded-2xl border border-border bg-surface p-5">
+          <section key={key} className="border-t-2 border-fg pt-4">
             <h2 className="mb-2 font-display text-lg font-semibold text-fg">{t(key)}</h2>
             <MarkList items={pick(list, locale)} mark={mark} tone={tone} />
           </section>

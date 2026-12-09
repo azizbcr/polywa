@@ -13,7 +13,7 @@ export default async function NotFound() {
       <ul className="mt-6 grid grid-cols-2 gap-2 text-sm">
         {TABS.map((tab) => (
           <li key={tab.href}>
-            <Link href={tab.href} className="block rounded-xl border border-border bg-surface px-3 py-2.5 font-semibold text-fg hover:border-primary hover:text-primary">
+            <Link href={tab.href} className="block rounded-md border border-border bg-surface px-3 py-2.5 font-semibold text-fg hover:border-primary hover:text-primary">
               {tt(tab.key as 'home')}
             </Link>
           </li>

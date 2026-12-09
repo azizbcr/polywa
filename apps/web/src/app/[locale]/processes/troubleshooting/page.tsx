@@ -35,7 +35,7 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
       key={href}
       href={href}
       aria-current={on ? 'page' : undefined}
-      className={`inline-block rounded-md border px-3 py-1 text-sm ${on ? 'border-primary bg-primary text-on-primary' : 'border-border bg-surface text-fg hover:border-primary hover:text-primary'}`}
+      className={`inline-block rounded-sm border px-3 py-1 text-sm ${on ? 'border-fg bg-fg text-bg' : 'border-border bg-surface text-fg hover:border-primary hover:text-primary'}`}
     >
       {label}
     </Link>
@@ -57,10 +57,10 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
         <span className="text-sm text-fg-muted">{t('count', { count: items.length })}</span>
       </nav>
 
-      <section className="space-y-3">
+      <section className="border-t-2 border-fg">
         {items.map((x) => (
-          <details key={x.slug} id={x.slug} className="group scroll-mt-24 rounded-2xl border border-border bg-surface open:shadow-sm">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
+          <details key={x.slug} id={x.slug} className="group scroll-mt-24 border-b border-border">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 [&::-webkit-details-marker]:hidden">
               <span className="min-w-0">
                 <span className="block text-xs font-semibold text-fg-muted">{processName(x.process)}</span>
                 <span className="block font-display text-lg font-bold text-fg group-hover:text-primary">{pick(x.name, locale)}</span>
@@ -68,7 +68,7 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
               </span>
               <span aria-hidden className="text-xl text-fg-muted transition group-open:rotate-45">+</span>
             </summary>
-            <div className="grid gap-5 border-t border-border p-4 text-sm md:grid-cols-3">
+            <div className="grid gap-5 pb-5 text-sm md:grid-cols-3">
               <div><h3 className="mb-1.5 font-semibold text-fg">{t('symptoms')}</h3><MarkList items={pick(x.symptoms, locale)} mark="•" tone="text-primary" /></div>
               <div><h3 className="mb-1.5 font-semibold text-fg">{t('causes')}</h3><MarkList items={pick(x.causes, locale)} mark="?" tone="text-warning" /></div>
               <div><h3 className="mb-1.5 font-semibold text-fg">{t('actions')}</h3><MarkList items={pick(x.actions, locale)} mark="→" tone="text-success" /></div>

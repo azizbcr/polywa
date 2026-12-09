@@ -101,7 +101,7 @@ export function QcForm({ checks, locale }: { checks: QcCheckDef[]; locale: strin
           {checks.map((c) => {
             const e = form.checks[c.slug]!;
             return (
-              <li key={c.slug} className="break-inside-avoid rounded-2xl border border-border bg-surface p-4">
+              <li key={c.slug} className="break-inside-avoid border-t-2 border-fg pt-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                   <h3 className="font-semibold text-fg">{c.name}</h3>
                   {c.test && <Link href={c.test.href} className="text-sm text-primary hover:underline print:hidden">{c.test.name}</Link>}
@@ -137,7 +137,7 @@ export function QcForm({ checks, locale }: { checks: QcCheckDef[]; locale: strin
         </ul>
       </section>
 
-      <section className="space-y-3 rounded-2xl border border-border bg-surface p-4">
+      <section className="space-y-3 border-t-2 border-fg pt-4">
         <h2 className="font-display text-lg font-bold text-fg">{t('decision')}</h2>
         <div role="radiogroup" aria-label={t('decision')} className="flex flex-wrap gap-2">
           {(['accept', 'hold', 'reject'] as Exclude<Decision, ''>[]).map((d) => (
