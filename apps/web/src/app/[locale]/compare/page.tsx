@@ -1,4 +1,4 @@
-import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { getPolymerDetail, listPolymers, listPropertyDefinitions } from '@/lib/content/polymers';
 import { buildComparison, MIN_RADAR_AXES, MIN_SELECTION, parseSelection, radarAxes, referenceGrade, valueText, type RowStatus } from '@/lib/compare/compare';
@@ -8,6 +8,7 @@ import { CompareSelector } from '@/components/compare/CompareSelector';
 import { RadarChart } from '@/components/compare/RadarChart';
 import { SeriesKey } from '@/components/compare/series';
 import { pageMeta } from '@/lib/seo';
+import { formatValue } from '@/lib/format';
 
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ p?: string | string[] }> };
 
@@ -34,9 +35,8 @@ export default async function ComparePage({ params, searchParams }: Props) {
   const { p: rawSelection } = await searchParams;
   const t = await getTranslations('compare');
   const tc = await getTranslations('common');
-  const format = await getFormatter();
-  // Very large values (e.g. volume resistivity) read better as 1E15 than as a 16-digit number.
-  const num = (n: number) => format.number(n, Math.abs(n) >= 1e6 ? { notation: 'scientific', maximumSignificantDigits: 3 } : { maximumSignificantDigits: 6 });
+  // Very large values (e.g. volume resistivity) read as 10¹⁵ rather than a 16-digit number.
+  const num = (n: number) => formatValue(n, locale);
 
   const list = await listPolymers(locale);
   const header = (

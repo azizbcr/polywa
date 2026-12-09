@@ -988,5 +988,9 @@
     "forPolymer": "Geri dönüşüm",
     "openGuide": "Geri dönüşüm rehberi",
     "readGuide": "Rehberi oku"
+  },
+  "notFound": {
+    "title": "Sayfa bulunamadı",
+    "body": "Bu sayfa yok ya da taşındı. Devam etmek için bir bölüm seç."
   }
 }
