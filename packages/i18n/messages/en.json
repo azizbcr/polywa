@@ -23,7 +23,8 @@
     "browse": "Browse",
     "tools": "Tools",
     "compare": "Compare",
-    "formulations": "Formulations"
+    "formulations": "Formulations",
+    "search": "Search"
   },
   "common": {
     "demoBanner": "Demonstration data — identities and classifications only, pending editorial verification. Not for engineering use.",
@@ -999,5 +1000,22 @@
   "notFound": {
     "title": "Page not found",
     "body": "This page does not exist or has moved. Pick a section to continue."
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search Polywa",
+    "placeholder": "Polymer, test, process, additive, term…",
+    "hint": "Search polymers (also by everyday names such as nylon or plexiglass), calculators, tests, processes, additives, recycling guides and glossary terms.",
+    "none": "Nothing found for “{q}”.",
+    "more": "and {count} more",
+    "kinds": {
+      "polymer": "Polymers",
+      "calculator": "Calculators",
+      "test": "Test equipment",
+      "process": "Processes",
+      "additive": "Additives",
+      "recycling": "Recycling",
+      "term": "Glossary"
+    }
   }
 }
