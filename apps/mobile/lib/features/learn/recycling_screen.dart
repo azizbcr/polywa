@@ -188,6 +188,18 @@ class RecyclingTroubleshootingScreen extends StatelessWidget {
           ),
           SectionTitle(s('recycling.qc')),
           Padding(padding: const EdgeInsets.symmetric(horizontal: Space.s4), child: Text(s('recycling.qcLead'))),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0),
+            child: Card(
+              child: ListTile(
+                leading: const Icon(Icons.fact_check_outlined, color: BrandColors.teal),
+                title: Text(s('qcForm.cta'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text(s('qcForm.ctaBodyApp')),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/recycling/qc-form'),
+              ),
+            ),
+          ),
           for (final q in c.recyclingQc)
             ListTile(
               leading: const Icon(Icons.check_box_outlined, color: BrandColors.teal),
