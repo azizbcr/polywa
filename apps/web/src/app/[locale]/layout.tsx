@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     metadataBase: new URL(publicEnv.siteUrl),
     title: { default: t('title'), template: `%s · Polywa` },
     description: t('description'),
-    alternates: { languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])) },
+    // Canonical and hreflang are set per page (lib/seo.ts); a layout-level value would point every page to the home page.
+    openGraph: { siteName: 'Polywa', type: 'website', locale: locale === 'tr' ? 'tr_TR' : 'en_US' },
   };
 }
 

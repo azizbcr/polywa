@@ -7,6 +7,7 @@ import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
 import { pick } from '@/lib/content/locale';
 import { polymerNames } from '@/lib/content/polymer-names';
+import { pageMeta } from '@/lib/seo';
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
@@ -19,7 +20,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params) {
   const { locale, slug } = await params;
   const p = getProcess(slug);
-  return p ? { title: pick(p.name, locale), description: pick(p.summary, locale) } : {};
+  return p ? pageMeta(locale, `/processes/${slug}`, { title: pick(p.name, locale), description: pick(p.summary, locale) }) : {};
 }
 
 export default async function ProcessPage({ params }: Params) {

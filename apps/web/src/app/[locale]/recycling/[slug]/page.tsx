@@ -8,6 +8,7 @@ import { ChipLinks } from '@/components/content/ChipLinks';
 import { MarkList } from '@/components/additives/Lists';
 import { pick } from '@/lib/content/locale';
 import { polymerNames } from '@/lib/content/polymer-names';
+import { pageMeta } from '@/lib/seo';
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
@@ -20,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params) {
   const { locale, slug } = await params;
   const r = getRecycledPolymer(slug);
-  return r ? { title: pick(r.name, locale), description: pick(r.summary, locale) } : {};
+  return r ? pageMeta(locale, `/recycling/${slug}`, { title: pick(r.name, locale), description: pick(r.summary, locale) }) : {};
 }
 
 export default async function RecycledPolymerPage({ params }: Params) {

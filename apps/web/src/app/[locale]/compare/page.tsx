@@ -7,13 +7,14 @@ import { ProvenanceBadge } from '@/components/content/ProvenanceBadge';
 import { CompareSelector } from '@/components/compare/CompareSelector';
 import { RadarChart } from '@/components/compare/RadarChart';
 import { SeriesKey } from '@/components/compare/series';
+import { pageMeta } from '@/lib/seo';
 
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ p?: string | string[] }> };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'compare' });
-  return { title: t('title') };
+  return pageMeta(locale, '/compare', { title: t('title'), description: t('subtitle') });
 }
 
 const STATUS_TONE: Record<RowStatus, string> = {

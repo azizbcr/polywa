@@ -8,6 +8,7 @@ import { ChipLinks } from '@/components/content/ChipLinks';
 import { TrendMark } from '@/components/additives/Trend';
 import { pick } from '@/lib/content/locale';
 import { polymerNames } from '@/lib/content/polymer-names';
+import { pageMeta } from '@/lib/seo';
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
@@ -20,7 +21,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params) {
   const { locale, slug } = await params;
   const a = getAdditive(slug);
-  return a ? { title: pick(a.name, locale), description: pick(a.summary, locale) } : {};
+  return a ? pageMeta(locale, `/additives/${slug}`, { title: pick(a.name, locale), description: pick(a.summary, locale) }) : {};
 }
 
 export default async function AdditivePage({ params }: Params) {

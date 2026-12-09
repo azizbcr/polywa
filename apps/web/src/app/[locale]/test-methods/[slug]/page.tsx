@@ -6,6 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { DraftNote } from '@/components/content/DraftNote';
 import { pick } from '@/lib/content/locale';
 import { IconTesting } from '@/components/layout/Icons';
+import { pageMeta } from '@/lib/seo';
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
@@ -16,7 +17,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Params) {
   const { locale, slug } = await params;
   const m = getTestMethod(slug);
-  return m ? { title: pick(m.name, locale), description: pick(m.measures, locale) } : {};
+  return m ? pageMeta(locale, `/test-methods/${slug}`, { title: pick(m.name, locale), description: pick(m.measures, locale) }) : {};
 }
 
 export default async function TestMethodPage({ params }: Params) {

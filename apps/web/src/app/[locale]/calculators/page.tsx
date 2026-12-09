@@ -1,11 +1,12 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { CALCULATORS, type CalculatorGroup } from '@polywa/calc';
 import { Link } from '@/i18n/navigation';
+import { pageMeta } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'calc' });
-  return { title: t('title') };
+  return pageMeta(locale, '/calculators', { title: t('title'), description: t('subtitle') });
 }
 
 const GROUPS: CalculatorGroup[] = ['mixtures', 'color', 'production', 'process_qc', 'units'];

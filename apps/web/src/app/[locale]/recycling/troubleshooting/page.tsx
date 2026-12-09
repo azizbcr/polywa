@@ -5,11 +5,12 @@ import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
 import { MarkList } from '@/components/additives/Lists';
 import { pick } from '@/lib/content/locale';
+import { pageMeta } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'recycling' });
-  return { title: t('troubleshooting'), description: t('troubleshootingLead') };
+  return pageMeta(locale, '/recycling/troubleshooting', { title: t('troubleshooting'), description: t('troubleshootingLead') });
 }
 
 const testName = (slug: string, locale: string) => pick(TEST_METHODS.find((m) => m.slug === slug)!.name, locale);

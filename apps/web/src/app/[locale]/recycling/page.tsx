@@ -5,11 +5,12 @@ import { DraftNote } from '@/components/content/DraftNote';
 import { MarkList } from '@/components/additives/Lists';
 import { IconArrow } from '@/components/layout/Icons';
 import { pick } from '@/lib/content/locale';
+import { pageMeta } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'recycling' });
-  return { title: t('title'), description: t('subtitle') };
+  return pageMeta(locale, '/recycling', { title: t('title'), description: t('subtitle') });
 }
 
 export default async function RecyclingPage({ params }: { params: Promise<{ locale: string }> }) {

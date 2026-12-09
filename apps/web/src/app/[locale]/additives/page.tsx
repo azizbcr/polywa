@@ -4,11 +4,12 @@ import { Link } from '@/i18n/navigation';
 import { DraftNote } from '@/components/content/DraftNote';
 import { TrendMark } from '@/components/additives/Trend';
 import { pick } from '@/lib/content/locale';
+import { pageMeta } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'additives' });
-  return { title: t('title'), description: t('subtitle') };
+  return pageMeta(locale, '/additives', { title: t('title'), description: t('subtitle') });
 }
 
 /** Areas shown on the list cards (the detail page shows all eight). */

@@ -1,12 +1,13 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { FormulationList } from '@/components/formulations/FormulationList';
+import { pageMeta } from '@/lib/seo';
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'formulations' });
-  return { title: t('title') };
+  return pageMeta(locale, '/formulations', { title: t('title'), description: t('subtitle') });
 }
 
 export default async function FormulationsPage({ params }: Props) {

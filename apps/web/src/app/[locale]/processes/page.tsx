@@ -3,11 +3,12 @@ import { PROCESSES } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
 import { DraftNote } from '@/components/content/DraftNote';
 import { pick } from '@/lib/content/locale';
+import { pageMeta } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'processes' });
-  return { title: t('title'), description: t('subtitle') };
+  return pageMeta(locale, '/processes', { title: t('title'), description: t('subtitle') });
 }
 
 export default async function ProcessesPage({ params }: { params: Promise<{ locale: string }> }) {

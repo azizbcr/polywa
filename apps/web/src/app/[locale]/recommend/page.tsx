@@ -3,11 +3,12 @@ import { NEED_PROPERTIES, POLYMER_INDEX } from '@polywa/content';
 import { listEvidence } from '@/lib/content/evidence';
 import { pick } from '@/lib/content/locale';
 import { Recommender } from '@/components/recommend/Recommender';
+import { pageMeta } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'recommend' });
-  return { title: t('title'), description: t('subtitle') };
+  return pageMeta(locale, '/recommend', { title: t('title'), description: t('subtitle') });
 }
 
 export default async function RecommendPage({ params, searchParams }: { params: Promise<{ locale: string }>; searchParams: Promise<{ q?: string | string[] }> }) {
