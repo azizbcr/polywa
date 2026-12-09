@@ -25,6 +25,7 @@ export function sitemapPaths(): PagePath[] {
     ...ADDITIVES.map((a) => `/additives/${a.slug}` as const),
     '/recycling',
     '/recycling/troubleshooting',
+    '/recycling/qc-form',
     ...RECYCLED_POLYMERS.map((r) => `/recycling/${r.slug}` as const),
     '/glossary',
     ...GLOSSARY.map((g) => `/glossary/${g.slug}` as const),
