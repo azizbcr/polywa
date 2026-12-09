@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GLOSSARY, PROCESSES, PROCESS_DEFECTS, TEST_METHODS } from '../src';
+import { GLOSSARY, MFI_SHIFTS, MFI_TESTING_RULES, PROCESSES, PROCESS_DEFECTS, TEST_METHODS } from '../src';
 import { CALCULATORS } from '../../calc/src';
 
 const NUMERIC_WITH_UNIT = /\d+(?:[.,]\d+)?\s?(?:°C|°F|MPa|GPa|bar|kJ|J\/m|g\/cm|kg\/m|%|g\/10|phr|ppm|µm|mm|s\b)/;
@@ -37,5 +37,25 @@ describe('process defects (troubleshooting)', () => {
     }
     expect(PROCESS_DEFECTS.filter((x) => x.process === 'injection-molding').length).toBeGreaterThanOrEqual(8);
     expect(PROCESS_DEFECTS.filter((x) => x.process === 'extrusion').length).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe('MFI shift guide', () => {
+  it('bilingual, draft, qualitative, links resolve, each polymer once', () => {
+    const tests = new Set(TEST_METHODS.map((t) => t.slug));
+    const seen = new Set<string>();
+    expect(MFI_TESTING_RULES.tr.length).toBe(MFI_TESTING_RULES.en.length);
+    for (const g of MFI_SHIFTS) {
+      expect(g.review).toBe('draft');
+      for (const k of ['up', 'down', 'checks'] as const) {
+        expect(g[k].en.length, `${g.slug}.${k}`).toBeGreaterThan(0);
+        expect(g[k].tr.length, `${g.slug}.${k}`).toBe(g[k].en.length);
+      }
+      for (const p of g.polymers) { expect(seen.has(p), p).toBe(false); seen.add(p); }
+      for (const t of g.relatedTests) expect(tests.has(t), `${g.slug} -> ${t}`).toBe(true);
+    }
+    const s = JSON.stringify([MFI_SHIFTS, MFI_TESTING_RULES]);
+    expect(s).not.toMatch(NUMERIC_WITH_UNIT);
+    expect(s).not.toMatch(STANDARD);
   });
 });

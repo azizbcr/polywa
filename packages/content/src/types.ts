@@ -209,3 +209,17 @@ export interface ProcessDefect {
   relatedCalculators: string[];
   review: ReviewState;
 }
+
+/** How to read a change in melt flow of recycled material against its virgin reference. Qualitative only. */
+export interface MfiShiftGuide {
+  slug: string;
+  name: Bi<string>;
+  polymers: string[];
+  /** MFI higher than the virgin reference (flows more easily). */
+  up: Bi<string[]>;
+  /** MFI lower than the virgin reference (flows less easily). */
+  down: Bi<string[]>;
+  checks: Bi<string[]>;
+  relatedTests: string[];
+  review: ReviewState;
+}

@@ -1113,5 +1113,21 @@
     "csvDisclaimer": "Results entered by the user. Polywa sets no limits; compare with your agreed specification.",
     "cta": "Incoming lot QC form",
     "ctaBody": "Fill in, print or export the checks for one lot."
+  },
+  "mfiGuide": {
+    "title": "Recycled MFI shift guide",
+    "lead": "Why a recycled lot flows more or less easily than the virgin reference, by polymer family, and what to check next.",
+    "cta": "Recycled MFI shift guide",
+    "ctaBody": "Why the MFI went up or down, by polymer family.",
+    "up": "MFI higher than the reference",
+    "upHint": "Flows more easily",
+    "down": "MFI lower than the reference",
+    "downHint": "Flows less easily",
+    "checks": "What to check next",
+    "tests": "Related tests",
+    "rules": "Before you compare",
+    "family": "Family",
+    "all": "All",
+    "noNumbers": "This guide is qualitative. It gives likely causes, not limits; judge the size of a change against your own specification."
   }
 }

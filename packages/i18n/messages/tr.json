@@ -1113,5 +1113,21 @@
     "csvDisclaimer": "Sonuçları kullanıcı girmiştir. Polywa sınır değer koymaz; anlaşılan spesifikasyonla karşılaştırın.",
     "cta": "Girdi partisi KK formu",
     "ctaBody": "Bir partinin kontrollerini doldur, yazdır veya dışa aktar."
+  },
+  "mfiGuide": {
+    "title": "Geri dönüşüm MFI sapma rehberi",
+    "lead": "Geri dönüşüm partisi neden virgin referanstan daha kolay ya da daha zor akıyor, polimer ailesine göre, ve sonra neye bakmalı.",
+    "cta": "Geri dönüşüm MFI sapma rehberi",
+    "ctaBody": "MFI neden yükseldi ya da düştü, polimer ailesine göre.",
+    "up": "MFI referanstan yüksek",
+    "upHint": "Daha kolay akıyor",
+    "down": "MFI referanstan düşük",
+    "downHint": "Daha zor akıyor",
+    "checks": "Sonra neye bakmalı",
+    "tests": "İlgili testler",
+    "rules": "Karşılaştırmadan önce",
+    "family": "Aile",
+    "all": "Tümü",
+    "noNumbers": "Bu rehber nitelikseldir. Olası nedenleri verir, limit vermez; değişimin büyüklüğünü kendi spesifikasyonuna göre değerlendir."
   }
 }

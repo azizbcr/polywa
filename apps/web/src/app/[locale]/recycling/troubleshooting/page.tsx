@@ -21,6 +21,7 @@ export default async function RecyclingTroubleshootingPage({ params }: { params:
   setRequestLocale(locale);
   const t = await getTranslations('recycling');
   const tq = await getTranslations('qcForm');
+  const tm = await getTranslations('mfiGuide');
 
   return (
     <div className="space-y-10">
@@ -61,6 +62,13 @@ export default async function RecyclingTroubleshootingPage({ params }: { params:
           <span className="min-w-0">
             <span className="block font-display text-lg font-semibold text-fg group-hover:text-primary">{tq('cta')}</span>
             <span className="block text-sm text-fg-muted">{tq('ctaBody')}</span>
+          </span>
+          <span aria-hidden className="text-xl text-primary">→</span>
+        </Link>
+        <Link href="/recycling/mfi-guide" className="group mb-4 flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface p-4 hover:border-primary">
+          <span className="min-w-0">
+            <span className="block font-display text-lg font-semibold text-fg group-hover:text-primary">{tm('cta')}</span>
+            <span className="block text-sm text-fg-muted">{tm('ctaBody')}</span>
           </span>
           <span aria-hidden className="text-xl text-primary">→</span>
         </Link>
