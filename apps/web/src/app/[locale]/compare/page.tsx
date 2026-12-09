@@ -1,16 +1,17 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { getPolymerDetail, listPolymers, listPropertyDefinitions } from '@/lib/content/polymers';
-import { buildComparison, MIN_RADAR_AXES, MIN_SELECTION, parseSelection, radarAxes, referenceGrade, valueText, type RowStatus } from '@/lib/compare/compare';
+import { buildComparison, onlyDifferences, MIN_RADAR_AXES, MIN_SELECTION, parseSelection, radarAxes, referenceGrade, valueText, type RowStatus } from '@/lib/compare/compare';
 import { Notice } from '@/components/content/Notice';
 import { ProvenanceBadge } from '@/components/content/ProvenanceBadge';
 import { CompareSelector } from '@/components/compare/CompareSelector';
 import { RadarChart } from '@/components/compare/RadarChart';
 import { SeriesKey } from '@/components/compare/series';
+import { ShareButton } from '@/components/compare/ShareButton';
 import { pageMeta } from '@/lib/seo';
 import { formatValue } from '@/lib/format';
 
-type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ p?: string | string[] }> };
+type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ p?: string | string[]; only?: string | string[] }> };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -32,7 +33,8 @@ const STATUS_TONE: Record<RowStatus, string> = {
 export default async function ComparePage({ params, searchParams }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const { p: rawSelection } = await searchParams;
+  const { p: rawSelection, only } = await searchParams;
+  const diffOnly = only === 'diff';
   const t = await getTranslations('compare');
   const tc = await getTranslations('common');
   // Very large values (e.g. volume resistivity) read as 10¹⁵ rather than a 16-digit number.
@@ -78,16 +80,18 @@ export default async function ComparePage({ params, searchParams }: Props) {
 
       {enough && !failed && defs?.status === 'ok' && (() => {
         const values = details.map((d) => (d?.status === 'ok' && d.data ? d.data.properties : []));
-        const blocks = buildComparison(defs.data, values);
+        const allBlocks = buildComparison(defs.data, values);
+        const blocks = diffOnly ? onlyDifferences(allBlocks) : allBlocks;
         // Which manufacturer grade fills the gaps where a polymer has no generic value (one grade per column).
         const gradeLabels = details.map((d, i) => {
           const id = referenceGrade(values[i] ?? []);
           const g = id && d?.status === 'ok' && d.data ? d.data.grades.find((x) => x.id === id) : null;
           return g ? `${g.grade_code} (${g.manufacturer})` : null;
         });
-        const axes = radarAxes(blocks);
-        const anyValue = blocks.some((b) => b.withData > 0);
-        const hasRange = axes.length >= MIN_RADAR_AXES && blocks.some((b) => b.rows.some((r) => r.status === 'comparable' && r.cells.some((c) => c.kind === 'value' && c.value.value_typical === null)));
+        // The chart always uses every comparable row; the filter only shortens the tables.
+        const axes = radarAxes(allBlocks);
+        const anyValue = allBlocks.some((b) => b.withData > 0);
+        const hasRange = axes.length >= MIN_RADAR_AXES && allBlocks.some((b) => b.rows.some((r) => r.status === 'comparable' && r.cells.some((c) => c.kind === 'value' && c.value.value_typical === null)));
         const names = chosen.map((p) => p.abbreviation);
 
         return (
@@ -140,6 +144,24 @@ export default async function ComparePage({ params, searchParams }: Props) {
                 </div>
               )}
             </section>
+
+            <div className="flex flex-wrap items-center gap-2" role="toolbar">
+              <div className="flex rounded-full border border-border bg-surface p-0.5 text-sm">
+                {([false, true] as const).map((d) => (
+                  <Link
+                    key={String(d)}
+                    href={{ pathname: '/compare', query: d ? { p: selected.join(','), only: 'diff' } : { p: selected.join(',') } }}
+                    scroll={false}
+                    aria-current={d === diffOnly ? 'true' : undefined}
+                    className={`rounded-full px-3 py-1 font-semibold ${d === diffOnly ? 'bg-primary text-on-primary' : 'text-fg hover:text-primary'}`}
+                  >
+                    {d ? t('onlyDiff') : t('allRows')}
+                  </Link>
+                ))}
+              </div>
+              <ShareButton title={`${t('title')}: ${names.join(', ')}`} />
+            </div>
+            {diffOnly && blocks.length === 0 && <Notice tone="info">{t('noDifferences')}</Notice>}
 
             {blocks.map((b) => (
               <details key={b.group} open={b.withData > 0} className="group rounded-md border border-border bg-surface">

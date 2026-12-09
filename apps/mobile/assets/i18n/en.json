@@ -695,7 +695,12 @@
       "flammability": "Flammability",
       "processing": "Processing",
       "other": "Other"
-    }
+    },
+    "allRows": "All rows",
+    "onlyDiff": "Only differences",
+    "share": "Share",
+    "linkCopied": "Link copied",
+    "noDifferences": "No differences: every row with data has the same value for all selected polymers."
   },
   "formulations": {
     "title": "Formulations",

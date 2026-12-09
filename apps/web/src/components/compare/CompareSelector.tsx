@@ -49,12 +49,12 @@ export function CompareSelector({ options, selected }: { options: Option[]; sele
       {full ? (
         <span className="text-sm text-fg-muted">{t('limit', { max: MAX_SELECTION })}</span>
       ) : (
-        <label className="flex items-center gap-2 text-sm text-fg-muted">
-          <span>{t('pick')}</span>
+        <label className="flex min-w-0 basis-full items-center gap-2 text-sm text-fg-muted sm:basis-auto">
+          <span className="shrink-0">{t('pick')}</span>
           <select
             value=""
             onChange={(e) => e.target.value && go([...selected, e.target.value])}
-            className="rounded-sm border border-border bg-surface px-2 py-1 text-fg"
+            className="w-full min-w-0 rounded-sm border border-border bg-surface px-2 py-1 text-fg sm:w-auto sm:max-w-xs"
           >
             <option value="">{t('pickPlaceholder')}</option>
             {groups.map((g) => (
