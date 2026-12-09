@@ -38,7 +38,7 @@ export default async function MfiGuidePage({ params }: { params: Promise<{ local
 
       <nav aria-label={t('family')} className="flex flex-wrap gap-2">
         {MFI_SHIFTS.map((g) => (
-          <a key={g.slug} href={`#${g.slug}`} className="inline-block rounded-full border border-border bg-surface px-3 py-1 text-sm text-fg hover:border-primary hover:text-primary">
+          <a key={g.slug} href={`#${g.slug}`} className="inline-block rounded-md border border-border bg-surface px-3 py-1 text-sm text-fg hover:border-primary hover:text-primary">
             {pick(g.name, locale)}
           </a>
         ))}

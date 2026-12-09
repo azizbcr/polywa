@@ -49,7 +49,7 @@ export default async function RecyclingPage({ params }: { params: Promise<{ loca
         <ol className="relative border-l-2 border-primary/30">
           {steps.map((s, i) => (
             <li key={s.slug} id={s.slug} className="relative pb-2 pl-6">
-              <span aria-hidden className="absolute -left-[0.8rem] top-3 flex size-6 items-center justify-center rounded-full border-2 border-primary bg-bg font-display text-xs font-semibold text-primary">
+              <span aria-hidden className="absolute -left-[0.8rem] top-3 flex size-6 items-center justify-center rounded-md border-2 border-primary bg-bg font-display text-xs font-semibold text-primary">
                 {i + 1}
               </span>
               <details className="group rounded-xl px-2 py-2 open:bg-surface open:ring-1 open:ring-border">

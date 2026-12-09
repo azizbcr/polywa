@@ -13,7 +13,7 @@ export function CsvButton({ csv, fileName }: { csv: string; fileName: string }) 
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   return (
-    <button type="button" onClick={download} className="rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm font-semibold text-fg hover:border-primary hover:text-primary">
+    <button type="button" onClick={download} className="rounded-md border border-border bg-surface px-3.5 py-1.5 text-sm font-semibold text-fg hover:border-primary hover:text-primary">
       {t('csv.download')}
     </button>
   );

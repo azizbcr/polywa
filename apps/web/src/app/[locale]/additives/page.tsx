@@ -32,7 +32,7 @@ export default async function AdditivesPage({ params }: { params: Promise<{ loca
 
       <nav aria-label={t('title')} className="flex flex-wrap gap-1.5">
         {groups.map((g) => (
-          <a key={g} href={`#${g}`} className="rounded-full border border-border bg-surface px-3 py-1 text-sm text-fg hover:border-primary hover:text-primary">
+          <a key={g} href={`#${g}`} className="rounded-md border border-border bg-surface px-3 py-1 text-sm text-fg hover:border-primary hover:text-primary">
             {t(`groups.${g}` as 'groups.filler')}
           </a>
         ))}

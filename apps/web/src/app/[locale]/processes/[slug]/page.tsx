@@ -48,7 +48,7 @@ export default async function ProcessPage({ params }: Params) {
         <ol className="relative space-y-0 border-l-2 border-primary/30 pl-0">
           {pick(p.steps, locale).map((s, i) => (
             <li key={s} className="relative flex gap-4 py-2 pl-6">
-              <span aria-hidden className="absolute -left-[0.8rem] top-2 flex size-6 items-center justify-center rounded-full border-2 border-primary bg-bg font-display text-xs font-semibold text-primary">
+              <span aria-hidden className="absolute -left-[0.8rem] top-2 flex size-6 items-center justify-center rounded-md border-2 border-primary bg-bg font-display text-xs font-semibold text-primary">
                 {i + 1}
               </span>
               <span className="text-fg">{s}</span>

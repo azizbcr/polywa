@@ -77,7 +77,7 @@ export function QcForm({ checks, locale }: { checks: QcCheckDef[]; locale: strin
   const reset = () => setForm(emptyForm(slugs, today()));
 
   const input = 'w-full min-w-0 rounded-sm border border-border bg-surface px-2.5 py-1.5 text-fg placeholder:text-fg-muted/70 focus:border-primary print:border-0 print:border-b print:px-0';
-  const btn = 'rounded-full border border-border bg-surface px-3.5 py-1.5 text-sm font-semibold text-fg hover:border-primary hover:text-primary';
+  const btn = 'rounded-md border border-border bg-surface px-3.5 py-1.5 text-sm font-semibold text-fg hover:border-primary hover:text-primary';
   const verdicts: Verdict[] = ['ok', 'nok', 'na'];
   const tone: Record<Exclude<Verdict, ''>, string> = { ok: 'border-success bg-success text-white', nok: 'border-danger bg-danger text-white', na: 'border-fg-muted bg-fg-muted text-white' };
 
@@ -120,7 +120,7 @@ export function QcForm({ checks, locale }: { checks: QcCheckDef[]; locale: strin
                         role="radio"
                         aria-checked={e.verdict === v}
                         onClick={() => setCheck(c.slug, { verdict: e.verdict === v ? '' : v })}
-                        className={`rounded-full border px-3 py-1 text-sm font-semibold ${e.verdict === v ? tone[v as Exclude<Verdict, ''>] : 'border-border bg-surface text-fg hover:border-primary'}`}
+                        className={`rounded-md border px-3 py-1 text-sm font-semibold ${e.verdict === v ? tone[v as Exclude<Verdict, ''>] : 'border-border bg-surface text-fg hover:border-primary'}`}
                       >
                         {t(`verdicts.${v}`)}
                       </button>
@@ -147,7 +147,7 @@ export function QcForm({ checks, locale }: { checks: QcCheckDef[]; locale: strin
               role="radio"
               aria-checked={form.decision === d}
               onClick={() => set('decision', form.decision === d ? '' : d)}
-              className={`rounded-full border px-3.5 py-1.5 text-sm font-semibold ${form.decision === d ? 'border-primary bg-primary text-on-primary' : 'border-border bg-surface text-fg hover:border-primary'}`}
+              className={`rounded-md border px-3.5 py-1.5 text-sm font-semibold ${form.decision === d ? 'border-primary bg-primary text-on-primary' : 'border-border bg-surface text-fg hover:border-primary'}`}
             >
               {t(`decisions.${d}`)}
             </button>
