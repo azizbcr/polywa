@@ -1,0 +1,42 @@
+import type { MetadataRoute } from 'next';
+import { CALCULATORS } from '@polywa/calc';
+import { ADDITIVES, POLYMER_INDEX, PROCESSES, RECYCLED_POLYMERS, TEST_METHODS } from '@polywa/content';
+import { routing } from '@/i18n/routing';
+import { publicEnv } from '@/lib/env';
+import type { PagePath } from '@/lib/seo';
+
+/** Every public page, in every language, with hreflang alternates. Admin, auth and the formulation editor are left out. */
+export function sitemapPaths(): PagePath[] {
+  return [
+    '',
+    '/polymers',
+    ...POLYMER_INDEX.map((p) => `/polymers/${p.slug}` as const),
+    '/test-methods',
+    ...TEST_METHODS.map((m) => `/test-methods/${m.slug}` as const),
+    '/compare',
+    '/recommend',
+    '/calculators',
+    ...CALCULATORS.map((c) => `/calculators/${c.key}` as const),
+    '/formulations',
+    '/processes',
+    ...PROCESSES.map((p) => `/processes/${p.slug}` as const),
+    '/additives',
+    ...ADDITIVES.map((a) => `/additives/${a.slug}` as const),
+    '/recycling',
+    '/recycling/troubleshooting',
+    ...RECYCLED_POLYMERS.map((r) => `/recycling/${r.slug}` as const),
+    '/glossary',
+  ];
+}
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = publicEnv.siteUrl.replace(/\/$/, '');
+  return sitemapPaths().flatMap((path) =>
+    routing.locales.map((locale) => ({
+      url: `${base}/${locale}${path}`,
+      changeFrequency: 'weekly' as const,
+      priority: path === '' ? 1 : path.split('/').length === 2 ? 0.8 : 0.6,
+      alternates: { languages: Object.fromEntries(routing.locales.map((l) => [l, `${base}/${l}${path}`])) },
+    })),
+  );
+}

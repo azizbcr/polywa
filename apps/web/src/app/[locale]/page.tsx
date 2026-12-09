@@ -5,8 +5,16 @@ import { pick } from '@/lib/content/locale';
 import { dayIndex, tipHref } from '@/lib/content/links';
 import { IconArrow, IconBulb, IconSearch } from '@/components/layout/Icons';
 import { MORE, TABS } from '@/components/layout/nav';
+import { pageMeta } from '@/lib/seo';
 
 export const revalidate = 3600;
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  // Absolute title: the home page shows the full site title, not "x · Polywa".
+  return { ...pageMeta(locale, '', { description: t('description') }), title: { absolute: t('title') } };
+}
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

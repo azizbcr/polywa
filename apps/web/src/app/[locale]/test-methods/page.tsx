@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { DraftNote } from '@/components/content/DraftNote';
 import { pick } from '@/lib/content/locale';
 import { IconArrow } from '@/components/layout/Icons';
+import { pageMeta } from '@/lib/seo';
 
 const ORDER: TestCategory[] = ['mechanical', 'rheological', 'thermal', 'physical', 'analytical', 'optical'];
 const TONE: Record<TestCategory, string> = {
@@ -18,7 +19,7 @@ const TONE: Record<TestCategory, string> = {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'testing2' });
-  return { title: t('title'), description: t('subtitle') };
+  return pageMeta(locale, '/test-methods', { title: t('title'), description: t('subtitle') });
 }
 
 export default async function TestEquipmentPage({ params }: { params: Promise<{ locale: string }> }) {

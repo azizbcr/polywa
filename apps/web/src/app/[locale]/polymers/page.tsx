@@ -4,13 +4,14 @@ import { listPolymers } from '@/lib/content/polymers';
 import { pick } from '@/lib/content/locale';
 import { Notice } from '@/components/content/Notice';
 import { PolymerBrowser, type BrowserItem } from '@/components/polymers/PolymerBrowser';
+import { pageMeta } from '@/lib/seo';
 
 export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'materials' });
-  return { title: t('title') };
+  return pageMeta(locale, '/polymers', { title: t('title'), description: t('subtitle') });
 }
 
 export default async function MaterialsPage({ params }: { params: Promise<{ locale: string }> }) {

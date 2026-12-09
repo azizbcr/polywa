@@ -3,11 +3,12 @@ import { GLOSSARY } from '@polywa/content';
 import { GlossaryBrowser, type GlossaryEntry } from '@/components/glossary/GlossaryBrowser';
 import { DraftNote } from '@/components/content/DraftNote';
 import { asLocale, other } from '@/lib/content/locale';
+import { pageMeta } from '@/lib/seo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'glossary' });
-  return { title: t('title'), description: t('subtitle') };
+  return pageMeta(locale, '/glossary', { title: t('title'), description: t('subtitle') });
 }
 
 export default async function GlossaryPage({ params }: { params: Promise<{ locale: string }> }) {

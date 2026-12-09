@@ -11,6 +11,7 @@ import { routing } from '@/i18n/routing';
 import { GROUP_ORDER } from '@/lib/compare/compare';
 import { pick } from '@/lib/content/locale';
 import { CLASS_COLOR } from '@/components/polymers/classes';
+import { pageMeta } from '@/lib/seo';
 
 export const revalidate = 3600;
 
@@ -23,9 +24,11 @@ type Params = { params: Promise<{ locale: string; slug: string }> };
 
 export async function generateMetadata({ params }: Params) {
   const { locale, slug } = await params;
-  const res = await getPolymerDetail(slug, locale);
-  if (res.status === 'ok' && res.data) return { title: `${res.data.translation?.name ?? ''} (${res.data.polymer.abbreviation})` };
-  return {};
+  // Static identity + overview: metadata never depends on the database being reachable.
+  const p = POLYMER_INDEX.find((x) => x.slug === slug);
+  if (!p) return {};
+  const ov = getPolymerOverview(slug);
+  return pageMeta(locale, `/polymers/${slug}`, { title: `${pick(p.name, locale)} (${p.abbreviation})`, description: ov ? pick(ov.summary, locale) : undefined });
 }
 
 export default async function PolymerPage({ params }: Params) {
