@@ -11,6 +11,7 @@ describe('polymer index', () => {
     for (const p of POLYMER_INDEX) {
       expect(seed, p.slug).toContain(`('${p.slug}', '${p.abbreviation}', '${p.category}'`);
       expect(seed, p.slug).toContain(`'${p.structureClass}', `);
+      expect(seed, p.slug).toMatch(new RegExp(`\\('${p.slug}', '${p.abbreviation}', '[a-z-]+', '[^']+', '${p.structureClass}', '${p.morphology}'\\)`));
       expect(seed).toContain(`('${p.slug}', 'en', '${p.name.en}')`);
       expect(seed).toContain(`('${p.slug}', 'tr', '${p.name.tr}')`);
     }

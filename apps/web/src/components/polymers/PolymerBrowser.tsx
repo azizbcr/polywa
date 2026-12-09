@@ -11,23 +11,31 @@ export interface BrowserItem {
   abbreviation: string;
   name: string;
   structureClass: string;
+  morphology: string;
   categorySlug: string;
   highlight: string | null;
   /** Folded search text: abbreviation, EN + TR names, everyday aliases (see @polywa/content search). */
   search: string;
 }
 
-/** Search + category chips + card grid, app style. */
+const MORPH_ORDER = ['amorphous', 'semi_crystalline', 'variable'];
+
+/** Search + category chips + structure (morphology) chips + card grid, app style. */
 export function PolymerBrowser({ items, categories }: { items: BrowserItem[]; categories: { slug: string; name: string }[] }) {
   const t = useTranslations('materials');
   const tp = useTranslations('polymers');
   const [q, setQ] = useState('');
   const [cat, setCat] = useState<string | null>(null);
+  const [morph, setMorph] = useState<string | null>(null);
+  const morphs = useMemo(() => MORPH_ORDER.filter((m) => items.some((i) => i.morphology === m)), [items]);
   const shown = useMemo(() => {
-    return items.filter((p) => (!cat || p.categorySlug === cat) && matchesSearch(q, p.search));
-  }, [items, q, cat]);
+    return items.filter((p) => (!cat || p.categorySlug === cat) && (!morph || p.morphology === morph) && matchesSearch(q, p.search));
+  }, [items, q, cat, morph]);
   const chip = (active: boolean) =>
     `shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${active ? 'border-navy bg-navy text-white dark:border-white dark:bg-white dark:text-navy' : 'border-border bg-surface text-fg hover:border-primary'}`;
+
+  const small = (active: boolean) =>
+    `shrink-0 rounded-full border px-3 py-1 text-xs font-semibold transition-colors ${active ? 'border-primary bg-primary text-on-primary' : 'border-border bg-surface text-fg hover:border-primary'}`;
 
   return (
     <div className="space-y-4">
@@ -42,6 +50,14 @@ export function PolymerBrowser({ items, categories }: { items: BrowserItem[]; ca
           {categories.map((c) => (
             <button key={c.slug} type="button" onClick={() => setCat(cat === c.slug ? null : c.slug)} className={chip(cat === c.slug)} aria-pressed={cat === c.slug}>
               {c.name}
+            </button>
+          ))}
+        </div>
+        <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0" role="group" aria-label={tp('morphology')}>
+          <span className="shrink-0 text-xs font-semibold uppercase tracking-wide text-fg-muted">{tp('morphology')}</span>
+          {morphs.map((m) => (
+            <button key={m} type="button" onClick={() => setMorph(morph === m ? null : m)} className={small(morph === m)} aria-pressed={morph === m}>
+              {tp(`morphologyValues.${m}` as 'morphologyValues.amorphous')}
             </button>
           ))}
         </div>
@@ -63,7 +79,7 @@ export function PolymerBrowser({ items, categories }: { items: BrowserItem[]; ca
                 </span>
                 <span className="min-w-0">
                   <span className="block font-display font-bold leading-tight text-fg group-hover:text-primary">{p.name || p.abbreviation}</span>
-                  <span className="mt-0.5 block text-xs font-medium text-fg-muted">{tp(`structureClass.${p.structureClass}` as 'structureClass.thermoplastic')}</span>
+                  <span className="mt-0.5 block text-xs font-medium text-fg-muted">{tp(`structureClass.${p.structureClass}` as 'structureClass.thermoplastic')}{p.morphology !== 'not_applicable' && <> · {tp(`morphologyValues.${p.morphology}` as 'morphologyValues.amorphous')}</>}</span>
                   {p.highlight && <span className="mt-1 block text-sm leading-snug text-fg-muted line-clamp-2">{p.highlight}</span>}
                 </span>
               </Link>
