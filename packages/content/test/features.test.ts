@@ -7,7 +7,8 @@ const NUMERIC_WITH_UNIT = /\d+(?:[.,]\d+)?\s?(?:°C|°F|MPa|GPa|kJ|J\/m|g\/cm|kg
 
 describe('polymer index', () => {
   it('mirrors the seed (slug, abbreviation, category, class, names)', () => {
-    expect(POLYMER_INDEX.length).toBe(32);
+    expect(POLYMER_INDEX.length).toBe(133);
+    expect(new Set(POLYMER_INDEX.map((p) => p.slug)).size).toBe(POLYMER_INDEX.length);
     for (const p of POLYMER_INDEX) {
       expect(seed, p.slug).toContain(`('${p.slug}', '${p.abbreviation}', '${p.category}'`);
       expect(seed, p.slug).toContain(`'${p.structureClass}', `);
@@ -95,14 +96,15 @@ describe('polymer search', () => {
     expect(find('Nylon')).toEqual(['pa6', 'pa66']);
     expect(find('pleksi')).toEqual(['pmma']);
     expect(find('teflon')).toEqual(['ptfe']);
-    expect(find('polycarbonate')).toEqual(['pc']);
-    expect(find('polikarbonat')).toEqual(['pc']);
+    // Blends with PC also match, but plain PC comes first.
+    expect(find('polycarbonate')[0]).toBe('pc');
+    expect(find('polikarbonat')[0]).toBe('pc');
   });
   it('ignores Turkish letters, case and spaces', () => {
     expect(find('POLİSÜLFON')).toEqual(['psu']);
     expect(find('polisulfon')).toEqual(['psu']);
     expect(find('pa 66')).toContain('pa66');
-    expect(find('kaucuk')).toEqual(['epdm', 'nbr', 'sbr']);
+    expect(find('kaucuk')).toEqual(expect.arrayContaining(['epdm', 'nbr', 'sbr', 'nr', 'vmq']));
   });
   it('every alias key is a known polymer', () => {
     const slugs = new Set(POLYMER_INDEX.map((p) => p.slug));

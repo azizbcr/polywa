@@ -4,7 +4,7 @@ import { CALCULATORS } from '../../calc/src';
 import { readFileSync } from 'node:fs';
 
 const seed = readFileSync(new URL('../../../supabase/seed.sql', import.meta.url), 'utf8');
-const seedPolymers = new Set([...seed.matchAll(/\('([a-z0-9-]+)', '[A-Z0-9]+', '(?:commodity-plastics|engineering-plastics|high-performance-polymers|thermosets|elastomers|biopolymers)'/g)].map((m) => m[1]));
+const seedPolymers = new Set([...seed.matchAll(/\('([a-z0-9-]+)', '[^']+', '(?:commodity-plastics|engineering-plastics|high-performance-polymers|thermosets|elastomers|biopolymers)'/g)].map((m) => m[1]));
 const calcKeys = new Set(CALCULATORS.map((c) => c.key));
 const processSlugs = new Set(PROCESSES.map((p) => p.slug));
 const termSlugs = new Set(GLOSSARY.map((t) => t.slug));
@@ -50,7 +50,7 @@ describe('starter content', () => {
   });
 
   it('process and polymer references resolve', () => {
-    expect(seedPolymers.size).toBe(32);
+    expect(seedPolymers.size).toBe(133);
     for (const p of PROCESSES) {
       for (const s of p.typicalPolymers) expect(seedPolymers.has(s), `${p.slug} -> ${s}`).toBe(true);
       for (const c of p.relatedCalculators ?? []) expect(calcKeys.has(c), `${p.slug} -> ${c}`).toBe(true);
