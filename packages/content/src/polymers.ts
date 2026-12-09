@@ -1,4 +1,7 @@
 import type { PolymerOverview } from './types';
+import { OVERVIEWS_EXTRA_1 } from './polymers-extra-1';
+import { OVERVIEWS_EXTRA_2 } from './polymers-extra-2';
+import { OVERVIEWS_EXTRA_3 } from './polymers-extra-3';
 
 const d = 'draft' as const;
 type P = Omit<PolymerOverview, 'review'>;
@@ -263,4 +266,4 @@ const list: P[] = [
   },
 ];
 
-export const POLYMER_OVERVIEWS: PolymerOverview[] = list.map((p) => ({ ...p, review: d }));
+export const POLYMER_OVERVIEWS: PolymerOverview[] = [...list, ...OVERVIEWS_EXTRA_1, ...OVERVIEWS_EXTRA_2, ...OVERVIEWS_EXTRA_3].map((p) => ({ ...p, review: d }));
