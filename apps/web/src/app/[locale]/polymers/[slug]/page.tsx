@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { getPolymerDetail, type PropertyValue } from '@/lib/content/polymers';
 import { Notice } from '@/components/content/Notice';
@@ -12,6 +12,7 @@ import { GROUP_ORDER } from '@/lib/compare/compare';
 import { pick } from '@/lib/content/locale';
 import { CLASS_COLOR } from '@/components/polymers/classes';
 import { pageMeta } from '@/lib/seo';
+import { formatValue } from '@/lib/format';
 
 export const revalidate = 3600;
 
@@ -36,7 +37,6 @@ export default async function PolymerPage({ params }: Params) {
   setRequestLocale(locale);
   const t = await getTranslations('polymers');
   const tc = await getTranslations('common');
-  const format = await getFormatter();
   const res = await getPolymerDetail(slug, locale);
 
   if (res.status === 'not_configured') return <Notice tone="info">{tc('backendNotConfigured')}</Notice>;
@@ -52,7 +52,7 @@ export default async function PolymerPage({ params }: Params) {
   const trec = await getTranslations('recycling');
   const recycled = recyclingForPolymer(slug);
 
-  const num = (n: number) => format.number(n, Math.abs(n) >= 1e6 ? { notation: 'scientific', maximumSignificantDigits: 3 } : { maximumSignificantDigits: 6 });
+  const num = (n: number) => formatValue(n, locale);
   const gradeName = new Map(grades.map((g) => [g.id, `${g.grade_code} (${g.manufacturer})`]));
   // Properties grouped by type (mechanical, thermal, ...), several values of one property kept together.
   const groups = GROUP_ORDER.map((group) => {

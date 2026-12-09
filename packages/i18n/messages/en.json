@@ -988,5 +988,9 @@
     "forPolymer": "Recycling",
     "openGuide": "Recycling guide",
     "readGuide": "Read guide"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This page does not exist or has moved. Pick a section to continue."
   }
 }

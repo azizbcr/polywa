@@ -7,6 +7,7 @@ import { Link } from '@/i18n/navigation';
 import { pick } from '@/lib/content/locale';
 import { CLASS_COLOR } from '@/components/polymers/classes';
 import { IconRecommend } from '@/components/layout/Icons';
+import { formatValue } from '@/lib/format';
 
 export interface RecPolymer {
   slug: string;
@@ -34,7 +35,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery }: { polymer
   const t = useTranslations('recommend');
   const tp = useTranslations('polymers');
   const locale = useLocale();
-  const fmt = (n: number) => new Intl.NumberFormat(locale, Math.abs(n) >= 1e6 ? { notation: 'scientific', maximumSignificantDigits: 3 } : { maximumSignificantDigits: 6 }).format(n);
+  const fmt = (n: number) => formatValue(n, locale);
   const valueOf = (e: EvidenceItem) =>
     e.value_text ??
     (e.value_min !== null && e.value_max !== null ? `${fmt(e.value_min)} – ${fmt(e.value_max)}` : e.value_typical !== null ? fmt(e.value_typical) : e.value_min !== null ? `≥ ${fmt(e.value_min)}` : e.value_max !== null ? `≤ ${fmt(e.value_max)}` : '');
