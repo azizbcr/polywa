@@ -1059,7 +1059,8 @@
     "actions": "Ne yapmalı",
     "forPolymer": "Geri dönüşüm",
     "openGuide": "Geri dönüşüm rehberi",
-    "readGuide": "Rehberi oku"
+    "readGuide": "Rehberi oku",
+    "tools": "Araçlar ve rehberler"
   },
   "notFound": {
     "title": "Sayfa bulunamadı",
