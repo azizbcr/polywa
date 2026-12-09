@@ -1075,5 +1075,43 @@
     "usHint": "US customary units, converted for display (3 significant digits)",
     "convertedFrom": "Converted from the source value {value}",
     "note": "US values are converted from the source for display and rounded to 3 significant digits. The chart and CSV export use the source units."
+  },
+  "qcForm": {
+    "title": "Incoming lot QC form",
+    "lead": "Record the checks for one lot of recycled material: your results, a pass/fail per check and the lot decision. Print it or download it as CSV.",
+    "limitsNote": "Polywa does not set limits. Judge each result against the specification agreed with your supplier or customer.",
+    "supplier": "Supplier",
+    "lot": "Lot / batch no.",
+    "date": "Date",
+    "material": "Material (e.g. rPP regrind, natural)",
+    "quantity": "Quantity",
+    "inspector": "Checked by",
+    "checks": "Checks",
+    "summary": "{ok} OK · {nok} not OK · {na} not done · {open} open",
+    "check": "Check",
+    "result": "Result",
+    "resultPlaceholder": "Your measured value or observation",
+    "verdict": "Verdict",
+    "verdicts": {
+      "ok": "OK",
+      "nok": "Not OK",
+      "na": "Not done"
+    },
+    "note": "Note",
+    "notePlaceholder": "Method, conditions, remarks",
+    "decision": "Lot decision",
+    "decisions": {
+      "accept": "Accept",
+      "hold": "Hold",
+      "reject": "Reject"
+    },
+    "notes": "Notes",
+    "print": "Print",
+    "csv": "Download CSV",
+    "reset": "Clear form",
+    "storageNote": "The form is saved only in this browser on this device.",
+    "csvDisclaimer": "Results entered by the user. Polywa sets no limits; compare with your agreed specification.",
+    "cta": "Incoming lot QC form",
+    "ctaBody": "Fill in, print or export the checks for one lot."
   }
 }

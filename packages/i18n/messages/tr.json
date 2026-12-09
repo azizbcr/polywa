@@ -1075,5 +1075,43 @@
     "usHint": "ABD birimleri, gösterim için dönüştürülür (3 anlamlı basamak)",
     "convertedFrom": "Kaynak değerden dönüştürüldü: {value}",
     "note": "US değerleri gösterim için kaynaktan dönüştürülür ve 3 anlamlı basamağa yuvarlanır. Grafik ve CSV dışa aktarımı kaynak birimlerini kullanır."
+  },
+  "qcForm": {
+    "title": "Girdi partisi kalite kontrol formu",
+    "lead": "Bir geri dönüşüm malzemesi partisinin kontrollerini kaydet: kendi sonuçların, her kontrol için uygun/uygun değil kararı ve parti kararı. Yazdır veya CSV olarak indir.",
+    "limitsNote": "Polywa sınır değer koymaz. Her sonucu tedarikçin veya müşterinle anlaştığın spesifikasyona göre değerlendir.",
+    "supplier": "Tedarikçi",
+    "lot": "Parti / lot no.",
+    "date": "Tarih",
+    "material": "Malzeme (ör. rPP kırma, natürel)",
+    "quantity": "Miktar",
+    "inspector": "Kontrol eden",
+    "checks": "Kontroller",
+    "summary": "{ok} uygun · {nok} uygun değil · {na} yapılmadı · {open} açık",
+    "check": "Kontrol",
+    "result": "Sonuç",
+    "resultPlaceholder": "Ölçtüğün değer veya gözlem",
+    "verdict": "Karar",
+    "verdicts": {
+      "ok": "Uygun",
+      "nok": "Uygun değil",
+      "na": "Yapılmadı"
+    },
+    "note": "Not",
+    "notePlaceholder": "Yöntem, koşullar, açıklama",
+    "decision": "Parti kararı",
+    "decisions": {
+      "accept": "Kabul",
+      "hold": "Beklet",
+      "reject": "Ret"
+    },
+    "notes": "Notlar",
+    "print": "Yazdır",
+    "csv": "CSV indir",
+    "reset": "Formu temizle",
+    "storageNote": "Form yalnızca bu cihazdaki tarayıcıda saklanır.",
+    "csvDisclaimer": "Sonuçları kullanıcı girmiştir. Polywa sınır değer koymaz; anlaşılan spesifikasyonla karşılaştırın.",
+    "cta": "Girdi partisi KK formu",
+    "ctaBody": "Bir partinin kontrollerini doldur, yazdır veya dışa aktar."
   }
 }

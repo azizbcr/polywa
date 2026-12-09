@@ -20,6 +20,7 @@ export default async function RecyclingTroubleshootingPage({ params }: { params:
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('recycling');
+  const tq = await getTranslations('qcForm');
 
   return (
     <div className="space-y-10">
@@ -56,6 +57,13 @@ export default async function RecyclingTroubleshootingPage({ params }: { params:
       <section aria-labelledby="qc-h" className="max-w-4xl">
         <h2 id="qc-h" className="font-display text-xl font-bold text-fg">{t('qc')}</h2>
         <p className="mb-3 mt-1 text-sm text-fg-muted">{t('qcLead')}</p>
+        <Link href="/recycling/qc-form" className="group mb-4 flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface p-4 hover:border-primary">
+          <span className="min-w-0">
+            <span className="block font-display text-lg font-semibold text-fg group-hover:text-primary">{tq('cta')}</span>
+            <span className="block text-sm text-fg-muted">{tq('ctaBody')}</span>
+          </span>
+          <span aria-hidden className="text-xl text-primary">→</span>
+        </Link>
         <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
           {RECYCLING_QC.map((q) => (
             <li key={q.slug} className="flex items-start gap-3 px-4 py-3">
