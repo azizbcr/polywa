@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { matchesSearch } from '@polywa/content';
+import { Link } from '@/i18n/navigation';
 
 export interface GlossaryEntry {
   slug: string;
@@ -68,7 +69,7 @@ export function GlossaryBrowser({ entries, locale }: { entries: GlossaryEntry[];
                 {items.map((e) => (
                   <div key={e.slug} id={e.slug} className="scroll-mt-6 py-4 target:bg-primary/5">
                     <dt className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                      <span className="font-display text-lg font-semibold text-fg">{e.term}</span>
+                      <Link href={`/glossary/${e.slug}`} className="font-display text-lg font-semibold text-fg hover:text-primary hover:underline">{e.term}</Link>
                       {e.otherTerm.toLocaleLowerCase(locale) !== e.term.toLocaleLowerCase(locale) && (
                         <span className="text-sm text-fg-muted" lang={locale === 'tr' ? 'en' : 'tr'}>{e.otherTerm}</span>
                       )}

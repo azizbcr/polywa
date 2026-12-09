@@ -109,7 +109,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <p className="mt-2 font-display text-lg font-bold text-fg">{pick(term.term, locale)}</p>
           <p className="text-sm text-fg-muted">{pick(term.term, locale === 'tr' ? 'en' : 'tr')}</p>
           <p className="mt-2 text-sm leading-relaxed text-fg">{pick(term.definition, locale)}</p>
-          <Link href={`/glossary#${term.slug}`} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
+          <Link href={`/glossary/${term.slug}`} className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-primary hover:underline">
             {t('readMore')} <IconArrow className="size-4" />
           </Link>
         </section>

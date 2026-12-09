@@ -554,4 +554,221 @@ export const GLOSSARY: GlossaryTerm[] = [
     },
     related: ['recycling'],
   },
+  // ── Processing defects, practice and testing (added 2026-12-09) ─────────
+  {
+    slug: 'holding-pressure', category: 'processing', review: d,
+    term: { en: 'Holding pressure', tr: 'Ütüleme basıncı' },
+    definition: {
+      en: 'The pressure kept on the melt after the cavity is filled, until the gate freezes. It pushes in extra material to make up for shrinkage and controls sink marks and dimensions.',
+      tr: 'Kalıp gözü dolduktan sonra giriş donana kadar eriyiğe uygulanan basınç. Çekmeyi telafi etmek için ek malzeme iter; çökme izlerini ve boyutları kontrol eder.',
+    },
+    related: ['injection-molding', 'shrinkage', 'gate', 'cushion'],
+  },
+  {
+    slug: 'cushion', category: 'processing', review: d,
+    term: { en: 'Cushion', tr: 'Yastık (malzeme yastığı)' },
+    definition: {
+      en: 'The small amount of melt left in front of the screw at the end of injection and holding. A stable cushion shows the shot is large enough and the check ring seals.',
+      tr: 'Enjeksiyon ve ütüleme sonunda vidanın önünde kalan az miktardaki eriyik. Sabit bir yastık, atımın yeterli olduğunu ve çek valfin sızdırmadığını gösterir.',
+    },
+    related: ['holding-pressure', 'injection-molding'],
+  },
+  {
+    slug: 'back-pressure', category: 'processing', review: d,
+    term: { en: 'Back pressure', tr: 'Karşı basınç' },
+    definition: {
+      en: 'The resistance applied to the screw while it rotates and moves back during plasticising. More back pressure improves mixing and removes air but adds shear heat.',
+      tr: 'Plastikleştirme sırasında dönen ve geri giden vidaya uygulanan direnç. Yüksek karşı basınç karışımı iyileştirir ve havayı uzaklaştırır, ancak kayma ısısını artırır.',
+    },
+    related: ['injection-molding', 'residence-time'],
+  },
+  {
+    slug: 'vent', category: 'processing', review: d,
+    term: { en: 'Vent', tr: 'Hava tahliyesi' },
+    definition: {
+      en: 'A very shallow channel at the parting line or at the end of flow that lets air escape from the cavity while stopping the melt. Blocked vents cause burn marks and short shots.',
+      tr: 'Ayırma çizgisinde veya akış sonunda, havanın kalıp gözünden çıkmasına izin veren ama eriyiği durduran çok sığ kanal. Tıkalı tahliyeler yanık izine ve eksik baskıya yol açar.',
+    },
+    related: ['injection-molding', 'gate'],
+  },
+  {
+    slug: 'hot-runner', category: 'processing', review: d,
+    term: { en: 'Hot runner', tr: 'Sıcak yolluk' },
+    definition: {
+      en: 'A heated manifold and nozzles that keep the melt molten all the way to the gate, so no runner is ejected with the part. It saves material but adds dead spots to keep clean.',
+      tr: 'Eriyiği girişe kadar erimiş halde tutan ısıtmalı dağıtıcı ve memeler; parçayla birlikte yolluk atılmaz. Malzeme tasarrufu sağlar ama temiz tutulması gereken ölü bölgeler ekler.',
+    },
+    related: ['gate', 'injection-molding', 'residence-time'],
+  },
+  {
+    slug: 'short-shot', category: 'processing', review: d,
+    term: { en: 'Short shot', tr: 'Eksik baskı' },
+    definition: {
+      en: 'A moulded part that is not completely filled, usually at the end of flow or in thin features.',
+      tr: 'Tamamen dolmamış kalıp parçası; genellikle akış sonunda veya ince detaylarda görülür.',
+    },
+    related: ['vent', 'holding-pressure', 'viscosity'],
+  },
+  {
+    slug: 'flash', category: 'processing', review: d,
+    term: { en: 'Flash', tr: 'Çapak' },
+    definition: {
+      en: 'A thin, unwanted film of plastic that escapes at the parting line, ejector pins or slides.',
+      tr: 'Ayırma çizgisinden, itici pimlerden veya maçalardan taşan ince, istenmeyen plastik tabakası.',
+    },
+    related: ['injection-molding', 'viscosity'],
+  },
+  {
+    slug: 'sink-mark', category: 'processing', review: d,
+    term: { en: 'Sink mark', tr: 'Çökme izi' },
+    definition: {
+      en: 'A shallow dent on the surface over a thick section, rib or boss, caused by local shrinkage that the holding phase did not compensate.',
+      tr: 'Kalın bölge, nervür veya bos üzerindeki yüzeyde oluşan sığ çukur; ütüleme fazının telafi edemediği yerel çekmeden kaynaklanır.',
+    },
+    related: ['shrinkage', 'holding-pressure'],
+  },
+  {
+    slug: 'jetting', category: 'processing', review: d,
+    term: { en: 'Jetting', tr: 'Jetleme' },
+    definition: {
+      en: 'A snake-like flow mark that starts at the gate when the melt shoots into an open cavity without touching a wall.',
+      tr: 'Eriyik duvara değmeden boş kalıp gözüne fışkırdığında girişten başlayan yılan benzeri akış izi.',
+    },
+    related: ['gate', 'injection-molding'],
+  },
+  {
+    slug: 'splay', category: 'processing', review: d,
+    term: { en: 'Splay (silver streaks)', tr: 'Gümüş çizgi (nem izi)' },
+    definition: {
+      en: 'Silver or white streaks on the surface that point in the flow direction, most often caused by moisture or volatiles in the melt.',
+      tr: 'Yüzeyde akış yönünü gösteren gümüş veya beyaz çizgiler; çoğunlukla eriyikteki nem veya uçuculardan kaynaklanır.',
+    },
+    related: ['drying', 'hygroscopic'],
+  },
+  {
+    slug: 'die-swell', category: 'rheology', review: d,
+    term: { en: 'Die swell', tr: 'Kalıp şişmesi' },
+    definition: {
+      en: 'The increase in cross-section of an extrudate as it leaves the die, caused by the elastic recovery of the melt.',
+      tr: 'Eriyiğin elastik geri dönüşü nedeniyle, ürünün kalıptan çıkarken kesitinin büyümesi.',
+    },
+    related: ['extruder', 'viscosity'],
+  },
+  {
+    slug: 'melt-fracture', category: 'rheology', review: d,
+    term: { en: 'Melt fracture', tr: 'Eriyik kırılması' },
+    definition: {
+      en: 'Surface roughness or distortion of an extrudate when the shear stress at the die wall is too high. The mild form is called sharkskin.',
+      tr: 'Kalıp duvarındaki kayma gerilmesi çok yüksek olduğunda ürün yüzeyinde oluşan pürüzlülük veya bozulma. Hafif biçimine köpekbalığı derisi denir.',
+    },
+    related: ['shear-thinning', 'die-swell', 'viscosity'],
+  },
+  {
+    slug: 'draw-down', category: 'processing', review: d,
+    term: { en: 'Draw-down', tr: 'Çekme oranı (draw-down)' },
+    definition: {
+      en: 'Stretching the extrudate between the die and the haul-off. It thins the product and orients the chains in the machine direction.',
+      tr: 'Ürünün kalıp ile çekici arasında gerilmesi. Ürünü inceltir ve zincirleri makine yönünde yönlendirir.',
+    },
+    related: ['die-swell', 'orientation', 'extruder'],
+  },
+  {
+    slug: 'purging', category: 'processing', review: d,
+    term: { en: 'Purging', tr: 'Temizleme (pürj)' },
+    definition: {
+      en: 'Flushing the barrel and screw with new material or a purging compound to remove old colour, degraded material or a previous polymer.',
+      tr: 'Kovan ve vidanın, eski rengi, bozunmuş malzemeyi veya önceki polimeri uzaklaştırmak için yeni malzeme ya da temizleme kompaundu ile yıkanması.',
+    },
+    related: ['thermal-degradation', 'residence-time'],
+  },
+  {
+    slug: 'orientation', category: 'polymer_science', review: d,
+    term: { en: 'Molecular orientation', tr: 'Moleküler yönlenme' },
+    definition: {
+      en: 'Alignment of polymer chains (or fibres) in one direction during flow or stretching. Properties become stronger along the orientation and weaker across it.',
+      tr: 'Akış veya germe sırasında polimer zincirlerinin (veya elyafların) bir yönde hizalanması. Özellikler yönlenme doğrultusunda güçlenir, dik doğrultuda zayıflar.',
+    },
+    related: ['anisotropy', 'draw-down', 'warpage'],
+  },
+  {
+    slug: 'annealing', category: 'thermal', review: d,
+    term: { en: 'Annealing', tr: 'Tavlama' },
+    definition: {
+      en: 'Holding a part at an elevated temperature below its melting range to relax internal stresses or increase crystallinity, then cooling it slowly.',
+      tr: 'İç gerilmeleri gidermek veya kristalliği artırmak için parçayı erime aralığının altında yüksek bir sıcaklıkta tutup yavaşça soğutmak.',
+    },
+    related: ['crystallinity', 'residual-stress'],
+  },
+  {
+    slug: 'residual-stress', category: 'polymer_science', review: d,
+    term: { en: 'Residual stress', tr: 'Kalıntı (iç) gerilme' },
+    definition: {
+      en: 'Stress frozen into a part during moulding or forming, for example from uneven cooling or high holding pressure. It can cause warpage or cracking later.',
+      tr: 'Kalıplama veya şekillendirme sırasında parçaya donmuş gerilme; örneğin düzensiz soğuma veya yüksek ütüleme basıncından. Daha sonra çarpılma veya çatlamaya yol açabilir.',
+    },
+    related: ['warpage', 'annealing', 'stress-cracking'],
+  },
+  {
+    slug: 'stress-cracking', category: 'testing', review: d,
+    term: { en: 'Environmental stress cracking (ESC)', tr: 'Çevresel gerilme çatlaması (ESC)' },
+    definition: {
+      en: 'Brittle cracking of a plastic under stress when it is in contact with certain chemicals, at stresses it would survive in air.',
+      tr: 'Plastiğin belirli kimyasallarla temas halindeyken, havada dayanabileceği gerilmelerde gevrek şekilde çatlaması.',
+    },
+    related: ['residual-stress', 'amorphous'],
+  },
+  {
+    slug: 'creep', category: 'testing', review: d,
+    term: { en: 'Creep', tr: 'Sürünme' },
+    definition: {
+      en: 'Slow, continuing deformation of a material under a constant load over time. Plastics creep noticeably even at room temperature.',
+      tr: 'Sabit yük altında malzemenin zamanla yavaş ve süregelen şekil değiştirmesi. Plastikler oda sıcaklığında bile belirgin şekilde sürünür.',
+    },
+    related: ['tensile-modulus', 'glass-transition-temperature'],
+  },
+  {
+    slug: 'hydrolysis', category: 'polymer_science', review: d,
+    term: { en: 'Hydrolysis', tr: 'Hidroliz' },
+    definition: {
+      en: 'Breaking of polymer chains by reaction with water, mainly at processing temperatures. Polyesters, polyamides and polycarbonate are sensitive, so they must be dried.',
+      tr: 'Polimer zincirlerinin, özellikle işleme sıcaklıklarında, suyla tepkimeye girerek kopması. Polyesterler, poliamidler ve polikarbonat hassastır; bu yüzden kurutulmaları gerekir.',
+    },
+    related: ['hygroscopic', 'drying', 'thermal-degradation'],
+  },
+  {
+    slug: 'spherulite', category: 'polymer_science', review: d,
+    term: { en: 'Spherulite', tr: 'Sferülit' },
+    definition: {
+      en: 'A roughly spherical crystalline structure that grows from a nucleus in semi-crystalline polymers as they cool from the melt.',
+      tr: 'Yarı kristal polimerlerde eriyikten soğurken bir çekirdekten büyüyen, kabaca küresel kristal yapı.',
+    },
+    related: ['semi-crystalline', 'crystallinity', 'nucleating-agent'],
+  },
+  {
+    slug: 'specific-gravity', category: 'testing', review: d,
+    term: { en: 'Specific gravity', tr: 'Özgül ağırlık' },
+    definition: {
+      en: 'The ratio of a material\'s density to the density of water at a stated temperature. It has no unit and is often printed on data sheets instead of density.',
+      tr: 'Bir malzemenin yoğunluğunun, belirtilen sıcaklıktaki suyun yoğunluğuna oranı. Birimsizdir ve veri föylerinde çoğu zaman yoğunluk yerine verilir.',
+    },
+    related: ['density'],
+  },
+  {
+    slug: 'melt-volume-rate', category: 'rheology', review: d,
+    term: { en: 'Melt volume-flow rate (MVR)', tr: 'Eriyik hacim akış hızı (MVR)' },
+    definition: {
+      en: 'Like the melt flow rate, but reported as the volume of melt extruded in a set time instead of its mass. MVR and MFR differ by the melt density.',
+      tr: 'Eriyik akış hızı gibidir, ancak belirli sürede akan eriyiğin kütlesi yerine hacmi olarak verilir. MVR ile MFR eriyik yoğunluğu kadar farklıdır.',
+    },
+    related: ['melt-flow-rate', 'density'],
+  },
+  {
+    slug: 'toughness', category: 'testing', review: d,
+    term: { en: 'Toughness', tr: 'Tokluk' },
+    definition: {
+      en: 'The ability of a material to absorb energy and deform plastically before it breaks. Impact tests are a practical measure of it.',
+      tr: 'Bir malzemenin kırılmadan önce enerji soğurma ve plastik şekil değiştirme yeteneği. Darbe testleri bunun pratik bir ölçüsüdür.',
+    },
+    related: ['impact-strength', 'notch-sensitivity', 'elongation-at-break'],
+  },
 ];

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { CALCULATORS } from '@polywa/calc';
-import { ADDITIVES, POLYMER_INDEX, PROCESSES, RECYCLED_POLYMERS, TEST_METHODS } from '@polywa/content';
+import { ADDITIVES, POLYMER_INDEX, PROCESSES, RECYCLED_POLYMERS, TEST_METHODS, GLOSSARY } from '@polywa/content';
 import { routing } from '@/i18n/routing';
 import { publicEnv } from '@/lib/env';
 import type { PagePath } from '@/lib/seo';
@@ -27,6 +27,7 @@ export function sitemapPaths(): PagePath[] {
     '/recycling/troubleshooting',
     ...RECYCLED_POLYMERS.map((r) => `/recycling/${r.slug}` as const),
     '/glossary',
+    ...GLOSSARY.map((g) => `/glossary/${g.slug}` as const),
   ];
 }
 

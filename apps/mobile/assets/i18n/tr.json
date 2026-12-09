@@ -649,7 +649,9 @@
       "additives": "Katkılar",
       "processing": "İşleme",
       "recycling": "Geri dönüşüm"
-    }
+    },
+    "usedInDefects": "Sorun giderme rehberinde",
+    "usedInAdditives": "İlgili katkılar"
   },
   "processes": {
     "title": "Üretim prosesleri",

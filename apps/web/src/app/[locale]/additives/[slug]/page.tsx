@@ -86,7 +86,7 @@ export default async function AdditivePage({ params }: Params) {
         <ChipLinks label={t('polymers')} items={a.typicalPolymers.map((s) => ({ href: `/polymers/${s}`, text: name(s).abbreviation, title: name(s).name }))} />
         <ChipLinks label={t('tests')} items={(a.relatedTests ?? []).map((s) => ({ href: `/test-methods/${s}`, text: pick(TEST_METHODS.find((m) => m.slug === s)!.name, locale) }))} />
         <ChipLinks label={t('calculators')} items={(a.relatedCalculators ?? []).map((k) => ({ href: `/calculators/${k}`, text: tcalc(`items.${k}.title` as 'items.density.title') }))} />
-        <ChipLinks label={t('terms')} items={(a.relatedTerms ?? []).map((s) => ({ href: `/glossary#${s}`, text: pick(GLOSSARY.find((g) => g.slug === s)!.term, locale) }))} />
+        <ChipLinks label={t('terms')} items={(a.relatedTerms ?? []).map((s) => ({ href: `/glossary/${s}`, text: pick(GLOSSARY.find((g) => g.slug === s)!.term, locale) }))} />
       </div>
     </article>
   );
