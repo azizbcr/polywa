@@ -235,6 +235,26 @@ class QcCheck {
   final String? testMethod;
 }
 
+const _accents = {'ç': 'c', 'ğ': 'g', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u', 'é': 'e', 'è': 'e', 'ä': 'a', 'á': 'a', 'ó': 'o', 'í': 'i', 'ñ': 'n'};
+
+/// Same rules as foldSearch() in packages/content: case, Turkish dotted/dotless i, accents, separators.
+String foldSearch(String s) {
+  final lower = s.replaceAll('İ', 'i').replaceAll('I', 'i').toLowerCase().replaceAll('ı', 'i');
+  final buf = StringBuffer();
+  for (final ch in lower.split('')) {
+    buf.write(_accents[ch] ?? ch);
+  }
+  return buf.toString().replaceAll(RegExp(r'[\s\-_./]+'), ' ').trim();
+}
+
+/// Same as matchesSearch(): every word of the query appears (spaces ignored, so "pa 66" finds PA66).
+bool matchesSearch(String query, String searchText) {
+  final q = foldSearch(query);
+  if (q.isEmpty) return true;
+  final compact = searchText.replaceAll(' ', '');
+  return q.split(' ').every((w) => searchText.contains(w) || compact.contains(w)) || compact.contains(q.replaceAll(' ', ''));
+}
+
 /// Everything from packages/content, shipped as assets/content/content.json (kept in sync by a CI test).
 class Content {
   Content.fromJson(Map<String, dynamic> j)
@@ -278,7 +298,8 @@ class Content {
         recyclingQc = [for (final q in j['recyclingQc'] as List) QcCheck.fromJson(q as Map<String, dynamic>)],
         defects = [for (final d in j['defects'] as List) ProcessDefect.fromJson(d as Map<String, dynamic>)],
         mfiShifts = [for (final m in j['mfiShifts'] as List) MfiShift.fromJson(m as Map<String, dynamic>)],
-        mfiRules = BiList.from(j['mfiRules']);
+        mfiRules = BiList.from(j['mfiRules']),
+        aliases = {for (final e in (j['aliases'] as Map<String, dynamic>).entries) e.key: List<String>.from(e.value as List)};
 
   final List<PolymerEntry> polymers;
   final Map<String, Bi> categories;
@@ -298,6 +319,14 @@ class Content {
   final List<ProcessDefect> defects;
   final List<MfiShift> mfiShifts;
   final BiList mfiRules;
+  /// Everyday names per polymer slug (search only), from POLYMER_ALIASES.
+  final Map<String, List<String>> aliases;
+
+  /// Text searched for one polymer: abbreviation, both names and aliases, folded (same as polymerSearchText()).
+  String polymerSearchText(String slug) {
+    final p = polymer(slug);
+    return [if (p != null) ...[p.abbreviation, p.name.en, p.name.tr], ...?aliases[slug]].map(foldSearch).join(' | ');
+  }
 
   TestMethod? testMethod(String slug) => testMethods.where((m) => m.slug == slug).firstOrNull;
   List<Additive> additivesFor(String polymer) => additives.where((a) => a.typicalPolymers.contains(polymer)).toList();

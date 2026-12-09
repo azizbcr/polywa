@@ -184,6 +184,11 @@ class _HeroState extends State<_Hero> {
           const Text('Polywa', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
           const Spacer(),
           IconButton(
+            tooltip: s('search.title'),
+            icon: const Icon(Icons.search, color: Colors.white),
+            onPressed: () => context.push('/search'),
+          ),
+          IconButton(
             tooltip: s('nav.settings'),
             icon: const Icon(Icons.settings_outlined, color: Colors.white),
             onPressed: () => context.push('/settings'),
