@@ -13,6 +13,7 @@ import '../../features/learn/recycling_screen.dart';
 import '../../features/materials/materials_screen.dart';
 import '../../features/materials/polymer_detail_screen.dart';
 import '../../features/recommend/recommend_screen.dart';
+import '../../features/search/search_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/shell/app_shell.dart';
 import '../../features/testing/test_method_screen.dart';
@@ -85,7 +86,8 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: ':slug', builder: (_, state) => RecycledPolymerScreen(slug: state.pathParameters['slug']!)),
         ],
       ),
-      GoRoute(path: '/glossary', builder: (_, __) => const GlossaryScreen()),
+      GoRoute(path: '/glossary', builder: (_, state) => GlossaryScreen(initialQuery: state.uri.queryParameters['q'] ?? '')),
+      GoRoute(path: '/search', builder: (_, state) => SearchScreen(initialQuery: state.uri.queryParameters['q'] ?? '')),
       GoRoute(path: '/settings', builder: (_, __) => const SettingsScreen()),
     ],
   );
