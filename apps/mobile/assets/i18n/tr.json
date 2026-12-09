@@ -695,7 +695,12 @@
       "flammability": "Yanmazlık",
       "processing": "İşleme",
       "other": "Diğer"
-    }
+    },
+    "allRows": "Tümü",
+    "onlyDiff": "Yalnızca farklar",
+    "share": "Paylaş",
+    "linkCopied": "Bağlantı kopyalandı",
+    "noDifferences": "Fark yok: verisi olan her satırda seçilen polimerlerin değeri aynı."
   },
   "formulations": {
     "title": "Formülasyonlar",

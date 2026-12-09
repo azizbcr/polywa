@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildComparison, parseSelection, pickValue, radarAxes, referenceGrade, representative, type PropertyDef, type ValueRecord } from './compare';
+import { buildComparison, isSameEverywhere, onlyDifferences, parseSelection, pickValue, radarAxes, referenceGrade, representative, type PropertyDef, type ValueRecord } from './compare';
 
 // Synthetic fixtures for logic tests only. These numbers are NOT material data.
 const def = (key: string, over: Partial<PropertyDef> = {}): PropertyDef => ({
@@ -97,5 +97,25 @@ describe('grouping and radar', () => {
     expect(axes.map((a) => a.key)).toEqual(['a', 'c']);
     expect(axes[0]!.scaled).toEqual([0.5, 1]);
     expect(axes[1]!.scaled).toEqual([0.15, 1]);
+  });
+});
+
+describe('only differences', () => {
+  const defs = [def('same'), def('diff'), def('empty'), def('partial'), def('flame', { group: 'flammability', valueKind: 'text', unit: null })];
+  const a = [val('same', { value_typical: 5 }), val('diff', { value_typical: 5 }), val('partial'), val('flame', { value_typical: null, value_text: 'HB', unit: null })];
+  const b = [val('same', { value_typical: 5 }), val('diff', { value_typical: 6 }), val('flame', { value_typical: null, value_text: 'hb', unit: null })];
+  const blocks = buildComparison(defs, [a, b]);
+  it('detects rows with the same value everywhere (case-insensitive text)', () => {
+    const rows = blocks.flatMap((g) => g.rows);
+    expect(isSameEverywhere(rows.find((r) => r.def.key === 'same')!)).toBe(true);
+    expect(isSameEverywhere(rows.find((r) => r.def.key === 'diff')!)).toBe(false);
+    expect(isSameEverywhere(rows.find((r) => r.def.key === 'partial')!)).toBe(false);
+    expect(isSameEverywhere(rows.find((r) => r.def.key === 'flame')!)).toBe(true);
+  });
+  it('keeps differing and partial rows, drops same and empty rows and empty groups', () => {
+    const d = onlyDifferences(blocks);
+    expect(d.flatMap((g) => g.rows).map((r) => r.def.key)).toEqual(['diff', 'partial']);
+    expect(d.map((g) => g.group)).toEqual(['mechanical']);
+    expect(d[0]!.withData).toBe(2);
   });
 });

@@ -200,3 +200,20 @@ export function valueText(v: Pick<ValueRecord, 'value_min' | 'value_max' | 'valu
   if (v.value_max !== null) return `≤ ${num(v.value_max)}`;
   return '';
 }
+
+/** True when every selected polymer has the same value (same numbers or text, same unit) for this row. */
+export function isSameEverywhere(row: Row): boolean {
+  if (row.cells.some((c) => c.kind === 'missing')) return false;
+  const keyOf = (c: Cell) => (c.kind === 'value' ? JSON.stringify([c.value.value_min, c.value.value_max, c.value.value_typical, norm(c.value.value_text ?? ''), norm(c.value.unit ?? '')]) : '');
+  return new Set(row.cells.map(keyOf)).size === 1;
+}
+
+/** "Only differences" view: drops rows nobody has data for and rows where all polymers have the same value. */
+export function onlyDifferences(blocks: GroupBlock[]): GroupBlock[] {
+  return blocks
+    .map((b) => {
+      const rows = b.rows.filter((r) => r.status !== 'no_data' && !isSameEverywhere(r));
+      return { ...b, rows, withData: rows.length };
+    })
+    .filter((b) => b.rows.length > 0);
+}
