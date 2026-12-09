@@ -11,6 +11,7 @@ export { ADDITIVES, ADDITIVE_GROUPS, EFFECT_AREAS } from './additives';
 export { POLYMER_ALIASES, foldSearch, polymerSearchText, matchesSearch } from './search';
 export { RECYCLING_TOPICS, RECYCLED_POLYMERS, RECYCLING_PROBLEMS, RECYCLING_QC } from './recycling';
 export { PROCESS_DEFECTS, getDefect } from './defects';
+export { MFI_SHIFTS, MFI_TESTING_RULES } from './mfi-guide';
 
 import { GLOSSARY } from './glossary';
 import { PROCESSES } from './processes';
