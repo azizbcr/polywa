@@ -75,4 +75,11 @@ describe('recommender', () => {
     for (let i = 1; i < r.length; i++) expect(order[r[i - 1]!.group]).toBeLessThanOrEqual(order[r[i]!.group]);
     expect(recommend([], slugs)).toEqual([]);
   });
+
+  it('does not list PLA as a full match for heat + transparency (clear PLA is not heat resistant)', () => {
+    const r = recommend(['heat', 'transparency'], slugs);
+    const pla = r.find((x) => x.slug === 'pla');
+    expect(pla?.group).not.toBe('all');
+    expect(r.filter((x) => x.group === 'all').map((x) => x.slug)).toContain('psu');
+  });
 });

@@ -82,7 +82,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </ul>
       </section>
 
-      <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <section aria-labelledby="tools-h">
           <h2 id="tools-h" className="mb-3 font-display text-xl font-bold text-fg">{t('toolsTitle')}</h2>
           <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2">
