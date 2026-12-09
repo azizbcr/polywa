@@ -137,9 +137,10 @@ def q(s: str) -> str:
     return "'" + s.replace("'", "''") + "'"
 
 
-def sql_block(on_conflict: bool) -> str:
-    rows = ', '.join(f"({q(s)}, {q(a)}, {q(c)}, {q(f)}, {q(k)}, {q(m)})" for s, a, c, f, k, m, *_ in POLYMERS)
-    names = ', '.join(f"({q(s)}, 'en', {q(en)}), ({q(s)}, 'tr', {q(tr)})" for s, *_, en, tr in POLYMERS)
+def sql_block(on_conflict: bool, polymers: list | None = None) -> str:
+    polymers = POLYMERS if polymers is None else polymers
+    rows = ', '.join(f"({q(s)}, {q(a)}, {q(c)}, {q(f)}, {q(k)}, {q(m)})" for s, a, c, f, k, m, *_ in polymers)
+    names = ', '.join(f"({q(s)}, 'en', {q(en)}), ({q(s)}, 'tr', {q(tr)})" for s, *_, en, tr in polymers)
     oc1 = ' on conflict (slug) do nothing' if on_conflict else ''
     oc2 = ' on conflict do nothing' if on_conflict else ''
     return (

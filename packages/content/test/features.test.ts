@@ -7,7 +7,7 @@ const NUMERIC_WITH_UNIT = /\d+(?:[.,]\d+)?\s?(?:°C|°F|MPa|GPa|kJ|J\/m|g\/cm|kg
 
 describe('polymer index', () => {
   it('mirrors the seed (slug, abbreviation, category, class, names)', () => {
-    expect(POLYMER_INDEX.length).toBe(133);
+    expect(POLYMER_INDEX.length).toBe(257);
     expect(new Set(POLYMER_INDEX.map((p) => p.slug)).size).toBe(POLYMER_INDEX.length);
     for (const p of POLYMER_INDEX) {
       expect(seed, p.slug).toContain(`('${p.slug}', '${p.abbreviation}', '${p.category}'`);

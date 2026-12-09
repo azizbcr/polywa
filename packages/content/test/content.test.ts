@@ -50,7 +50,7 @@ describe('starter content', () => {
   });
 
   it('process and polymer references resolve', () => {
-    expect(seedPolymers.size).toBe(133);
+    expect(seedPolymers.size).toBe(257);
     for (const p of PROCESSES) {
       for (const s of p.typicalPolymers) expect(seedPolymers.has(s), `${p.slug} -> ${s}`).toBe(true);
       for (const c of p.relatedCalculators ?? []) expect(calcKeys.has(c), `${p.slug} -> ${c}`).toBe(true);

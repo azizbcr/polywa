@@ -9,7 +9,7 @@ void main() {
   final c = Content.fromJson(jsonDecode(File('assets/content/content.json').readAsStringSync()) as Map<String, dynamic>);
 
   test('content loads', () {
-    expect(c.polymers.length, 133);
+    expect(c.polymers.length, 257);
     expect(c.tips, isNotEmpty);
     expect(c.testMethods.every((m) => m.instrument.tr.isNotEmpty), isTrue);
   });
