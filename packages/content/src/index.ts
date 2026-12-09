@@ -8,6 +8,7 @@ export { POLYMER_TIPS } from './tips';
 export { RECOMMENDER_NEEDS, POLYMER_FITS, EXAMPLE_QUERIES, recommend, parseNeeds, NEED_PROPERTIES } from './recommender';
 export type { RecommendResult } from './recommender';
 export { ADDITIVES, ADDITIVE_GROUPS, EFFECT_AREAS } from './additives';
+export { POLYMER_ALIASES, foldSearch, polymerSearchText, matchesSearch } from './search';
 export { RECYCLING_TOPICS, RECYCLED_POLYMERS, RECYCLING_PROBLEMS, RECYCLING_QC } from './recycling';
 
 import { GLOSSARY } from './glossary';

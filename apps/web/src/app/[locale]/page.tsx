@@ -27,7 +27,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const term = GLOSSARY[dayIndex(GLOSSARY.length)]!;
   const counts: Record<string, number> = { materials: POLYMER_INDEX.length, testing: TEST_METHODS.length };
   const quick = TABS.filter((x) => x.key !== 'home');
-  const tones = ['from-primary/15 to-primary/5 text-primary', 'from-teal/20 to-teal/5 text-teal', 'from-navy/15 to-navy/5 text-navy dark:text-white', 'from-[#C98A1B]/20 to-[#C98A1B]/5 text-[#9A6200] dark:text-[#E0A84A]'];
+  const tones = ['from-primary/15 to-primary/5 text-primary', 'from-teal/20 to-teal/5 text-accent', 'from-navy/15 to-navy/5 text-navy dark:text-white', 'from-[#C98A1B]/20 to-[#C98A1B]/5 text-warning'];
 
   return (
     <div className="space-y-9">
@@ -59,7 +59,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {tips.map((tip, i) => (
             <li key={tip.slug} className={`w-[78%] shrink-0 snap-start sm:w-[45%] lg:w-auto ${i >= 6 ? 'lg:hidden' : ''}`}>
               <article className="flex h-full flex-col rounded-2xl border border-border bg-surface p-4 shadow-sm">
-                <span className={`w-fit rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${tip.kind === 'fact' ? 'bg-primary/10 text-primary' : 'bg-teal/15 text-teal'}`}>{t(`tipKind.${tip.kind}`)}</span>
+                <span className={`w-fit rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide ${tip.kind === 'fact' ? 'bg-primary/10 text-primary' : 'bg-teal/15 text-accent'}`}>{t(`tipKind.${tip.kind}`)}</span>
                 <h3 className="mt-2.5 font-display text-base font-bold leading-snug text-fg">{pick(tip.title, locale)}</h3>
                 <p className="mt-1.5 flex-1 text-sm leading-relaxed text-fg-muted">{pick(tip.body, locale)}</p>
                 {tip.link && (
@@ -105,7 +105,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </ul>
         </section>
         <section aria-labelledby="term-h" className="rounded-2xl border border-border bg-surface p-4">
-          <h2 id="term-h" className="text-xs font-semibold uppercase tracking-wide text-teal">{t('termTitle')}</h2>
+          <h2 id="term-h" className="text-xs font-semibold uppercase tracking-wide text-accent">{t('termTitle')}</h2>
           <p className="mt-2 font-display text-lg font-bold text-fg">{pick(term.term, locale)}</p>
           <p className="text-sm text-fg-muted">{pick(term.term, locale === 'tr' ? 'en' : 'tr')}</p>
           <p className="mt-2 text-sm leading-relaxed text-fg">{pick(term.definition, locale)}</p>

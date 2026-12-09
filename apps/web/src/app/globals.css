@@ -41,15 +41,16 @@ body { background: var(--pw-bg); color: var(--pw-text); }
 /* Structure-class hues used by the polymer chart (thermoplastic / thermoset / elastomer / TPE). */
 :root {
   --pw-cls-thermoplastic: #2463A6;
-  --pw-cls-thermoset: #A86B00;
+  --pw-cls-thermoset: #8F5B00;
   --pw-cls-elastomer: #B5475B;
-  --pw-cls-tpe: #2B8A85;
+  --pw-cls-tpe: #237873;
 }
+/* Used as badge backgrounds under white text, so dark mode keeps mid tones (WCAG AA with white). */
 html.dark {
-  --pw-cls-thermoplastic: #6FA3DD;
-  --pw-cls-thermoset: #E0A84A;
-  --pw-cls-elastomer: #E8899A;
-  --pw-cls-tpe: #5CC4BE;
+  --pw-cls-thermoplastic: #2F6CAF;
+  --pw-cls-thermoset: #8F5B00;
+  --pw-cls-elastomer: #B5475B;
+  --pw-cls-tpe: #237873;
 }
 
 /* Categorical series hues for comparison charts, fixed order by selection slot (never by rank). */

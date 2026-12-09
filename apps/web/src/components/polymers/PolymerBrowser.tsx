@@ -1,6 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { matchesSearch } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
 import { IconSearch } from '@/components/layout/Icons';
 import { CLASS_COLOR } from './classes';
@@ -12,6 +13,8 @@ export interface BrowserItem {
   structureClass: string;
   categorySlug: string;
   highlight: string | null;
+  /** Folded search text: abbreviation, EN + TR names, everyday aliases (see @polywa/content search). */
+  search: string;
 }
 
 /** Search + category chips + card grid, app style. */
@@ -21,8 +24,7 @@ export function PolymerBrowser({ items, categories }: { items: BrowserItem[]; ca
   const [q, setQ] = useState('');
   const [cat, setCat] = useState<string | null>(null);
   const shown = useMemo(() => {
-    const n = q.trim().toLocaleLowerCase();
-    return items.filter((p) => (!cat || p.categorySlug === cat) && (!n || p.abbreviation.toLocaleLowerCase().includes(n) || p.name.toLocaleLowerCase().includes(n)));
+    return items.filter((p) => (!cat || p.categorySlug === cat) && matchesSearch(q, p.search));
   }, [items, q, cat]);
   const chip = (active: boolean) =>
     `shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${active ? 'border-navy bg-navy text-white dark:border-white dark:bg-white dark:text-navy' : 'border-border bg-surface text-fg hover:border-primary'}`;

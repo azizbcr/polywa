@@ -43,7 +43,7 @@ export default async function AdditivePage({ params }: Params) {
     <article className="space-y-8">
       <Link href="/additives" className="text-sm text-primary hover:underline">← {t('title')}</Link>
       <header className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-wide text-teal">{t(`groups.${a.group}` as 'groups.filler')}</p>
+        <p className="text-xs font-semibold uppercase tracking-wide text-accent">{t(`groups.${a.group}` as 'groups.filler')}</p>
         <h1 className="mt-1 font-display text-4xl font-semibold tracking-tight text-fg">{pick(a.name, locale)}</h1>
         <p className="mt-3 text-lg text-fg-muted">{pick(a.summary, locale)}</p>
       </header>
@@ -74,7 +74,7 @@ export default async function AdditivePage({ params }: Params) {
       <div className="grid max-w-4xl gap-6 md:grid-cols-2">
         <section>
           <h2 className="mb-2 font-display text-xl font-semibold text-fg">{t('dependsOn')}</h2>
-          {list(pick(a.dependsOn, locale), '?', 'text-teal')}
+          {list(pick(a.dependsOn, locale), '?', 'text-accent')}
         </section>
         <section>
           <h2 className="mb-2 font-display text-xl font-semibold text-fg">{t('watchOut')}</h2>

@@ -11,7 +11,7 @@ const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
 const pairs = [
   ['text', 'bg', 4.5], ['text', 'surface', 4.5], ['textMuted', 'surface', 4.5], ['textMuted', 'bg', 4.5],
   ['primary', 'surface', 4.5], ['primaryText', 'primary', 4.5], ['success', 'surface', 4.5],
-  ['warning', 'surface', 4.5], ['danger', 'surface', 4.5], ['accent', 'surface', 3],
+  ['warning', 'surface', 4.5], ['danger', 'surface', 4.5], ['accent', 'surface', 4.5], ['accent', 'bg', 4.5], ['warning', 'bg', 4.5],
 ];
 let failed = 0;
 for (const mode of ['light', 'dark']) {
