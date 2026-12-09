@@ -16,24 +16,29 @@ export default async function CalculatorsPage({ params }: { params: Promise<{ lo
   setRequestLocale(locale);
   const t = await getTranslations('calc');
   return (
-    <div className="space-y-8">
-      <header>
+    <div className="space-y-10">
+      <header className="max-w-3xl">
         <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
-        <p className="mt-1 max-w-3xl text-fg-muted">{t('subtitle')}</p>
+        <p className="mt-2 text-fg-muted">{t('subtitle')}</p>
       </header>
-      {GROUPS.map((g) => (
-        <section key={g}>
-          <h2 className="mb-3 font-display text-lg font-semibold text-fg">{t(`groups.${g}`)}</h2>
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {CALCULATORS.filter((c) => c.group === g).map((c) => (
-              <Link key={c.key} href={`/calculators/${c.key}`} className="group rounded-md border border-border bg-surface p-4 hover:border-primary">
-                <h3 className="font-medium text-fg group-hover:text-primary">{t(`items.${c.key}.title` as 'items.density.title')}</h3>
-                <p className="mt-1 text-sm text-fg-muted">{t(`items.${c.key}.description` as 'items.density.description')}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      ))}
+      <div className="grid gap-x-12 gap-y-10 lg:grid-cols-2">
+        {GROUPS.map((g) => (
+          <section key={g} aria-labelledby={`g-${g}`}>
+            <h2 id={`g-${g}`} className="border-b border-fg/80 pb-2 font-display text-xl font-bold text-fg">{t(`groups.${g}`)}</h2>
+            <ul>
+              {CALCULATORS.filter((c) => c.group === g).map((c) => (
+                <li key={c.key} className="border-b border-border">
+                  <Link href={`/calculators/${c.key}`} className="group grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 py-3">
+                    <span className="font-medium text-fg group-hover:text-primary group-hover:underline group-hover:underline-offset-4">{t(`items.${c.key}.title` as 'items.density.title')}</span>
+                    <span aria-hidden className="text-fg-muted group-hover:text-primary">›</span>
+                    <span className="col-span-2 mt-0.5 text-sm leading-snug text-fg-muted">{t(`items.${c.key}.description` as 'items.density.description')}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     </div>
   );
 }

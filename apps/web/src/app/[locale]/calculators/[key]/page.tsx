@@ -25,12 +25,17 @@ export default async function CalculatorPage({ params }: Params) {
   setRequestLocale(locale);
   if (!getCalculator(key)) notFound();
   const t = await getTranslations('calc');
+  const calc = getCalculator(key)!;
   return (
-    <div className="space-y-6">
-      <Link href="/calculators" className="text-sm text-primary hover:underline">← {t('title')}</Link>
-      <header>
+    <div className="space-y-8">
+      <nav aria-label="breadcrumb" className="text-sm text-fg-muted">
+        <Link href="/calculators" className="hover:text-primary hover:underline">{t('title')}</Link>
+        <span aria-hidden className="mx-2">/</span>
+        <span>{t(`groups.${calc.group}`)}</span>
+      </nav>
+      <header className="max-w-3xl">
         <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t(`items.${key}.title` as 'items.density.title')}</h1>
-        <p className="mt-1 text-fg-muted">{t(`items.${key}.description` as 'items.density.description')}</p>
+        <p className="mt-2 text-lg leading-relaxed text-fg-muted">{t(`items.${key}.description` as 'items.density.description')}</p>
       </header>
       <CalculatorView calcKey={key} />
     </div>
