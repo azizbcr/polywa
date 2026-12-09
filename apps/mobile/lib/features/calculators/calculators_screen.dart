@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/i18n/strings.dart';
 import '../../core/theme/tokens.g.dart';
+import '../common/ui.dart';
 import 'forms.dart';
 
 class CalculatorsScreen extends StatelessWidget {
@@ -22,17 +23,12 @@ class CalculatorsScreen extends StatelessWidget {
             child: Text(s('calc.subtitle'), style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
           ),
           for (final group in calculatorGroups.entries) ...[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, Space.s1),
-              child: Text(s('calc.groups.${group.key}').toUpperCase(),
-                  style: theme.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600, color: theme.colorScheme.onSurfaceVariant)),
-            ),
+            SectionTitle(s('calc.groups.${group.key}'), padding: const EdgeInsets.fromLTRB(Space.s4, Space.s6, Space.s4, 0)),
             for (final key in group.value)
               mobileForms.containsKey(key)
-                  ? ListTile(
-                      title: Text(s('calc.items.$key.title')),
-                      subtitle: Text(s('calc.items.$key.description')),
-                      trailing: const Icon(Icons.chevron_right),
+                  ? RuledRow(
+                      title: s('calc.items.$key.title'),
+                      subtitle: s('calc.items.$key.description'),
                       onTap: () => context.push('/calculate/$key'),
                     )
                   // Component-list calculators are web-only in this milestone: shown, clearly labelled, not tappable.

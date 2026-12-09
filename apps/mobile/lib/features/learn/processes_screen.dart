@@ -21,9 +21,9 @@ class ProcessesScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, Space.s2),
             child: Material(
               color: BrandColors.navy,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(Radii.md),
               child: InkWell(
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(Radii.md),
                 onTap: () => context.push('/processes/troubleshooting'),
                 child: Padding(
                   padding: const EdgeInsets.all(Space.s4),

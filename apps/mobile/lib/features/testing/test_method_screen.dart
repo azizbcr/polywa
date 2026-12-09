@@ -18,28 +18,23 @@ class TestMethodScreen extends StatelessWidget {
       body: ContentGate(builder: (context, c) {
         final m = c.testMethods.where((x) => x.slug == slug).firstOrNull;
         if (m == null) return const SizedBox.shrink();
-        Widget h(String t) => Padding(
-              padding: const EdgeInsets.fromLTRB(Space.s4, Space.s6, Space.s4, Space.s2),
-              child: Text(t, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
-            );
+        Widget h(String t) => SectionTitle(t, padding: const EdgeInsets.fromLTRB(Space.s4, Space.s6, Space.s4, Space.s3));
         return ListView(padding: const EdgeInsets.only(bottom: Space.s8), children: [
           Padding(
-            padding: const EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, Space.s3),
-            child: Text(m.name.of(locale), style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
+            padding: const EdgeInsets.fromLTRB(Space.s4, Space.s6, Space.s4, Space.s4),
+            child: Text(m.name.of(locale), style: theme.textTheme.headlineMedium?.copyWith(height: 1.05)),
           ),
           Container(
             margin: const EdgeInsets.symmetric(horizontal: Space.s4),
             padding: const EdgeInsets.all(Space.s4),
-            decoration: BoxDecoration(color: BrandColors.navy, borderRadius: BorderRadius.circular(18)),
+            decoration: BoxDecoration(color: BrandColors.navy, borderRadius: BorderRadius.circular(Radii.md)),
             child: Row(children: [
-              const Icon(Icons.science_outlined, color: BrandColors.teal, size: 32),
-              const SizedBox(width: Space.s3),
-              Expanded(
+                            Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('${s('testing2.instrument')} · ${s('testing2.categories.${m.category}')}'.toUpperCase(),
-                      style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 11, fontWeight: FontWeight.w700)),
+                  Text('${s('testing2.instrument')} · ${s('testing2.categories.${m.category}')}',
+                      style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 12.5)),
                   const SizedBox(height: 4),
-                  Text(m.instrument.of(locale), style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w800)),
+                  Text(m.instrument.of(locale), style: const TextStyle(fontFamily: 'Archivo', color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700)),
                 ]),
               ),
             ]),

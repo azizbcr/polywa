@@ -28,18 +28,10 @@ class TestingScreen extends StatelessWidget {
             if (c.testMethods.any((m) => m.category == cat)) ...[
               SectionTitle(s('testing2.categories.$cat')),
               for (final m in c.testMethods.where((m) => m.category == cat))
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s2),
-                  child: Card(
-                    child: ListTile(
-                      contentPadding: const EdgeInsets.symmetric(horizontal: Space.s4, vertical: Space.s2),
-                      leading: CircleAvatar(backgroundColor: BrandColors.teal.withValues(alpha: 0.15), child: const Icon(Icons.science_outlined, color: BrandColors.teal)),
-                      title: Text(m.instrument.of(locale), style: const TextStyle(fontWeight: FontWeight.w700)),
-                      subtitle: Text(m.name.of(locale), style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w600)),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => context.go('/testing/${m.slug}'),
-                    ),
-                  ),
+                RuledRow(
+                  title: m.name.of(locale),
+                  subtitle: m.instrument.of(locale),
+                  onTap: () => context.go('/testing/${m.slug}'),
                 ),
             ],
         ]);

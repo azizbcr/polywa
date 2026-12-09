@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/content/content.dart';
 import '../../core/i18n/strings.dart';
+import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.g.dart';
 import '../common/ui.dart';
 
@@ -18,133 +19,93 @@ class HomeScreen extends StatelessWidget {
         _ => null,
       };
 
+  static const _case = ['pp', 'pe', 'pvc', 'ps', 'abs', 'pet', 'pa6', 'pa66', 'pc', 'pmma', 'pom', 'peek'];
+  static const _natural = {
+    'pp': PlaqueFinish.milky, 'pe': PlaqueFinish.milky, 'pvc': PlaqueFinish.clear, 'ps': PlaqueFinish.clear,
+    'abs': PlaqueFinish.ivory, 'pet': PlaqueFinish.clear, 'pa6': PlaqueFinish.milky, 'pa66': PlaqueFinish.milky,
+    'pc': PlaqueFinish.clear, 'pmma': PlaqueFinish.clear, 'pom': PlaqueFinish.milky, 'peek': PlaqueFinish.tan,
+  };
+
   @override
   Widget build(BuildContext context) {
     final s = context.s;
     final locale = s.locale.languageCode;
     final theme = Theme.of(context);
+    final muted = theme.colorScheme.onSurfaceVariant;
     return Scaffold(
       body: ContentGate(builder: (context, c) {
         final day = DateTime.now().millisecondsSinceEpoch ~/ 86400000;
         final start = day % c.tips.length;
-        final tips = [...c.tips.sublist(start), ...c.tips.sublist(0, start)];
+        final tips = [...c.tips.sublist(start), ...c.tips.sublist(0, start)].take(6).toList();
         final term = c.glossary[day % c.glossary.length];
+        final sample = [for (final slug in _case) if (c.polymer(slug) case final p?) p];
         final quick = [
-          ('materials', Icons.hexagon_outlined, '/materials', BrandColors.blue, c.polymers.length),
-          ('testing', Icons.science_outlined, '/testing', BrandColors.teal, c.testMethods.length),
-          ('compare', Icons.compare_arrows, '/compare', BrandColors.navy, 0),
-          ('recommend', Icons.auto_awesome_outlined, '/recommend', const Color(0xFFC98A1B), 0),
+          ('materials', '/materials', c.polymers.length),
+          ('testing', '/testing', c.testMethods.length),
+          ('compare', '/compare', 0),
+          ('recommend', '/recommend', 0),
         ];
         final tools = [
-          ('calculators', Icons.calculate_outlined, '/calculate'),
-          ('additives', Icons.bubble_chart_outlined, '/additives'),
-          ('recycling', Icons.recycling, '/recycling'),
-          ('processes', Icons.precision_manufacturing_outlined, '/processes'),
-          ('glossary', Icons.menu_book_outlined, '/glossary'),
+          ('calculators', '/calculate'),
+          ('additives', '/additives'),
+          ('recycling', '/recycling'),
+          ('processes', '/processes'),
+          ('glossary', '/glossary'),
         ];
         return ListView(
           padding: EdgeInsets.zero,
           children: [
-            _Hero(onSearch: (q) => context.go(Uri(path: '/recommend', queryParameters: q.trim().isEmpty ? null : {'q': q}).toString())),
-            SectionTitle(s('home2.tipsTitle'), icon: Icons.lightbulb_outline),
-            SizedBox(
-              height: 230,
-              child: ListView.separated(
-                padding: const EdgeInsets.symmetric(horizontal: Space.s4),
-                scrollDirection: Axis.horizontal,
-                itemCount: tips.length,
-                separatorBuilder: (_, __) => const SizedBox(width: Space.s3),
-                itemBuilder: (context, i) {
-                  final t = tips[i];
-                  final route = tipRoute(t);
-                  return SizedBox(
-                    width: MediaQuery.sizeOf(context).width * 0.78,
-                    child: Card(
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(18),
-                        onTap: route == null ? null : () => route.startsWith('/glossary') || route.startsWith('/processes') ? context.push(route) : context.go(route),
-                        child: Padding(
-                          padding: const EdgeInsets.all(Space.s4),
-                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Pill(s('home2.tipKind.${t.kind}').toUpperCase(), color: t.kind == 'fact' ? theme.colorScheme.primary : BrandColors.teal),
-                            const SizedBox(height: Space.s2),
-                            Text(t.title.of(locale), style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
-                            const SizedBox(height: Space.s1),
-                            Expanded(
-                              child: Text(t.body.of(locale),
-                                  overflow: TextOverflow.fade, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                            ),
-                            if (route != null)
-                              Text('${s('home2.readMore')} →', style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w700)),
-                          ]),
-                        ),
-                      ),
-                    ),
-                  );
-                },
-              ),
+            _Hero(
+              polymers: c.polymers.length,
+              tests: c.testMethods.length,
+              onSearch: (q) => context.go(Uri(path: '/recommend', queryParameters: q.trim().isEmpty ? null : {'q': q}).toString()),
+              sample: [
+                for (final p in sample)
+                  GestureDetector(
+                    onTap: () => context.go('/materials/${p.slug}'),
+                    child: Plaque(abbreviation: p.abbreviation, structureClass: p.structureClass, finish: _natural[p.slug], width: 50),
+                  ),
+              ],
             ),
-            DraftNote(s('home2.draftNote')),
             SectionTitle(s('home2.quickTitle')),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.s4),
-              child: GridView.count(
-                crossAxisCount: 2,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: Space.s3,
-                crossAxisSpacing: Space.s3,
-                childAspectRatio: 0.95,
-                children: [
-                  for (final (key, icon, route, color, count) in quick)
-                    Material(
-                      color: color.withValues(alpha: theme.brightness == Brightness.dark ? 0.22 : 0.09),
-                      borderRadius: BorderRadius.circular(18),
-                      child: InkWell(
-                        borderRadius: BorderRadius.circular(18),
-                        onTap: () => context.go(route),
-                        child: Padding(
-                          padding: const EdgeInsets.all(Space.s4),
-                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Container(
-                              width: 44,
-                              height: 44,
-                              decoration: BoxDecoration(color: theme.colorScheme.surface, borderRadius: BorderRadius.circular(12)),
-                              child: Icon(icon, color: theme.brightness == Brightness.dark && color == BrandColors.navy ? Colors.white : color),
-                            ),
-                            const Spacer(),
-                            Text(s('home2.quick.$key.title'), style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
-                            const SizedBox(height: 2),
-                            Text(s('home2.quick.$key.body', {'count': count}),
-                                maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                          ]),
-                        ),
-                      ),
+            for (final (key, route, count) in quick)
+              RuledRow(title: s('home2.quick.$key.title'), subtitle: s('home2.quick.$key.body', {'count': count}), onTap: () => context.go(route)),
+            SectionTitle(s('home2.tipsTitle')),
+            for (final t in tips)
+              Builder(builder: (context) {
+                final route = tipRoute(t);
+                return InkWell(
+                  onTap: route == null ? null : () => route.startsWith('/glossary') || route.startsWith('/processes') ? context.push(route) : context.go(route),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Space.s4),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: Space.s4),
+                      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: theme.colorScheme.outline))),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(s('home2.tipKind.${t.kind}'), style: theme.textTheme.labelMedium?.copyWith(color: t.kind == 'fact' ? theme.colorScheme.primary : theme.colorScheme.secondary, fontWeight: FontWeight.w600)),
+                        const SizedBox(height: 2),
+                        Text(t.title.of(locale), style: theme.textTheme.titleMedium),
+                        const SizedBox(height: Space.s1),
+                        Text(t.body.of(locale), style: theme.textTheme.bodyMedium?.copyWith(color: muted, height: 1.45)),
+                      ]),
                     ),
-                ],
-              ),
-            ),
+                  ),
+                );
+              }),
+            DraftNote(s('home2.draftNote')),
             SectionTitle(s('home2.toolsTitle')),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Space.s4),
-              child: Wrap(spacing: Space.s2, runSpacing: Space.s2, children: [
-                for (final (key, icon, route) in tools)
-                  ActionChip(avatar: Icon(icon, size: 18), label: Text(s('home2.tools.$key')), onPressed: () => context.push(route)),
-              ]),
-            ),
+            for (final (key, route) in tools) RuledRow(title: s('home2.tools.$key'), onTap: () => context.push(route)),
             SectionTitle(s('home2.termTitle')),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s8),
-              child: Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(Space.s4),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(term.term.of(locale), style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
-                    Text(term.term.of(locale == 'tr' ? 'en' : 'tr'), style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                    const SizedBox(height: Space.s2),
-                    Text(term.definition.of(locale)),
-                  ]),
-                ),
+            InkWell(
+              onTap: () => context.push('/glossary?q=${Uri.encodeComponent(term.term.of(locale))}'),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, Space.s12),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(term.term.of(locale), style: theme.textTheme.headlineSmall),
+                  Text(term.term.of(locale == 'tr' ? 'en' : 'tr'), style: theme.textTheme.bodySmall?.copyWith(color: muted)),
+                  const SizedBox(height: Space.s2),
+                  Text(term.definition.of(locale), style: theme.textTheme.bodyMedium?.copyWith(height: 1.5)),
+                ]),
               ),
             ),
           ],
@@ -155,8 +116,11 @@ class HomeScreen extends StatelessWidget {
 }
 
 class _Hero extends StatefulWidget {
-  const _Hero({required this.onSearch});
+  const _Hero({required this.onSearch, required this.polymers, required this.tests, required this.sample});
   final ValueChanged<String> onSearch;
+  final int polymers;
+  final int tests;
+  final List<Widget> sample;
 
   @override
   State<_Hero> createState() => _HeroState();
@@ -174,36 +138,29 @@ class _HeroState extends State<_Hero> {
   @override
   Widget build(BuildContext context) {
     final s = context.s;
+    final white70 = Colors.white.withValues(alpha: 0.72);
     return Container(
-      decoration: const BoxDecoration(color: BrandColors.navy, borderRadius: BorderRadius.vertical(bottom: Radius.circular(28))),
-      padding: EdgeInsets.fromLTRB(Space.s4, MediaQuery.paddingOf(context).top + Space.s3, Space.s4, Space.s6),
+      color: BrandColors.navy,
+      padding: EdgeInsets.fromLTRB(Space.s4, MediaQuery.paddingOf(context).top + Space.s1, Space.s4, Space.s6),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.timeline, color: BrandColors.teal),
-          const SizedBox(width: Space.s2),
-          const Text('Polywa', style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800)),
+          const Text('Polywa', style: TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700)),
           const Spacer(),
-          IconButton(
-            tooltip: s('search.title'),
-            icon: const Icon(Icons.search, color: Colors.white),
-            onPressed: () => context.push('/search'),
-          ),
-          IconButton(
-            tooltip: s('nav.settings'),
-            icon: const Icon(Icons.settings_outlined, color: Colors.white),
-            onPressed: () => context.push('/settings'),
-          ),
+          IconButton(tooltip: s('search.title'), icon: const Icon(Icons.search, color: Colors.white), onPressed: () => context.push('/search')),
+          IconButton(tooltip: s('nav.settings'), icon: const Icon(Icons.settings_outlined, color: Colors.white), onPressed: () => context.push('/settings')),
         ]),
-        const SizedBox(height: Space.s4),
-        Text(s('home2.greeting'), style: const TextStyle(color: Colors.white, fontSize: 28, height: 1.15, fontWeight: FontWeight.w800)),
+        const SizedBox(height: Space.s6),
+        Text(s('home2.heroTitle'),
+            style: const TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 34, height: 1.02, fontWeight: FontWeight.w700, letterSpacing: -0.5)),
+        const SizedBox(height: Space.s3),
+        Text(s('home2.heroLead', {'polymers': widget.polymers, 'tests': widget.tests}), style: TextStyle(color: white70, fontSize: 15, height: 1.45)),
+        const SizedBox(height: Space.s6),
+        Text(s('home2.recommendLabel'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
         const SizedBox(height: Space.s2),
-        Text(s('home2.lead'), style: TextStyle(color: Colors.white.withValues(alpha: 0.75))),
-        const SizedBox(height: Space.s4),
         Container(
           padding: const EdgeInsets.only(left: Space.s3),
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(Radii.md)),
           child: Row(children: [
-            const Icon(Icons.search, color: LightColors.textMuted),
             Expanded(
               child: TextField(
                 controller: _ctrl,
@@ -212,21 +169,30 @@ class _HeroState extends State<_Hero> {
                 onSubmitted: widget.onSearch,
                 decoration: InputDecoration(
                   hintText: s('home2.searchPlaceholder'),
-                  hintStyle: const TextStyle(color: LightColors.textMuted),
+                  hintStyle: const TextStyle(color: LightColors.textMuted, fontSize: 14),
                   filled: false,
                   border: InputBorder.none,
                   enabledBorder: InputBorder.none,
                   focusedBorder: InputBorder.none,
-                  contentPadding: const EdgeInsets.symmetric(horizontal: Space.s2, vertical: 14),
+                  contentPadding: const EdgeInsets.symmetric(vertical: 14),
                 ),
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(6),
+              padding: const EdgeInsets.all(5),
               child: FilledButton(onPressed: () => widget.onSearch(_ctrl.text), child: Text(s('home2.searchCta'))),
             ),
           ]),
         ),
+        const SizedBox(height: Space.s8),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.only(top: Space.s3),
+          decoration: BoxDecoration(border: Border(top: BorderSide(color: Colors.white.withValues(alpha: 0.18)))),
+          child: Text(s('home2.sampleCase'), style: TextStyle(color: white70, fontSize: 13)),
+        ),
+        const SizedBox(height: Space.s3),
+        Wrap(spacing: 8, runSpacing: 10, children: widget.sample),
       ]),
     );
   }

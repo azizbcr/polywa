@@ -27,7 +27,7 @@ class TrendMark extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: BoxDecoration(shape: BoxShape.circle, color: color.withValues(alpha: 0.1), border: Border.all(color: color.withValues(alpha: 0.3))),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(Radii.sm), color: color.withValues(alpha: 0.1), border: Border.all(color: color.withValues(alpha: 0.3))),
       child: Text(mark, style: TextStyle(color: color, fontWeight: FontWeight.w800, fontSize: size * 0.55, height: 1)),
     );
   }
@@ -52,31 +52,29 @@ class AdditivesScreen extends StatelessWidget {
             if (c.additives.any((a) => a.group == g)) ...[
               SectionTitle(s('additives.groups.$g')),
               for (final a in c.additives.where((a) => a.group == g))
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s3),
-                  child: Card(
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(18),
-                      onTap: () => context.push('/additives/${a.slug}'),
-                      child: Padding(
-                        padding: const EdgeInsets.all(Space.s4),
-                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text(a.name.of(locale), style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
-                          const SizedBox(height: 4),
-                          Text(a.summary.of(locale), maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                          const SizedBox(height: Space.s3),
-                          Row(children: [
-                            for (final area in _cardAreas)
-                              Expanded(
-                                child: Column(children: [
-                                  TrendMark(a.effects.firstWhere((e) => e.area == area).trend, size: 26),
-                                  const SizedBox(height: 4),
-                                  Text(s('additives.areas.$area'), textAlign: TextAlign.center, style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                                ]),
-                              ),
-                          ]),
+                InkWell(
+                  onTap: () => context.push('/additives/${a.slug}'),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Space.s4),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(vertical: Space.s3),
+                      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: theme.colorScheme.outline))),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(a.name.of(locale), style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
+                        const SizedBox(height: 2),
+                        Text(a.summary.of(locale), maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant, fontSize: 13)),
+                        const SizedBox(height: Space.s2),
+                        Row(children: [
+                          for (final area in _cardAreas)
+                            Expanded(
+                              child: Row(children: [
+                                TrendMark(a.effects.firstWhere((e) => e.area == area).trend, size: 22),
+                                const SizedBox(width: 6),
+                                Flexible(child: Text(s('additives.areas.$area'), overflow: TextOverflow.ellipsis, style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant))),
+                              ]),
+                            ),
                         ]),
-                      ),
+                      ]),
                     ),
                   ),
                 ),
@@ -111,7 +109,7 @@ class AdditiveDetailScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, 0),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Pill(s('additives.groups.${a.group}').toUpperCase(), color: BrandColors.teal),
+              Pill(s('additives.groups.${a.group}'), color: BrandColors.teal),
               const SizedBox(height: Space.s2),
               Text(a.name.of(locale), style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
               const SizedBox(height: Space.s2),

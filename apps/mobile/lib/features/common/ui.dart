@@ -9,13 +9,13 @@ Color classColor(String structureClass, Brightness b) {
   final dark = b == Brightness.dark;
   switch (structureClass) {
     case 'thermoset':
-      return dark ? const Color(0xFFE0A84A) : const Color(0xFFA86B00);
+      return dark ? const Color(0xFFB8843A) : const Color(0xFF80561A);
     case 'elastomer':
-      return dark ? const Color(0xFFE8899A) : const Color(0xFFB5475B);
+      return dark ? const Color(0xFFC0697D) : const Color(0xFF8E3E52);
     case 'thermoplastic_elastomer':
-      return dark ? const Color(0xFF5CC4BE) : const Color(0xFF2B8A85);
+      return dark ? const Color(0xFF4FA096) : const Color(0xFF2C6E67);
     default:
-      return dark ? const Color(0xFF6FA3DD) : BrandColors.blue;
+      return dark ? const Color(0xFF5B8CC2) : const Color(0xFF2B5C8F);
   }
 }
 
@@ -34,48 +34,158 @@ class ContentGate extends ConsumerWidget {
   }
 }
 
-/// Rounded tile with a polymer abbreviation, coloured by structure class.
+/// Natural (uncoloured) look of a moulded plaque, for the home sample case.
+enum PlaqueFinish { clear, milky, ivory, tan }
+
+/// Polywa's mark for a polymer: a moulded colour-sample plaque, tinted by structure class.
+/// Like the stepped sample chips a compounder keeps in a case, the lower part is a thinner,
+/// lighter step; the abbreviation sits on the thick part as if moulded in. Same as the web Plaque.
+class Plaque extends StatelessWidget {
+  const Plaque({super.key, required this.abbreviation, required this.structureClass, this.width = 40, this.finish});
+  final String abbreviation;
+  final String structureClass;
+  final double width;
+  final PlaqueFinish? finish;
+
+  @override
+  Widget build(BuildContext context) {
+    final h = width * 1.12;
+    final (Color bg, Color fg) = switch (finish) {
+      PlaqueFinish.clear => (Colors.white.withValues(alpha: 0.16), Colors.white),
+      PlaqueFinish.milky => (const Color(0xFFE6EAE8), LightColors.text),
+      PlaqueFinish.ivory => (const Color(0xFFE9DFC6), LightColors.text),
+      PlaqueFinish.tan => (const Color(0xFFB99A6B), Colors.white),
+      null => (classColor(structureClass, Theme.of(context).brightness), Colors.white),
+    };
+    final len = abbreviation.length;
+    final fs = width * 0.32 * (len > 4 ? 0.78 : len > 3 ? 0.88 : 1);
+    return Container(
+      width: width,
+      height: h,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(Radii.sm),
+        border: finish == PlaqueFinish.clear ? Border.all(color: Colors.white.withValues(alpha: 0.35)) : null,
+      ),
+      child: Column(children: [
+        Expanded(
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 2),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(abbreviation, style: TextStyle(fontFamily: 'Archivo', fontWeight: FontWeight.w700, fontSize: fs, color: fg, letterSpacing: -0.2)),
+              ),
+            ),
+          ),
+        ),
+        Container(
+          height: h * 0.22,
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.18),
+            border: Border(top: BorderSide(color: Colors.black.withValues(alpha: 0.15))),
+          ),
+        ),
+      ]),
+    );
+  }
+}
+
+/// Plaque for a [PolymerEntry]; kept under the old name so existing screens keep working.
 class PolymerBadge extends StatelessWidget {
-  const PolymerBadge({super.key, required this.polymer, this.size = 52});
+  const PolymerBadge({super.key, required this.polymer, this.size = 44});
   final PolymerEntry polymer;
   final double size;
 
   @override
+  Widget build(BuildContext context) => Plaque(abbreviation: polymer.abbreviation, structureClass: polymer.structureClass, width: size * 0.9);
+}
+
+/// Section heading with a rule under it, like the web's ruled indexes.
+class SectionTitle extends StatelessWidget {
+  const SectionTitle(this.text, {super.key, this.icon, this.padding = const EdgeInsets.fromLTRB(Space.s4, Space.s8, Space.s4, 0)});
+  final String text;
+  // Kept for call-site compatibility; the ruled style does not show icons.
+  final IconData? icon;
+  final EdgeInsets padding;
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(color: classColor(polymer.structureClass, Theme.of(context).brightness), borderRadius: BorderRadius.circular(14)),
-      child: FittedBox(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          child: Text(polymer.abbreviation, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 15)),
+    final theme = Theme.of(context);
+    return Padding(
+      padding: padding,
+      child: Container(
+        width: double.infinity,
+        padding: const EdgeInsets.only(bottom: Space.s2),
+        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: theme.colorScheme.onSurface.withValues(alpha: 0.8)))),
+        child: Text(text, style: theme.textTheme.titleLarge),
+      ),
+    );
+  }
+}
+
+/// A ruled index row: title, optional subtitle and leading widget, chevron. Used instead of cards.
+class RuledRow extends StatelessWidget {
+  const RuledRow({super.key, required this.title, this.subtitle, this.leading, this.trailing, this.onTap, this.padding = const EdgeInsets.symmetric(horizontal: Space.s4)});
+  final String title;
+  final String? subtitle;
+  final Widget? leading;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+  final EdgeInsets padding;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: padding,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: Space.s3),
+          decoration: BoxDecoration(border: Border(bottom: BorderSide(color: theme.colorScheme.outline))),
+          child: Row(children: [
+            if (leading != null) ...[leading!, const SizedBox(width: Space.s3)],
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(title, style: theme.textTheme.bodyLarge?.copyWith(fontWeight: FontWeight.w600)),
+                if (subtitle != null && subtitle!.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  Text(subtitle!, maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant, fontSize: 13)),
+                ],
+              ]),
+            ),
+            trailing ?? (onTap == null ? const SizedBox.shrink() : Icon(Icons.chevron_right, color: theme.colorScheme.onSurfaceVariant)),
+          ]),
         ),
       ),
     );
   }
 }
 
-class SectionTitle extends StatelessWidget {
-  const SectionTitle(this.text, {super.key, this.icon});
-  final String text;
-  final IconData? icon;
+/// Left-ruled callout for notes and calls to action.
+class RuledNote extends StatelessWidget {
+  const RuledNote({super.key, required this.child, this.color, this.onTap});
+  final Widget child;
+  final Color? color;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(Space.s4, Space.s6, Space.s4, Space.s3),
-      child: Row(children: [
-        if (icon != null) ...[Icon(icon, size: 20, color: BrandColors.teal), const SizedBox(width: Space.s2)],
-        Expanded(child: Text(text, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800))),
-      ]),
+    final c = color ?? Theme.of(context).colorScheme.primary;
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(Space.s3, Space.s1, 0, Space.s1),
+        decoration: BoxDecoration(border: Border(left: BorderSide(color: c, width: 2))),
+        child: child,
+      ),
     );
   }
 }
 
-/// Small rounded label.
+/// Small square label.
 class Pill extends StatelessWidget {
   const Pill(this.text, {super.key, required this.color});
   final String text;
@@ -84,9 +194,9 @@ class Pill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-      decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(99)),
-      child: Text(text, style: TextStyle(color: color, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 0.4)),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(border: Border.all(color: color.withValues(alpha: 0.5)), borderRadius: BorderRadius.circular(Radii.sm)),
+      child: Text(text, style: TextStyle(color: color, fontSize: 11.5, fontWeight: FontWeight.w600)),
     );
   }
 }
@@ -121,9 +231,13 @@ class DraftNote extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final warn = theme.brightness == Brightness.dark ? DarkColors.warning : LightColors.warning;
     return Padding(
-      padding: const EdgeInsets.fromLTRB(Space.s4, Space.s2, Space.s4, 0),
-      child: Text(text, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+      padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0),
+      child: RuledNote(
+        color: warn,
+        child: Text(text, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+      ),
     );
   }
 }

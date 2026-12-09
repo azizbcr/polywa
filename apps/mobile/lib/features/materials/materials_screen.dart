@@ -84,36 +84,19 @@ class _MaterialsScreenState extends State<MaterialsScreen> {
               child: Text(s('materials.count', {'count': shown.length}), style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
             ),
             if (shown.isEmpty) Padding(padding: const EdgeInsets.all(Space.s8), child: Center(child: Text(s('materials.empty')))),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.s4),
+              child: Divider(height: 2, thickness: 2, color: theme.colorScheme.onSurface),
+            ),
             for (final p in shown)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s2),
-                child: Card(
-                  child: InkWell(
-                    borderRadius: BorderRadius.circular(18),
-                    onTap: () => context.go('/materials/${p.slug}'),
-                    child: Padding(
-                      padding: const EdgeInsets.all(Space.s3),
-                      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        PolymerBadge(polymer: p),
-                        const SizedBox(width: Space.s3),
-                        Expanded(
-                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Text(p.name.of(locale), style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
-                            Text(
-                              [s('polymers.structureClass.${p.structureClass}'), if (p.morphology != null) s('polymers.morphologyValues.${p.morphology}')].join(' · '),
-                              style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                            if (c.overviews[p.slug] case final o?)
-                              Padding(
-                                padding: const EdgeInsets.only(top: 4),
-                                child: Text(o.strengths.of(locale).take(2).join(' · '),
-                                    maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                              ),
-                          ]),
-                        ),
-                      ]),
-                    ),
-                  ),
-                ),
+              RuledRow(
+                leading: PolymerBadge(polymer: p),
+                title: p.name.of(locale),
+                subtitle: [
+                  [p.abbreviation, s('polymers.structureClass.${p.structureClass}'), if (p.morphology != null) s('polymers.morphologyValues.${p.morphology}')].join(', '),
+                  if (c.overviews[p.slug] case final o?) o.strengths.of(locale).take(2).join('; '),
+                ].join('\n'),
+                onTap: () => context.go('/materials/${p.slug}'),
               ),
           ],
         );

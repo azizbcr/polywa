@@ -62,25 +62,23 @@ class RecyclingScreen extends StatelessWidget {
                   child: Text('${i + 1}', style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w800, fontSize: 13)),
                 )),
           SectionTitle(s('recycling.polymers')),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Space.s4),
-            child: Wrap(spacing: Space.s2, runSpacing: Space.s2, children: [
-              for (final r in c.recycledPolymers)
-                ActionChip(
-                  avatar: const Icon(Icons.recycling, size: 18, color: BrandColors.teal),
-                  label: Text('r${r.slug.substring(1).toUpperCase()}'),
-                  onPressed: () => context.push('/recycling/${r.slug}'),
-                ),
-            ]),
-          ),
+          for (final r in c.recycledPolymers)
+            RuledRow(
+              leading: SizedBox(
+                width: 56,
+                child: Text('r${r.slug.substring(1).toUpperCase()}', style: const TextStyle(fontFamily: 'Archivo', fontWeight: FontWeight.w700, fontSize: 18, color: BrandColors.teal)),
+              ),
+              title: r.name.of(locale),
+              onTap: () => context.push('/recycling/${r.slug}'),
+            ),
           const SizedBox(height: Space.s6),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Space.s4),
             child: Material(
               color: BrandColors.navy,
-              borderRadius: BorderRadius.circular(18),
+              borderRadius: BorderRadius.circular(Radii.md),
               child: InkWell(
-                borderRadius: BorderRadius.circular(18),
+                borderRadius: BorderRadius.circular(Radii.md),
                 onTap: () => context.push('/recycling/troubleshooting'),
                 child: Padding(
                   padding: const EdgeInsets.all(Space.s4),
@@ -176,28 +174,34 @@ class RecyclingTroubleshootingScreen extends StatelessWidget {
             ),
           Padding(
             padding: const EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, 0),
-            child: Card(
-              child: ListTile(
-                leading: const Icon(Icons.swap_vert, color: BrandColors.teal),
-                title: Text(s('mfiGuide.cta'), style: const TextStyle(fontWeight: FontWeight.w700)),
-                subtitle: Text(s('mfiGuide.ctaBody')),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push('/recycling/mfi-guide'),
-              ),
+            child: RuledNote(
+              onTap: () => context.push('/recycling/mfi-guide'),
+              child: Row(children: [
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(s('mfiGuide.cta'), style: Theme.of(context).textTheme.titleMedium),
+                    Text(s('mfiGuide.ctaBody'), style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 13)),
+                  ]),
+                ),
+                Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ]),
             ),
           ),
           SectionTitle(s('recycling.qc')),
           Padding(padding: const EdgeInsets.symmetric(horizontal: Space.s4), child: Text(s('recycling.qcLead'))),
           Padding(
             padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0),
-            child: Card(
-              child: ListTile(
-                leading: const Icon(Icons.fact_check_outlined, color: BrandColors.teal),
-                title: Text(s('qcForm.cta'), style: const TextStyle(fontWeight: FontWeight.w700)),
-                subtitle: Text(s('qcForm.ctaBodyApp')),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => context.push('/recycling/qc-form'),
-              ),
+            child: RuledNote(
+              onTap: () => context.push('/recycling/qc-form'),
+              child: Row(children: [
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(s('qcForm.cta'), style: Theme.of(context).textTheme.titleMedium),
+                    Text(s('qcForm.ctaBodyApp'), style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 13)),
+                  ]),
+                ),
+                Icon(Icons.chevron_right, color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ]),
             ),
           ),
           for (final q in c.recyclingQc)

@@ -52,7 +52,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
           Container(
             margin: const EdgeInsets.all(Space.s4),
             padding: const EdgeInsets.all(Space.s4),
-            decoration: BoxDecoration(color: BrandColors.navy, borderRadius: BorderRadius.circular(20)),
+            decoration: BoxDecoration(color: BrandColors.navy, borderRadius: BorderRadius.circular(Radii.md)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(s('recommend.inputLabel'), style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontWeight: FontWeight.w600)),
               const SizedBox(height: Space.s2),
@@ -132,7 +132,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
               Container(
                 margin: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s2),
                 padding: const EdgeInsets.all(Space.s3),
-                decoration: BoxDecoration(color: LightColors.warning.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(12)),
+                decoration: BoxDecoration(color: LightColors.warning.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(Radii.md)),
                 child: Text('${n.label.of(locale)}: ${n.caveat!.of(locale)}', style: theme.textTheme.bodySmall),
               ),
             for (final (g, title) in groups)
@@ -144,12 +144,13 @@ class _RecommendScreenState extends State<RecommendScreen> {
                     for (final r in results.where((r) => r.group == g))
                       Padding(
                         padding: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s2),
-                        child: Card(
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(border: Border(bottom: BorderSide(color: theme.colorScheme.outline))),
                           child: InkWell(
-                            borderRadius: BorderRadius.circular(18),
+                            borderRadius: BorderRadius.circular(Radii.md),
                             onTap: () => context.go('/materials/${r.slug}'),
                             child: Padding(
-                              padding: const EdgeInsets.all(Space.s3),
+                              padding: const EdgeInsets.symmetric(vertical: Space.s3),
                               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                 PolymerBadge(polymer: c.polymer(r.slug)!, size: 46),
                                 const SizedBox(width: Space.s3),
@@ -175,7 +176,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
           Container(
             margin: const EdgeInsets.all(Space.s4),
             padding: const EdgeInsets.all(Space.s4),
-            decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(Radii.md)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(s('recommend.how'), style: const TextStyle(fontWeight: FontWeight.w800)),
               const SizedBox(height: 4),

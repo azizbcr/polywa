@@ -90,7 +90,7 @@ class _QcFormBodyState extends ConsumerState<_QcFormBody> {
       const SizedBox(height: Space.s2),
       Container(
         padding: const EdgeInsets.all(Space.s3),
-        decoration: BoxDecoration(border: Border.all(color: const Color(0xFFC98A1B)), borderRadius: BorderRadius.circular(12)),
+        decoration: BoxDecoration(border: Border.all(color: const Color(0xFFC98A1B)), borderRadius: BorderRadius.circular(Radii.md)),
         child: Text(s('qcForm.limitsNote'), style: theme.textTheme.bodySmall),
       ),
       const SizedBox(height: Space.s4),

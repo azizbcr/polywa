@@ -28,3 +28,21 @@ flutter:
   assets:
     - assets/i18n/
     - assets/content/
+  fonts:
+    # Static, Latin-subset instances of the variable Google Fonts (OFL, licences in assets/fonts/).
+    - family: Archivo
+      fonts:
+        - asset: assets/fonts/ArchivoSemiCondensed-600.ttf
+          weight: 600
+        - asset: assets/fonts/ArchivoSemiCondensed-700.ttf
+          weight: 700
+    - family: IBMPlexSans
+      fonts:
+        - asset: assets/fonts/IBMPlexSans-400.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexSans-500.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSans-600.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSans-700.ttf
+          weight: 700
