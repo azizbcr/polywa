@@ -112,3 +112,66 @@ export function partWeight(input: PartWeightInput): CalcResult<PartWeightResult>
   }
   return { ok: true, value: { partMass, shotMass, runnerPercent, shots, materialMass }, steps };
 }
+
+// ------------------------------------------------------------------ semi-finished shape weight
+/**
+ * Mass of a sheet, rod or tube from its dimensions (mm) and density (g/cm³). Nominal geometry only:
+ * no tolerances, no machining allowance. Mass in g per piece; optional piece count gives the total.
+ */
+export type ShapeMassInput = { density: number; pieces?: number } & (
+  | { shape: 'sheet'; length: number; width: number; thickness: number }
+  | { shape: 'rod'; diameter: number; length: number }
+  | { shape: 'tube'; outerDiameter: number; innerDiameter: number; length: number }
+);
+
+export interface ShapeMassResult {
+  /** cm³ per piece */
+  volume: number;
+  /** g per piece */
+  mass: number;
+  /** g for all pieces, null without a piece count */
+  totalMass: number | null;
+}
+
+export function shapeMass(input: ShapeMassInput): CalcResult<ShapeMassResult> {
+  const v = new Validator();
+  v.positive('density', input.density);
+  if (input.pieces !== undefined && v.positive('pieces', input.pieces) && !Number.isInteger(input.pieces)) v.push('pieces', 'must_be_integer');
+  let volMm3 = 0;
+  let expr = '';
+  if (input.shape === 'sheet') {
+    v.positive('length', input.length);
+    v.positive('width', input.width);
+    v.positive('thickness', input.thickness);
+    if (!v.ok) return fail(v);
+    volMm3 = input.length * input.width * input.thickness;
+    expr = `${fmt(input.length)} × ${fmt(input.width)} × ${fmt(input.thickness)}`;
+  } else if (input.shape === 'rod') {
+    v.positive('diameter', input.diameter);
+    v.positive('length', input.length);
+    if (!v.ok) return fail(v);
+    volMm3 = (Math.PI / 4) * input.diameter ** 2 * input.length;
+    expr = `π/4 × ${fmt(input.diameter)}² × ${fmt(input.length)}`;
+  } else {
+    v.positive('outerDiameter', input.outerDiameter);
+    v.nonNegative('innerDiameter', input.innerDiameter);
+    v.positive('length', input.length);
+    if (v.ok && input.innerDiameter >= input.outerDiameter) v.push('innerDiameter', 'inner_exceeds_outer');
+    if (!v.ok) return fail(v);
+    volMm3 = (Math.PI / 4) * (input.outerDiameter ** 2 - input.innerDiameter ** 2) * input.length;
+    expr = `π/4 × (${fmt(input.outerDiameter)}² − ${fmt(input.innerDiameter)}²) × ${fmt(input.length)}`;
+  }
+  if (!v.ok) return fail(v);
+  const volume = volMm3 / 1000;
+  const mass = volume * input.density;
+  const steps: CalcStep[] = [
+    { label: 'calc.shape.step.volume', expression: `${expr} / 1000`, value: volume, unit: 'cm³' },
+    { label: 'calc.shape.step.mass', expression: `${fmt(volume)} × ${fmt(input.density)}`, value: mass, unit: 'g' },
+  ];
+  let totalMass: number | null = null;
+  if (input.pieces !== undefined) {
+    totalMass = mass * input.pieces;
+    steps.push({ label: 'calc.shape.step.total', expression: `${fmt(mass)} × ${fmt(input.pieces)}`, value: totalMass, unit: 'g' });
+  }
+  return { ok: true, value: { volume, mass, totalMass }, steps };
+}

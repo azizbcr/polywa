@@ -7,7 +7,7 @@ import '../../core/calc/engine.dart';
 const calculatorGroups = <String, List<String>>{
   'mixtures': ['density', 'formulation', 'filler', 'glass-fiber', 'talc', 'calcium-carbonate'],
   'color': ['masterbatch', 'color'],
-  'production': ['batch', 'mass-volume', 'percentage', 'scrap', 'part-weight'],
+  'production': ['batch', 'mass-volume', 'percentage', 'scrap', 'part-weight', 'shape-weight'],
   'process_qc': ['moisture', 'shrinkage', 'mfr'],
   'units': ['units'],
 };
@@ -263,6 +263,36 @@ final Map<String, CalculatorForm> mobileForms = {
               OutputRow('calc.outputs.runnerPercent', _d(r['runnerPercent']), '%'),
               if (r['shots'] != null) OutputRow('calc.outputs.shots', _d(r['shots'])),
               if (r['materialMass'] != null) OutputRow('calc.outputs.materialMass', _d(r['materialMass']) / 1000, 'kg'),
+            ]),
+      );
+    },
+  ),
+  'shape-weight': CalculatorForm(
+    key: 'shape-weight',
+    modes: const ['sheet', 'rod', 'tube'],
+    fields: const [
+      NumberField('length', 'calc.fields.length', unit: 'mm'),
+      NumberField('width', 'calc.fields.width', unit: 'mm', modes: ['sheet']),
+      NumberField('thickness', 'calc.fields.thickness', unit: 'mm', modes: ['sheet']),
+      NumberField('diameter', 'calc.fields.diameter', unit: 'mm', modes: ['rod']),
+      NumberField('outerDiameter', 'calc.fields.outerDiameter', unit: 'mm', modes: ['tube']),
+      NumberField('innerDiameter', 'calc.fields.innerDiameter', unit: 'mm', modes: ['tube']),
+      NumberField('density', 'calc.fields.density', unit: 'g/cm³'),
+      NumberField('pieces', 'calc.fields.pieces', optional: true),
+    ],
+    defaults: const {},
+    run: (v, mode) {
+      final keys = switch (mode) {
+        'sheet' => ['length', 'width', 'thickness'],
+        'rod' => ['diameter', 'length'],
+        _ => ['outerDiameter', 'innerDiameter', 'length'],
+      };
+      return CalcRun(
+        shapeMass({'shape': mode, ..._nums(v, [...keys, 'density', 'pieces'], optional: ['pieces'])}),
+        _map((r) => [
+              OutputRow('calc.outputs.volume', _d(r['volume']), 'cm³'),
+              OutputRow('calc.outputs.pieceMass', _d(r['mass']) / 1000, 'kg'),
+              if (r['totalMass'] != null) OutputRow('calc.outputs.totalMass', _d(r['totalMass']) / 1000, 'kg'),
             ]),
       );
     },

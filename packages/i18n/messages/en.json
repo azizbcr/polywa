@@ -121,7 +121,8 @@
     "dry_exceeds_wet": "Dry mass cannot exceed wet mass",
     "unit_mismatch": "Provide exactly two of the three values",
     "unknown_unit": "Unknown unit",
-    "must_be_integer": "Must be a whole number"
+    "must_be_integer": "Must be a whole number",
+    "inner_exceeds_outer": "Inner diameter must be smaller than the outer diameter"
   },
   "calc": {
     "title": "Engineering calculators",
@@ -189,7 +190,14 @@
       "partVolume": "Part volume",
       "cavities": "Number of cavities",
       "runnerMass": "Runner / sprue mass per shot",
-      "orderQuantity": "Order quantity (parts)"
+      "orderQuantity": "Order quantity (parts)",
+      "length": "Length",
+      "width": "Width",
+      "thickness": "Thickness",
+      "diameter": "Diameter",
+      "outerDiameter": "Outer diameter",
+      "innerDiameter": "Inner diameter",
+      "pieces": "Number of pieces"
     },
     "modes": {
       "analyse": "Analyse masses",
@@ -207,7 +215,10 @@
       "solve_density": "Solve density",
       "required_input": "Required input",
       "from_mass": "From part mass",
-      "from_volume": "From volume × density"
+      "from_volume": "From volume × density",
+      "sheet": "Sheet / plate",
+      "rod": "Rod",
+      "tube": "Tube"
     },
     "outputs": {
       "density": "Theoretical density",
@@ -251,7 +262,8 @@
       "shotMass": "Shot mass",
       "runnerPercent": "Runner share of shot",
       "shots": "Shots needed",
-      "materialMass": "Material needed (before scrap)"
+      "materialMass": "Material needed (before scrap)",
+      "pieceMass": "Mass per piece"
     },
     "steps": {
       "mix": {
@@ -360,6 +372,13 @@
           "shots": "Shots = ⌈quantity / cavities⌉",
           "material": "Material = shots × shot mass"
         }
+      },
+      "shape": {
+        "step": {
+          "volume": "Volume (mm³ → cm³)",
+          "mass": "Mass = V × ρ",
+          "total": "Total = mass × pieces"
+        }
       }
     },
     "quantities": {
@@ -459,6 +478,11 @@
         "title": "Part & shot weight",
         "description": "Injection moulding shot mass, runner share, shots and material for an order.",
         "formula": "Shot = part × cavities + runner; shots = ⌈quantity / cavities⌉; material = shots × shot."
+      },
+      "shape-weight": {
+        "title": "Sheet, rod & tube weight",
+        "description": "Mass of a sheet, rod or tube from its dimensions and density.",
+        "formula": "Sheet V = L × W × T; rod V = π/4 × D² × L; tube V = π/4 × (D² − d²) × L; m = V × ρ. Nominal dimensions, no tolerances."
       }
     }
   },
