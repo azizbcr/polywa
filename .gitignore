@@ -17,3 +17,4 @@ apps/mobile/env/*.json
 supabase/.branches
 supabase/.temp
 .DS_Store
+__pycache__/

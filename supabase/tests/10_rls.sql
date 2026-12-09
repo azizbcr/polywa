@@ -65,7 +65,7 @@ end $$;
 
 -- can read published demo polymers; cannot see drafts
 do $$ begin
-  assert (select count(*) from public.polymers) = 133, 'published seed polymers visible';
+  assert (select count(*) from public.polymers) = 257, 'published seed polymers visible';
 end $$;
 
 -- report inaccuracy
@@ -94,7 +94,7 @@ end $$;
 reset role; set role anon;
 select set_config('request.jwt.claim.sub', '', false);
 do $$ begin
-  assert (select count(*) from public.polymers) = 133, 'anon reads published polymers';
+  assert (select count(*) from public.polymers) = 257, 'anon reads published polymers';
   assert (select count(*) from public.user_formulations) = 0, 'anon reads no user data';
   assert (select count(*) from public.search_content('PA66', 'en')) >= 1, 'search finds PA66';
   assert (select slug from public.search_content('pa66', 'en') limit 1) = 'pa66', 'abbreviation boosted first';

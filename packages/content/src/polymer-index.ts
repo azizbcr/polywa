@@ -1,5 +1,6 @@
 import type { PolymerIndexEntry } from './types';
 import { POLYMER_INDEX_EXTRA } from './polymer-index-extra';
+import { POLYMER_INDEX_EXTRA_2 } from './polymer-index-extra-2';
 
 /** Identity of the first 32 seeded polymers (mirrors supabase/seed.sql; a test keeps them in sync). Identity only: no property values. */
 const BASE_INDEX: PolymerIndexEntry[] = [
@@ -38,7 +39,7 @@ const BASE_INDEX: PolymerIndexEntry[] = [
 ];
 
 /** Every polymer identity: the first 32 plus later batches (supabase/data/polymer_batch_*.py). */
-export const POLYMER_INDEX: PolymerIndexEntry[] = [...BASE_INDEX, ...POLYMER_INDEX_EXTRA];
+export const POLYMER_INDEX: PolymerIndexEntry[] = [...BASE_INDEX, ...POLYMER_INDEX_EXTRA, ...POLYMER_INDEX_EXTRA_2];
 
 export const POLYMER_CATEGORIES: { slug: PolymerIndexEntry['category']; name: { en: string; tr: string } }[] = [
   { slug: 'commodity-plastics', name: { en: 'Commodity plastics', tr: 'Genel amaçlı plastikler' } },
