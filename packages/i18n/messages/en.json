@@ -1112,7 +1112,11 @@
     "storageNote": "The form is saved only in this browser on this device.",
     "csvDisclaimer": "Results entered by the user. Polywa sets no limits; compare with your agreed specification.",
     "cta": "Incoming lot QC form",
-    "ctaBody": "Fill in, print or export the checks for one lot."
+    "ctaBody": "Fill in, print or export the checks for one lot.",
+    "storageNoteApp": "The form is saved only in this app on this device.",
+    "copyText": "Copy as text",
+    "leadApp": "Record the checks for one lot of recycled material: your results, a pass/fail per check and the lot decision. Copy it as text to share.",
+    "ctaBodyApp": "Fill in the checks for one lot and copy them as text."
   },
   "mfiGuide": {
     "title": "Recycled MFI shift guide",

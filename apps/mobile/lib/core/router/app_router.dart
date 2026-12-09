@@ -9,6 +9,7 @@ import '../../features/home/home_screen.dart';
 import '../../features/learn/additives_screen.dart';
 import '../../features/learn/glossary_screen.dart';
 import '../../features/learn/processes_screen.dart';
+import '../../features/learn/qc_form_screen.dart';
 import '../../features/learn/recycling_screen.dart';
 import '../../features/materials/materials_screen.dart';
 import '../../features/materials/polymer_detail_screen.dart';
@@ -83,6 +84,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         routes: [
           GoRoute(path: 'troubleshooting', builder: (_, __) => const RecyclingTroubleshootingScreen()),
           GoRoute(path: 'mfi-guide', builder: (_, __) => const MfiGuideScreen()),
+          GoRoute(path: 'qc-form', builder: (_, __) => const QcFormScreen()),
           GoRoute(path: ':slug', builder: (_, state) => RecycledPolymerScreen(slug: state.pathParameters['slug']!)),
         ],
       ),

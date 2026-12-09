@@ -1112,7 +1112,11 @@
     "storageNote": "Form yalnızca bu cihazdaki tarayıcıda saklanır.",
     "csvDisclaimer": "Sonuçları kullanıcı girmiştir. Polywa sınır değer koymaz; anlaşılan spesifikasyonla karşılaştırın.",
     "cta": "Girdi partisi KK formu",
-    "ctaBody": "Bir partinin kontrollerini doldur, yazdır veya dışa aktar."
+    "ctaBody": "Bir partinin kontrollerini doldur, yazdır veya dışa aktar.",
+    "storageNoteApp": "Form yalnızca bu cihazda, bu uygulamada saklanır.",
+    "copyText": "Metin olarak kopyala",
+    "leadApp": "Bir geri dönüşüm partisinin kontrollerini kaydet: kendi sonuçların, her kontrol için uygun/uygun değil ve parti kararı. Paylaşmak için metin olarak kopyala.",
+    "ctaBodyApp": "Bir partinin kontrollerini doldur, metin olarak kopyala."
   },
   "mfiGuide": {
     "title": "Geri dönüşüm MFI sapma rehberi",
