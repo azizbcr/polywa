@@ -36,7 +36,7 @@ export default async function RecycledPolymerPage({ params }: Params) {
     ['sources', r.sources, '•', 'text-primary'],
     ['challenges', r.challenges, '!', 'text-warning'],
     ['tips', r.processingTips, '+', 'text-success'],
-    ['qcFocus', r.qcFocus, '✓', 'text-teal'],
+    ['qcFocus', r.qcFocus, '✓', 'text-accent'],
   ] as const;
 
   return (

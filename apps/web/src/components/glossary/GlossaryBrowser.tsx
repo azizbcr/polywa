@@ -1,6 +1,7 @@
 'use client';
 import { useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
+import { matchesSearch } from '@polywa/content';
 
 export interface GlossaryEntry {
   slug: string;
@@ -19,8 +20,7 @@ export function GlossaryBrowser({ entries, locale }: { entries: GlossaryEntry[];
   const [q, setQ] = useState('');
   const [cat, setCat] = useState<string | null>(null);
   const categories = useMemo(() => [...new Map(entries.map((e) => [e.category, e.categoryLabel])).entries()], [entries]);
-  const needle = q.trim().toLocaleLowerCase(locale);
-  const shown = entries.filter((e) => (!cat || e.category === cat) && (!needle || e.haystack.includes(needle)));
+  const shown = entries.filter((e) => (!cat || e.category === cat) && matchesSearch(q, e.haystack));
 
   // Group by first letter in the reader's alphabet (Ç, Ğ, İ, Ö, Ş, Ü stay separate in Turkish).
   const groups = shown.reduce<[string, GlossaryEntry[]][]>((acc, e) => {

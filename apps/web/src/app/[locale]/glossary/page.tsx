@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { GLOSSARY } from '@polywa/content';
+import { GLOSSARY, foldSearch } from '@polywa/content';
 import { GlossaryBrowser, type GlossaryEntry } from '@/components/glossary/GlossaryBrowser';
 import { DraftNote } from '@/components/content/DraftNote';
 import { asLocale, other } from '@/lib/content/locale';
@@ -28,7 +28,7 @@ export default async function GlossaryPage({ params }: { params: Promise<{ local
     categoryLabel: t(`categories.${g.category}` as 'categories.testing'),
     related: (g.related ?? []).map((r) => ({ slug: r, term: termName.get(r) ?? r })),
     // Search both languages so a Turkish user can type the English term and vice versa.
-    haystack: `${g.term.en} ${g.term.tr} ${g.definition[l]}`.toLocaleLowerCase(l),
+    haystack: foldSearch(`${g.term.en} ${g.term.tr} ${g.definition[l]}`),
   })).sort((a, b) => collator.compare(a.term, b.term));
 
   return (

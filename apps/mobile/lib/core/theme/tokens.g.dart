@@ -18,9 +18,9 @@ abstract final class LightColors {
   static const textMuted = Color(0xFF4A5568);
   static const primary = Color(0xFF2463A6);
   static const primaryText = Color(0xFFFFFFFF);
-  static const accent = Color(0xFF2B8A85);
+  static const accent = Color(0xFF237873);
   static const success = Color(0xFF1F7A4D);
-  static const warning = Color(0xFF9A6200);
+  static const warning = Color(0xFF855400);
   static const danger = Color(0xFFB42318);
   static const focus = Color(0xFF2463A6);
 }

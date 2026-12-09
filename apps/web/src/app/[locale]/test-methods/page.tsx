@@ -9,11 +9,11 @@ import { pageMeta } from '@/lib/seo';
 const ORDER: TestCategory[] = ['mechanical', 'rheological', 'thermal', 'physical', 'analytical', 'optical'];
 const TONE: Record<TestCategory, string> = {
   mechanical: 'bg-primary/10 text-primary',
-  rheological: 'bg-teal/15 text-teal',
-  thermal: 'bg-[#C98A1B]/15 text-[#9A6200] dark:text-[#E0A84A]',
+  rheological: 'bg-teal/15 text-[#1E6B66] dark:text-accent',
+  thermal: 'bg-[#C98A1B]/15 text-warning',
   physical: 'bg-navy/10 text-navy dark:bg-white/10 dark:text-white',
-  analytical: 'bg-[#B5475B]/12 text-[#B5475B] dark:text-[#E8899A]',
-  optical: 'bg-[#5B6B82]/15 text-[#5B6B82] dark:text-[#A0AEC0]',
+  analytical: 'bg-[#B5475B]/12 text-[#9E3B4F] dark:text-[#E8899A]',
+  optical: 'bg-[#5B6B82]/15 text-[#4A586C] dark:text-[#A0AEC0]',
 };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {

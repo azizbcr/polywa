@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { GLOSSARY, PROCESSES, TEST_METHODS, POLYMER_INDEX, POLYMER_TIPS, RECOMMENDER_NEEDS, POLYMER_FITS, EXAMPLE_QUERIES, recommend, parseNeeds } from '../src';
+import { GLOSSARY, PROCESSES, TEST_METHODS, POLYMER_INDEX, POLYMER_TIPS, RECOMMENDER_NEEDS, POLYMER_FITS, EXAMPLE_QUERIES, recommend, parseNeeds, POLYMER_ALIASES, matchesSearch, polymerSearchText } from '../src';
 
 const seed = readFileSync(new URL('../../../supabase/seed.sql', import.meta.url), 'utf8');
 const NUMERIC_WITH_UNIT = /\d+(?:[.,]\d+)?\s?(?:°C|°F|MPa|GPa|kJ|J\/m|g\/cm|kg\/m|%|g\/10)/;
@@ -81,5 +81,27 @@ describe('recommender', () => {
     const pla = r.find((x) => x.slug === 'pla');
     expect(pla?.group).not.toBe('all');
     expect(r.filter((x) => x.group === 'all').map((x) => x.slug)).toContain('psu');
+  });
+});
+
+describe('polymer search', () => {
+  const find = (q: string) => POLYMER_INDEX.filter((p) => matchesSearch(q, polymerSearchText(p.slug))).map((p) => p.slug);
+  it('finds polymers by everyday names in both languages', () => {
+    expect(find('naylon')).toEqual(['pa6', 'pa66']);
+    expect(find('Nylon')).toEqual(['pa6', 'pa66']);
+    expect(find('pleksi')).toEqual(['pmma']);
+    expect(find('teflon')).toEqual(['ptfe']);
+    expect(find('polycarbonate')).toEqual(['pc']);
+    expect(find('polikarbonat')).toEqual(['pc']);
+  });
+  it('ignores Turkish letters, case and spaces', () => {
+    expect(find('POLİSÜLFON')).toEqual(['psu']);
+    expect(find('polisulfon')).toEqual(['psu']);
+    expect(find('pa 66')).toContain('pa66');
+    expect(find('kaucuk')).toEqual(['epdm', 'nbr', 'sbr']);
+  });
+  it('every alias key is a known polymer', () => {
+    const slugs = new Set(POLYMER_INDEX.map((p) => p.slug));
+    for (const k of Object.keys(POLYMER_ALIASES)) expect(slugs.has(k), k).toBe(true);
   });
 });
