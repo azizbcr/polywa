@@ -27,7 +27,8 @@ export type CalcErrorCode =
   | 'dry_exceeds_wet'
   | 'unit_mismatch'
   | 'unknown_unit'
-  | 'must_be_integer';
+  | 'must_be_integer'
+  | 'inner_exceeds_outer';
 
 export interface CalcError {
   /** Input path, e.g. "components[1].density" or "batchMass". */

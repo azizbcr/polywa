@@ -22,6 +22,7 @@ import {
   partWeight,
   percentage,
   scrapRate,
+  shapeMass,
   shrinkage,
   unitsFor,
   waterToRemove,
@@ -385,6 +386,40 @@ export const FORMS: Record<string, CalculatorForm> = {
             { label: 'calc.outputs.runnerPercent', value: r.runnerPercent, unit: '%' },
             ...(r.shots !== null ? [{ label: 'calc.outputs.shots', value: r.shots }] : []),
             ...(r.materialMass !== null ? [{ label: 'calc.outputs.materialMass', value: r.materialMass / 1000, unit: 'kg' }] : []),
+          ],
+        })) as never,
+      };
+    },
+  },
+
+  'shape-weight': {
+    key: 'shape-weight',
+    modes: ['sheet', 'rod', 'tube'],
+    fields: [
+      { kind: 'number', name: 'length', label: 'calc.fields.length', unit: 'mm' },
+      { kind: 'number', name: 'width', label: 'calc.fields.width', unit: 'mm', modes: ['sheet'] },
+      { kind: 'number', name: 'thickness', label: 'calc.fields.thickness', unit: 'mm', modes: ['sheet'] },
+      { kind: 'number', name: 'diameter', label: 'calc.fields.diameter', unit: 'mm', modes: ['rod'] },
+      { kind: 'number', name: 'outerDiameter', label: 'calc.fields.outerDiameter', unit: 'mm', modes: ['tube'] },
+      { kind: 'number', name: 'innerDiameter', label: 'calc.fields.innerDiameter', unit: 'mm', modes: ['tube'] },
+      { kind: 'number', name: 'density', label: 'calc.fields.density', unit: 'g/cm³' },
+      { kind: 'number', name: 'pieces', label: 'calc.fields.pieces', optional: true },
+    ],
+    defaults: () => ({ length: '', width: '', thickness: '', diameter: '', outerDiameter: '', innerDiameter: '', density: '', pieces: '' }),
+    run: (v, mode) => {
+      const pcs = opt(v, 'pieces');
+      const common = { density: n(v, 'density'), length: n(v, 'length'), ...(pcs !== undefined ? { pieces: pcs } : {}) };
+      const input =
+        mode === 'sheet' ? { shape: 'sheet' as const, width: n(v, 'width'), thickness: n(v, 'thickness'), ...common }
+        : mode === 'rod' ? { shape: 'rod' as const, diameter: n(v, 'diameter'), ...common }
+        : { shape: 'tube' as const, outerDiameter: n(v, 'outerDiameter'), innerDiameter: n(v, 'innerDiameter'), ...common };
+      return {
+        result: shapeMass(input),
+        outputs: ((r: { volume: number; mass: number; totalMass: number | null }) => ({
+          rows: [
+            { label: 'calc.outputs.volume', value: r.volume, unit: 'cm³' },
+            { label: 'calc.outputs.pieceMass', value: r.mass / 1000, unit: 'kg' },
+            ...(r.totalMass !== null ? [{ label: 'calc.outputs.totalMass', value: r.totalMass / 1000, unit: 'kg' }] : []),
           ],
         })) as never,
       };

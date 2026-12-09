@@ -5,6 +5,8 @@
 // mechanical and lets the shared vectors drive both test suites.
 // Mixture arithmetic is mass bookkeeping only; it never predicts compound performance.
 
+import 'dart:math' as math;
+
 const calcEngineVersion = 1;
 const _sumTolerance = 1e-6;
 
@@ -611,6 +613,52 @@ CalcResult partWeight(Json input) {
   return CalcOk({'partMass': partMass, 'shotMass': shot, 'runnerPercent': rp, 'shots': shots, 'materialMass': material}, steps);
 }
 
+CalcResult shapeMass(Json input) {
+  final v = _V();
+  final rho = v.positive('density', input['density']);
+  final hasPieces = input['pieces'] != null;
+  final pcs = hasPieces ? v.positive('pieces', input['pieces']) : null;
+  if (pcs != null && pcs != pcs.roundToDouble()) v.push('pieces', 'must_be_integer');
+  double volMm3 = 0;
+  String expr = '';
+  switch (input['shape']) {
+    case 'sheet':
+      final l = v.positive('length', input['length']);
+      final w = v.positive('width', input['width']);
+      final t = v.positive('thickness', input['thickness']);
+      if (!v.ok) return v.fail();
+      volMm3 = l! * w! * t!;
+      expr = '${fmt(l)} × ${fmt(w)} × ${fmt(t)}';
+    case 'rod':
+      final d = v.positive('diameter', input['diameter']);
+      final l = v.positive('length', input['length']);
+      if (!v.ok) return v.fail();
+      volMm3 = math.pi / 4 * d! * d * l!;
+      expr = 'π/4 × ${fmt(d)}² × ${fmt(l)}';
+    default:
+      final od = v.positive('outerDiameter', input['outerDiameter']);
+      final id = v.nonNegative('innerDiameter', input['innerDiameter']);
+      final l = v.positive('length', input['length']);
+      if (v.ok && id! >= od!) v.push('innerDiameter', 'inner_exceeds_outer');
+      if (!v.ok) return v.fail();
+      volMm3 = math.pi / 4 * (od! * od - id! * id) * l!;
+      expr = 'π/4 × (${fmt(od)}² − ${fmt(id)}²) × ${fmt(l)}';
+  }
+  if (!v.ok) return v.fail();
+  final volume = volMm3 / 1000;
+  final mass = volume * rho!;
+  final steps = <CalcStep>[
+    CalcStep('calc.shape.step.volume', '$expr / 1000', volume, 'cm³'),
+    CalcStep('calc.shape.step.mass', '${fmt(volume)} × ${fmt(rho)}', mass, 'g'),
+  ];
+  double? total;
+  if (pcs != null) {
+    total = mass * pcs;
+    steps.add(CalcStep('calc.shape.step.total', '${fmt(mass)} × ${fmt(pcs)}', total, 'g'));
+  }
+  return CalcOk({'volume': volume, 'mass': mass, 'totalMass': total}, steps);
+}
+
 /// Dispatch table used by the shared-vector tests and the calculator screens.
 final Map<String, CalcResult Function(Json)> engine = {
   'normalizeComposition': normalizeComposition,
@@ -630,4 +678,5 @@ final Map<String, CalcResult Function(Json)> engine = {
   'convert': convert,
   'scrapRate': scrapRate,
   'partWeight': partWeight,
+  'shapeMass': shapeMass,
 };

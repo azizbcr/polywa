@@ -121,7 +121,8 @@
     "dry_exceeds_wet": "Kuru kütle yaş kütleden büyük olamaz",
     "unit_mismatch": "Üç değerden tam olarak ikisini girin",
     "unknown_unit": "Bilinmeyen birim",
-    "must_be_integer": "Tam sayı olmalı"
+    "must_be_integer": "Tam sayı olmalı",
+    "inner_exceeds_outer": "İç çap dış çaptan küçük olmalı"
   },
   "calc": {
     "title": "Mühendislik hesaplayıcıları",
@@ -189,7 +190,14 @@
       "partVolume": "Parça hacmi",
       "cavities": "Göz sayısı",
       "runnerMass": "Baskı başına yolluk / meme kütlesi",
-      "orderQuantity": "Sipariş adedi (parça)"
+      "orderQuantity": "Sipariş adedi (parça)",
+      "length": "Uzunluk",
+      "width": "Genişlik",
+      "thickness": "Kalınlık",
+      "diameter": "Çap",
+      "outerDiameter": "Dış çap",
+      "innerDiameter": "İç çap",
+      "pieces": "Adet"
     },
     "modes": {
       "analyse": "Kütleleri analiz et",
@@ -207,7 +215,10 @@
       "solve_density": "Yoğunluğu bul",
       "required_input": "Gereken girdi",
       "from_mass": "Parça kütlesinden",
-      "from_volume": "Hacim × yoğunluktan"
+      "from_volume": "Hacim × yoğunluktan",
+      "sheet": "Levha / plaka",
+      "rod": "Çubuk",
+      "tube": "Boru"
     },
     "outputs": {
       "density": "Teorik yoğunluk",
@@ -251,7 +262,8 @@
       "shotMass": "Baskı kütlesi",
       "runnerPercent": "Yolluğun baskıdaki payı",
       "shots": "Gereken baskı sayısı",
-      "materialMass": "Gereken malzeme (fire hariç)"
+      "materialMass": "Gereken malzeme (fire hariç)",
+      "pieceMass": "Adet başına kütle"
     },
     "steps": {
       "mix": {
@@ -360,6 +372,13 @@
           "shots": "Baskı = ⌈adet / göz⌉",
           "material": "Malzeme = baskı × baskı kütlesi"
         }
+      },
+      "shape": {
+        "step": {
+          "volume": "Hacim (mm³ → cm³)",
+          "mass": "Kütle = V × ρ",
+          "total": "Toplam = kütle × adet"
+        }
       }
     },
     "quantities": {
@@ -459,6 +478,11 @@
         "title": "Parça ve baskı ağırlığı",
         "description": "Enjeksiyonda baskı kütlesi, yolluk payı, sipariş için baskı sayısı ve malzeme.",
         "formula": "Baskı = parça × göz + yolluk; baskı sayısı = ⌈adet / göz⌉; malzeme = baskı sayısı × baskı kütlesi."
+      },
+      "shape-weight": {
+        "title": "Levha, çubuk ve boru ağırlığı",
+        "description": "Ölçüleri ve yoğunluğundan levha, çubuk veya borunun kütlesi.",
+        "formula": "Levha V = U × G × K; çubuk V = π/4 × D² × U; boru V = π/4 × (D² − d²) × U; m = V × ρ. Nominal ölçüler, tolerans yok."
       }
     }
   },

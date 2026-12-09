@@ -22,6 +22,7 @@ export const CALCULATORS: CalculatorMeta[] = [
   { key: 'percentage', group: 'production', engine: ['percentage'] },
   { key: 'scrap', group: 'production', engine: ['scrapRate'] },
   { key: 'part-weight', group: 'production', engine: ['partWeight'] },
+  { key: 'shape-weight', group: 'production', engine: ['shapeMass'] },
   { key: 'moisture', group: 'process_qc', engine: ['moisture', 'waterToRemove'] },
   { key: 'shrinkage', group: 'process_qc', engine: ['shrinkage'] },
   { key: 'mfr', group: 'process_qc', engine: ['mfr'] },

@@ -88,6 +88,14 @@
     { "name": "part weight exact multiple of cavities", "fn": "partWeight",
       "input": { "mode": "from_mass", "partMass": 10, "cavities": 8, "quantity": 800 }, "expect": { "shots": 100, "materialMass": 8000 } },
     { "name": "part weight fractional cavities", "fn": "partWeight",
-      "input": { "mode": "from_mass", "partMass": 10, "cavities": 2.5 }, "error": "must_be_integer" }
+      "input": { "mode": "from_mass", "partMass": 10, "cavities": 2.5 }, "error": "must_be_integer" },
+    { "name": "sheet 1000 x 500 x 10 mm at 1.2 g/cm3", "fn": "shapeMass",
+      "input": { "shape": "sheet", "length": 1000, "width": 500, "thickness": 10, "density": 1.2, "pieces": 3 }, "expect": { "volume": 5000, "mass": 6000, "totalMass": 18000 } },
+    { "name": "rod D50 x 1000 mm at 1 g/cm3", "fn": "shapeMass",
+      "input": { "shape": "rod", "diameter": 50, "length": 1000, "density": 1 }, "expect": { "volume": 1963.4954084936, "mass": 1963.4954084936 } },
+    { "name": "tube 60/40 x 2000 mm at 1.41 g/cm3", "fn": "shapeMass",
+      "input": { "shape": "tube", "outerDiameter": 60, "innerDiameter": 40, "length": 2000, "density": 1.41 }, "expect": { "volume": 3141.5926535898, "mass": 4429.6456415616 } },
+    { "name": "tube inner >= outer rejected", "fn": "shapeMass",
+      "input": { "shape": "tube", "outerDiameter": 40, "innerDiameter": 40, "length": 100, "density": 1 }, "error": "inner_exceeds_outer" }
   ]
 }
