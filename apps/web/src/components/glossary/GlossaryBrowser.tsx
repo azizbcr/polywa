@@ -33,7 +33,7 @@ export function GlossaryBrowser({ entries, locale }: { entries: GlossaryEntry[];
   }, []);
 
   const chip = (active: boolean) =>
-    `rounded-sm border px-2.5 py-1 text-sm transition-colors ${active ? 'border-primary bg-primary text-on-primary' : 'border-border bg-surface text-fg hover:border-primary'}`;
+    `rounded-sm border px-2.5 py-1 text-sm transition-colors ${active ? 'border-fg bg-fg text-bg' : 'border-border bg-surface text-fg hover:border-fg'}`;
 
   return (
     <div className="space-y-6">
@@ -64,7 +64,7 @@ export function GlossaryBrowser({ entries, locale }: { entries: GlossaryEntry[];
         <div className="space-y-8">
           {groups.map(([letter, items]) => (
             <section key={letter} aria-labelledby={`g-${letter}`} className="grid gap-3 sm:grid-cols-[3rem_1fr]">
-              <h2 id={`g-${letter}`} className="font-display text-3xl font-semibold leading-none text-primary sm:sticky sm:top-4 sm:self-start">{letter}</h2>
+              <h2 id={`g-${letter}`} className="font-display text-4xl font-bold leading-none text-fg sm:sticky sm:top-24 sm:self-start">{letter}</h2>
               <dl className="divide-y divide-border border-y border-border">
                 {items.map((e) => (
                   <div key={e.slug} id={e.slug} className="scroll-mt-6 py-4 target:bg-primary/5">

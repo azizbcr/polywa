@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { RECYCLING_PROBLEMS, RECYCLING_QC, TEST_METHODS } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
+import { RuledLink } from '@/components/ui/RuledLink';
 import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
 import { MarkList } from '@/components/additives/Lists';
@@ -58,20 +59,8 @@ export default async function RecyclingTroubleshootingPage({ params }: { params:
       <section aria-labelledby="qc-h" className="max-w-4xl">
         <h2 id="qc-h" className="font-display text-xl font-bold text-fg">{t('qc')}</h2>
         <p className="mb-3 mt-1 text-sm text-fg-muted">{t('qcLead')}</p>
-        <Link href="/recycling/qc-form" className="group mb-4 flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface p-4 hover:border-primary">
-          <span className="min-w-0">
-            <span className="block font-display text-lg font-semibold text-fg group-hover:text-primary">{tq('cta')}</span>
-            <span className="block text-sm text-fg-muted">{tq('ctaBody')}</span>
-          </span>
-          <span aria-hidden className="text-xl text-primary">→</span>
-        </Link>
-        <Link href="/recycling/mfi-guide" className="group mb-4 flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface p-4 hover:border-primary">
-          <span className="min-w-0">
-            <span className="block font-display text-lg font-semibold text-fg group-hover:text-primary">{tm('cta')}</span>
-            <span className="block text-sm text-fg-muted">{tm('ctaBody')}</span>
-          </span>
-          <span aria-hidden className="text-xl text-primary">→</span>
-        </Link>
+        <RuledLink href="/recycling/qc-form" title={tq('cta')} body={tq('ctaBody')} className="mb-4" />
+        <RuledLink href="/recycling/mfi-guide" title={tm('cta')} body={tm('ctaBody')} className="mb-4" />
         <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
           {RECYCLING_QC.map((q) => (
             <li key={q.slug} className="flex items-start gap-3 px-4 py-3">
