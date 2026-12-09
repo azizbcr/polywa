@@ -27,6 +27,18 @@ void main() {
     }
   });
 
+  test('MFI shift guide loads with both directions and known tests', () {
+    expect(c.mfiShifts, isNotEmpty);
+    expect(c.mfiRules.tr.length, c.mfiRules.en.length);
+    for (final g in c.mfiShifts) {
+      expect(g.up.en, isNotEmpty);
+      expect(g.down.tr.length, g.down.en.length);
+      for (final t in g.relatedTests) {
+        expect(c.testMethod(t), isNotNull, reason: '${g.slug} -> $t');
+      }
+    }
+  });
+
   test('parses the motivating Turkish request', () {
     expect(c.parseNeeds('Yüksek MFI’lı, darbe değeri iyi bir malzeme istiyorum'), ['high_flow', 'impact']);
     expect(c.parseNeeds('ŞEFFAF ve TOK'), ['impact', 'transparency']);

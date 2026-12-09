@@ -174,6 +174,18 @@ class RecyclingTroubleshootingScreen extends StatelessWidget {
                 _testChips(context, c, p.relatedTests),
               ],
             ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, 0),
+            child: Card(
+              child: ListTile(
+                leading: const Icon(Icons.swap_vert, color: BrandColors.teal),
+                title: Text(s('mfiGuide.cta'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                subtitle: Text(s('mfiGuide.ctaBody')),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => context.push('/recycling/mfi-guide'),
+              ),
+            ),
+          ),
           SectionTitle(s('recycling.qc')),
           Padding(padding: const EdgeInsets.symmetric(horizontal: Space.s4), child: Text(s('recycling.qcLead'))),
           for (final q in c.recyclingQc)
@@ -183,6 +195,52 @@ class RecyclingTroubleshootingScreen extends StatelessWidget {
               subtitle: Text(q.why.of(locale)),
               trailing: q.testMethod == null ? null : const Icon(Icons.chevron_right),
               onTap: q.testMethod == null ? null : () => context.go('/testing/${q.testMethod}'),
+            ),
+        ]);
+      }),
+    );
+  }
+}
+
+/// Recycled MFI shift guide: likely causes when MFI is higher or lower than the virgin reference, per family.
+class MfiGuideScreen extends StatelessWidget {
+  const MfiGuideScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.s;
+    final locale = s.locale.languageCode;
+    const warn = Color(0xFFC98A1B);
+    return Scaffold(
+      appBar: AppBar(title: Text(s('mfiGuide.title'))),
+      body: ContentGate(builder: (context, c) {
+        return ListView(padding: const EdgeInsets.only(bottom: Space.s8), children: [
+          Padding(padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0), child: Text(s('mfiGuide.lead'))),
+          DraftNote(s('content.draftNote')),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.s4, Space.s2, Space.s4, 0),
+            child: Text(s('mfiGuide.noNumbers'), style: Theme.of(context).textTheme.bodySmall),
+          ),
+          SectionTitle(s('mfiGuide.rules')),
+          Padding(padding: const EdgeInsets.symmetric(horizontal: Space.s4), child: Bullets(c.mfiRules.of(locale), color: _success(context))),
+          const SizedBox(height: Space.s3),
+          for (final g in c.mfiShifts)
+            ExpansionTile(
+              title: Text(g.name.of(locale), style: const TextStyle(fontWeight: FontWeight.w700)),
+              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              expandedCrossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _sub(context, '↑ ${s('mfiGuide.up')}'),
+                Text(s('mfiGuide.upHint'), style: Theme.of(context).textTheme.bodySmall),
+                Bullets(g.up.of(locale), color: warn),
+                _sub(context, '↓ ${s('mfiGuide.down')}'),
+                Text(s('mfiGuide.downHint'), style: Theme.of(context).textTheme.bodySmall),
+                Bullets(g.down.of(locale), color: warn),
+                _sub(context, s('mfiGuide.checks')),
+                Bullets(g.checks.of(locale), color: _success(context)),
+                _sub(context, s('mfiGuide.tests')),
+                _testChips(context, c, g.relatedTests),
+              ],
             ),
         ]);
       }),

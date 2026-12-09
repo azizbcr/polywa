@@ -202,6 +202,25 @@ class ProcessDefect {
   final List<String> relatedTests;
 }
 
+/// Why a recycled lot's MFI is higher or lower than the virgin reference, for one polymer family.
+class MfiShift {
+  MfiShift.fromJson(Map<String, dynamic> j)
+      : slug = j['slug'] as String,
+        name = Bi.from(j['name']),
+        polymers = List<String>.from(j['polymers'] as List),
+        up = BiList.from(j['up']),
+        down = BiList.from(j['down']),
+        checks = BiList.from(j['checks']),
+        relatedTests = List<String>.from(j['relatedTests'] as List);
+  final String slug;
+  final Bi name;
+  final List<String> polymers;
+  final BiList up;
+  final BiList down;
+  final BiList checks;
+  final List<String> relatedTests;
+}
+
 class QcCheck {
   QcCheck.fromJson(Map<String, dynamic> j)
       : slug = j['slug'] as String,
@@ -254,7 +273,9 @@ class Content {
         recycledPolymers = [for (final r in j['recycledPolymers'] as List) RecycledPolymer.fromJson(r as Map<String, dynamic>)],
         recyclingProblems = [for (final r in j['recyclingProblems'] as List) RecyclingProblem.fromJson(r as Map<String, dynamic>)],
         recyclingQc = [for (final q in j['recyclingQc'] as List) QcCheck.fromJson(q as Map<String, dynamic>)],
-        defects = [for (final d in j['defects'] as List) ProcessDefect.fromJson(d as Map<String, dynamic>)];
+        defects = [for (final d in j['defects'] as List) ProcessDefect.fromJson(d as Map<String, dynamic>)],
+        mfiShifts = [for (final m in j['mfiShifts'] as List) MfiShift.fromJson(m as Map<String, dynamic>)],
+        mfiRules = BiList.from(j['mfiRules']);
 
   final List<PolymerEntry> polymers;
   final Map<String, Bi> categories;
@@ -272,6 +293,8 @@ class Content {
   final List<RecyclingProblem> recyclingProblems;
   final List<QcCheck> recyclingQc;
   final List<ProcessDefect> defects;
+  final List<MfiShift> mfiShifts;
+  final BiList mfiRules;
 
   TestMethod? testMethod(String slug) => testMethods.where((m) => m.slug == slug).firstOrNull;
   List<Additive> additivesFor(String polymer) => additives.where((a) => a.typicalPolymers.contains(polymer)).toList();

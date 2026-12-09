@@ -81,6 +81,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, __) => const RecyclingScreen(),
         routes: [
           GoRoute(path: 'troubleshooting', builder: (_, __) => const RecyclingTroubleshootingScreen()),
+          GoRoute(path: 'mfi-guide', builder: (_, __) => const MfiGuideScreen()),
           GoRoute(path: ':slug', builder: (_, state) => RecycledPolymerScreen(slug: state.pathParameters['slug']!)),
         ],
       ),
