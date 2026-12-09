@@ -29,7 +29,7 @@ export default async function CalculatorPage({ params }: Params) {
     <div className="space-y-6">
       <Link href="/calculators" className="text-sm text-primary hover:underline">← {t('title')}</Link>
       <header>
-        <h1 className="font-display text-3xl font-semibold tracking-tight text-fg">{t(`items.${key}.title` as 'items.density.title')}</h1>
+        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t(`items.${key}.title` as 'items.density.title')}</h1>
         <p className="mt-1 text-fg-muted">{t(`items.${key}.description` as 'items.density.description')}</p>
       </header>
       <CalculatorView calcKey={key} />

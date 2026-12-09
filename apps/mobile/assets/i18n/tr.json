@@ -522,7 +522,15 @@
       "deprecated": "Geçersiz"
     },
     "notFound": "Polimer bulunamadı.",
-    "value": "Değer"
+    "value": "Değer",
+    "onThisPage": "Bu sayfada",
+    "sourcedValues": "Kaynaklı değer",
+    "gradeCount": "Üretici kalitesi",
+    "manufacturer": "Üretici",
+    "gradeCode": "Kalite",
+    "description": "Açıklama",
+    "related": "İlgili",
+    "sheetNote": "Her değerin yanında ölçüldüğü kalite, test standardı ve koşulları ile kaynağı yazar."
   },
   "auth": {
     "signIn": "Giriş yap",

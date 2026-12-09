@@ -31,7 +31,7 @@ export default async function TestEquipmentPage({ params }: { params: Promise<{ 
   return (
     <div className="space-y-6">
       <header className="max-w-3xl">
-        <h1 className="font-display text-3xl font-extrabold tracking-[-0.015em] text-fg">{t('title')}</h1>
+        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
         <p className="mt-1 text-fg-muted">{t('subtitle')}</p>
       </header>
       <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0">

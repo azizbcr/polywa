@@ -35,7 +35,7 @@ export default async function MaterialsPage({ params }: { params: Promise<{ loca
   return (
     <div className="space-y-4">
       <header>
-        <h1 className="font-display text-3xl font-extrabold tracking-[-0.015em] text-fg">{t('title')}</h1>
+        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
         <p className="mt-1 text-fg-muted">{t('subtitle')}</p>
       </header>
       {!fromDb && <Notice tone="info">{t('fallback')}</Notice>}

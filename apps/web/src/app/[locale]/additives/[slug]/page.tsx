@@ -44,7 +44,7 @@ export default async function AdditivePage({ params }: Params) {
       <Link href="/additives" className="text-sm text-primary hover:underline">← {t('title')}</Link>
       <header className="max-w-3xl">
         <p className="text-xs font-semibold text-accent">{t(`groups.${a.group}` as 'groups.filler')}</p>
-        <h1 className="mt-1 font-display text-4xl font-semibold tracking-tight text-fg">{pick(a.name, locale)}</h1>
+        <h1 className="mt-1 font-display text-[2.2rem] font-bold leading-tight text-fg sm:text-5xl">{pick(a.name, locale)}</h1>
         <p className="mt-3 text-lg text-fg-muted">{pick(a.summary, locale)}</p>
       </header>
       <DraftNote />
