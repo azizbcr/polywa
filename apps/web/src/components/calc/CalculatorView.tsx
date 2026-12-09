@@ -84,9 +84,9 @@ export function CalculatorView({ calcKey }: { calcKey: string }) {
   const errText = (id: string) => (errors.has(id) ? t(`errors.${errors.get(id)}` as 'errors.required') : null);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+    <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-12">
       <form
-        className="space-y-4 rounded-md border border-border bg-surface p-4"
+        className="space-y-5 border-t-2 border-fg pt-5"
         onSubmit={(e) => {
           e.preventDefault();
           setSubmitted(true);
@@ -107,7 +107,7 @@ export function CalculatorView({ calcKey }: { calcKey: string }) {
                   role="radio"
                   aria-checked={mode === m}
                   onClick={() => setMode(m)}
-                  className={`rounded-sm border px-3 py-1 text-sm ${mode === m ? 'border-primary bg-primary text-on-primary' : 'border-border bg-surface text-fg hover:bg-surface-muted'}`}
+                  className={`rounded-sm border px-3 py-1 text-sm ${mode === m ? 'border-fg bg-fg text-bg' : 'border-border bg-surface text-fg hover:border-fg'}`}
                 >
                   {tl(`calc.modes.${m}`)}
                 </button>
@@ -130,7 +130,7 @@ export function CalculatorView({ calcKey }: { calcKey: string }) {
                         role="radio"
                         aria-checked={values[f.name] === b}
                         onClick={() => set(f.name, b)}
-                        className={`rounded-sm px-3 py-1 text-sm ${values[f.name] === b ? 'bg-primary text-on-primary' : 'text-fg hover:bg-surface-muted'}`}
+                        className={`rounded-sm px-3 py-1 text-sm ${values[f.name] === b ? 'bg-fg text-bg' : 'text-fg hover:bg-surface-muted'}`}
                       >
                         {t(`basis.${b}`)}
                       </button>
@@ -239,27 +239,27 @@ export function CalculatorView({ calcKey }: { calcKey: string }) {
         )}
 
         <div className="flex gap-2 pt-2">
-          <button type="submit" className="rounded-sm bg-primary px-4 py-2 text-sm font-medium text-on-primary hover:opacity-90">{t('calc.fields.calculate')}</button>
+          <button type="submit" className="rounded-sm bg-primary px-5 py-2 text-sm font-semibold text-on-primary hover:opacity-90">{t('calc.fields.calculate')}</button>
           <button type="button" onClick={reset} className="rounded-sm border border-border px-4 py-2 text-sm text-fg hover:bg-surface-muted">{t('common.reset')}</button>
         </div>
       </form>
 
-      <section aria-live="polite" className="space-y-4">
-        <div className="rounded-md border border-border bg-surface p-4">
-          <div className="flex items-center justify-between">
-            <h2 className="font-display text-lg font-semibold text-fg">{t('common.result')}</h2>
-            <button type="button" onClick={copy} disabled={!result.ok} className="rounded-sm border border-border px-3 py-1 text-xs text-fg hover:bg-surface-muted disabled:opacity-40">
+      <section aria-live="polite" className="space-y-6 lg:sticky lg:top-24 lg:self-start">
+        <div className="rounded-lg bg-navy p-5 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)]">
+          <div className="flex items-center justify-between border-b border-white/15 pb-3">
+            <h2 className="font-display text-lg font-semibold">{t('common.result')}</h2>
+            <button type="button" onClick={copy} disabled={!result.ok} className="rounded-sm border border-white/30 px-3 py-1 text-xs text-white hover:bg-white/10 disabled:opacity-40">
               {copied ? t('common.copied') : t('common.copy')}
             </button>
           </div>
           {result.ok && outputs ? (
             <div className="mt-3 space-y-3">
               {outputs.rows.length > 0 && (
-                <dl className="space-y-1.5">
+                <dl className="space-y-2">
                   {outputs.rows.map((r) => (
-                    <div key={r.label} className="flex items-baseline justify-between gap-4 border-b border-border/60 pb-1.5 last:border-0">
-                      <dt className="text-sm text-fg-muted">{tl(r.label)}</dt>
-                      <dd className="tnum text-lg font-semibold text-fg">{fmt(r.value)} <span className="text-sm font-normal text-fg-muted">{r.unit}</span></dd>
+                    <div key={r.label} className="flex items-baseline justify-between gap-4 border-b border-white/10 pb-2 last:border-0">
+                      <dt className="text-sm text-white/70">{tl(r.label)}</dt>
+                      <dd className="tnum font-display text-2xl font-semibold">{fmt(r.value)} <span className="font-sans text-sm font-normal text-white/70">{r.unit}</span></dd>
                     </div>
                   ))}
                 </dl>
@@ -267,7 +267,7 @@ export function CalculatorView({ calcKey }: { calcKey: string }) {
               {outputs.table && (
                 <div className="overflow-x-auto">
                   <table className="w-full text-sm">
-                    <thead className="text-left text-fg-muted">
+                    <thead className="text-left text-white/70">
                       <tr>
                         <th className="py-1 pr-3 font-medium">{t('calc.outputs.component')}</th>
                         {outputs.table.columns.map((c) => (
@@ -277,7 +277,7 @@ export function CalculatorView({ calcKey }: { calcKey: string }) {
                     </thead>
                     <tbody>
                       {outputs.table.rows.map((r, i) => (
-                        <tr key={i} className="border-t border-border/60">
+                        <tr key={i} className="border-t border-white/10">
                           <td className="py-1 pr-3">{r.label || `#${i + 1}`}</td>
                           {r.values.map((v, j) => <td key={j} className="tnum py-1 pl-3 text-right">{fmt(v)}</td>)}
                         </tr>
@@ -288,25 +288,28 @@ export function CalculatorView({ calcKey }: { calcKey: string }) {
               )}
             </div>
           ) : (
-            <p className="mt-3 text-sm text-fg-muted">—</p>
+            <p className="mt-3 text-sm text-white/60">—</p>
           )}
         </div>
 
         {result.ok && result.steps.length > 0 && (
-          <details open className="rounded-md border border-border bg-surface p-4">
+          <details open className="border-t border-fg/80 pt-3">
             <summary className="cursor-pointer font-display text-lg font-semibold text-fg">{t('common.steps')}</summary>
-            <ol className="mt-3 space-y-2 text-sm">
+            <ol className="mt-2 text-sm">
               {result.steps.map((s, i) => (
-                <li key={i}>
+                <li key={i} className="grid grid-cols-[1.75rem_minmax(0,1fr)] border-b border-border py-2">
+                  <span className="tnum text-fg-muted">{i + 1}.</span>
+                  <div>
                   <div className="text-fg-muted">{stepLabel(s.label)}</div>
                   <div className="font-mono text-xs text-fg">{s.expression} = <span className="font-semibold">{fmt(s.value)}</span> {s.unit}</div>
+                  </div>
                 </li>
               ))}
             </ol>
           </details>
         )}
 
-        <div className="rounded-md border border-border bg-surface-muted/50 p-4 text-sm">
+        <div className="border-l-2 border-primary pl-4 text-sm">
           <h2 className="font-display text-lg font-semibold text-fg">{t('common.formula')}</h2>
           <p className="mt-2 text-fg">{tl(`calc.items.${calcKey}.formula`)}</p>
         </div>

@@ -1031,7 +1031,9 @@
       "down": "genellikle azalır",
       "mixed": "duruma bağlı",
       "little": "az etki"
-    }
+    },
+    "matrixCaption": "Katkısız polimere göre tipik eğilim. Ayrıntı için satıra dokunun.",
+    "additive": "Katkı"
   },
   "recycling": {
     "title": "Geri dönüşüm",

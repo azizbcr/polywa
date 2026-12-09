@@ -1031,7 +1031,9 @@
       "down": "usually decreases",
       "mixed": "depends",
       "little": "little effect"
-    }
+    },
+    "matrixCaption": "Typical trend versus the unmodified polymer. Open a row for details.",
+    "additive": "Additive"
   },
   "recycling": {
     "title": "Recycling",

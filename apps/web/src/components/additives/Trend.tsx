@@ -11,7 +11,7 @@ const TONE: Record<EffectTrend, string> = {
 
 export function TrendMark({ trend, label }: { trend: EffectTrend; label: string }) {
   return (
-    <span title={label} aria-label={label} className={`inline-flex size-7 shrink-0 items-center justify-center rounded-full font-display text-base font-bold ring-1 ${TONE[trend]}`}>
+    <span title={label} aria-label={label} className={`inline-flex size-7 shrink-0 items-center justify-center rounded-sm font-display text-base font-bold ring-1 ${TONE[trend]}`}>
       {MARK[trend]}
     </span>
   );
