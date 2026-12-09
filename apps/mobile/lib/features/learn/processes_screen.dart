@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/i18n/strings.dart';
+import '../../core/theme/tokens.g.dart';
 import '../common/ui.dart';
 
 class ProcessesScreen extends StatelessWidget {
@@ -15,6 +17,30 @@ class ProcessesScreen extends StatelessWidget {
       appBar: AppBar(title: Text(s('processes.title'))),
       body: ContentGate(builder: (context, c) {
         return ListView(children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, Space.s2),
+            child: Material(
+              color: BrandColors.navy,
+              borderRadius: BorderRadius.circular(18),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(18),
+                onTap: () => context.push('/processes/troubleshooting'),
+                child: Padding(
+                  padding: const EdgeInsets.all(Space.s4),
+                  child: Row(children: [
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(s('processes.troubleshootingCta'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16)),
+                        const SizedBox(height: 4),
+                        Text(s('processes.troubleshootingCtaBody'), style: TextStyle(color: Colors.white.withValues(alpha: 0.75))),
+                      ]),
+                    ),
+                    const Icon(Icons.arrow_forward, color: Colors.white),
+                  ]),
+                ),
+              ),
+            ),
+          ),
           for (final p in c.processes)
             ExpansionTile(
               title: Text(p.name.of(locale), style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -35,6 +61,71 @@ class ProcessesScreen extends StatelessWidget {
             ),
           DraftNote(s('content.draftNote')),
           const SizedBox(height: 32),
+        ]);
+      }),
+    );
+  }
+}
+
+/// Injection moulding and extrusion defects: symptoms, likely causes, what to try. Filter by process.
+class ProcessTroubleshootingScreen extends StatefulWidget {
+  const ProcessTroubleshootingScreen({super.key});
+
+  @override
+  State<ProcessTroubleshootingScreen> createState() => _ProcessTroubleshootingScreenState();
+}
+
+class _ProcessTroubleshootingScreenState extends State<ProcessTroubleshootingScreen> {
+  String? _process;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.s;
+    final locale = s.locale.languageCode;
+    final theme = Theme.of(context);
+    final success = theme.brightness == Brightness.dark ? DarkColors.success : LightColors.success;
+    Widget sub(String t) => Padding(
+          padding: const EdgeInsets.only(top: Space.s3, bottom: 6),
+          child: Text(t, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+        );
+    return Scaffold(
+      appBar: AppBar(title: Text(s('processes.troubleshooting'))),
+      body: ContentGate(builder: (context, c) {
+        String processName(String slug) => c.processes.where((p) => p.slug == slug).firstOrNull?.name.of(locale) ?? slug;
+        final items = _process == null ? c.defects : c.defects.where((d) => d.process == _process).toList();
+        return ListView(padding: const EdgeInsets.only(bottom: Space.s8), children: [
+          Padding(padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0), child: Text(s('processes.troubleshootingLead'))),
+          DraftNote(s('content.draftNote')),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Space.s4, vertical: Space.s2),
+            child: Wrap(spacing: Space.s2, runSpacing: Space.s2, children: [
+              ChoiceChip(label: Text(s('processes.filterAll')), selected: _process == null, onSelected: (_) => setState(() => _process = null)),
+              for (final p in const ['injection-molding', 'extrusion'])
+                ChoiceChip(label: Text(processName(p)), selected: _process == p, onSelected: (_) => setState(() => _process = p)),
+            ]),
+          ),
+          for (final d in items)
+            ExpansionTile(
+              key: PageStorageKey(d.slug),
+              title: Text(d.name.of(locale), style: const TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: Text('${processName(d.process)} · ${d.symptoms.of(locale).first}', maxLines: 2, overflow: TextOverflow.ellipsis),
+              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              expandedCrossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                sub(s('processes.symptoms')),
+                Bullets(d.symptoms.of(locale)),
+                sub(s('processes.causes')),
+                Bullets(d.causes.of(locale), color: const Color(0xFFC98A1B)),
+                sub(s('processes.actions')),
+                Bullets(d.actions.of(locale), color: success),
+                if (d.relatedTests.isNotEmpty) ...[
+                  sub(s('processes.tests')),
+                  Wrap(spacing: Space.s2, runSpacing: Space.s2, children: [
+                    for (final t in d.relatedTests) ActionChip(label: Text(c.testMethod(t)?.name.of(locale) ?? t), onPressed: () => context.go('/testing/$t')),
+                  ]),
+                ],
+              ],
+            ),
         ]);
       }),
     );

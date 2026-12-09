@@ -66,7 +66,11 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, __) => const CalculatorsScreen(),
         routes: [GoRoute(path: ':key', builder: (_, state) => CalculatorScreen(calcKey: state.pathParameters['key']!))],
       ),
-      GoRoute(path: '/processes', builder: (_, __) => const ProcessesScreen()),
+      GoRoute(
+        path: '/processes',
+        builder: (_, __) => const ProcessesScreen(),
+        routes: [GoRoute(path: 'troubleshooting', builder: (_, __) => const ProcessTroubleshootingScreen())],
+      ),
       GoRoute(
         path: '/additives',
         builder: (_, __) => const AdditivesScreen(),

@@ -656,7 +656,19 @@
     "subtitle": "Plastik parçalar nasıl üretilir: çevrim, her prosesin uygun olduğu işler ve sık görülen hatalar.",
     "steps": "Nasıl çalışır",
     "goodFor": "Uygun olduğu işler",
-    "watchOut": "Dikkat edilecekler"
+    "watchOut": "Dikkat edilecekler",
+    "troubleshooting": "Sorun giderme",
+    "troubleshootingLead": "Enjeksiyon ve ekstrüzyonda sık görülen hatalar: ne görürsün, olası nedenler ve ne denenir. Her seferinde tek bir şeyi değiştir ve malzeme bilgi föyüne uy.",
+    "troubleshootingCta": "Hata giderme rehberi",
+    "troubleshootingCtaBody": "Eksik baskı, çökme izi, gümüş çizgi, dalgalanma, eriyik kırılması ve daha fazlası.",
+    "symptoms": "Ne görürsün",
+    "causes": "Olası nedenler",
+    "actions": "Ne denenir",
+    "tests": "Faydalı testler",
+    "terms": "Terimler",
+    "calculators": "Hesaplayıcılar",
+    "filterAll": "Tümü",
+    "count": "{count} hata"
   },
   "testing": {
     "title": "Test yöntemleri",
@@ -1049,7 +1061,8 @@
       "process": "Üretim yöntemleri",
       "additive": "Katkı maddeleri",
       "recycling": "Geri dönüşüm",
-      "term": "Sözlük"
+      "term": "Sözlük",
+      "defect": "Proses hataları"
     }
   }
 }

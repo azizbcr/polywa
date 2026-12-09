@@ -1,8 +1,8 @@
-import { ADDITIVES, GLOSSARY, POLYMER_INDEX, PROCESSES, RECYCLED_POLYMERS, TEST_METHODS, foldSearch, getPolymerOverview, polymerSearchText } from '@polywa/content';
+import { ADDITIVES, PROCESS_DEFECTS, GLOSSARY, POLYMER_INDEX, PROCESSES, RECYCLED_POLYMERS, TEST_METHODS, foldSearch, getPolymerOverview, polymerSearchText } from '@polywa/content';
 import { CALCULATORS } from '@polywa/calc';
 import { pick } from '@/lib/content/locale';
 
-export type SearchKind = 'polymer' | 'test' | 'process' | 'additive' | 'recycling' | 'term' | 'calculator';
+export type SearchKind = 'polymer' | 'test' | 'process' | 'defect' | 'additive' | 'recycling' | 'term' | 'calculator';
 
 export interface SearchEntry {
   kind: SearchKind;
@@ -26,6 +26,7 @@ export function buildSearchIndex(locale: string, calcTitle: (key: string) => { t
     }),
     ...TEST_METHODS.map((m) => ({ kind: 'test' as const, title: pick(m.name, locale), subtitle: clip(pick(m.measures, locale)), href: `/test-methods/${m.slug}`, search: both(m.name) })),
     ...PROCESSES.map((p) => ({ kind: 'process' as const, title: pick(p.name, locale), subtitle: clip(pick(p.summary, locale)), href: `/processes/${p.slug}`, search: both(p.name) })),
+    ...PROCESS_DEFECTS.map((x) => ({ kind: 'defect' as const, title: pick(x.name, locale), subtitle: clip(pick(x.symptoms, locale)[0]), href: `/processes/troubleshooting#${x.slug}`, search: both(x.name) })),
     ...ADDITIVES.map((a) => ({ kind: 'additive' as const, title: pick(a.name, locale), subtitle: clip(pick(a.summary, locale)), href: `/additives/${a.slug}`, search: both(a.name) })),
     ...RECYCLED_POLYMERS.map((r) => ({ kind: 'recycling' as const, title: pick(r.name, locale), subtitle: clip(pick(r.summary, locale)), href: `/recycling/${r.slug}`, search: both(r.name) })),
     ...CALCULATORS.map((c) => {

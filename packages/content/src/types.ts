@@ -190,3 +190,19 @@ export interface RecyclingQcCheck {
   testMethod?: string;
   review: ReviewState;
 }
+
+export type DefectProcess = 'injection-molding' | 'extrusion';
+
+/** A common processing defect: what it looks like, likely causes, what to try. Qualitative only. */
+export interface ProcessDefect {
+  slug: string;
+  process: DefectProcess;
+  name: Bi<string>;
+  symptoms: Bi<string[]>;
+  causes: Bi<string[]>;
+  actions: Bi<string[]>;
+  relatedTests: string[];
+  relatedTerms: string[];
+  relatedCalculators: string[];
+  review: ReviewState;
+}

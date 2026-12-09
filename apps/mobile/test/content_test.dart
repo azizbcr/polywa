@@ -14,6 +14,19 @@ void main() {
     expect(c.testMethods.every((m) => m.instrument.tr.isNotEmpty), isTrue);
   });
 
+  test('process defects load and point to known processes and tests', () {
+    expect(c.defects.where((d) => d.process == 'injection-molding'), isNotEmpty);
+    expect(c.defects.where((d) => d.process == 'extrusion'), isNotEmpty);
+    final procs = c.processes.map((p) => p.slug).toSet();
+    for (final d in c.defects) {
+      expect(procs, contains(d.process));
+      expect(d.causes.tr.length, d.causes.en.length);
+      for (final t in d.relatedTests) {
+        expect(c.testMethod(t), isNotNull, reason: '${d.slug} -> $t');
+      }
+    }
+  });
+
   test('parses the motivating Turkish request', () {
     expect(c.parseNeeds('Yüksek MFI’lı, darbe değeri iyi bir malzeme istiyorum'), ['high_flow', 'impact']);
     expect(c.parseNeeds('ŞEFFAF ve TOK'), ['impact', 'transparency']);

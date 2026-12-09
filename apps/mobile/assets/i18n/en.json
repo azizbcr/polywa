@@ -656,7 +656,19 @@
     "subtitle": "How plastic parts are made: the cycle, what each process suits and what typically goes wrong.",
     "steps": "How it works",
     "goodFor": "Good for",
-    "watchOut": "Watch out for"
+    "watchOut": "Watch out for",
+    "troubleshooting": "Troubleshooting",
+    "troubleshootingLead": "Common injection moulding and extrusion defects: what you see, the usual causes and what to try. Change one thing at a time and follow the material data sheet.",
+    "troubleshootingCta": "Defect troubleshooting",
+    "troubleshootingCtaBody": "Short shot, sink marks, splay, surging, melt fracture and more.",
+    "symptoms": "What you see",
+    "causes": "Likely causes",
+    "actions": "What to try",
+    "tests": "Useful tests",
+    "terms": "Terms",
+    "calculators": "Calculators",
+    "filterAll": "All",
+    "count": "{count} defects"
   },
   "testing": {
     "title": "Test methods",
@@ -1049,7 +1061,8 @@
       "process": "Processes",
       "additive": "Additives",
       "recycling": "Recycling",
-      "term": "Glossary"
+      "term": "Glossary",
+      "defect": "Process defects"
     }
   }
 }
