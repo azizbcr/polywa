@@ -161,9 +161,9 @@ export function ExtrusionDefectAnimation({ variant, labels, className = '' }: { 
           <text x={470 - 44 - tagW(labels.tag) / 2} y="218.5" textAnchor="middle" fill="#0A0F16" fontSize="13" fontWeight="700" fontFamily="var(--font-display, sans-serif)">{labels.tag}</text>
         </g>
       </svg>
-      <figcaption className="relative h-12 border-t border-white/10 px-4 text-sm text-white/85">
+      <figcaption className="relative grid min-h-12 border-t border-white/10 px-4 py-2.5 text-sm leading-snug text-white/85">
         {labels.steps.map((s, i) => (
-          <span key={s} className={`xa-cap xa-cap${i} absolute inset-x-4 top-1/2 flex -translate-y-1/2 items-center gap-2.5`}>
+          <span key={s} className={`xa-cap xa-cap${i} col-start-1 row-start-1 flex items-center gap-2.5`}>
             <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#3B82F6,#22D3EE)] text-[11px] font-bold text-[#06111F]">{i + 1}</span>
             {s}
           </span>

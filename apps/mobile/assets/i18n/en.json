@@ -1106,7 +1106,16 @@
     },
     "insightsTitle": "Knowledge base",
     "heroCta": "Explore materials",
-    "heroCta2": "Try a comparison"
+    "heroCta2": "Try a comparison",
+    "watch": {
+      "title": "Learn by watching",
+      "lead": "Lab tests, defects and machines are animated step by step. Every one opens a full page with causes, tips and links.",
+      "test": "Tensile test",
+      "defect": "Short shot",
+      "extrusion": "Melt fracture",
+      "recycling": "Recycling line",
+      "open": "Open"
+    }
   },
   "materials": {
     "title": "Materials",
