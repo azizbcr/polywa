@@ -678,7 +678,17 @@
     "terms": "Terimler",
     "calculators": "Hesaplayıcılar",
     "filterAll": "Tümü",
-    "count": "{count} hata"
+    "count": "{count} hata",
+    "defect": {
+      "guide": "Hata rehberi",
+      "openDetail": "Ayrıntılı sayfayı aç",
+      "oneChange": "Her seferinde tek bir ayarı değiştir ve etkisini birkaç çevrim boyunca izle.",
+      "actionsHint": "Ayarcının genellikle denediği sıraya göre",
+      "causesHint": "Biri ya da birkaçı aynı anda etkili olabilir",
+      "otherDefects": "Diğer hatalar",
+      "howItForms": "Nasıl oluşur",
+      "related": "Daha fazlası"
+    }
   },
   "testing": {
     "title": "Test yöntemleri",
@@ -1239,5 +1249,17 @@
     "explore": "Polimerleri gör",
     "homeTitle": "Uygulama alanları",
     "homeLead": "Sektörüne göre başla: o alanda tipik olarak kullanılan polimerleri ve nerede kullanıldıklarını gör."
+  },
+  "defectAnim": {
+    "flash": {
+      "title": "Çapak nasıl oluşur",
+      "close": "Kalıp kapanır",
+      "inject": "Vida eriyiği kalıp boşluğuna basar",
+      "flash": "Basınç fazla gelir: eriyik, kalıp yarılarının birleştiği çizgiden dışarı sızar",
+      "eject": "Kalıp açılır, iticiler parçayı çıkarır: kenarlarında ince çapak var",
+      "fin": "Çapak",
+      "cool": "Parça, kalıptaki soğutma kanallarıyla soğur",
+      "pressure": "Basınç"
+    }
   }
 }

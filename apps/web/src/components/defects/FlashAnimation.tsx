@@ -1,0 +1,217 @@
+export type FlashAnimationLabels = { title: string; close: string; inject: string; flash: string; cool: string; eject: string; fin: string; pressure: string };
+
+/**
+ * Looping cross-section of one injection moulding cycle that ends in flash. Pellets drop from the hopper,
+ * the screw turns and pushes melt through the sprue, the melt front runs round a cup-shaped cavity, the
+ * pressure gauge swings into the red and melt seeps out along the parting line, cooling channels pull the
+ * heat out, the mould opens, ejector pins push the cup off the core and a lens shows the fins.
+ * Pure SVG + CSS keyframes, no JS. With reduced motion it shows the last frame only.
+ */
+export function FlashAnimation({ labels, className = '' }: { labels: FlashAnimationLabels; className?: string }) {
+  const steps = [labels.close, labels.inject, labels.flash, labels.cool, labels.eject];
+  return (
+    <figure className={`fa overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(120%_90%_at_60%_40%,#132033_0%,#0A0F16_70%)] ${className}`}>
+      <style>{CSS}</style>
+      <svg viewBox="0 0 640 300" role="img" aria-label={`${labels.title}: ${steps.join(', ')}`} className="block w-full">
+        <defs>
+          <linearGradient id="fa-steel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#56677D" />
+            <stop offset="0.5" stopColor="#3A4859" />
+            <stop offset="1" stopColor="#263241" />
+          </linearGradient>
+          <linearGradient id="fa-steel-h" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#2B3747" />
+            <stop offset="0.5" stopColor="#4A5A6E" />
+            <stop offset="1" stopColor="#2B3747" />
+          </linearGradient>
+          <linearGradient id="fa-hot" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#FF6A1A" />
+            <stop offset="0.6" stopColor="#FFB020" />
+            <stop offset="1" stopColor="#FFE27A" />
+          </linearGradient>
+          <linearGradient id="fa-cold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#5B9BFF" />
+            <stop offset="1" stopColor="#22D3EE" />
+          </linearGradient>
+          <filter id="fa-glow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="3.5" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <clipPath id="fa-shaft">
+            <rect x="46" y="137" width="186" height="16" rx="3" />
+          </clipPath>
+          <clipPath id="fa-lens">
+            <circle cx="566" cy="76" r="44" />
+          </clipPath>
+        </defs>
+
+        {/* Floor line and tie bars. */}
+        <path d="M0 282H640" stroke="#FFFFFF" strokeOpacity="0.06" />
+        <rect x="268" y="52" width="330" height="5" rx="2.5" fill="url(#fa-steel-h)" opacity="0.8" />
+        <rect x="268" y="243" width="330" height="5" rx="2.5" fill="url(#fa-steel-h)" opacity="0.8" />
+
+        {/* Hopper with pellets dropping into the throat. */}
+        <path d="M58 22h60l-20 40v26h-20V62z" fill="url(#fa-steel)" stroke="#6B7C92" strokeWidth="1" />
+        <g fill="#C9D4E1">
+          {[[70, 30], [80, 34], [92, 29], [104, 33], [75, 40], [88, 41], [100, 40], [82, 48], [94, 49]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="3" opacity="0.9" />)}
+          {[0, 1, 2].map((i) => <circle key={i} className={`fa-drop fa-drop${i}`} cx={88} cy={66} r="2.6" />)}
+        </g>
+
+        {/* Barrel with glowing heater bands, turning screw and nozzle. */}
+        <rect x="40" y="130" width="212" height="30" rx="5" fill="url(#fa-steel)" stroke="#6B7C92" strokeWidth="1" />
+        {[66, 106, 146, 186, 226].map((x, i) => <rect key={x} className="fa-heat" style={{ animationDelay: `${i * 0.25}s` }} x={x} y="125" width="14" height="40" rx="3" fill="#C2410C" />)}
+        <g className="fa-screw">
+          <rect x="46" y="140" width="186" height="10" rx="3" fill="#1B2430" />
+          <g clipPath="url(#fa-shaft)">
+            <g className="fa-flights" stroke="#8FA3BA" strokeWidth="3" strokeLinecap="round">
+              {Array.from({ length: 15 }, (_, i) => 30 + i * 16).map((x) => <path key={x} d={`M${x} 137l9 16`} />)}
+            </g>
+          </g>
+          <path d="M232 137h8l6 8-6 8h-8z" fill="#8FA3BA" />
+        </g>
+        <path d="M252 136h10l8 6v6l-8 6h-10z" fill="url(#fa-steel)" stroke="#6B7C92" strokeWidth="1" />
+
+        {/* Pressure gauge. */}
+        <g transform="translate(176 66)">
+          <circle r="30" fill="#0E151F" stroke="#4B5B70" strokeWidth="2" />
+          <path d="M-21 15A26 26 0 0 1 -8 -24.7" fill="none" stroke="#22C55E" strokeWidth="4" />
+          <path d="M-8 -24.7A26 26 0 0 1 16 -20.4" fill="none" stroke="#FBBF24" strokeWidth="4" />
+          <path d="M16 -20.4A26 26 0 0 1 22 14" fill="none" stroke="#EF4444" strokeWidth="4" className="fa-redzone" />
+          <g className="fa-needle">
+            <path d="M0 3L-2.5 0L0 -22L2.5 0z" fill="#E8EEF5" />
+          </g>
+          <circle r="3.5" fill="#E8EEF5" />
+          <text y="44" textAnchor="middle" fill="#93A3B5" fontSize="11" fontFamily="var(--font-sans, sans-serif)">{labels.pressure}</text>
+        </g>
+
+        {/* Fixed platen + fixed mould half with sprue and cooling channels. */}
+        <rect x="270" y="38" width="30" height="224" rx="3" fill="url(#fa-steel-h)" stroke="#6B7C92" strokeWidth="1" />
+        <rect x="300" y="72" width="60" height="156" fill="url(#fa-steel)" stroke="#6B7C92" strokeWidth="1" />
+        <path d="M300 145h26v6h-26z M326 100h34v100h-34z" fill="#070B10" />
+        {[[313, 88], [313, 212], [345, 84], [345, 216]].map(([x, y]) => <circle key={`${x}-${y}`} className="fa-chan" cx={x} cy={y} r="4.5" fill="#1D4ED8" stroke="#60A5FA" strokeWidth="1" />)}
+
+        {/* Moving half: core, ejector pins, cooling channels, platen, clamp ram. */}
+        <g className="fa-moving">
+          <rect x="360" y="72" width="60" height="156" fill="url(#fa-steel)" stroke="#6B7C92" strokeWidth="1" />
+          <path d="M360 100h32v14h-32z M360 186h32v14h-32z" fill="#070B10" />
+          <g className="fa-pins" fill="#B8C4D3">
+            <rect x="392" y="128" width="40" height="5" rx="1" />
+            <rect x="392" y="167" width="40" height="5" rx="1" />
+          </g>
+          {[[405, 84], [405, 216]].map(([x, y]) => <circle key={`${x}-${y}`} className="fa-chan" cx={x} cy={y} r="4.5" fill="#1D4ED8" stroke="#60A5FA" strokeWidth="1" />)}
+          <rect x="420" y="38" width="30" height="224" rx="3" fill="url(#fa-steel-h)" stroke="#6B7C92" strokeWidth="1" />
+          <rect x="450" y="132" width="190" height="36" rx="3" fill="url(#fa-steel)" stroke="#6B7C92" strokeWidth="1" />
+        </g>
+
+        {/* Spotlight: dims the machine while the lens is up. */}
+        <rect className="fa-dim" width="640" height="300" fill="#070B10" />
+
+        {/* Melt: sprue + flow front running round the cavity (stroke-dash), then the cooled cup. */}
+        <g filter="url(#fa-glow)">
+          <path className="fa-flowA" d="M262 148H333V107H392" fill="none" stroke="url(#fa-hot)" strokeWidth="14" strokeLinejoin="miter" pathLength="100" />
+          <path className="fa-flowB" d="M333 148V193H392" fill="none" stroke="url(#fa-hot)" strokeWidth="14" strokeLinejoin="miter" pathLength="100" />
+        </g>
+        <g className="fa-part">
+          <g className="fa-fins" filter="url(#fa-glow)">
+            <path d="M355 100l1.2-5-1.8-4 2.6-5 .8-6 2 5 1.6 4.5-1 4.5 2.6 6z" fill="#FFB020" />
+            <path d="M355 200l1.2 5-1.8 4 2.6 5 .8 6 2-5 1.6-4.5-1-4.5 2.6-6z" fill="#FFB020" />
+            <path d="M392 103l7-1.5 5 1-5 1.2z M392 197l7 1.5 5-1-5-1.2z" fill="#FFB020" opacity="0.85" />
+          </g>
+          <path className="fa-cup" d="M326 100H392V114H340V186H392V200H326Z" fill="url(#fa-cold)" />
+          <path className="fa-cup" d="M326 100H392V103H329V197H392V200H326Z" fill="#FFFFFF" opacity="0.25" />
+        </g>
+
+        {/* Lens: magnified fin on the ejected cup. */}
+        <g className="fa-lens">
+          <path d="M450 86L522 78" stroke="#FBBF24" strokeWidth="1.5" strokeDasharray="3 3" />
+          <circle cx="566" cy="76" r="44" fill="#0A0F16" />
+          <g clipPath="url(#fa-lens)">
+            <rect x="500" y="88" width="140" height="40" fill="url(#fa-cold)" />
+            <path d="M562 88l1.5-14-2-11 3.5-11 2 9 2.2 13-1 14z" fill="#FFB020" filter="url(#fa-glow)" />
+            <path d="M548 88h40" stroke="#FFFFFF" strokeOpacity="0.35" />
+          </g>
+          <circle cx="566" cy="76" r="44" fill="none" stroke="#FBBF24" strokeWidth="2.5" />
+          <circle className="fa-ring" cx="566" cy="76" r="44" fill="none" stroke="#FBBF24" strokeWidth="2" />
+          <rect x="532" y="130" width="68" height="22" rx="11" fill="#FBBF24" />
+          <text x="566" y="145.5" textAnchor="middle" fill="#0A0F16" fontSize="13" fontWeight="700" fontFamily="var(--font-display, sans-serif)">{labels.fin}</text>
+        </g>
+
+        {/* Parting line marker. */}
+        <path d="M360 30v36M360 234v40" stroke="#93A3B5" strokeOpacity="0.6" strokeDasharray="2 4" />
+      </svg>
+      <figcaption className="relative h-12 border-t border-white/10 px-4 text-sm text-white/85">
+        {steps.map((s, i) => (
+          <span key={s} className={`fa-cap fa-cap${i} absolute inset-x-4 top-1/2 flex -translate-y-1/2 items-center gap-2.5`}>
+            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#3B82F6,#22D3EE)] text-[11px] font-bold text-[#06111F]">{i + 1}</span>
+            {s}
+          </span>
+        ))}
+        <span aria-hidden className="fa-progress absolute bottom-0 left-0 h-0.5 w-full origin-left bg-[linear-gradient(90deg,#3B82F6,#22D3EE)]" />
+      </figcaption>
+    </figure>
+  );
+}
+
+const D = '10s';
+const CYCLE = ['fa-dim', 'fa-moving', 'fa-screw', 'fa-flowA', 'fa-flowB', 'fa-cup', 'fa-fins', 'fa-part', 'fa-pins', 'fa-needle', 'fa-redzone', 'fa-chan', 'fa-lens', 'fa-cap', 'fa-progress'];
+const CSS = `
+.fa *{transform-box:fill-box}
+${CYCLE.map((c) => `.fa .${c}`).join(',')}{animation-duration:${D};animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.45,0,.25,1)}
+.fa .fa-moving{animation-name:fa-moving}
+@keyframes fa-moving{0%,2%{transform:translateX(120px)}13%,58%{transform:translateX(0)}68%,100%{transform:translateX(120px)}}
+.fa .fa-screw{animation-name:fa-screw}
+@keyframes fa-screw{0%,15%{transform:translateX(0)}38%,46%{transform:translateX(30px)}80%,100%{transform:translateX(0)}}
+.fa .fa-flights{animation:fa-turn .45s linear infinite}
+@keyframes fa-turn{to{transform:translateX(-16px)}}
+.fa .fa-heat{animation:fa-heat 2s ease-in-out infinite alternate}
+@keyframes fa-heat{from{fill:#9A3412;filter:none}to{fill:#F97316;filter:drop-shadow(0 0 4px #F97316)}}
+.fa .fa-drop{animation:fa-drop 1.2s linear infinite}
+.fa .fa-drop1{animation-delay:.4s}.fa .fa-drop2{animation-delay:.8s}
+@keyframes fa-drop{0%{transform:translateY(-12px);opacity:0}20%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+.fa .fa-flowA,.fa .fa-flowB{stroke-dasharray:100 100}
+.fa .fa-flowA{animation-name:fa-flowA}
+@keyframes fa-flowA{0%,16%{stroke-dashoffset:100;opacity:1}36%,50%{stroke-dashoffset:0;opacity:1}58%,100%{stroke-dashoffset:0;opacity:0}}
+.fa .fa-flowB{animation-name:fa-flowB}
+@keyframes fa-flowB{0%,24%{stroke-dashoffset:100;opacity:1}36%,50%{stroke-dashoffset:0;opacity:1}58%,100%{stroke-dashoffset:0;opacity:0}}
+.fa .fa-cup{animation-name:fa-cup}
+@keyframes fa-cup{0%,48%{opacity:0}57%,100%{opacity:1}}
+.fa .fa-fins{transform-origin:center;animation-name:fa-fins}
+@keyframes fa-fins{0%,36%{opacity:0;transform:scaleY(.2)}44%,100%{opacity:1;transform:scaleY(1)}}
+.fa .fa-part{animation-name:fa-part}
+@keyframes fa-part{0%,58%{transform:translate(0,0);opacity:1}68%,70%{transform:translate(120px,0);opacity:1}76%,93%{transform:translate(86px,6px);opacity:1}97%{transform:translate(86px,6px);opacity:0}98%,100%{transform:translate(0,0);opacity:0}}
+.fa .fa-pins{animation-name:fa-pins}
+@keyframes fa-pins{0%,69%{transform:translateX(0)}76%{transform:translateX(-34px)}84%,100%{transform:translateX(0)}}
+.fa .fa-needle{transform-origin:50% 86%;animation-name:fa-needle}
+@keyframes fa-needle{0%,15%{transform:rotate(-120deg)}30%{transform:rotate(-20deg)}38%{transform:rotate(62deg)}40%{transform:rotate(54deg)}42%{transform:rotate(64deg)}46%{transform:rotate(58deg)}58%{transform:rotate(-60deg)}70%,100%{transform:rotate(-120deg)}}
+.fa .fa-redzone{animation-name:fa-red}
+@keyframes fa-red{0%,34%{filter:none}38%,46%{filter:drop-shadow(0 0 5px #EF4444)}52%,100%{filter:none}}
+.fa .fa-chan{animation-name:fa-chan}
+@keyframes fa-chan{0%,44%{fill:#1D4ED8;filter:none}50%,56%{fill:#38BDF8;filter:drop-shadow(0 0 5px #38BDF8)}62%,100%{fill:#1D4ED8;filter:none}}
+.fa .fa-dim{opacity:0;animation-name:fa-dim}
+@keyframes fa-dim{0%,77%{opacity:0}81%,93%{opacity:.6}97%,100%{opacity:0}}
+.fa .fa-lens{animation-name:fa-lens}
+@keyframes fa-lens{0%,77%{opacity:0;transform:scale(.85)}81%,93%{opacity:1;transform:scale(1)}97%,100%{opacity:0;transform:scale(1)}}
+.fa .fa-ring{transform-origin:center;animation:fa-ring 1.3s ease-out infinite}
+@keyframes fa-ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.25);opacity:0}}
+.fa .fa-cap{opacity:0}
+.fa .fa-cap0{animation-name:fa-c0}.fa .fa-cap1{animation-name:fa-c1}.fa .fa-cap2{animation-name:fa-c2}.fa .fa-cap3{animation-name:fa-c3}.fa .fa-cap4{animation-name:fa-c4}
+@keyframes fa-c0{0%,13%{opacity:1}15%,100%{opacity:0}}
+@keyframes fa-c1{0%,13%{opacity:0}15%,33%{opacity:1}35%,100%{opacity:0}}
+@keyframes fa-c2{0%,33%{opacity:0}35%,46%{opacity:1}48%,100%{opacity:0}}
+@keyframes fa-c3{0%,46%{opacity:0}48%,58%{opacity:1}60%,100%{opacity:0}}
+@keyframes fa-c4{0%,58%{opacity:0}60%,96%{opacity:1}98%,100%{opacity:0}}
+.fa .fa-progress{animation-name:fa-prog;animation-timing-function:linear}
+@keyframes fa-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion: reduce){
+.fa *{animation:none!important}
+.fa .fa-moving{transform:translateX(120px)}
+.fa .fa-part{transform:translate(86px,6px)}
+.fa .fa-flowA,.fa .fa-flowB,.fa .fa-cap0,.fa .fa-cap1,.fa .fa-cap2,.fa .fa-cap3,.fa .fa-progress{opacity:0}
+.fa .fa-cap4,.fa .fa-lens,.fa .fa-cup,.fa .fa-fins{opacity:1}
+.fa .fa-dim{opacity:.6}
+.fa .fa-needle{transform:rotate(-120deg)}
+}
+`;

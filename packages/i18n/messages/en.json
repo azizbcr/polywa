@@ -678,7 +678,17 @@
     "terms": "Terms",
     "calculators": "Calculators",
     "filterAll": "All",
-    "count": "{count} defects"
+    "count": "{count} defects",
+    "defect": {
+      "guide": "Defect guide",
+      "openDetail": "Open the full page",
+      "oneChange": "Change one setting at a time and watch its effect over a few cycles.",
+      "actionsHint": "Roughly in the order a setter would try them",
+      "causesHint": "One or several may act at the same time",
+      "otherDefects": "Other defects",
+      "howItForms": "How it forms",
+      "related": "Go further"
+    }
   },
   "testing": {
     "title": "Test methods",
@@ -1239,5 +1249,17 @@
     "explore": "See the polymers",
     "homeTitle": "Applications",
     "homeLead": "Start from your industry: see which polymers are typically used there, and where."
+  },
+  "defectAnim": {
+    "flash": {
+      "title": "How flash forms",
+      "close": "The mould closes",
+      "inject": "The screw pushes melt into the cavity",
+      "flash": "Pressure runs too high: melt seeps out where the mould halves meet",
+      "eject": "The mould opens and ejector pins push the part out, with thin fins at its edges",
+      "fin": "Flash",
+      "cool": "Cooling channels take the heat out of the part",
+      "pressure": "Pressure"
+    }
   }
 }
