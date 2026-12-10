@@ -723,7 +723,10 @@
       "recycling": "Recycling"
     },
     "usedInDefects": "In the troubleshooting guide",
-    "usedInAdditives": "Related additives"
+    "usedInAdditives": "Related additives",
+    "inAction": "See it in action",
+    "openProcess": "Open the interactive {name} page",
+    "usedInTests": "Lab tests"
   },
   "processes": {
     "title": "Manufacturing processes",

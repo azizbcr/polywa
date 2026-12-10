@@ -723,7 +723,10 @@
       "recycling": "Geri dönüşüm"
     },
     "usedInDefects": "Sorun giderme rehberinde",
-    "usedInAdditives": "İlgili katkılar"
+    "usedInAdditives": "İlgili katkılar",
+    "inAction": "Uygulamada gör",
+    "openProcess": "Etkileşimli {name} sayfasını aç",
+    "usedInTests": "Laboratuvar testleri"
   },
   "processes": {
     "title": "Üretim prosesleri",
