@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { MARKETS, polymersForMarket } from '@polywa/content';
+import { MARKETS, MARKET_SCENES, polymersForMarket } from '@polywa/content';
 import { MarketTile } from '@/components/markets/MarketTile';
 import { DraftNote } from '@/components/content/DraftNote';
 import { pick } from '@/lib/content/locale';
@@ -25,7 +25,7 @@ export default async function MarketsPage({ params }: { params: Promise<{ locale
       <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 lg:gap-4">
         {MARKETS.map((m) => (
           <li key={m.slug}>
-            <MarketTile slug={m.slug} name={pick(m.name, locale)} blurb={pick(m.blurb, locale)} count={t('count', { count: polymersForMarket(m.slug).length })} large />
+            <MarketTile slug={m.slug} name={pick(m.name, locale)} blurb={pick(m.blurb, locale)} count={t('count', { count: polymersForMarket(m.slug).length })} badge={MARKET_SCENES[m.slug] ? t('sceneBadge') : undefined} large />
           </li>
         ))}
       </ul>

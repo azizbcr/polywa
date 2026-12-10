@@ -2,7 +2,7 @@ import { MARKET_PHOTOS, photoUrl } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
 
 /** Photo tile for an application area: stock photo, ink gradient, name and polymer count. */
-export function MarketTile({ slug, name, count, blurb, large = false }: { slug: string; name: string; count: string; blurb?: string; large?: boolean }) {
+export function MarketTile({ slug, name, count, blurb, badge, large = false }: { slug: string; name: string; count: string; blurb?: string; badge?: string; large?: boolean }) {
   return (
     <Link
       href={`/markets/${slug}`}
@@ -10,6 +10,12 @@ export function MarketTile({ slug, name, count, blurb, large = false }: { slug: 
     >
       <img src={photoUrl(MARKET_PHOTOS[slug as keyof typeof MARKET_PHOTOS], large ? 1200 : 700)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none" />
       <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(14_19_26/0.05)_20%,rgb(14_19_26/0.92))]" />
+      {badge && (
+        <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0E131A]/80 px-2.5 py-1 text-xs font-medium text-white/90 backdrop-blur">
+          <span aria-hidden className="size-1.5 rounded-full bg-teal" />
+          {badge}
+        </span>
+      )}
       <span className="relative mt-auto block p-4 lg:p-5">
         <span className="block font-display text-lg font-bold leading-tight lg:text-xl">{name}</span>
         {blurb && <span className="mt-1 block max-w-[40ch] text-sm leading-snug text-white/75">{blurb}</span>}
