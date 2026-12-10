@@ -9,6 +9,7 @@ import '../../features/home/home_screen.dart';
 import '../../features/learn/additives_screen.dart';
 import '../../features/learn/glossary_screen.dart';
 import '../../features/learn/markets_screen.dart';
+import '../../features/learn/process_deep_screen.dart';
 import '../../features/learn/processes_screen.dart';
 import '../../features/learn/qc_form_screen.dart';
 import '../../features/learn/recycling_screen.dart';
@@ -72,7 +73,10 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/processes',
         builder: (_, __) => const ProcessesScreen(),
-        routes: [GoRoute(path: 'troubleshooting', builder: (_, __) => const ProcessTroubleshootingScreen())],
+        routes: [
+          GoRoute(path: 'troubleshooting', builder: (_, __) => const ProcessTroubleshootingScreen()),
+          GoRoute(path: ':slug', builder: (_, state) => ProcessDeepScreen(slug: state.pathParameters['slug']!)),
+        ],
       ),
       GoRoute(
         path: '/additives',

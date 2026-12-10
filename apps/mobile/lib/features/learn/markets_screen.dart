@@ -6,6 +6,7 @@ import '../../core/i18n/strings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.g.dart';
 import '../common/ui.dart';
+import 'process_deep_screen.dart';
 
 /// Photo tile for one application area: stock photo, ink gradient, name and polymer count.
 class MarketTile extends StatelessWidget {
@@ -225,8 +226,14 @@ class MarketScreen extends StatelessWidget {
               ),
               SliverList.list(
                 children: [
+                  if (c.marketScenes[m.slug] case final scene?) MarketSceneSection(scene: scene, content: c, locale: locale),
                   DraftNote(s('content.draftNote')),
                   const SizedBox(height: Space.s2),
+                  if (c.marketScenes.containsKey(m.slug))
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, Space.s2),
+                      child: Text(s('markets.car.listTitle'), style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+                    ),
                   for (final r in rows)
                     RuledRow(
                       title:

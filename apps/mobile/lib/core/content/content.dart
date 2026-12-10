@@ -70,12 +70,13 @@ class Term {
 }
 
 class Process {
-  Process(this.slug, this.name, this.summary, this.steps, this.watchOut);
+  Process(this.slug, this.name, this.summary, this.steps, this.watchOut, this.goodFor);
   final String slug;
   final Bi name;
   final Bi summary;
   final BiList steps;
   final BiList watchOut;
+  final BiList goodFor;
 }
 
 class Need {
@@ -275,6 +276,61 @@ class Market {
   String get image => 'assets/img/markets/$slug.jpg';
 }
 
+/// Long-form guide for a major process (PROCESS_DEEP_DIVES): machine parts, cycle stages, settings, products.
+class ProcessDeep {
+  ProcessDeep.fromJson(Map<String, dynamic> j)
+      : slug = j['slug'] as String,
+        lead = Bi.from(j['lead']),
+        lineLead = j['lineLead'] == null ? null : Bi.from(j['lineLead']),
+        headings = {for (final e in ((j['headings'] as Map<String, dynamic>?) ?? const {}).entries) e.key: Bi.from(e.value)},
+        parts = [for (final p in j['parts'] as List) (key: p['key'] as String, name: Bi.from(p['name']), does: Bi.from(p['does']), watch: Bi.from(p['watch']))],
+        stagesTitle = j['stagesTitle'] == null ? null : Bi.from(j['stagesTitle']),
+        stagesLead = j['stagesLead'] == null ? null : Bi.from(j['stagesLead']),
+        stages = [for (final z in j['stages'] as List) (name: Bi.from(z['name']), does: Bi.from(z['does']))],
+        settings = [
+          for (final x in j['settings'] as List)
+            (name: Bi.from(x['name']), affects: Bi.from(x['affects']), tooHigh: Bi.from(x['tooHigh']), tooLow: Bi.from(x['tooLow'])),
+        ],
+        productsLead = j['productsLead'] == null ? null : Bi.from(j['productsLead']),
+        products = [for (final x in j['products'] as List) (name: Bi.from(x['name']), how: Bi.from(x['how']), polymers: List<String>.from(x['polymers'] as List))],
+        startup = BiList.from(j['startup']),
+        compareA = Bi.from(j['compareHeads']['a']),
+        compareB = Bi.from(j['compareHeads']['b']),
+        compare = [for (final x in j['compare'] as List) (aspect: Bi.from(x['aspect']), a: Bi.from(x['a']), b: Bi.from(x['b']))];
+  final String slug;
+  final Bi lead;
+  final Bi? lineLead;
+  /// Heading overrides: line, lineHint, startup, compare, defects.
+  final Map<String, Bi> headings;
+  final List<({String key, Bi name, Bi does, Bi watch})> parts;
+  final Bi? stagesTitle;
+  final Bi? stagesLead;
+  final List<({Bi name, Bi does})> stages;
+  final List<({Bi name, Bi affects, Bi tooHigh, Bi tooLow})> settings;
+  final Bi? productsLead;
+  final List<({Bi name, Bi how, List<String> polymers})> products;
+  final BiList startup;
+  final Bi compareA;
+  final Bi compareB;
+  final List<({Bi aspect, Bi a, Bi b})> compare;
+}
+
+/// Clickable sector scene (MARKET_SCENES): parts grouped by area, each with the polymers it is usually made of.
+class MarketScene {
+  MarketScene.fromJson(Map<String, dynamic> j)
+      : title = Bi.from(j['title']),
+        lead = Bi.from(j['lead']),
+        areas = [for (final a in j['areas'] as List) (key: a['key'] as String, name: Bi.from(a['name']))],
+        parts = [
+          for (final p in j['parts'] as List)
+            (key: p['key'] as String, area: p['area'] as String, name: Bi.from(p['name']), why: Bi.from(p['why']), polymers: List<String>.from(p['polymers'] as List)),
+        ];
+  final Bi title;
+  final Bi lead;
+  final List<({String key, Bi name})> areas;
+  final List<({String key, String area, Bi name, Bi why, List<String> polymers})> parts;
+}
+
 /// Everything from packages/content, shipped as assets/content/content.json (kept in sync by a CI test).
 class Content {
   Content.fromJson(Map<String, dynamic> j)
@@ -300,7 +356,7 @@ class Content {
         glossary = [for (final g in j['glossary'] as List) Term(g['slug'] as String, Bi.from(g['term']), Bi.from(g['definition']))],
         processes = [
           for (final p in j['processes'] as List)
-            Process(p['slug'] as String, Bi.from(p['name']), Bi.from(p['summary']), BiList.from(p['steps']), BiList.from(p['watchOut'])),
+            Process(p['slug'] as String, Bi.from(p['name']), Bi.from(p['summary']), BiList.from(p['steps']), BiList.from(p['watchOut']), BiList.from(p['goodFor'])),
         ],
         needs = [
           for (final n in j['needs'] as List)
@@ -320,7 +376,9 @@ class Content {
         mfiShifts = [for (final m in j['mfiShifts'] as List) MfiShift.fromJson(m as Map<String, dynamic>)],
         mfiRules = BiList.from(j['mfiRules']),
         aliases = {for (final e in (j['aliases'] as Map<String, dynamic>).entries) e.key: List<String>.from(e.value as List)},
-        markets = [for (final m in j['markets'] as List) Market.fromJson(m as Map<String, dynamic>)];
+        markets = [for (final m in j['markets'] as List) Market.fromJson(m as Map<String, dynamic>)],
+        processDeep = {for (final d in j['processDeep'] as List) d['slug'] as String: ProcessDeep.fromJson(d as Map<String, dynamic>)},
+        marketScenes = {for (final e in (j['marketScenes'] as Map<String, dynamic>).entries) e.key: MarketScene.fromJson(e.value as Map<String, dynamic>)};
 
   final List<PolymerEntry> polymers;
   final Map<String, Bi> categories;
@@ -343,6 +401,8 @@ class Content {
   /// Everyday names per polymer slug (search only), from POLYMER_ALIASES.
   final Map<String, List<String>> aliases;
   final List<Market> markets;
+  final Map<String, ProcessDeep> processDeep;
+  final Map<String, MarketScene> marketScenes;
 
   /// Text searched for one polymer: abbreviation, both names and aliases, folded (same as polymerSearchText()).
   String polymerSearchText(String slug) {
