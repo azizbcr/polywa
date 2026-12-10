@@ -1245,7 +1245,16 @@
     "readGuide": "Rehberi oku",
     "tools": "Araçlar ve rehberler",
     "lineHint": "Çizimdeki bir numaraya ya da yukarıdaki bir adıma dokun. Hat şematiktir; gerçek tesisler adımları farklı birleştirir ve tekrarlar.",
-    "lineDoes": "Burada ne olur"
+    "lineDoes": "Burada ne olur",
+    "loopNote": "Her tur ısıl geçmiş ekler: işaretin ısınması, özelliklerin her döngüde kaydığını hatırlatır.",
+    "qcForm": "Kalite kontrol formunu aç",
+    "loop": {
+      "s0": "Granül",
+      "s1": "Parça",
+      "s2": "Kullanım",
+      "s3": "Toplama",
+      "s4": "Yeniden işleme"
+    }
   },
   "notFound": {
     "title": "Sayfa bulunamadı",

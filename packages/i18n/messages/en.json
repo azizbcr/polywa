@@ -1245,7 +1245,16 @@
     "readGuide": "Read guide",
     "tools": "Tools and guides",
     "lineHint": "Tap a number on the drawing or a step above. The line is schematic; real plants combine and repeat steps differently.",
-    "lineDoes": "What happens here"
+    "lineDoes": "What happens here",
+    "loopNote": "Each lap adds heat history: the marker warms to remind you that properties drift with every cycle.",
+    "qcForm": "Open the QC form",
+    "loop": {
+      "s0": "Pellets",
+      "s1": "Part",
+      "s2": "Use",
+      "s3": "Collection",
+      "s4": "Reprocessing"
+    }
   },
   "notFound": {
     "title": "Page not found",
