@@ -782,6 +782,15 @@
       "defectsLead": "Her birinin nedenlerini ve denenecekleri ayrı sayfasında bulabilirsin.",
       "onThisPage": "Bu sayfada",
       "polymers": "Sık kullanılan polimerler"
+    },
+    "index": {
+      "pick": "Bir proses seç",
+      "pickLead": "Her sayfa makineyi bölüm bölüm anlatır: önemli ayarlar, tipik ürünler ve neyin ters gidebileceği.",
+      "stages": "Aşamalar",
+      "parts": "{count} makine bölümü",
+      "products": "{count} ürün örneği",
+      "troubleBody": "Kalıplama ve ekstrüzyondaki {count} yaygın hatanın hepsi; her biri nasıl oluştuğunu gösteren animasyon, olası nedenler ve ilk denenecekler ile.",
+      "troubleOpen": "Hata rehberini aç"
     }
   },
   "testing": {
@@ -1378,7 +1387,8 @@
       "polymers": "Sık kullanılan polimerler",
       "hint": "Tipik örneklerdir; aynı parça üreticiye ve modele göre farklı malzemeden yapılabilir. Sıralama ya da tavsiye değildir.",
       "listTitle": "Bu alanda kullanılan polimerler"
-    }
+    },
+    "sceneBadge": "Etkileşimli sahne"
   },
   "defectAnim": {
     "common": {

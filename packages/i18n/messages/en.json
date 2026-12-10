@@ -782,6 +782,15 @@
       "defectsLead": "Each has its own page with causes and what to try.",
       "onThisPage": "On this page",
       "polymers": "Commonly used polymers"
+    },
+    "index": {
+      "pick": "Pick a process",
+      "pickLead": "Each page walks through the machine part by part, the settings that matter, typical products and what goes wrong.",
+      "stages": "Stages",
+      "parts": "{count} machine sections",
+      "products": "{count} product examples",
+      "troubleBody": "All {count} common moulding and extrusion defects, each with an animation of how it forms, the usual causes and what to try first.",
+      "troubleOpen": "Open the defect guide"
     }
   },
   "testing": {
@@ -1378,7 +1387,8 @@
       "polymers": "Commonly used polymers",
       "hint": "Typical examples; the same part can be made from other materials depending on the maker and model. Not a ranking or a recommendation.",
       "listTitle": "Polymers used in this sector"
-    }
+    },
+    "sceneBadge": "Interactive scene"
   },
   "defectAnim": {
     "common": {
