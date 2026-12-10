@@ -27,7 +27,7 @@
     "search": "Ara"
   },
   "common": {
-    "demoBanner": "Gösterim verisi — yalnızca kimlik ve sınıflandırma bilgisi, editoryal doğrulama bekliyor. Mühendislik amaçlı kullanmayın.",
+    "demoBanner": "Polimer kimlik kayıtları (ad, sınıf, aile) henüz editör onayından geçmedi. Özellik değerleri her satırda kaynağı ve doğrulama durumuyla gösterilir.",
     "noVerifiedData": "Henüz doğrulanmış veri yok",
     "copy": "Sonucu kopyala",
     "copied": "Kopyalandı",

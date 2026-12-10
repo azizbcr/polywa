@@ -76,7 +76,7 @@ export default async function ComparePage({ params, searchParams }: Props) {
   return (
     <div className="space-y-6">
       {header}
-      {chosen.some((p) => p.isDemo) && <Notice>{tc('demoBanner')}</Notice>}
+      {chosen.some((p) => p.isDemo) && <Notice tone="info">{tc('demoBanner')}</Notice>}
       <CompareSelector options={options} selected={selected} />
 
       {!enough && <Notice tone="info">{t('needMore', { min: MIN_SELECTION })}</Notice>}

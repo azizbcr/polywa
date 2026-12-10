@@ -84,7 +84,7 @@ export default async function PolymerPage({ params }: Params) {
         <span aria-hidden className="mx-2">/</span>
         <span className="text-fg">{polymer.abbreviation}</span>
       </nav>
-      {polymer.is_demo && <div className="mt-4"><Notice>{tc('demoBanner')}</Notice></div>}
+      {polymer.is_demo && <div className="mt-4"><Notice tone="info">{tc('demoBanner')}</Notice></div>}
 
       <header className="mt-6 grid gap-6 border-b border-fg/80 pb-8 sm:grid-cols-[auto_minmax(0,1fr)] sm:items-end">
         <Plaque abbreviation={polymer.abbreviation} structureClass={polymer.structure_class} size="lg" />

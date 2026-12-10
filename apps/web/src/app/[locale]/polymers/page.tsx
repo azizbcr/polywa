@@ -39,7 +39,7 @@ export default async function MaterialsPage({ params }: { params: Promise<{ loca
         <p className="mt-1 text-fg-muted">{t('subtitle')}</p>
       </header>
       {!fromDb && <Notice tone="info">{t('fallback')}</Notice>}
-      {res.status === 'ok' && res.data.some((p) => p.isDemo) && <Notice>{tc('demoBanner')}</Notice>}
+      {res.status === 'ok' && res.data.some((p) => p.isDemo) && <Notice tone="info">{tc('demoBanner')}</Notice>}
       <PolymerBrowser items={items} categories={categories} />
     </div>
   );
