@@ -1481,5 +1481,38 @@
       "end": "Son yükseklik",
       "absorbed": "Soğurulan enerji"
     }
+  },
+  "extrusionAnim": {
+    "common": {
+      "melt": "Granül erir ve vida eriyiği kalıptan (die) dışarı iter"
+    },
+    "melt-fracture": {
+      "title": "Eriyik kırılması nasıl oluşur",
+      "cause": "Debi artar: eriyik dar kalıp aralığından çok hızlı geçer ve duvardaki gerilme fazla yükselir",
+      "result": "Yüzey pürüzlenir: önce ince köpekbalığı derisi, kötüleşirse kaba bozulma",
+      "tag": "Köpekbalığı derisi",
+      "cue": "Hız ↑"
+    },
+    "die-lines": {
+      "title": "Kalıp çizgileri nasıl oluşur",
+      "cause": "Kalıp dudağında bozunmuş malzeme ya da kir birikir",
+      "result": "Ürünün her metresi onun yanından geçer ve akış yönünde ince çizgiler alır",
+      "tag": "Kalıp çizgisi",
+      "cue": "Birikinti"
+    },
+    "surging": {
+      "title": "Debi dalgalanması nasıl oluşur",
+      "cause": "Besleme ya da erime düzensizdir; kalıp önündeki basınç inip çıkar",
+      "result": "Ürün düzenli bir ritimle kalınlaşıp incelir",
+      "tag": "Dalgalanma",
+      "cue": "Basınç ↕"
+    },
+    "bubbles-extrusion": {
+      "title": "Ekstrüzyonda kabarcık nasıl oluşur",
+      "cause": "Beslemedeki nem ya da uçucular kovanda gaza döner ve tahliye edilmez",
+      "result": "Gaz, ürünün içinde boşluk ve kabarcık bırakır",
+      "tag": "Boşluk",
+      "cue": "Nem"
+    }
   }
 }

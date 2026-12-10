@@ -9,7 +9,8 @@ import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
 import { PageHero } from '@/components/layout/PageHero';
 import { ANIMATED_DEFECTS, MouldingDefectAnimation, type MouldingDefect } from '@/components/defects/MouldingDefectAnimation';
-import { defectAnimLabels } from '@/components/defects/labels';
+import { defectAnimLabels, extrusionAnimLabels } from '@/components/defects/labels';
+import { EXTRUSION_ANIMATED, ExtrusionDefectAnimation, type ExtrusionDefect } from '@/components/defects/ExtrusionDefectAnimation';
 
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ p?: string }> };
 
@@ -27,6 +28,7 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
   setRequestLocale(locale);
   const t = await getTranslations('processes');
   const tcalc = await getTranslations('calc');
+  const xLabels = Object.fromEntries(await Promise.all(EXTRUSION_ANIMATED.map(async (v) => [v, await extrusionAnimLabels(v)] as const)));
   const animLabels = Object.fromEntries(await Promise.all(ANIMATED_DEFECTS.map(async (v) => [v, await defectAnimLabels(v)] as const)));
   const active = FILTERS.find((f) => f === p);
   const items = active ? PROCESS_DEFECTS.filter((x) => x.process === active) : PROCESS_DEFECTS;
@@ -70,6 +72,7 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
               <span aria-hidden className="text-xl text-fg-muted transition group-open:rotate-45">+</span>
             </summary>
             {x.slug in animLabels && <MouldingDefectAnimation variant={x.slug as MouldingDefect} labels={animLabels[x.slug]!} className="mb-5 max-w-xl" />}
+            {x.slug in xLabels && <ExtrusionDefectAnimation variant={x.slug as ExtrusionDefect} labels={xLabels[x.slug]!} className="mb-5 max-w-xl" />}
             <Link href={`/processes/troubleshooting/${x.slug}`} className="mb-4 inline-block rounded-sm border border-primary/50 px-3 py-1 text-sm font-semibold text-primary hover:bg-primary/10">{t('defect.openDetail')}</Link>
             <div className="grid gap-5 pb-5 text-sm md:grid-cols-3">
               <div><h3 className="mb-1.5 font-semibold text-fg">{t('symptoms')}</h3><MarkList items={pick(x.symptoms, locale)} mark="•" tone="text-primary" /></div>

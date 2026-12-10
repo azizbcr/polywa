@@ -7,7 +7,8 @@ import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
 import { TermText } from '@/components/content/TermText';
 import { ANIMATED_DEFECTS, MouldingDefectAnimation, type MouldingDefect } from '@/components/defects/MouldingDefectAnimation';
-import { defectAnimLabels } from '@/components/defects/labels';
+import { defectAnimLabels, extrusionAnimLabels } from '@/components/defects/labels';
+import { EXTRUSION_ANIMATED, ExtrusionDefectAnimation, type ExtrusionDefect } from '@/components/defects/ExtrusionDefectAnimation';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
 
@@ -46,8 +47,10 @@ export default async function DefectPage({ params }: Params) {
   const termName = (s: string) => pick(GLOSSARY.find((g) => g.slug === s)!.term, locale);
   const photo = d.process === 'extrusion' ? 'productionLine' : 'moldingLine';
   const variant = ANIMATED_DEFECTS.find((v) => v === d.slug) as MouldingDefect | undefined;
-  const hasAnim = Boolean(variant);
+  const xVariant = EXTRUSION_ANIMATED.find((v) => v === d.slug) as ExtrusionDefect | undefined;
+  const hasAnim = Boolean(variant || xVariant);
   const animLabels = variant ? await defectAnimLabels(variant) : null;
+  const xLabels = xVariant ? await extrusionAnimLabels(xVariant) : null;
   // Each section links a term once, so a reader who jumps straight to "what to try" still gets the help.
   const seenBy: Record<string, Set<string>> = {};
   const seenFor = (id: string) => (seenBy[id[0]] ??= new Set<string>([d.slug]));
@@ -71,7 +74,8 @@ export default async function DefectPage({ params }: Params) {
           {hasAnim && (
             <div>
               <p className="mb-2 text-sm font-semibold text-teal">{t('defect.howItForms')}</p>
-              <MouldingDefectAnimation variant={variant!} labels={animLabels!} />
+              {variant && animLabels && <MouldingDefectAnimation variant={variant} labels={animLabels} />}
+              {xVariant && xLabels && <ExtrusionDefectAnimation variant={xVariant} labels={xLabels} />}
             </div>
           )}
         </div>
