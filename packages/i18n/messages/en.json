@@ -1596,6 +1596,62 @@
       "before": "Before",
       "after": "After",
       "ashRatio": "Ash = after / before"
+    },
+    "ftir": {
+      "title": "How an FTIR (ATR) measurement runs",
+      "s0": "A small piece of the sample is clamped onto the ATR crystal",
+      "s1": "Infrared light bounces through the crystal and just touches the sample surface",
+      "s2": "Chemical bonds absorb some wavelengths: dips appear in the spectrum",
+      "s3": "The spectrum is compared with a library to identify the material",
+      "crystal": "ATR crystal",
+      "sample": "Sample",
+      "source": "IR source",
+      "detector": "Detector",
+      "wavenumber": "Wavenumber",
+      "transmittance": "Transmittance",
+      "peaks": "Bond peaks",
+      "match": "Library match"
+    },
+    "rheology": {
+      "title": "How a rotational rheometer runs",
+      "s0": "A melt disc sits between two plates in a heated chamber",
+      "s1": "The upper plate turns, slowly at first, then faster",
+      "s2": "The torque needed at each speed gives the viscosity",
+      "s3": "At higher shear rates the viscosity drops: shear thinning, as in processing",
+      "oven": "Heated chamber",
+      "melt": "Melt",
+      "torque": "Torque",
+      "rate": "Shear rate",
+      "viscosity": "Viscosity",
+      "plateau": "Plateau",
+      "thinning": "Shear thinning"
+    },
+    "color-measurement": {
+      "title": "How a colour measurement runs",
+      "s0": "A moulded plaque is placed on the instrument's port",
+      "s1": "The spectrophotometer lights the plaque with a flash",
+      "s2": "It measures how much light comes back in each band of the visible spectrum",
+      "s3": "The result becomes L* a* b* and is compared with the standard: the gap is ΔE",
+      "sample": "Plaque",
+      "instrument": "Spectrophotometer",
+      "spectrum": "Reflected light per colour band",
+      "plane": "a* b* plane",
+      "standard": "Standard",
+      "batch": "This batch",
+      "deltaE": "ΔE"
+    },
+    "sem": {
+      "title": "How an SEM image is made",
+      "s0": "The fracture surface gets a thin conductive coating and goes into the vacuum chamber",
+      "s1": "A focused electron beam scans the surface line by line",
+      "s2": "A detector collects the emitted electrons and builds the image",
+      "s3": "The image shows fibres, voids and how well the filler is dispersed",
+      "column": "Electron column",
+      "vacuum": "Vacuum chamber",
+      "coating": "Coating",
+      "detector": "Detector",
+      "screen": "Image",
+      "fibre": "Fibre pull-out"
     }
   },
   "extrusionAnim": {

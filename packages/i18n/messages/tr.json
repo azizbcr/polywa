@@ -1596,6 +1596,62 @@
       "before": "Önce",
       "after": "Sonra",
       "ashRatio": "Kül = sonra / önce"
+    },
+    "ftir": {
+      "title": "FTIR (ATR) ölçümü nasıl yapılır",
+      "s0": "Numuneden küçük bir parça ATR kristaline sıkıştırılır",
+      "s1": "Kızılötesi ışık kristalin içinde yansıyarak ilerler ve numune yüzeyine değer",
+      "s2": "Kimyasal bağlar bazı dalga boylarını soğurur: spektrumda çukurlar oluşur",
+      "s3": "Spektrum bir kütüphaneyle karşılaştırılarak malzeme tanımlanır",
+      "crystal": "ATR kristali",
+      "sample": "Numune",
+      "source": "IR kaynağı",
+      "detector": "Dedektör",
+      "wavenumber": "Dalga sayısı",
+      "transmittance": "Geçirgenlik",
+      "peaks": "Bağ pikleri",
+      "match": "Kütüphane eşleşmesi"
+    },
+    "rheology": {
+      "title": "Dönel reometre nasıl çalışır",
+      "s0": "Eriyik bir disk, ısıtılan bir hücrede iki plaka arasına konur",
+      "s1": "Üst plaka önce yavaş, sonra giderek hızlı döner",
+      "s2": "Her hızda gereken tork viskoziteyi verir",
+      "s3": "Kayma hızı arttıkça viskozite düşer: kayma incelmesi, tıpkı işlemede olduğu gibi",
+      "oven": "Isıtmalı hücre",
+      "melt": "Eriyik",
+      "torque": "Tork",
+      "rate": "Kayma hızı",
+      "viscosity": "Viskozite",
+      "plateau": "Plato",
+      "thinning": "Kayma incelmesi"
+    },
+    "color-measurement": {
+      "title": "Renk ölçümü nasıl yapılır",
+      "s0": "Kalıplanmış bir plaka cihazın ölçüm penceresine konur",
+      "s1": "Spektrofotometre plakayı bir flaşla aydınlatır",
+      "s2": "Görünür spektrumun her bandında ne kadar ışığın geri döndüğünü ölçer",
+      "s3": "Sonuç L* a* b* değerine çevrilip standartla karşılaştırılır: aradaki fark ΔE",
+      "sample": "Plaka",
+      "instrument": "Spektrofotometre",
+      "spectrum": "Renk bandı başına yansıyan ışık",
+      "plane": "a* b* düzlemi",
+      "standard": "Standart",
+      "batch": "Bu parti",
+      "deltaE": "ΔE"
+    },
+    "sem": {
+      "title": "SEM görüntüsü nasıl elde edilir",
+      "s0": "Kırılma yüzeyi ince iletken bir tabakayla kaplanır ve vakum hücresine konur",
+      "s1": "Odaklanmış elektron demeti yüzeyi satır satır tarar",
+      "s2": "Dedektör yayılan elektronları toplar ve görüntüyü oluşturur",
+      "s3": "Görüntüde elyaflar, boşluklar ve dolgunun ne kadar iyi dağıldığı görülür",
+      "column": "Elektron kolonu",
+      "vacuum": "Vakum hücresi",
+      "coating": "Kaplama",
+      "detector": "Dedektör",
+      "screen": "Görüntü",
+      "fibre": "Elyaf sıyrılması"
     }
   },
   "extrusionAnim": {
