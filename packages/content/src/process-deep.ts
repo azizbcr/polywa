@@ -33,6 +33,8 @@ export interface ProcessDeepDive {
   /** Screw zones for extrusion, cycle phases for moulding. Title and lead override the default heading. */
   stages: { key: string; name: Bi<string>; does: Bi<string> }[];
   stagesTitle?: Bi<string>;
+  /** Section headings that differ from the page defaults (which are written for extrusion). */
+  headings?: Partial<Record<'line' | 'lineHint' | 'startup' | 'compare' | 'defects', Bi<string>>>;
   /** Intro under the machine drawing heading; the page has a default. */
   lineLead?: Bi<string>;
   stagesLead?: Bi<string>;
@@ -380,6 +382,13 @@ export const EXTRUSION_DEEP: ProcessDeepDive = {
 export const INJECTION_DEEP: ProcessDeepDive = {
   slug: 'injection-molding',
   review: d,
+  headings: {
+    line: { en: 'Meet the machine', tr: 'Makineyi tanı' },
+    lineHint: { en: 'The drawing is schematic; real machines differ in size, clamp type and layout.', tr: 'Çizim temsilidir; gerçek makinelerin boyutu, kapama tipi ve yerleşimi farklıdır.' },
+    startup: { en: 'Setting up a new mould', tr: 'Yeni bir kalıbı devreye alma' },
+    compare: { en: 'Cold runner or hot runner?', tr: 'Soğuk yolluk mu, sıcak yolluk mu?' },
+    defects: { en: 'Common injection moulding defects', tr: 'Enjeksiyonda sık görülen hatalar' },
+  },
   lineLead: {
     en: 'A toggle-clamp injection moulding machine running one full cycle. Tap a number to see what each part does and what to watch.',
     tr: 'Mafsallı kapama üniteli bir enjeksiyon makinesi tam bir çevrimi oynatıyor. Numaralara dokun, her parçanın ne işe yaradığını ve nelere dikkat edileceğini gör.',
