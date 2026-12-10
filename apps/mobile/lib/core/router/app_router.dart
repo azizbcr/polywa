@@ -8,6 +8,7 @@ import '../../features/compare/compare_screen.dart';
 import '../../features/home/home_screen.dart';
 import '../../features/learn/additives_screen.dart';
 import '../../features/learn/glossary_screen.dart';
+import '../../features/learn/markets_screen.dart';
 import '../../features/learn/processes_screen.dart';
 import '../../features/learn/qc_form_screen.dart';
 import '../../features/learn/recycling_screen.dart';
@@ -87,6 +88,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: 'qc-form', builder: (_, __) => const QcFormScreen()),
           GoRoute(path: ':slug', builder: (_, state) => RecycledPolymerScreen(slug: state.pathParameters['slug']!)),
         ],
+      ),
+      GoRoute(
+        path: '/markets',
+        builder: (_, __) => const MarketsScreen(),
+        routes: [GoRoute(path: ':slug', builder: (_, state) => MarketScreen(slug: state.pathParameters['slug']!))],
       ),
       GoRoute(path: '/glossary', builder: (_, state) => GlossaryScreen(initialQuery: state.uri.queryParameters['q'] ?? '')),
       GoRoute(path: '/search', builder: (_, state) => SearchScreen(initialQuery: state.uri.queryParameters['q'] ?? '')),

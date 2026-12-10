@@ -255,6 +255,22 @@ bool matchesSearch(String query, String searchText) {
   return q.split(' ').every((w) => searchText.contains(w) || compact.contains(w)) || compact.contains(q.replaceAll(' ', ''));
 }
 
+/// An application area (industry) with the polymers whose overview applications mention it.
+class Market {
+  Market.fromJson(Map<String, dynamic> j)
+      : slug = j['slug'] as String,
+        name = Bi.from(j['name']),
+        blurb = Bi.from(j['blurb']),
+        polymers = [for (final p in j['polymers'] as List) (slug: p['slug'] as String, applications: BiList.from(p['applications']))];
+  final String slug;
+  final Bi name;
+  final Bi blurb;
+  final List<({String slug, BiList applications})> polymers;
+
+  /// Bundled rendered image for this market's tile.
+  String get image => 'assets/img/markets/$slug.jpg';
+}
+
 /// Everything from packages/content, shipped as assets/content/content.json (kept in sync by a CI test).
 class Content {
   Content.fromJson(Map<String, dynamic> j)
@@ -299,7 +315,8 @@ class Content {
         defects = [for (final d in j['defects'] as List) ProcessDefect.fromJson(d as Map<String, dynamic>)],
         mfiShifts = [for (final m in j['mfiShifts'] as List) MfiShift.fromJson(m as Map<String, dynamic>)],
         mfiRules = BiList.from(j['mfiRules']),
-        aliases = {for (final e in (j['aliases'] as Map<String, dynamic>).entries) e.key: List<String>.from(e.value as List)};
+        aliases = {for (final e in (j['aliases'] as Map<String, dynamic>).entries) e.key: List<String>.from(e.value as List)},
+        markets = [for (final m in j['markets'] as List) Market.fromJson(m as Map<String, dynamic>)];
 
   final List<PolymerEntry> polymers;
   final Map<String, Bi> categories;
@@ -321,6 +338,7 @@ class Content {
   final BiList mfiRules;
   /// Everyday names per polymer slug (search only), from POLYMER_ALIASES.
   final Map<String, List<String>> aliases;
+  final List<Market> markets;
 
   /// Text searched for one polymer: abbreviation, both names and aliases, folded (same as polymerSearchText()).
   String polymerSearchText(String slug) {
