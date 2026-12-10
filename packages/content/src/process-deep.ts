@@ -714,5 +714,297 @@ export const INJECTION_DEEP: ProcessDeepDive = {
   ],
 };
 
-export const PROCESS_DEEP_DIVES: ProcessDeepDive[] = [EXTRUSION_DEEP, INJECTION_DEEP];
+export const COMPOUNDING_DEEP: ProcessDeepDive = {
+  slug: 'twin-screw-compounding',
+  review: d,
+  headings: {
+    compare: { en: 'Strand or underwater pelletising?', tr: 'Şerit mi, su altı granülasyon mu?' },
+  },
+  lead: {
+    en: 'A compounding line turns a base polymer and a list of ingredients into a new grade: glass-fibre PA, talc-filled PP, a colour masterbatch. The screws do the mixing; the feeders decide the recipe.',
+    tr: 'Kompaundlama hattı bir ana polimeri ve bir bileşen listesini yeni bir tipe dönüştürür: cam elyaflı PA, talk dolgulu PP, renk masterbatch’i. Karıştırmayı vidalar yapar; reçeteyi besleyiciler belirler.',
+  },
+  lineLead: {
+    en: 'A co-rotating twin-screw line seen from above, left to right. Tap a number to see what each section does.',
+    tr: 'Aynı yöne dönen çift vidalı bir hat, yukarıdan, soldan sağa. Numaralara dokun, her bölümün ne yaptığını gör.',
+  },
+  parts: [
+    {
+      key: 'drive',
+      name: { en: 'Motor and gearbox', tr: 'Motor ve dişli kutusu' },
+      does: {
+        en: 'Turns both screws at the same speed. The motor load (torque) shows how hard the screws are working and is one of the main things the operator watches.',
+        tr: 'İki vidayı aynı devirde döndürür. Motor yükü (tork), vidaların ne kadar zorlandığını gösterir ve operatörün en çok izlediği değerlerden biridir.',
+      },
+      watch: {
+        en: 'Running close to the torque limit leaves no margin: a feeder surge or a cold zone trips the machine.',
+        tr: 'Tork sınırına yakın çalışmak pay bırakmaz: besleyicideki bir dalgalanma ya da soğuk bir bölge makineyi durdurur.',
+      },
+    },
+    {
+      key: 'feeders',
+      name: { en: 'Gravimetric feeders', tr: 'Gravimetrik besleyiciler' },
+      does: {
+        en: 'Each ingredient has its own feeder sitting on load cells. It weighs what it gives and corrects its speed, so the recipe is set as a share of the total throughput.',
+        tr: 'Her bileşenin yük hücreleri üzerinde duran kendi besleyicisi vardır. Verdiği miktarı tartar ve hızını düzeltir; böylece reçete toplam kapasitenin payı olarak ayarlanır.',
+      },
+      watch: {
+        en: 'A drifting or bridging feeder changes the real composition without any alarm on the extruder. Check feeder logs when properties drift.',
+        tr: 'Sapma yapan ya da köprüleşen bir besleyici, ekstrüderde hiçbir alarm vermeden gerçek bileşimi değiştirir. Özellikler kaydığında besleyici kayıtlarını kontrol et.',
+      },
+    },
+    {
+      key: 'barrel',
+      name: { en: 'Segmented barrel', tr: 'Modüler kovan' },
+      does: {
+        en: 'Built from short barrel sections, each heated and cooled separately. Openings for side feeding and venting can be placed where the process needs them.',
+        tr: 'Her biri ayrı ısıtılıp soğutulan kısa kovan parçalarından oluşur. Yan besleme ve gaz alma açıklıkları prosesin gerektirdiği yerlere konabilir.',
+      },
+      watch: {
+        en: 'Most of the heat comes from the screws, so later zones often need cooling rather than heating.',
+        tr: 'Isının çoğu vidalardan geldiği için sonraki bölgeler genellikle ısıtmaktan çok soğutma ister.',
+      },
+    },
+    {
+      key: 'screws',
+      name: { en: 'Screw elements', tr: 'Vida elemanları' },
+      does: {
+        en: 'The screws are made of short elements slid onto shafts: conveying flights move material, kneading blocks melt and mix it, reverse elements hold it back to fill a zone.',
+        tr: 'Vidalar millere geçirilen kısa elemanlardan oluşur: taşıyıcı kanatlar malzemeyi ilerletir, yoğurma blokları eritir ve karıştırır, ters elemanlar bir bölgeyi doldurmak için malzemeyi geri tutar.',
+      },
+      watch: {
+        en: 'The screw layout is the recipe’s second half. More or wider kneading gives more mixing but also more heat and more fibre breakage.',
+        tr: 'Vida dizilimi reçetenin ikinci yarısıdır. Daha fazla ya da daha geniş yoğurma bloğu daha iyi karışım ama daha fazla ısı ve elyaf kırılması demektir.',
+      },
+    },
+    {
+      key: 'side-feeder',
+      name: { en: 'Side feeder', tr: 'Yan besleyici' },
+      does: {
+        en: 'A small twin-screw stuffer that pushes fillers or chopped glass fibre into the barrel after the polymer has melted.',
+        tr: 'Polimer eridikten sonra dolguyu veya kırpılmış cam elyafı kovana iten küçük çift vidalı bir itici.',
+      },
+      watch: {
+        en: 'Adding glass fibre into the melt, not with the pellets, keeps the fibres longer. Fine powders can flood back if the vent is too close.',
+        tr: 'Cam elyafı granülle birlikte değil eriyiğe vermek, elyafları daha uzun tutar. Gaz alma açıklığı çok yakınsa ince tozlar geri taşabilir.',
+      },
+    },
+    {
+      key: 'vent',
+      name: { en: 'Vacuum vent', tr: 'Vakumlu gaz alma' },
+      does: {
+        en: 'An opening over a partly filled screw section, connected to a vacuum pump, pulls out moisture, monomers and other volatiles before the melt reaches the die.',
+        tr: 'Kısmen dolu bir vida bölümünün üstündeki, vakum pompasına bağlı açıklık; eriyik kalıba ulaşmadan nemi, monomerleri ve diğer uçucuları çeker.',
+      },
+      watch: {
+        en: 'If the section under the vent is full, melt rises into the vent (vent flooding). That is a screw layout or throughput problem, not a vacuum problem.',
+        tr: 'Açıklığın altındaki bölüm doluysa eriyik açıklığa yükselir (taşma). Bu bir vakum sorunu değil, vida dizilimi veya kapasite sorunudur.',
+      },
+    },
+    {
+      key: 'die',
+      name: { en: 'Strand die', tr: 'Şerit kalıbı' },
+      does: {
+        en: 'A plate with a row of holes turns the melt into spaghetti-like strands. The screws must build enough pressure to push the melt through it.',
+        tr: 'Bir sıra delikli plaka eriyiği spagetti benzeri şeritlere dönüştürür. Vidalar eriyiği buradan geçirecek kadar basınç oluşturmalıdır.',
+      },
+      watch: {
+        en: 'Strands that break or surge point to unmelted material, moisture or unstable feeding.',
+        tr: 'Kopan veya dalgalanan şeritler erimemiş malzemeye, neme ya da düzensiz beslemeye işaret eder.',
+      },
+    },
+    {
+      key: 'bath',
+      name: { en: 'Water bath and air knife', tr: 'Su banyosu ve hava bıçağı' },
+      does: {
+        en: 'The strands are pulled through a water trough until they are hard enough to cut, then an air knife blows off the surface water.',
+        tr: 'Şeritler kesilecek kadar sertleşinceye dek bir su teknesinden geçirilir; ardından hava bıçağı yüzeydeki suyu üfler.',
+      },
+      watch: {
+        en: 'Strands that are still soft smear in the cutter; strands that are too cold and brittle shatter into fines.',
+        tr: 'Hâlâ yumuşak olan şeritler kesicide sıvanır; fazla soğuk ve kırılgan olanlar ise toz halinde dağılır.',
+      },
+    },
+    {
+      key: 'pelletiser',
+      name: { en: 'Pelletiser', tr: 'Granül kesici' },
+      does: {
+        en: 'Feed rolls pull the strands into a fast rotor that cuts them into pellets. The pellets are then sieved and sent to silos or bags.',
+        tr: 'Besleme merdaneleri şeritleri hızlı dönen bir rotora çeker ve rotor onları granüle keser. Granüller sonra elenir ve silo veya torbalara gönderilir.',
+      },
+      watch: {
+        en: 'Long pellets, tails and fines come from blunt knives or a speed mismatch between strands and rolls.',
+        tr: 'Uzun granül, kuyruk ve toz; kör bıçaklardan ya da şerit ile merdane arasındaki hız uyumsuzluğundan kaynaklanır.',
+      },
+    },
+  ],
+  stagesTitle: { en: 'What happens along the screws', tr: 'Vidalar boyunca ne olur' },
+  stagesLead: {
+    en: 'Each function has its own zone, set by the screw elements under it. The same barrel can be rebuilt for a different job.',
+    tr: 'Her işlevin, altındaki vida elemanlarının belirlediği kendi bölgesi vardır. Aynı kovan farklı bir iş için yeniden düzenlenebilir.',
+  },
+  stages: [
+    {
+      key: 'feed',
+      name: { en: 'Feeding', tr: 'Besleme' },
+      does: {
+        en: 'Deep conveying flights take in pellets and powders. The screws are only partly filled: the feeders, not the screws, set the throughput.',
+        tr: 'Derin taşıyıcı kanatlar granül ve tozları alır. Vidalar yalnızca kısmen doludur: kapasiteyi vidalar değil, besleyiciler belirler.',
+      },
+    },
+    {
+      key: 'melt',
+      name: { en: 'Melting', tr: 'Eritme' },
+      does: {
+        en: 'A kneading block followed by a reverse element fills up and melts the polymer quickly by intense shear.',
+        tr: 'Bir yoğurma bloğu ve ardından gelen ters eleman dolar ve polimeri yoğun kesmeyle hızla eritir.',
+      },
+    },
+    {
+      key: 'disperse',
+      name: { en: 'Side feeding and dispersion', tr: 'Yan besleme ve dağıtma' },
+      does: {
+        en: 'Fillers or fibres enter the melt and kneading blocks break up agglomerates (dispersive mixing) and spread them evenly (distributive mixing).',
+        tr: 'Dolgu veya elyaf eriyiğe girer; yoğurma blokları topakları parçalar (dispersif karışım) ve eşit dağıtır (dağıtıcı karışım).',
+      },
+    },
+    {
+      key: 'degas',
+      name: { en: 'Degassing', tr: 'Gaz alma' },
+      does: {
+        en: 'Under the vent the screws run partly empty so the melt has a free surface and volatiles can escape into the vacuum.',
+        tr: 'Açıklığın altında vidalar kısmen boş çalışır; böylece eriyiğin serbest bir yüzeyi olur ve uçucular vakuma kaçabilir.',
+      },
+    },
+    {
+      key: 'pressure',
+      name: { en: 'Pressure build-up', tr: 'Basınç oluşturma' },
+      does: {
+        en: 'The last conveying section fills up and builds the pressure needed to push the melt through the die.',
+        tr: 'Son taşıyıcı bölüm dolar ve eriyiği kalıptan geçirmek için gereken basıncı oluşturur.',
+      },
+    },
+  ],
+  settings: [
+    {
+      key: 'screw-speed',
+      name: { en: 'Screw speed', tr: 'Vida devri' },
+      affects: { en: 'Shear, mixing intensity and melt temperature. On a starve-fed line it does not set the output.', tr: 'Kesmeyi, karışım şiddetini ve eriyik sıcaklığını etkiler. Aç beslemeli hatta kapasiteyi belirlemez.' },
+      tooHigh: { en: 'Overheating, yellowing, degraded polymer, shorter glass fibres.', tr: 'Aşırı ısınma, sararma, bozunmuş polimer, kısalan cam elyaflar.' },
+      tooLow: { en: 'Poor dispersion, screws filling up, torque limit reached.', tr: 'Zayıf dağılım, vidaların dolması, tork sınırına ulaşılması.' },
+    },
+    {
+      key: 'throughput',
+      name: { en: 'Throughput (feed rate)', tr: 'Kapasite (besleme debisi)' },
+      affects: { en: 'Torque, residence time and how full the screws run. Raised together with screw speed.', tr: 'Torku, bekleme süresini ve vidaların ne kadar dolu çalıştığını etkiler. Vida deviriyle birlikte artırılır.' },
+      tooHigh: { en: 'Torque trips, vent flooding, unmelted particles in the strands.', tr: 'Tork kesmesi, gaz alma açıklığında taşma, şeritlerde erimemiş parçacıklar.' },
+      tooLow: { en: 'Long residence time and more heat per kilogram: degradation, wasted capacity.', tr: 'Uzun bekleme süresi ve kilogram başına daha fazla ısı: bozunma, boşa giden kapasite.' },
+    },
+    {
+      key: 'barrel-temp',
+      name: { en: 'Barrel temperatures', tr: 'Kovan sıcaklıkları' },
+      affects: { en: 'Mostly the start of melting and the melt viscosity at the die; screw heat dominates in between.', tr: 'Çoğunlukla erimenin başlangıcını ve kalıptaki eriyik viskozitesini etkiler; arada vida ısısı baskındır.' },
+      tooHigh: { en: 'Degradation, low viscosity and strands that sag or break.', tr: 'Bozunma, düşük viskozite, sarkan veya kopan şeritler.' },
+      tooLow: { en: 'Late melting, higher torque, unmelted pellets.', tr: 'Geç erime, yüksek tork, erimemiş granüller.' },
+    },
+    {
+      key: 'configuration',
+      name: { en: 'Screw configuration', tr: 'Vida dizilimi' },
+      affects: { en: 'Where melting happens, how much mixing and shear the material sees, and fibre length.', tr: 'Erimenin nerede olduğunu, malzemenin ne kadar karışım ve kesme gördüğünü ve elyaf boyunu belirler.' },
+      tooHigh: { en: 'Too aggressive: heat build-up, fibre damage, degraded additives.', tr: 'Çok agresif: ısı birikimi, elyaf hasarı, bozulan katkılar.' },
+      tooLow: { en: 'Too gentle: agglomerates, streaky colour, unmelted particles.', tr: 'Çok yumuşak: topaklar, çizgili renk, erimemiş parçacıklar.' },
+    },
+    {
+      key: 'vacuum',
+      name: { en: 'Vacuum level', tr: 'Vakum seviyesi' },
+      affects: { en: 'Residual moisture, smell and bubbles in the pellets.', tr: 'Granüldeki kalıntı nemi, kokuyu ve kabarcıkları etkiler.' },
+      tooHigh: { en: 'Fine powders pulled into the vacuum line if the vent design is poor.', tr: 'Açıklık tasarımı zayıfsa ince tozların vakum hattına çekilmesi.' },
+      tooLow: { en: 'Porous strands, bubbles, odour, hydrolysis in sensitive polymers.', tr: 'Gözenekli şeritler, kabarcıklar, koku, hassas polimerlerde hidroliz.' },
+    },
+  ],
+  products: [
+    {
+      key: 'glass-pa',
+      name: { en: 'Glass-fibre reinforced grades', tr: 'Cam elyaf takviyeli tipler' },
+      how: { en: 'Chopped fibre side-fed into the melt with gentle mixing to keep the fibres long.', tr: 'Kırpılmış elyaf eriyiğe yandan verilir; elyafları uzun tutmak için yumuşak karıştırılır.' },
+      polymers: ['pa6', 'pa66', 'pbt', 'pp'],
+    },
+    {
+      key: 'mineral-pp',
+      name: { en: 'Mineral-filled compounds', tr: 'Mineral dolgulu kompaundlar' },
+      how: { en: 'Talc or calcium carbonate side-fed and well vented; used for stiffer, more stable parts.', tr: 'Talk veya kalsiyum karbonat yandan verilir ve iyi gazı alınır; daha rijit, daha kararlı parçalar için kullanılır.' },
+      polymers: ['pp', 'hdpe'],
+    },
+    {
+      key: 'masterbatch',
+      name: { en: 'Colour and additive masterbatch', tr: 'Renk ve katkı masterbatch’i' },
+      how: { en: 'High pigment or additive loading in a carrier resin, with strong dispersive mixing.', tr: 'Taşıyıcı reçinede yüksek pigment veya katkı oranı, güçlü dispersif karışımla.' },
+      polymers: ['ldpe', 'pp', 'ps'],
+    },
+    {
+      key: 'flame',
+      name: { en: 'Flame-retardant compounds', tr: 'Alev geciktiricili kompaundlar' },
+      how: { en: 'Heat-sensitive additives, so melt temperature and residence time are kept low.', tr: 'Isıya hassas katkılar içerdiği için eriyik sıcaklığı ve bekleme süresi düşük tutulur.' },
+      polymers: ['pa66', 'pbt', 'pc', 'abs'],
+    },
+    {
+      key: 'blends',
+      name: { en: 'Polymer blends', tr: 'Polimer karışımları' },
+      how: { en: 'Two polymers plus a compatibiliser mixed to a fine, stable morphology.', tr: 'İki polimer ve bir uyumlaştırıcı, ince ve kararlı bir morfolojiye kadar karıştırılır.' },
+      polymers: ['pc-abs', 'pc', 'abs'],
+    },
+    {
+      key: 'recycling',
+      name: { en: 'Recycled compounds', tr: 'Geri dönüştürülmüş kompaundlar' },
+      how: { en: 'Regrind or post-consumer flakes melt-filtered, degassed and upgraded with stabilisers or modifiers.', tr: 'Kırma veya tüketici sonrası pullar eriyik filtrasyonundan geçer, gazı alınır ve stabilizan veya modifiye edicilerle iyileştirilir.' },
+      polymers: ['pp', 'hdpe', 'pet'],
+    },
+  ],
+  startup: {
+    en: [
+      'Heat the barrel and die; check vacuum pump, water bath, air knife and pelletiser before material flows.',
+      'Calibrate or check every feeder against the recipe; refill hoppers.',
+      'Start the screws at low speed, then start the main feeder at a low rate and purge until clean strands come out.',
+      'Thread the strands through the bath and into the pelletiser; start the cutter.',
+      'Add side feeders and minor ingredients, then raise throughput and screw speed together while watching torque and melt temperature.',
+      'Open the vacuum once the vent section runs stable; take samples for ash content, colour or melt flow and adjust.',
+    ],
+    tr: [
+      'Kovanı ve kalıbı ısıt; malzeme akmadan önce vakum pompasını, su banyosunu, hava bıçağını ve granül kesiciyi kontrol et.',
+      'Her besleyiciyi reçeteye göre kalibre et veya kontrol et; hunileri doldur.',
+      'Vidaları düşük devirde başlat, ardından ana besleyiciyi düşük debide aç ve temiz şeritler gelene kadar boşalt (pürj).',
+      'Şeritleri banyodan geçirip granül kesiciye ver; kesiciyi çalıştır.',
+      'Yan besleyicileri ve küçük bileşenleri ekle; ardından torku ve eriyik sıcaklığını izleyerek kapasiteyi ve vida devrini birlikte artır.',
+      'Gaz alma bölümü kararlı çalışınca vakumu aç; kül oranı, renk veya eriyik akışı için numune al ve ayarla.',
+    ],
+  },
+  compareHeads: {
+    a: { en: 'Strand pelletising', tr: 'Şerit granülasyon' },
+    b: { en: 'Underwater pelletising', tr: 'Su altı granülasyon' },
+  },
+  compare: [
+    {
+      aspect: { en: 'How it cuts', tr: 'Nasıl keser' },
+      a: { en: 'Strands are cooled in a bath, then cut dry', tr: 'Şeritler banyoda soğutulur, sonra kuru kesilir' },
+      b: { en: 'Knives cut at the die face under water', tr: 'Bıçaklar kalıp yüzeyinde su altında keser' },
+    },
+    {
+      aspect: { en: 'Pellet shape', tr: 'Granül şekli' },
+      a: { en: 'Cylinders', tr: 'Silindir' },
+      b: { en: 'Round, uniform, flow well', tr: 'Yuvarlak, düzgün, iyi akar' },
+    },
+    {
+      aspect: { en: 'Investment and operation', tr: 'Yatırım ve işletme' },
+      a: { en: 'Simple and cheap; strands need attention', tr: 'Basit ve ucuz; şeritler ilgi ister' },
+      b: { en: 'Higher cost; start-up is more demanding', tr: 'Daha pahalı; devreye alma daha zahmetli' },
+    },
+    {
+      aspect: { en: 'Best for', tr: 'En uygun olduğu durum' },
+      a: { en: 'Most engineering compounds, frequent recipe changes', tr: 'Çoğu mühendislik kompaundu, sık reçete değişimi' },
+      b: { en: 'High throughput, soft or sticky materials that break as strands', tr: 'Yüksek kapasite, şerit halinde kopan yumuşak veya yapışkan malzemeler' },
+    },
+  ],
+};
+
+export const PROCESS_DEEP_DIVES: ProcessDeepDive[] = [EXTRUSION_DEEP, INJECTION_DEEP, COMPOUNDING_DEEP];
 export const getProcessDeepDive = (slug: string) => PROCESS_DEEP_DIVES.find((p) => p.slug === slug);

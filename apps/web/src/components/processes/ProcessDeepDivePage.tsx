@@ -6,12 +6,13 @@ import { ChipLinks } from '@/components/content/ChipLinks';
 import { TermText } from '@/components/content/TermText';
 import { ExtrusionLine } from '@/components/processes/ExtrusionLine';
 import { InjectionMachine } from '@/components/processes/InjectionMachine';
+import { CompoundingLine } from '@/components/processes/CompoundingLine';
 import { pick } from '@/lib/content/locale';
 import { polymerNames } from '@/lib/content/polymer-names';
 
 const PRODUCT_PHOTOS: Partial<Record<string, PhotoKey>> = { pipe: 'pipes', cable: 'cables' };
 const ZONE_TONES = ['border-t-[#5B9BFF]', 'border-t-[#F0A030]', 'border-t-[#FF7A3C]', 'border-t-[#22D3EE]', 'border-t-[#93A3B5]', 'border-t-[#34D399]'];
-const HERO_PHOTOS: Partial<Record<string, PhotoKey>> = { 'injection-molding': 'moldingLine' };
+const HERO_PHOTOS: Partial<Record<string, PhotoKey>> = { 'injection-molding': 'moldingLine', 'twin-screw-compounding': 'masterbatch' };
 
 /** Long-form process page: interactive line, screw zones, settings, products, start-up, comparison, defects. */
 export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: ProcessGuide; deep: ProcessDeepDive; locale: string }) {
@@ -72,6 +73,8 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
         </div>
         {guide.slug === 'injection-molding' ? (
           <InjectionMachine parts={machineParts} labels={{ ...machineLabels, stages: zoneNames }} />
+        ) : guide.slug === 'twin-screw-compounding' ? (
+          <CompoundingLine parts={machineParts} labels={machineLabels} />
         ) : (
           <ExtrusionLine parts={machineParts} labels={{ ...machineLabels, zones: zoneNames }} />
         )}
