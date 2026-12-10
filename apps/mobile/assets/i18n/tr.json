@@ -1498,6 +1498,80 @@
       "start": "Başlangıç yüksekliği",
       "end": "Son yükseklik",
       "absorbed": "Soğurulan enerji"
+    },
+    "flexural": {
+      "title": "Eğilme testi nasıl yapılır",
+      "s0": "Çubuk iki desteğin üzerine konur",
+      "s1": "Yükleme burnu ortadan sabit hızla bastırır",
+      "s2": "Çubuk eğilir; cihaz kuvveti sehime karşı kaydeder",
+      "s3": "Baştaki eğim eğilme modülünü, tepe noktası eğilme dayanımını verir",
+      "deflection": "Sehim",
+      "force": "Kuvvet",
+      "modulus": "Modül (eğim)",
+      "strength": "Dayanım (tepe)"
+    },
+    "shore-a": {
+      "title": "Shore A sertlik testi nasıl yapılır",
+      "s0": "Düz numune sert bir zemine konur",
+      "s1": "Durometre küt ucuyla numuneye bastırılır",
+      "s2": "Yaylı uç içeri girer: numune ne kadar yumuşaksa o kadar derin",
+      "s3": "Kadran, ucun ne kadar girdiğini belirli bir sürede okur",
+      "sample": "Numune",
+      "dial": "Durometre",
+      "scale": "Shore A ölçeği",
+      "soft": "Yumuşak",
+      "hard": "Sert",
+      "tip": "Küt uç",
+      "time": "Belirli sürede okunur"
+    },
+    "shore-d": {
+      "title": "Shore D sertlik testi nasıl yapılır",
+      "s0": "Düz numune sert bir zemine konur",
+      "s1": "Durometre sivri ucuyla numuneye bastırılır",
+      "s2": "Yaylı uç içeri girer: sert plastikler daha çok direnir",
+      "s3": "Kadran, ucun ne kadar girdiğini belirli bir sürede okur",
+      "sample": "Numune",
+      "dial": "Durometre",
+      "scale": "Shore D ölçeği",
+      "soft": "Yumuşak",
+      "hard": "Sert",
+      "tip": "Sivri uç",
+      "time": "Belirli sürede okunur"
+    },
+    "density": {
+      "title": "Yoğunluk testi nasıl yapılır (daldırma)",
+      "s0": "Numune havada tartılır",
+      "s1": "Aynı numune bir sıvının içinde tamamen batırılmış olarak yeniden tartılır",
+      "s2": "Sıvıda daha hafif gelir: sıvı onu yukarı iter",
+      "s3": "İki tartım ve sıvının yoğunluğu numunenin yoğunluğunu verir",
+      "air": "Havada",
+      "liquid": "Sıvıda",
+      "buoyancy": "Kaldırma kuvveti",
+      "ratio": "Havadaki ağırlık / sıvıdaki kayıp"
+    },
+    "tga": {
+      "title": "TGA ölçümü nasıl yapılır",
+      "s0": "Küçük bir numune fırın içindeki hassas bir terazide durur",
+      "s1": "Fırın, koruyucu gaz altında düzenli olarak ısınır",
+      "s2": "Polimer bozunup gaz olarak ayrılır: kütle düşer",
+      "s3": "Sonda kalan kısım dolgu, cam elyaf ya da küldür",
+      "balance": "Mikroterazi",
+      "gas": "Koruyucu gaz",
+      "temperature": "Sıcaklık",
+      "mass": "Kütle",
+      "decomp": "Bozunma",
+      "residue": "Kalıntı"
+    },
+    "ash-content": {
+      "title": "Kül içeriği testi nasıl yapılır",
+      "s0": "Numune bir pota içinde tartılır",
+      "s1": "Pota sıcak bir kül fırınına girer",
+      "s2": "Polimer yanıp gider; yalnızca inorganik kısım kalır",
+      "s3": "Pota yeniden tartılır: iki tartımın oranı kül içeriğidir",
+      "furnace": "Kül fırını",
+      "before": "Önce",
+      "after": "Sonra",
+      "ashRatio": "Kül = sonra / önce"
     }
   },
   "extrusionAnim": {

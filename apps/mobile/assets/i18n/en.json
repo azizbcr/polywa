@@ -1498,6 +1498,80 @@
       "start": "Start height",
       "end": "End height",
       "absorbed": "Absorbed energy"
+    },
+    "flexural": {
+      "title": "How a flexural test runs",
+      "s0": "A bar rests on two supports",
+      "s1": "A loading nose presses down on the middle at a steady speed",
+      "s2": "The bar bends; the machine records force against deflection",
+      "s3": "The early slope gives the flexural modulus, the peak gives the flexural strength",
+      "deflection": "Deflection",
+      "force": "Force",
+      "modulus": "Modulus (slope)",
+      "strength": "Strength (peak)"
+    },
+    "shore-a": {
+      "title": "How a Shore A hardness test runs",
+      "s0": "A flat sample lies on a hard base",
+      "s1": "The durometer is pressed onto it with its blunt indenter",
+      "s2": "The spring-loaded indenter sinks in: the softer the sample, the deeper",
+      "s3": "The dial reads how far it went in, on a fixed timing",
+      "sample": "Sample",
+      "dial": "Durometer",
+      "scale": "Shore A scale",
+      "soft": "Soft",
+      "hard": "Hard",
+      "tip": "Blunt indenter",
+      "time": "Read after a set time"
+    },
+    "shore-d": {
+      "title": "How a Shore D hardness test runs",
+      "s0": "A flat sample lies on a hard base",
+      "s1": "The durometer is pressed onto it with its sharp indenter",
+      "s2": "The spring-loaded indenter sinks in: harder plastics resist more",
+      "s3": "The dial reads how far it went in, on a fixed timing",
+      "sample": "Sample",
+      "dial": "Durometer",
+      "scale": "Shore D scale",
+      "soft": "Soft",
+      "hard": "Hard",
+      "tip": "Sharp indenter",
+      "time": "Read after a set time"
+    },
+    "density": {
+      "title": "How a density test runs (immersion)",
+      "s0": "The sample is weighed in air",
+      "s1": "The same sample is weighed again fully under a liquid",
+      "s2": "It weighs less in the liquid: the liquid pushes it up",
+      "s3": "The two weights and the liquid's density give the sample's density",
+      "air": "In air",
+      "liquid": "In liquid",
+      "buoyancy": "Buoyancy",
+      "ratio": "Air weight vs. weight loss in liquid"
+    },
+    "tga": {
+      "title": "How a TGA run works",
+      "s0": "A small sample sits on a sensitive balance inside a furnace",
+      "s1": "The furnace heats up steadily under a purge gas",
+      "s2": "The polymer breaks down and leaves as gas: the mass drops",
+      "s3": "What stays at the end is filler, glass fibre or ash",
+      "balance": "Microbalance",
+      "gas": "Purge gas",
+      "temperature": "Temperature",
+      "mass": "Mass",
+      "decomp": "Decomposition",
+      "residue": "Residue"
+    },
+    "ash-content": {
+      "title": "How an ash content test runs",
+      "s0": "The sample is weighed in a crucible",
+      "s1": "The crucible goes into a hot muffle furnace",
+      "s2": "The polymer burns away; only the inorganic part stays",
+      "s3": "The crucible is weighed again: the ratio of the two weights is the ash content",
+      "furnace": "Muffle furnace",
+      "before": "Before",
+      "after": "After",
+      "ashRatio": "Ash = after / before"
     }
   },
   "extrusionAnim": {

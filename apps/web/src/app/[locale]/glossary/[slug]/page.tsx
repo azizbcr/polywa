@@ -23,8 +23,9 @@ const DEFECT_FOR: Record<string, MouldingDefect> = { 'short-shot': 'short-shot',
 const TEST_FOR: Record<string, AnimatedTest> = {
   'melt-flow-rate': 'mfi-mfr', 'melt-volume-rate': 'mfi-mfr', 'tensile-strength': 'tensile', 'yield-stress': 'tensile', 'elongation-at-break': 'tensile', 'tensile-modulus': 'tensile',
   'glass-transition-temperature': 'dsc', 'melting-temperature': 'dsc', 'impact-strength': 'charpy', 'notch-sensitivity': 'charpy', toughness: 'charpy',
+  'flexural-modulus': 'flexural', 'hardness-shore': 'shore-a', density: 'density',
 };
-const TEST_SLUGS: Record<AnimatedTest, string> = { 'mfi-mfr': 'mfi-mfr', tensile: 'tensile', dsc: 'dsc', charpy: 'charpy', izod: 'izod' };
+
 const MORPH_FOR: Record<string, MorphKind> = { amorphous: 'amorph', 'semi-crystalline': 'semi', crystallinity: 'semi', spherulite: 'semi', elastomer: 'elastomer', 'cross-linking': 'thermoset', thermoset: 'thermoset', vulcanization: 'elastomer', curing: 'thermoset' };
 const PROCESS_FOR: Record<string, string> = { 'injection-molding': 'injection-molding', gate: 'injection-molding', 'hot-runner': 'injection-molding', cushion: 'injection-molding', 'back-pressure': 'injection-molding', 'switch-over': 'injection-molding', 'ejector-pin': 'injection-molding', extruder: 'extrusion', 'screw-l-d': 'extrusion', 'die-swell': 'extrusion', 'draw-down': 'extrusion', compounding: 'twin-screw-compounding', masterbatch: 'twin-screw-compounding' };
 const PHOTO_FOR: Record<string, PhotoKey> = { polymer_science: 'molecule', thermal: 'testLab', rheology: 'granules', additives: 'masterbatch', processing: 'moldingLine', recycling: 'recyclingBales', testing: 'testLab' };
@@ -97,7 +98,7 @@ export default async function GlossaryTermPage({ params }: Params) {
               </Link>
             )}
             {!defectAnim && testAnim && tLabels && (
-              <Link href={`/test-methods/${TEST_SLUGS[testAnim]}`} className="block">
+              <Link href={`/test-methods/${testAnim}`} className="block">
                 <TestAnimation test={testAnim} labels={tLabels} />
               </Link>
             )}
@@ -127,7 +128,7 @@ export default async function GlossaryTermPage({ params }: Params) {
         <ChipLinks label={t('related')} items={seeAlso.map((s) => ({ href: `/glossary/${s}`, text: name(s) }))} />
         <ChipLinks label={t('usedInDefects')} items={defects.map((d) => ({ href: `/processes/troubleshooting/${d.slug}`, text: pick(d.name, locale) }))} />
         <ChipLinks label={t('usedInAdditives')} items={additives.map((a) => ({ href: `/additives/${a.slug}`, text: pick(a.name, locale) }))} />
-        <ChipLinks label={t('usedInTests')} items={testAnim ? [{ href: `/test-methods/${TEST_SLUGS[testAnim]}`, text: pick(TEST_METHODS.find((m) => m.slug === TEST_SLUGS[testAnim])!.name, locale) }] : []} />
+        <ChipLinks label={t('usedInTests')} items={testAnim ? [{ href: `/test-methods/${testAnim}`, text: pick(TEST_METHODS.find((m) => m.slug === testAnim)!.name, locale) }] : []} />
       </section>
       <DraftNote />
     </article>

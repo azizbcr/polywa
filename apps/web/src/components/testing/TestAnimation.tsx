@@ -1,5 +1,7 @@
-export type AnimatedTest = 'mfi-mfr' | 'tensile' | 'dsc' | 'charpy' | 'izod';
-export const ANIMATED_TESTS: readonly AnimatedTest[] = ['mfi-mfr', 'tensile', 'dsc', 'charpy', 'izod'];
+import { Ash, CSS2, Density, Flexural, Shore, Tga } from './TestAnimation2';
+
+export type AnimatedTest = 'mfi-mfr' | 'tensile' | 'dsc' | 'charpy' | 'izod' | 'flexural' | 'shore-a' | 'shore-d' | 'density' | 'tga' | 'ash-content';
+export const ANIMATED_TESTS: readonly AnimatedTest[] = ['mfi-mfr', 'tensile', 'dsc', 'charpy', 'izod', 'flexural', 'shore-a', 'shore-d', 'density', 'tga', 'ash-content'];
 
 /** Four captions plus the small labels drawn inside the picture (keys depend on the test). */
 export type TestAnimationLabels = { title: string; steps: [string, string, string, string]; text: Record<string, string> };
@@ -11,6 +13,12 @@ const WINDOWS: Record<AnimatedTest, [number, number][]> = {
   dsc: [[0, 14], [14, 38], [38, 62], [62, 98]],
   charpy: [[0, 16], [16, 34], [34, 50], [50, 98]],
   izod: [[0, 16], [16, 34], [34, 50], [50, 98]],
+  flexural: [[0, 15], [15, 40], [40, 70], [70, 98]],
+  'shore-a': [[0, 15], [15, 40], [40, 70], [70, 98]],
+  'shore-d': [[0, 15], [15, 40], [40, 70], [70, 98]],
+  density: [[0, 40], [40, 56], [56, 72], [72, 98]],
+  tga: [[0, 15], [15, 40], [40, 70], [70, 98]],
+  'ash-content': [[0, 15], [15, 40], [40, 70], [70, 98]],
 };
 
 /**
@@ -21,7 +29,7 @@ export function TestAnimation({ test, labels, className = '' }: { test: Animated
   const L = labels.text;
   return (
     <figure className={`ta t-${test} overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(120%_90%_at_40%_40%,#132033_0%,#0A0F16_70%)] ${className}`}>
-      <style>{CSS + captionCss(WINDOWS[test])}</style>
+      <style>{CSS + CSS2 + captionCss(WINDOWS[test])}</style>
       <svg viewBox="0 0 640 300" role="img" aria-label={`${labels.title}: ${labels.steps.join(', ')}`} className="block w-full">
         <defs>
           <linearGradient id="ta-steel" x1="0" y1="0" x2="0" y2="1">
@@ -55,6 +63,11 @@ export function TestAnimation({ test, labels, className = '' }: { test: Animated
         {test === 'tensile' && <Tensile L={L} />}
         {test === 'dsc' && <Dsc L={L} />}
         {(test === 'charpy' || test === 'izod') && <Pendulum izod={test === 'izod'} L={L} />}
+        {test === 'flexural' && <Flexural L={L} />}
+        {(test === 'shore-a' || test === 'shore-d') && <Shore sharp={test === 'shore-d'} L={L} />}
+        {test === 'density' && <Density L={L} />}
+        {test === 'tga' && <Tga L={L} />}
+        {test === 'ash-content' && <Ash L={L} />}
       </svg>
       <figcaption className="relative grid min-h-12 border-t border-white/10 px-4 py-2.5 text-sm leading-snug text-white/85">
         {labels.steps.map((s, i) => (
