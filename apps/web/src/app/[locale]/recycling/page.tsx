@@ -7,6 +7,7 @@ import { RuledLink } from '@/components/ui/RuledLink';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
 import { PageHero } from '@/components/layout/PageHero';
+import { RecyclingLine } from '@/components/recycling/RecyclingLine';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -46,29 +47,11 @@ export default async function RecyclingPage({ params }: { params: Promise<{ loca
 
       <section aria-labelledby="chain-h">
         <h2 id="chain-h" className="border-b border-fg/80 pb-2 font-display text-xl font-bold text-fg">{t('chain')}</h2>
-        <ol>
-          {steps.map((s, i) => (
-            <li key={s.slug} id={s.slug} className="border-b border-border">
-              <details className="group">
-                <summary className="grid cursor-pointer list-none grid-cols-[2.5rem_minmax(0,1fr)_auto] items-baseline gap-x-3 py-3.5 [&::-webkit-details-marker]:hidden">
-                  <span className="tnum font-display text-2xl font-bold leading-none text-fg-muted group-open:text-primary">{i + 1}</span>
-                  <span>
-                    <span className="block font-display text-lg font-semibold text-fg group-hover:text-primary">{pick(s.name, locale)}</span>
-                    <span className="mt-0.5 line-clamp-1 text-sm text-fg-muted group-open:hidden">{pick(s.summary, locale)}</span>
-                  </span>
-                  <span aria-hidden className="text-fg-muted transition-transform group-open:rotate-90">›</span>
-                </summary>
-                <div className="pb-5 pl-[3.25rem]">
-                  <p className="max-w-[70ch] leading-relaxed text-fg-muted">{pick(s.summary, locale)}</p>
-                  <div className="mt-4 grid max-w-4xl gap-4 text-sm sm:grid-cols-2">
-                    <div><h4 className="mb-1.5 font-semibold text-fg">{t('points')}</h4><MarkList items={pick(s.points, locale)} mark="+" tone="text-success" /></div>
-                    <div><h4 className="mb-1.5 font-semibold text-fg">{t('watchOut')}</h4><MarkList items={pick(s.watchOut, locale)} mark="!" tone="text-warning" /></div>
-                  </div>
-                </div>
-              </details>
-            </li>
-          ))}
-        </ol>
+        <RecyclingLine
+          className="mt-4"
+          parts={steps.map((x) => ({ key: x.slug, name: pick(x.name, locale), does: pick(x.summary, locale), points: pick(x.points, locale), watch: pick(x.watchOut, locale).map((w) => `${w}.`).join(' ') }))}
+          labels={{ title: t('chain'), does: t('lineDoes'), watch: t('watchOut'), hint: t('lineHint') }}
+        />
       </section>
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">

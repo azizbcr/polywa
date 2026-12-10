@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from 'react';
 
-export type MachinePart = { key: string; name: string; does: string; watch: string };
+export type MachinePart = { key: string; name: string; does: string; watch: string; points?: string[] };
 export type MachineSpot = { box: [number, number, number, number]; dot: [number, number] };
 export type MachineExplorerLabels = { title: string; does: string; watch: string; hint: string };
 
@@ -93,6 +93,13 @@ export function MachineExplorer({
               </p>
               <p className="mt-1 text-xs font-semibold text-teal">{labels.does}</p>
               <p className="mt-1 text-[15px] leading-relaxed text-white/85">{part.does}</p>
+              {part.points && part.points.length > 0 && (
+                <ul className="mt-3 space-y-1.5 text-[14px] leading-snug text-white/80">
+                  {part.points.map((x) => (
+                    <li key={x} className="flex gap-2"><span aria-hidden className="font-bold text-[#34D399]">+</span>{x}</li>
+                  ))}
+                </ul>
+              )}
             </div>
             <div className="rounded-lg border border-[#F0A030]/30 bg-[#F0A030]/[0.07] p-3.5">
               <p className="text-xs font-semibold text-[#F5B544]">{labels.watch}</p>
