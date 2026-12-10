@@ -1481,5 +1481,38 @@
       "end": "End height",
       "absorbed": "Absorbed energy"
     }
+  },
+  "extrusionAnim": {
+    "common": {
+      "melt": "Pellets melt and the screw pushes the melt out through the die"
+    },
+    "melt-fracture": {
+      "title": "How melt fracture forms",
+      "cause": "Output goes up: the melt is pushed through the narrow die gap too fast and the stress at the wall gets too high",
+      "result": "The surface turns rough: fine sharkskin at first, gross distortion if it gets worse",
+      "tag": "Sharkskin",
+      "cue": "Speed ↑"
+    },
+    "die-lines": {
+      "title": "How die lines form",
+      "cause": "Degraded material or dirt builds up at the die lip",
+      "result": "Every metre of extrudate runs past it and picks up fine lines along the flow",
+      "tag": "Die lines",
+      "cue": "Deposit"
+    },
+    "surging": {
+      "title": "How surging forms",
+      "cause": "Feeding or melting is uneven, so the pressure before the die swings up and down",
+      "result": "The extrudate gets thicker and thinner in a regular rhythm",
+      "tag": "Surging",
+      "cue": "Pressure ↕"
+    },
+    "bubbles-extrusion": {
+      "title": "How bubbles get into an extrudate",
+      "cause": "Moisture or volatiles in the feed turn to gas in the barrel and are not vented",
+      "result": "The gas leaves voids and bubbles inside the extrudate",
+      "tag": "Voids",
+      "cue": "Moisture"
+    }
   }
 }
