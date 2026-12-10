@@ -1,11 +1,12 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { GLOSSARY, POLYMER_INDEX, POLYMER_TIPS, PROCESS_DEFECTS, TEST_METHODS } from '@polywa/content';
+import { GLOSSARY, getProcess, MARKETS, polymersForMarket, POLYMER_CATEGORIES, POLYMER_INDEX, POLYMER_TIPS, PROCESS_DEFECTS, TEST_METHODS } from '@polywa/content';
+import { CALCULATORS } from '@polywa/calc';
 import { Link } from '@/i18n/navigation';
 import { pick } from '@/lib/content/locale';
 import { dayIndex, tipHref } from '@/lib/content/links';
 import { MORE } from '@/components/layout/nav';
-import { IconCompare, IconFactory, IconMaterials, IconRecommend } from '@/components/layout/Icons';
-import { Plaque, type PlaqueFinish } from '@/components/polymers/Plaque';
+import { IconCalculator, IconCompare, IconFactory, IconMaterials, IconRecommend } from '@/components/layout/Icons';
+import { MarketTile } from '@/components/markets/MarketTile';
 import { pageMeta } from '@/lib/seo';
 
 export const revalidate = 3600;
@@ -17,15 +18,14 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { ...pageMeta(locale, '', { description: t('description') }), title: { absolute: t('title') } };
 }
 
-/** The sample case: the polymers people ask about most, in the order a compounder's case would hold them. */
-const CASE = ['pp', 'pe', 'pvc', 'ps', 'abs', 'pet', 'pa6', 'pa66', 'pc', 'pmma', 'pom', 'peek'];
-/** How each one looks unfilled and uncoloured: amorphous grades clear, semi-crystalline milky, ABS ivory, PEEK tan. */
-const NATURAL: Record<string, PlaqueFinish> = { pp: 'milky', pe: 'milky', pvc: 'clear', ps: 'clear', abs: 'ivory', pet: 'clear', pa6: 'milky', pa66: 'milky', pc: 'clear', pmma: 'clear', pom: 'milky', peek: 'tan' };
+/** Quick links under the search box: polymers people open most. */
+const POPULAR = ['pp', 'pa6', 'abs', 'pc', 'peek'];
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('home2');
+  const tm = await getTranslations('markets');
 
   // Rotate the tips so a different one leads each day.
   const start = dayIndex(POLYMER_TIPS.length);
@@ -43,50 +43,76 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const title = t('heroTitle');
   const cut = title.indexOf(', ');
   const [lead, outcome] = cut > 0 ? [title.slice(0, cut + 1), title.slice(cut + 2)] : [title, ''];
-  const sample = CASE.map((s) => POLYMER_INDEX.find((p) => p.slug === s)).filter((p) => p !== undefined);
+  const stats = [
+    { key: 'polymers', value: counts.materials },
+    { key: 'tests', value: counts.testing },
+    { key: 'defects', value: counts.defects },
+    { key: 'calculators', value: CALCULATORS.length },
+    { key: 'terms', value: GLOSSARY.length },
+  ] as const;
+  const families = POLYMER_CATEGORIES.map((c) => {
+    const members = POLYMER_INDEX.filter((p) => p.category === c.slug);
+    return { ...c, count: members.length, sample: members.slice(0, 4).map((p) => p.abbreviation) };
+  }).filter((f) => f.count > 0);
 
   return (
     <div className="space-y-14 lg:space-y-20">
-      {/* Hero: full-bleed ink band. Left: what Polywa is + the recommender box. Right: the sample case. */}
+      {/* Hero: full-bleed rendered pellet image, purpose, product finder. */}
       <section className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <div aria-hidden className="pointer-events-none absolute -right-24 -top-40 size-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(34_211_238/0.16),transparent)]" />
-        <HexChain />
-        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-4 pb-12 pt-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:px-8 lg:pb-16 lg:pt-16">
-          <div>
-            <h1 className="relative max-w-[17ch] font-display text-[2.3rem] lg:max-w-[20ch] font-bold leading-[1.06] sm:text-5xl lg:text-[3.25rem]">
-              {lead}
-              {outcome && (
-                <>
-                  {' '}
-                  <span className="text-gradient">{outcome}</span>
-                </>
-              )}
-            </h1>
-            <p className="relative mt-5 max-w-[46ch] text-[17px] leading-relaxed text-[#93A3B5]">{t('heroLead')}</p>
-          </div>
-          <div aria-labelledby="case-h" className="hidden lg:block">
-            <div className="mb-3 flex items-baseline justify-between gap-4">
-              <h2 id="case-h" className="text-sm font-medium text-white/80">{t('sampleCase')}</h2>
-              <Link href="/polymers" className="text-sm font-medium text-white/80 underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white">
-                {t('allMaterials', { count: counts.materials })}
-              </Link>
-            </div>
-            <ul className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-6 sm:overflow-visible sm:px-0 lg:grid-cols-4 lg:gap-x-4 lg:gap-y-5">
-              {sample.map((p) => (
-                <li key={p.slug} className="shrink-0">
-                  <Link href={`/polymers/${p.slug}`} className="group block w-[4.25rem] sm:w-auto" title={pick(p.name, locale)}>
-                    <Plaque abbreviation={p.abbreviation} structureClass={p.structureClass} finish={NATURAL[p.slug]} size="case" className="transition-transform group-hover:-translate-y-1" />
-                    <span className="mt-1.5 block w-[4.25rem] truncate text-xs text-white/65 group-hover:text-white sm:w-auto">{pick(p.name, locale)}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+        <img src="/img/hero-pellets.jpg" alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover object-[70%_50%] opacity-80" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgb(14_19_26/0.97)_0%,rgb(14_19_26/0.88)_38%,rgb(14_19_26/0.35)_75%,rgb(14_19_26/0.2))] max-lg:bg-[linear-gradient(180deg,rgb(14_19_26/0.75),rgb(14_19_26/0.94)_55%)]" />
+        <div className="relative mx-auto flex min-h-[34rem] max-w-6xl flex-col justify-center px-4 pb-20 pt-10 lg:min-h-[40rem] lg:px-8 lg:pb-28 lg:pt-16">
+          <p className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-black/30 px-3 py-1 text-[13px] text-[#B8C4D3] backdrop-blur">
+            <span aria-hidden className="size-1.5 rounded-full bg-teal shadow-[0_0_8px_#22D3EE]" />
+            {t('heroBadge', { count: counts.materials })}
+          </p>
+          <h1 className="mt-5 max-w-[17ch] font-display text-[2.4rem] font-bold leading-[1.05] sm:text-5xl lg:max-w-[19ch] lg:text-[3.6rem]">
+            {lead}
+            {outcome && (
+              <>
+                {' '}
+                <span className="text-gradient">{outcome}</span>
+              </>
+            )}
+          </h1>
+          <p className="mt-5 max-w-[50ch] text-[17px] leading-relaxed text-[#B8C4D3]">{t('heroLead')}</p>
+          <form action={`/${locale}/search`} method="get" role="search" className="mt-8 flex max-w-xl items-center gap-2 rounded-xl border border-white/20 bg-black/40 p-1.5 pl-4 backdrop-blur focus-within:border-teal/70">
+            <label htmlFor="home-q" className="sr-only">{t('searchLabel')}</label>
+            <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0 text-[#93A3B5]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+            <input id="home-q" name="q" type="search" placeholder={t('searchHint')} className="min-w-0 flex-1 bg-transparent py-2.5 text-[15px] text-white placeholder:text-white/50 focus:outline-none" />
+            <button type="submit" className="bg-gradient-brand rounded-lg px-5 py-2.5 text-sm font-semibold text-[#06111F] hover:brightness-110">{t('searchButton')}</button>
+          </form>
+          <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
+            <span className="text-[#B8C4D3]">{t('popular')}:</span>
+            {POPULAR.map((slug) => {
+              const p = POLYMER_INDEX.find((x) => x.slug === slug);
+              return p ? (
+                <Link key={slug} href={`/polymers/${slug}`} className="rounded-md border border-white/15 bg-black/30 px-2.5 py-1 font-medium text-white/90 backdrop-blur hover:border-teal/60 hover:text-white">
+                  {p.abbreviation}
+                </Link>
+              ) : null;
+            })}
           </div>
         </div>
       </section>
 
+      {/* Scale at a glance: what is already inside. */}
+      <section aria-label={t('stats', { polymers: counts.materials, tests: counts.testing, defects: counts.defects })} className="relative z-10 -mt-[4.5rem] lg:-mt-[5.5rem]">
+        <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-5">
+          {stats.map(({ key, value }, i) => (
+            <div key={key} className={`bg-surface px-4 py-4 lg:px-5 lg:py-5 ${i === stats.length - 1 ? 'max-sm:col-span-2' : ''}`}>
+              <dt className="sr-only">{t(`statLabels.${key}`)}</dt>
+              <dd>
+                <span className="block font-display text-3xl font-bold tracking-tight text-fg tnum lg:text-[2.1rem]">{value}</span>
+                <span className="mt-0.5 block text-sm text-fg-muted">{t(`statLabels.${key}`)}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       {/* What you can do here: four jobs, each one tap away. This is the answer to "what is this site for?" */}
-      <section aria-labelledby="tasks-h" className="-mt-6 lg:-mt-10">
+      <section aria-labelledby="tasks-h">
         <h2 id="tasks-h" className="text-base font-semibold text-fg">{t('tasksTitle')}</h2>
         <ul className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
           {tasks.map(({ key, href, count, Icon }) => (
@@ -101,27 +127,114 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-sm text-fg-muted">{t('stats', { polymers: counts.materials, tests: counts.testing, defects: counts.defects })}</p>
       </section>
 
-      {/* Did you know? Short notes set as an editorial column list */}
+      {/* Applications: photo tiles, one per industry, like a corporate "markets" index. */}
+      <section aria-labelledby="mk-h">
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+          <div>
+            <h2 id="mk-h" className="font-display text-2xl font-bold text-fg sm:text-3xl">{tm('homeTitle')}</h2>
+            <p className="mt-1 max-w-[56ch] text-fg-muted">{tm('homeLead')}</p>
+          </div>
+          <Link href="/markets" className="text-sm font-semibold text-primary hover:underline">{tm('back')}</Link>
+        </div>
+        <ul className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+          {MARKETS.map((m, i) => (
+            <li key={m.slug} className={i === 0 ? 'col-span-2 lg:row-span-2' : i === MARKETS.length - 1 ? 'col-span-2' : ''}>
+              <MarketTile slug={m.slug} name={pick(m.name, locale)} blurb={i === 0 ? pick(m.blurb, locale) : undefined} count={tm('count', { count: polymersForMarket(m.slug).length })} large={i === 0} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Feature: the defect guide, text beside a real entry. */}
+      <section aria-labelledby="fx-h" className="relative mx-[calc(50%-50vw)] overflow-hidden border-y border-border bg-surface">
+        <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-4 py-14 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8 lg:py-20">
+          <div>
+            <h2 id="fx-h" className="font-display text-2xl font-bold text-fg sm:text-[2.2rem] sm:leading-tight">{t('featureFix.title')}</h2>
+            <p className="mt-4 max-w-[52ch] text-[17px] leading-relaxed text-fg-muted">{t('featureFix.body', { count: counts.defects })}</p>
+            <Link href="/processes/troubleshooting" className="bg-gradient-brand mt-6 inline-flex items-center gap-2 rounded-lg px-5 py-2.5 font-semibold text-[#06111F] hover:brightness-110">
+              <IconFactory className="size-5" />
+              {t('featureFix.cta')}
+            </Link>
+          </div>
+          <DefectPreview locale={locale} labels={{ from: t('previewFrom'), symptom: t('previewSymptom'), cause: t('previewCause'), action: t('previewAction'), open: t('previewOpen') }} />
+        </div>
+      </section>
+
+      {/* Trust: why the numbers here can be used. Left: three promises. Right: a real value row as proof. */}
+      <section aria-labelledby="trust-h" className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center lg:gap-14">
+        <div>
+          <h2 id="trust-h" className="font-display text-2xl font-bold text-fg sm:text-3xl">{t('trustTitle')}</h2>
+          <p className="mt-2 max-w-[48ch] text-fg-muted">{t('trustLead')}</p>
+          <ul className="mt-6 space-y-5">
+            {(['sourced', 'noGuess', 'shopfloor'] as const).map((k) => (
+              <li key={k} className="flex gap-3.5">
+                <span aria-hidden className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full border border-accent/50 text-accent">
+                  <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+                </span>
+                <div>
+                  <p className="font-semibold text-fg">{t(`trust.${k}.title`)}</p>
+                  <p className="mt-0.5 text-[15px] leading-relaxed text-fg-muted">{t(`trust.${k}.body`)}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <SampleValueRow
+          labels={{ caption: t('sampleRow'), property: t('sampleProperty'), verified: t('sampleVerified'), source: t('sampleSource') }}
+        />
+      </section>
+
+      {/* Families: the catalogue's shape, one tap into each part. */}
+      <section aria-labelledby="fam-h">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 id="fam-h" className="font-display text-2xl font-bold text-fg sm:text-3xl">{t('familiesTitle')}</h2>
+          <Link href="/polymers" className="text-sm font-semibold text-primary hover:underline">{t('allMaterials', { count: counts.materials })}</Link>
+        </div>
+        <ul className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
+          {families.map((f) => (
+            <li key={f.slug}>
+              <Link href="/polymers" className="group flex h-full flex-col rounded-xl border border-border bg-surface p-4 transition-colors hover:border-primary/60 lg:p-5">
+                <span className="flex items-baseline justify-between gap-2">
+                  <span className="font-display text-[17px] font-bold leading-tight text-fg group-hover:text-primary lg:text-lg">{pick(f.name, locale)}</span>
+                </span>
+                <span className="mt-1 text-sm text-fg-muted">{t('familyCount', { count: f.count })}</span>
+                <span className="mt-3 flex flex-wrap gap-1.5">
+                  {f.sample.map((a) => (
+                    <span key={a} className="rounded-md bg-surface-muted px-2 py-0.5 font-mono text-xs text-fg">{a}</span>
+                  ))}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Knowledge base: short notes set as article cards. */}
       <section aria-labelledby="tips-h">
         <div className="flex items-baseline justify-between gap-4">
-          <h2 id="tips-h" className="font-display text-2xl font-bold text-fg sm:text-3xl">{t('tipsTitle')}</h2>
+          <h2 id="tips-h" className="font-display text-2xl font-bold text-fg sm:text-3xl">{t('insightsTitle')}</h2>
           <p className="hidden text-xs text-fg-muted sm:block">{t('draftNote')}</p>
         </div>
-        <ul className="-mx-4 mt-5 flex snap-x snap-mandatory gap-0 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-y-10 lg:overflow-visible lg:px-0">
-          {tips.map((tip) => (
-            <li key={tip.slug} className="w-[80%] shrink-0 snap-start border-l border-border pl-4 pr-5 sm:w-[45%] lg:w-auto lg:pl-6 lg:pr-8">
-              <article className="flex h-full flex-col">
-                <p className={`text-sm font-semibold ${tip.kind === 'fact' ? 'text-primary' : 'text-accent'}`}>{t(`tipKind.${tip.kind}`)}</p>
-                <h3 className="mt-1.5 font-display text-lg font-bold leading-snug text-fg">{pick(tip.title, locale)}</h3>
-                <p className="mt-2 flex-1 text-[15px] leading-relaxed text-fg-muted">{pick(tip.body, locale)}</p>
-                {tip.link && (
-                  <Link href={tipHref(tip.link)} className="mt-3 w-fit text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">
-                    {t('readMore')}
-                  </Link>
-                )}
+        <ul className="-mx-4 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0">
+          {tips.map((tip, i) => (
+            <li key={tip.slug} className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-auto">
+              <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface">
+                <div className="relative h-28 overflow-hidden">
+                  <img src={`/img/markets/${MARKETS[(i + start) % MARKETS.length]!.slug}.jpg`} alt="" loading="lazy" className="size-full object-cover opacity-80" />
+                  <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgb(14_19_26/0.6))]" />
+                  <span className={`absolute bottom-2.5 left-4 rounded-md bg-black/55 px-2 py-0.5 text-xs font-semibold backdrop-blur ${tip.kind === 'fact' ? 'text-[#8AB8FF]' : 'text-teal'}`}>{t(`tipKind.${tip.kind}`)}</span>
+                </div>
+                <div className="flex flex-1 flex-col p-4 lg:p-5">
+                  <h3 className="font-display text-lg font-bold leading-snug text-fg">{pick(tip.title, locale)}</h3>
+                  <p className="mt-2 flex-1 text-[15px] leading-relaxed text-fg-muted">{pick(tip.body, locale)}</p>
+                  {tip.link && (
+                    <Link href={tipHref(tip.link)} className="mt-3 w-fit text-sm font-semibold text-primary hover:underline">
+                      {t('readMore')}
+                    </Link>
+                  )}
+                </div>
               </article>
             </li>
           ))}
@@ -153,27 +266,97 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </Link>
         </section>
       </div>
+
+      {/* Closing call to action. */}
+      <section className="relative overflow-hidden rounded-2xl border border-white/10 bg-navy px-6 py-10 text-white sm:px-10 lg:py-14">
+        <img src="/img/hero-pellets.jpg" alt="" loading="lazy" className="absolute inset-0 size-full object-cover opacity-50" />
+        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgb(14_19_26/0.96)_35%,rgb(14_19_26/0.55))]" />
+        <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <h2 className="font-display text-2xl font-bold sm:text-3xl">{t('ctaTitle')}</h2>
+            <p className="mt-2 max-w-[52ch] text-[#93A3B5]">{t('ctaBody')}</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/polymers" className="bg-gradient-brand inline-flex items-center gap-2 rounded-lg px-5 py-2.5 font-semibold text-[#06111F] hover:brightness-110">
+              <IconMaterials className="size-5" />
+              {t('ctaPrimary')}
+            </Link>
+            <Link href="/calculators" className="inline-flex items-center gap-2 rounded-lg border border-white/20 px-5 py-2.5 font-semibold text-white hover:border-teal/60">
+              <IconCalculator className="size-5" />
+              {t('ctaSecondary')}
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
 
-/** Hero motif: a short chain of hexagonal rings (a polymer backbone), drawn in hairline blue and cyan. */
-function HexChain() {
-  const ring = (x: number, y: number) => `M${x} ${y - 26} l22.5 13 v26 l-22.5 13 l-22.5 -13 v-26 z`;
-  const rings = [
-    [40, 40], [85, 66], [130, 40], [175, 66], [220, 40], [265, 66],
+/** Feature preview: one real entry from the defect guide, set as an app window. Content comes from packages/content. */
+function DefectPreview({ locale, labels }: { locale: string; labels: { from: string; symptom: string; cause: string; action: string; open: string } }) {
+  const d = PROCESS_DEFECTS.find((x) => x.slug === 'flash') ?? PROCESS_DEFECTS[0]!;
+  const rows = [
+    { label: labels.symptom, text: pick(d.symptoms, locale)[0], tone: 'text-[#93A3B5]' },
+    { label: labels.cause, text: pick(d.causes, locale)[0], tone: 'text-[#FBBF24]' },
+    { label: labels.action, text: pick(d.actions, locale)[0], tone: 'text-teal' },
   ];
   return (
-    <svg aria-hidden viewBox="0 0 300 110" className="pointer-events-none absolute -right-6 top-2 w-[17rem] opacity-35 lg:hidden">
-      <defs>
-        <linearGradient id="hx" x1="0" x2="1">
-          <stop offset="0" stopColor="#3B82F6" />
-          <stop offset="1" stopColor="#22D3EE" />
-        </linearGradient>
-      </defs>
-      {rings.map(([x, y]) => (
-        <path key={`${x}`} d={ring(x!, y!)} fill="none" stroke="url(#hx)" strokeWidth="1.6" />
-      ))}
-    </svg>
+    <div className="relative">
+      <div aria-hidden className="absolute -inset-px rounded-2xl bg-[linear-gradient(135deg,rgb(59_130_246/0.6),rgb(34_211_238/0.15)_45%,transparent_70%)]" />
+      <div className="relative rounded-2xl bg-[#111823]/95 p-1 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.7)] backdrop-blur">
+        <div className="flex items-center gap-1.5 px-3 py-2.5">
+          <span className="size-2.5 rounded-full bg-white/15" />
+          <span className="size-2.5 rounded-full bg-white/15" />
+          <span className="size-2.5 rounded-full bg-white/15" />
+          <span className="ml-3 text-xs text-white/45">{labels.from}</span>
+        </div>
+        <div className="rounded-xl border border-white/8 bg-[#151C26] p-5">
+          <p className="text-xs text-white/50">{getProcess(d.process) ? pick(getProcess(d.process)!.name, locale) : d.process}</p>
+          <p className="mt-1 font-display text-2xl font-bold">{pick(d.name, locale)}</p>
+          <dl className="mt-4 space-y-3">
+            {rows.map((r) => (
+              <div key={r.label} className="rounded-lg border border-white/8 bg-white/[0.03] px-3.5 py-3">
+                <dt className={`text-xs font-semibold ${r.tone}`}>{r.label}</dt>
+                <dd className="mt-1 text-[14.5px] leading-snug text-white/85">{r.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link href="/processes/troubleshooting" className="mt-4 inline-block text-sm font-semibold text-teal hover:underline">
+            {labels.open}
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * A real verified row (batch 005: PA12, Ensinger TECAMID 12 natural product page) shown as a picture of how
+ * every value is presented. Keep it in sync with the database row if that value is ever corrected.
+ */
+function SampleValueRow({ labels }: { labels: { caption: string; property: string; verified: string; source: string } }) {
+  return (
+    <figure className="rounded-2xl border border-border bg-surface p-2 shadow-[0_20px_60px_-30px_rgb(0_0_0/0.6)]">
+      <div className="rounded-xl border border-border bg-bg p-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+          <span className="text-sm text-fg-muted">{labels.property}</span>
+          <span className="font-display text-3xl font-bold text-fg tnum">53 <span className="text-lg font-semibold text-fg-muted">MPa</span></span>
+        </div>
+        <div className="mt-4 grid gap-2 text-[13.5px] sm:grid-cols-2">
+          <span className="rounded-md bg-surface-muted px-2.5 py-1.5 text-fg">PA12 · TECAMID 12 natural (Ensinger)</span>
+          <span className="rounded-md bg-surface-muted px-2.5 py-1.5 font-mono text-[12.5px] text-fg">DIN EN ISO 527-2 · 50 mm/min</span>
+        </div>
+        <div className="mt-3 flex items-center gap-3 text-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-success/15 px-2.5 py-0.5 font-medium text-success">
+            <span aria-hidden className="size-1.5 rounded-full bg-success" />
+            {labels.verified}
+          </span>
+          <a href="https://www.ensingerplastics.com/en/shapes/products/pa12-tecamid-12-natural" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">
+            {labels.source}
+          </a>
+        </div>
+      </div>
+      <figcaption className="px-3 pb-1 pt-2.5 text-xs text-fg-muted">{labels.caption}</figcaption>
+    </figure>
   );
 }

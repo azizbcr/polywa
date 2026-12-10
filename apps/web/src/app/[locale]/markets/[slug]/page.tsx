@@ -1,0 +1,65 @@
+import { notFound } from 'next/navigation';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { MARKETS, POLYMER_INDEX, getMarket, polymersForMarket } from '@polywa/content';
+import { routing } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
+import { DraftNote } from '@/components/content/DraftNote';
+import { pick } from '@/lib/content/locale';
+import { pageMeta } from '@/lib/seo';
+
+type Params = { params: Promise<{ locale: string; slug: string }> };
+
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return routing.locales.flatMap((locale) => MARKETS.map((m) => ({ locale, slug: m.slug })));
+}
+
+export async function generateMetadata({ params }: Params) {
+  const { locale, slug } = await params;
+  const m = getMarket(slug);
+  return m ? pageMeta(locale, `/markets/${slug}`, { title: pick(m.name, locale), description: pick(m.blurb, locale) }) : {};
+}
+
+export default async function MarketPage({ params }: Params) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+  const m = getMarket(slug);
+  if (!m) notFound();
+  const t = await getTranslations('markets');
+  const list = polymersForMarket(slug).map((p) => ({ ...p, entry: POLYMER_INDEX.find((x) => x.slug === p.slug) })).filter((p) => p.entry);
+
+  return (
+    <article className="space-y-8">
+      <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
+        <img src={`/img/markets/${slug}.jpg`} alt="" className="absolute inset-0 size-full object-cover opacity-70" />
+        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgb(14_19_26/0.95)_30%,rgb(14_19_26/0.4))]" />
+        <div className="relative mx-auto max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
+          <Link href="/markets" className="text-sm text-teal hover:underline">← {t('back')}</Link>
+          <h1 className="mt-3 font-display text-[2.2rem] font-bold leading-tight sm:text-5xl">{pick(m.name, locale)}</h1>
+          <p className="mt-3 max-w-[52ch] text-[17px] text-[#B8C4D3]">{pick(m.blurb, locale)}</p>
+          <p className="mt-4 text-sm font-medium text-teal">{t('count', { count: list.length })}</p>
+        </div>
+      </header>
+      <DraftNote />
+      <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2 lg:grid-cols-3">
+        {list.map(({ slug: s, entry, applications }) => (
+          <li key={s}>
+            <Link href={`/polymers/${s}`} className="group flex h-full flex-col rounded-xl border border-border bg-surface p-4 hover:border-primary/60">
+              <span className="flex items-baseline gap-2">
+                <span className="rounded-md bg-surface-muted px-2 py-0.5 font-mono text-xs font-medium text-fg">{entry!.abbreviation}</span>
+                <span className="font-display font-bold leading-tight text-fg group-hover:text-primary">{pick(entry!.name, locale)}</span>
+              </span>
+              <span className="mt-2 text-xs text-fg-muted">{t('matched')}</span>
+              <ul className="mt-1 space-y-0.5 text-sm text-fg">
+                {pick(applications, locale).map((a) => (
+                  <li key={a} className="flex gap-2"><span aria-hidden className="mt-2 size-1 shrink-0 rounded-full bg-accent" />{a}</li>
+                ))}
+              </ul>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}

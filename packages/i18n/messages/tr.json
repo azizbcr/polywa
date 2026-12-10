@@ -922,7 +922,8 @@
       "processes": "Üretim yöntemleri",
       "glossary": "Sözlük",
       "additives": "Katkı maddeleri",
-      "recycling": "Geri dönüşüm"
+      "recycling": "Geri dönüşüm",
+      "markets": "Uygulama alanları"
     },
     "termTitle": "Günün terimi",
     "draftNote": "Taslak içerik, editör kontrolü bekliyor.",
@@ -950,7 +951,58 @@
         "body": "Çapak, çökme izi, kırılma ve {count} hata daha"
       }
     },
-    "stats": "{polymers} polimer · {tests} test yöntemi · {defects} üretim hatası rehberi"
+    "stats": "{polymers} polimer · {tests} test yöntemi · {defects} üretim hatası rehberi",
+    "heroBadge": "{count} polimer · Türkçe ve İngilizce",
+    "searchLabel": "Polywa'da ara",
+    "searchHint": "Polimer, özellik veya hata ara: PA6, çapak, MFI",
+    "searchButton": "Ara",
+    "popular": "Sık bakılanlar",
+    "previewFrom": "Hata rehberinden",
+    "previewSymptom": "Belirti",
+    "previewCause": "Olası neden",
+    "previewAction": "İlk dene",
+    "previewOpen": "Rehberi aç",
+    "statLabels": {
+      "polymers": "polimer",
+      "tests": "test yöntemi",
+      "defects": "hata rehberi",
+      "calculators": "hesaplayıcı",
+      "terms": "sözlük terimi"
+    },
+    "trustTitle": "Neden Polywa?",
+    "trustLead": "Plastikte yanlış veri pahalıya patlar. Bu yüzden her değerin nereden geldiği görünür.",
+    "trust": {
+      "sourced": {
+        "title": "Her değer kaynaklı",
+        "body": "Değerin yanında ölçüldüğü kalite, test standardı, koşul ve kaynak bağlantısı yazar."
+      },
+      "noGuess": {
+        "title": "Tahmin yok",
+        "body": "Kaynağı bulunmayan değer boş kalır. Doğrulanmamış değerler açıkça işaretlenir."
+      },
+      "shopfloor": {
+        "title": "Üretim için yazıldı",
+        "body": "Hata rehberi, hesaplayıcılar ve test cihazları, makinenin başındaki soruya göre düzenlendi."
+      }
+    },
+    "sampleRow": "Bir değer satırı böyle görünür",
+    "sampleProperty": "Akmada çekme dayanımı",
+    "sampleVerified": "Doğrulandı",
+    "sampleSource": "Kaynak",
+    "familiesTitle": "Polimer aileleri",
+    "familyCount": "{count} polimer",
+    "ctaTitle": "Aradığın malzemeyi bul",
+    "ctaBody": "Ailesine göre gez, yan yana karşılaştır, üretimdeki hatayı adım adım çöz.",
+    "ctaPrimary": "Malzemeleri keşfet",
+    "ctaSecondary": "Hesaplayıcıları aç",
+    "featureFix": {
+      "title": "Üretimdeki hatayı adım adım çöz",
+      "body": "Çapak, çökme izi, çarpılma, gümüş çizgi… Belirtiden başla, olası nedenleri gör, önce neyi deneyeceğini öğren. Enjeksiyon ve ekstrüzyon için {count} hata rehberi.",
+      "cta": "Hata rehberini aç"
+    },
+    "insightsTitle": "Bilgi bankası",
+    "heroCta": "Malzemeleri keşfet",
+    "heroCta2": "Karşılaştırmayı dene"
   },
   "materials": {
     "title": "Malzemeler",
@@ -1175,6 +1227,17 @@
     "reference": "Başvuru",
     "tools": "Araçlar",
     "principles": "Türkçe ve İngilizce polimer mühendisliği başvuru kaynağı. Her özellik değeri kaynağını ve test standardını gösterir, editör onayı bekleyen değerler işaretlidir, eksik veriler tahminle doldurulmaz.",
-    "note": "Değerler yön göstermek içindir. Satın aldığınız kalitenin güncel veri sayfasıyla mutlaka doğrulayın."
+    "note": "Değerler yön göstermek içindir. Satın aldığınız kalitenin güncel veri sayfasıyla mutlaka doğrulayın.",
+    "markets": "Uygulama alanları"
+  },
+  "markets": {
+    "title": "Uygulama alanları",
+    "lead": "Hangi sektörde hangi polimerler kullanılır? Liste, polimer özetlerindeki tipik uygulamalardan derlenir; sıralama ya da tavsiye değildir.",
+    "count": "{count} polimer",
+    "matched": "Bu alandaki tipik kullanımlar",
+    "back": "Tüm uygulama alanları",
+    "explore": "Polimerleri gör",
+    "homeTitle": "Uygulama alanları",
+    "homeLead": "Sektörüne göre başla: o alanda tipik olarak kullanılan polimerleri ve nerede kullanıldıklarını gör."
   }
 }
