@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { DraftNote } from '@/components/content/DraftNote';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
+import { PageHero } from '@/components/layout/PageHero';
 
 const ORDER: TestCategory[] = ['mechanical', 'rheological', 'thermal', 'physical', 'analytical', 'optical'];
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -20,10 +21,7 @@ export default async function TestEquipmentPage({ params }: { params: Promise<{ 
 
   return (
     <div className="space-y-10">
-      <header className="max-w-3xl">
-        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
-        <p className="mt-2 text-lg text-fg-muted">{t('subtitle')}</p>
-      </header>
+      <PageHero photo="testLab" title={t('title')} lead={t('subtitle')} />
       <nav aria-label={t('title')} className="-mx-4 flex gap-x-6 gap-y-2 overflow-x-auto border-y border-border px-4 py-3 text-sm [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0">
         {groups.map(({ c, items }) => (
           <a key={c} href={`#cat-${c}`} className="shrink-0 font-medium text-fg hover:text-primary">

@@ -6,6 +6,7 @@ import { MarkList } from '@/components/additives/Lists';
 import { RuledLink } from '@/components/ui/RuledLink';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
+import { PageHero } from '@/components/layout/PageHero';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -24,10 +25,7 @@ export default async function RecyclingPage({ params }: { params: Promise<{ loca
 
   return (
     <div className="space-y-10">
-      <header className="max-w-3xl">
-        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
-        <p className="mt-2 text-fg-muted">{t('subtitle')}</p>
-      </header>
+      <PageHero photo="recyclingBales" title={t('title')} lead={t('subtitle')} />
       <DraftNote />
 
       <section aria-labelledby="routes-h">

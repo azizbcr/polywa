@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { FormulationList } from '@/components/formulations/FormulationList';
 import { pageMeta } from '@/lib/seo';
+import { PageHero } from '@/components/layout/PageHero';
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -16,10 +17,7 @@ export default async function FormulationsPage({ params }: Props) {
   const t = await getTranslations('formulations');
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
-        <p className="mt-1 text-fg-muted">{t('subtitle')}</p>
-      </header>
+      <PageHero photo="resinSacks" title={t('title')} lead={t('subtitle')} />
       <FormulationList />
     </div>
   );

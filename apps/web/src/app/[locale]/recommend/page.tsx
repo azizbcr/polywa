@@ -4,6 +4,7 @@ import { listEvidence } from '@/lib/content/evidence';
 import { pick } from '@/lib/content/locale';
 import { Recommender } from '@/components/recommend/Recommender';
 import { pageMeta } from '@/lib/seo';
+import { PageHero } from '@/components/layout/PageHero';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -23,10 +24,7 @@ export default async function RecommendPage({ params, searchParams }: { params: 
 
   return (
     <div className="space-y-5">
-      <header className="max-w-3xl">
-        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
-        <p className="mt-1 text-fg-muted">{t('subtitle')}</p>
-      </header>
+      <PageHero photo="carInterior" title={t('title')} lead={t('subtitle')} />
       {/* key: a new ?q= from the home search box remounts with fresh state */}
       <Recommender key={initial} polymers={polymers} evidence={evidence} initialQuery={initial.slice(0, 300)} />
     </div>

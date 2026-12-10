@@ -7,7 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.g.dart';
 import '../common/ui.dart';
 
-/// Photo tile for one application area: rendered pellet image, ink gradient, name and polymer count.
+/// Photo tile for one application area: stock photo, ink gradient, name and polymer count.
 class MarketTile extends StatelessWidget {
   const MarketTile({
     super.key,
@@ -36,7 +36,7 @@ class MarketTile extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              Image.asset(market.image, fit: BoxFit.cover),
+              MarketPhoto(market),
               const DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
@@ -182,7 +182,7 @@ class MarketScreen extends StatelessWidget {
                   background: Stack(
                     fit: StackFit.expand,
                     children: [
-                      Image.asset(m.image, fit: BoxFit.cover),
+                      MarketPhoto(m),
                       const DecoratedBox(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
@@ -242,5 +242,19 @@ class MarketScreen extends StatelessWidget {
         },
       ),
     );
+  }
+}
+
+/// Market photo from the CDN, falling back to the bundled image while offline.
+class MarketPhoto extends StatelessWidget {
+  const MarketPhoto(this.market, {super.key});
+  final Market market;
+
+  @override
+  Widget build(BuildContext context) {
+    final fallback = Image.asset(market.image, fit: BoxFit.cover);
+    final url = market.photo;
+    if (url == null) return fallback;
+    return Image.network(url, fit: BoxFit.cover, errorBuilder: (_, _, _) => fallback);
   }
 }

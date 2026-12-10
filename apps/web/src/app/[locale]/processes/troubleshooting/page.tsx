@@ -7,6 +7,7 @@ import { MarkList } from '@/components/additives/Lists';
 import { OpenHashDetails } from '@/components/content/OpenHashDetails';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
+import { PageHero } from '@/components/layout/PageHero';
 
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ p?: string }> };
 
@@ -44,10 +45,7 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
   return (
     <div className="space-y-8">
       <Link href="/processes" className="text-sm text-primary hover:underline">← {t('title')}</Link>
-      <header className="max-w-3xl">
-        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('troubleshooting')}</h1>
-        <p className="mt-1 text-fg-muted">{t('troubleshootingLead')}</p>
-      </header>
+      <PageHero photo="productionLine" title={t('troubleshooting')} lead={t('troubleshootingLead')} />
       <DraftNote />
       <OpenHashDetails />
 
