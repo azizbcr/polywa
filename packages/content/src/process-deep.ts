@@ -1,4 +1,5 @@
 import type { Bi, ReviewState } from './types';
+import { ROTO_DEEP, COMPRESSION_DEEP, TRANSFER_DEEP, COMPOSITE_DEEP } from './process-deep-2';
 
 /** A machine section shown on the interactive line drawing; `key` matches the drawing's hotspot. */
 export interface LinePart {
@@ -38,6 +39,8 @@ export interface ProcessDeepDive {
   /** Intro under the machine drawing heading; the page has a default. */
   lineLead?: Bi<string>;
   stagesLead?: Bi<string>;
+  /** Intro under the products heading; the page default is written for extrusion. */
+  productsLead?: Bi<string>;
   settings: ProcessSetting[];
   products: ProcessProduct[];
   startup: Bi<string[]>;
@@ -607,6 +610,10 @@ export const INJECTION_DEEP: ProcessDeepDive = {
       tooLow: { en: 'Streaky colour, unmelted particles, air in the shot.', tr: 'Çizgili renk, erimemiş parçacıklar, atımda hava.' },
     },
   ],
+  productsLead: {
+    en: 'The same machine makes very different parts: what changes is the mould, the material and the settings.',
+    tr: 'Aynı makine çok farklı parçalar üretir: değişen kalıp, malzeme ve ayarlardır.',
+  },
   products: [
     {
       key: 'automotive',
@@ -922,6 +929,10 @@ export const COMPOUNDING_DEEP: ProcessDeepDive = {
       tooLow: { en: 'Porous strands, bubbles, odour, hydrolysis in sensitive polymers.', tr: 'Gözenekli şeritler, kabarcıklar, koku, hassas polimerlerde hidroliz.' },
     },
   ],
+  productsLead: {
+    en: 'The same compounder makes very different products: what changes is the recipe, the screw layout and the feeders.',
+    tr: 'Aynı kompaundlama hattı çok farklı ürünler verir: değişen reçete, vida dizilimi ve besleyicilerdir.',
+  },
   products: [
     {
       key: 'glass-pa',
@@ -1183,6 +1194,10 @@ export const BLOW_DEEP: ProcessDeepDive = {
       tooLow: { en: 'Condensation on the mould, water marks, more frozen-in stress.', tr: 'Kalıpta yoğuşma, su izleri, daha fazla donmuş gerilme.' },
     },
   ],
+  productsLead: {
+    en: 'The same principle makes very different hollow parts: what changes is the mould, the parison and the material.',
+    tr: 'Aynı prensip çok farklı içi boş parçalar verir: değişen kalıp, parison ve malzemedir.',
+  },
   products: [
     {
       key: 'bottles',
@@ -1442,6 +1457,10 @@ export const THERMO_DEEP: ProcessDeepDive = {
       tooLow: { en: 'Lost output; the sheet may overheat if the oven is not turned down.', tr: 'Kapasite kaybı; fırın kısılmazsa levha aşırı ısınabilir.' },
     },
   ],
+  productsLead: {
+    en: 'The same principle makes very different parts: what changes is the sheet, the mould and the gauge.',
+    tr: 'Aynı prensip çok farklı parçalar verir: değişen levha, kalıp ve kalınlıktır.',
+  },
   products: [
     {
       key: 'cups',
@@ -1526,5 +1545,8 @@ export const THERMO_DEEP: ProcessDeepDive = {
   ],
 };
 
-export const PROCESS_DEEP_DIVES: ProcessDeepDive[] = [EXTRUSION_DEEP, INJECTION_DEEP, COMPOUNDING_DEEP, BLOW_DEEP, THERMO_DEEP];
+export const PROCESS_DEEP_DIVES: ProcessDeepDive[] = [
+  EXTRUSION_DEEP, INJECTION_DEEP, COMPOUNDING_DEEP, BLOW_DEEP, THERMO_DEEP,
+  ROTO_DEEP, COMPRESSION_DEEP, TRANSFER_DEEP, COMPOSITE_DEEP,
+];
 export const getProcessDeepDive = (slug: string) => PROCESS_DEEP_DIVES.find((p) => p.slug === slug);

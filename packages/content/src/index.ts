@@ -34,6 +34,7 @@ export const recyclingForPolymer = (polymer: string) => RECYCLED_POLYMERS.find((
 export { PHOTOS, photoUrl, MARKET_PHOTOS, FAMILY_PHOTOS } from './photos';
 export type { Photo, PhotoKey } from './photos';
 export { PROCESS_DEEP_DIVES, EXTRUSION_DEEP, INJECTION_DEEP, COMPOUNDING_DEEP, BLOW_DEEP, THERMO_DEEP, getProcessDeepDive } from './process-deep';
+export { ROTO_DEEP, COMPRESSION_DEEP, TRANSFER_DEEP, COMPOSITE_DEEP } from './process-deep-2';
 export type { ProcessDeepDive, LinePart, ProcessSetting, ProcessProduct } from './process-deep';
 export { CAR_PARTS, CAR_AREAS } from './car-parts';
 export type { CarPart, CarArea } from './car-parts';
