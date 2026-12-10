@@ -575,6 +575,25 @@
       "prone": "Dikkat edilecek hatalar",
       "proneLead": "Her birinin nedenleri ve denenecekleriyle ayrı rehberi var.",
       "datasheet": "Kurutma koşulları ve sıcaklıklar ilgili tipin teknik föyünden alınır."
+    },
+    "profile": {
+      "title": "Özellik profili",
+      "lead": "Bu polimerin veritabanımızdaki diğer polimerler arasındaki yeri, özellik özellik. Dışa doğru gitmek diğerlerinin çoğundan yüksek değer demektir; daha iyi ya da daha kötü demek değildir.",
+      "note": "Yalnızca doğrulanmış değerler kullanılır, polimer başına bir değer (genel değer, yoksa referans grade). Sıralama ya da öneri değildir; tam tabloya aşağıdan bakın.",
+      "peers": "{count} polimer arasında",
+      "higherThan": "diğerlerinin %{pct} kadarından yüksek",
+      "grade": "grade: {grade}",
+      "axis": {
+        "tensile_modulus": "Rijitlik",
+        "tensile_strength_yield": "Çekme dayanımı",
+        "flexural_strength": "Eğilme dayanımı",
+        "elongation_at_break": "Uzama",
+        "hardness_shore_d": "Sertlik",
+        "glass_transition_temperature": "Tg",
+        "clte": "Isıl genleşme",
+        "water_absorption_24h": "Su emme",
+        "density": "Yoğunluk"
+      }
     }
   },
   "auth": {

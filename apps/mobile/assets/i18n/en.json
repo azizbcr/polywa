@@ -575,6 +575,25 @@
       "prone": "Defects to watch for",
       "proneLead": "Each one has its own guide with causes and what to try.",
       "datasheet": "Drying conditions and temperatures come from the grade’s datasheet."
+    },
+    "profile": {
+      "title": "Property profile",
+      "lead": "Where this polymer sits among the polymers in our database, property by property. Farther out means a higher value than most others; it is not better or worse.",
+      "note": "Based only on verified values, one per polymer (generic, else a reference grade). Not a ranking and not a recommendation; check the full sheet below.",
+      "peers": "among {count} polymers",
+      "higherThan": "higher than {pct}% of them",
+      "grade": "grade {grade}",
+      "axis": {
+        "tensile_modulus": "Stiffness",
+        "tensile_strength_yield": "Tensile strength",
+        "flexural_strength": "Flexural strength",
+        "elongation_at_break": "Elongation",
+        "hardness_shore_d": "Hardness",
+        "glass_transition_temperature": "Tg",
+        "clte": "Expansion",
+        "water_absorption_24h": "Water uptake",
+        "density": "Density"
+      }
     }
   },
   "auth": {
