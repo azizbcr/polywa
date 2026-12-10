@@ -1,6 +1,7 @@
 import type { Bi, ReviewState } from './types';
 import { MARKET_SCENES } from './market-scenes';
 import { PROCESS_DEEP_DIVES } from './process-deep';
+import { POLYMER_PROCESSING_MORE } from './polymer-processing-2';
 
 /** How much a polymer needs drying before melt processing (qualitative; the grade's datasheet has the numbers). */
 export type DryingNeed = 'must' | 'recommended' | 'usually-not';
@@ -315,6 +316,8 @@ export const POLYMER_PROCESSING: PolymerProcessing[] = [
     ],
   },
 ];
+
+POLYMER_PROCESSING.push(...POLYMER_PROCESSING_MORE);
 
 export const getPolymerProcessing = (slug: string) => POLYMER_PROCESSING.find((p) => p.slug === slug);
 
