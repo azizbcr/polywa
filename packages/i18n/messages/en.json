@@ -926,11 +926,31 @@
     },
     "termTitle": "Term of the day",
     "draftNote": "Draft content, pending editorial review.",
-    "heroTitle": "The reference shelf for polymer engineering",
-    "heroLead": "{polymers} polymer families, {tests} test methods, sourced property values and plant-floor calculators, in English and Turkish.",
+    "heroTitle": "Choose the right plastic, fix the problem on the line.",
+    "heroLead": "Sourced material data, test methods and moulding-defect fixes for engineers and technicians who make plastic parts. In English and Turkish.",
     "recommendLabel": "Describe what the part needs",
     "sampleCase": "Common polymers",
-    "allMaterials": "All {count} polymers"
+    "allMaterials": "All {count} polymers",
+    "tasksTitle": "What do you want to do today?",
+    "task": {
+      "find": {
+        "title": "Find a material",
+        "body": "Search {count} polymers and see their properties"
+      },
+      "compare": {
+        "title": "Compare",
+        "body": "Put 2 to 4 polymers side by side"
+      },
+      "recommend": {
+        "title": "Get a recommendation",
+        "body": "Describe your needs, see candidate polymers"
+      },
+      "fix": {
+        "title": "Fix a defect",
+        "body": "Flash, sink marks, cracking and {count} more"
+      }
+    },
+    "stats": "{polymers} polymers · {tests} test methods · {defects} defect guides"
   },
   "materials": {
     "title": "Materials",

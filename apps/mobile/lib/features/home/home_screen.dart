@@ -7,7 +7,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.g.dart';
 import '../common/ui.dart';
 
-/// Home: search-style entry into the recommender, "Did you know?" cards, main areas and other tools.
+/// Home: what Polywa is for, the four main jobs, then "Did you know?", other tools and the term of the day.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -19,12 +19,6 @@ class HomeScreen extends StatelessWidget {
         _ => null,
       };
 
-  static const _case = ['pp', 'pe', 'pvc', 'ps', 'abs', 'pet', 'pa6', 'pa66', 'pc', 'pmma', 'pom', 'peek'];
-  static const _natural = {
-    'pp': PlaqueFinish.milky, 'pe': PlaqueFinish.milky, 'pvc': PlaqueFinish.clear, 'ps': PlaqueFinish.clear,
-    'abs': PlaqueFinish.ivory, 'pet': PlaqueFinish.clear, 'pa6': PlaqueFinish.milky, 'pa66': PlaqueFinish.milky,
-    'pc': PlaqueFinish.clear, 'pmma': PlaqueFinish.clear, 'pom': PlaqueFinish.milky, 'peek': PlaqueFinish.tan,
-  };
 
   @override
   Widget build(BuildContext context) {
@@ -38,12 +32,13 @@ class HomeScreen extends StatelessWidget {
         final start = day % c.tips.length;
         final tips = [...c.tips.sublist(start), ...c.tips.sublist(0, start)].take(6).toList();
         final term = c.glossary[day % c.glossary.length];
-        final sample = [for (final slug in _case) if (c.polymer(slug) case final p?) p];
-        final quick = [
-          ('materials', '/materials', c.polymers.length),
-          ('testing', '/testing', c.testMethods.length),
-          ('compare', '/compare', 0),
-          ('recommend', '/recommend', 0),
+        final defects = c.defects.length;
+        // The four jobs people come here for: pick, weigh up, shortlist, fix.
+        final tasks = [
+          ('find', '/materials', c.polymers.length, BrandColors.blue, false),
+          ('compare', '/compare', 0, BrandColors.navy, false),
+          ('recommend', '/recommend', 0, BrandColors.navy, false),
+          ('fix', '/processes/troubleshooting', defects > 3 ? defects - 3 : 0, const Color(0xFFB5562B), true),
         ];
         final tools = [
           ('calculators', '/calculate'),
@@ -55,21 +50,36 @@ class HomeScreen extends StatelessWidget {
         return ListView(
           padding: EdgeInsets.zero,
           children: [
-            _Hero(
-              polymers: c.polymers.length,
-              tests: c.testMethods.length,
-              onSearch: (q) => context.go(Uri(path: '/recommend', queryParameters: q.trim().isEmpty ? null : {'q': q}).toString()),
-              sample: [
-                for (final p in sample)
-                  GestureDetector(
-                    onTap: () => context.go('/materials/${p.slug}'),
-                    child: Plaque(abbreviation: p.abbreviation, structureClass: p.structureClass, finish: _natural[p.slug], width: 50),
-                  ),
-              ],
+            const _Hero(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.s4, Space.s6, Space.s4, 0),
+              child: Text(s('home2.tasksTitle'), style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
             ),
-            SectionTitle(s('home2.quickTitle')),
-            for (final (key, route, count) in quick)
-              RuledRow(title: s('home2.quick.$key.title'), subtitle: s('home2.quick.$key.body', {'count': count}), onTap: () => context.go(route)),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0),
+              child: GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 10,
+                crossAxisSpacing: 10,
+                childAspectRatio: 1.45,
+                children: [
+                  for (final (key, route, count, accent, push) in tasks)
+                    _TaskTile(
+                      title: s('home2.task.$key.title'),
+                      body: s('home2.task.$key.body', {'count': count}),
+                      accent: accent,
+                      onTap: () => push ? context.push(route) : context.go(route),
+                    ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0),
+              child: Text(s('home2.stats', {'polymers': c.polymers.length, 'tests': c.testMethods.length, 'defects': defects}),
+                  style: theme.textTheme.bodySmall?.copyWith(color: muted)),
+            ),
             SectionTitle(s('home2.tipsTitle')),
             for (final t in tips)
               Builder(builder: (context) {
@@ -115,25 +125,39 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-class _Hero extends StatefulWidget {
-  const _Hero({required this.onSearch, required this.polymers, required this.tests, required this.sample});
-  final ValueChanged<String> onSearch;
-  final int polymers;
-  final int tests;
-  final List<Widget> sample;
+class _TaskTile extends StatelessWidget {
+  const _TaskTile({required this.title, required this.body, required this.accent, required this.onTap});
+  final String title;
+  final String body;
+  final Color accent;
+  final VoidCallback onTap;
 
   @override
-  State<_Hero> createState() => _HeroState();
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Material(
+      color: theme.colorScheme.surfaceContainerLowest,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.sm), side: BorderSide(color: theme.colorScheme.outline)),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          decoration: BoxDecoration(border: Border(top: BorderSide(color: accent, width: 4))),
+          padding: const EdgeInsets.fromLTRB(Space.s3, Space.s3, Space.s3, Space.s2),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(title, style: const TextStyle(fontFamily: AppFonts.display, fontSize: 17, fontWeight: FontWeight.w700, height: 1.1)),
+            const SizedBox(height: Space.s1),
+            Expanded(child: Text(body, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant, height: 1.35), overflow: TextOverflow.fade)),
+          ]),
+        ),
+      ),
+    );
+  }
 }
 
-class _HeroState extends State<_Hero> {
-  final _ctrl = TextEditingController();
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
+/// Ink band with the one-line answer to "what is Polywa for?".
+class _Hero extends StatelessWidget {
+  const _Hero();
 
   @override
   Widget build(BuildContext context) {
@@ -149,50 +173,11 @@ class _HeroState extends State<_Hero> {
           IconButton(tooltip: s('search.title'), icon: const Icon(Icons.search, color: Colors.white), onPressed: () => context.push('/search')),
           IconButton(tooltip: s('nav.settings'), icon: const Icon(Icons.settings_outlined, color: Colors.white), onPressed: () => context.push('/settings')),
         ]),
-        const SizedBox(height: Space.s6),
+        const SizedBox(height: Space.s4),
         Text(s('home2.heroTitle'),
-            style: const TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 34, height: 1.02, fontWeight: FontWeight.w700, letterSpacing: -0.5)),
+            style: const TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 31, height: 1.06, fontWeight: FontWeight.w700, letterSpacing: -0.4)),
         const SizedBox(height: Space.s3),
-        Text(s('home2.heroLead', {'polymers': widget.polymers, 'tests': widget.tests}), style: TextStyle(color: white70, fontSize: 15, height: 1.45)),
-        const SizedBox(height: Space.s6),
-        Text(s('home2.recommendLabel'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
-        const SizedBox(height: Space.s2),
-        Container(
-          padding: const EdgeInsets.only(left: Space.s3),
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(Radii.md)),
-          child: Row(children: [
-            Expanded(
-              child: TextField(
-                controller: _ctrl,
-                style: const TextStyle(color: LightColors.text),
-                textInputAction: TextInputAction.search,
-                onSubmitted: widget.onSearch,
-                decoration: InputDecoration(
-                  hintText: s('home2.searchPlaceholder'),
-                  hintStyle: const TextStyle(color: LightColors.textMuted, fontSize: 14),
-                  filled: false,
-                  border: InputBorder.none,
-                  enabledBorder: InputBorder.none,
-                  focusedBorder: InputBorder.none,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(5),
-              child: FilledButton(onPressed: () => widget.onSearch(_ctrl.text), child: Text(s('home2.searchCta'))),
-            ),
-          ]),
-        ),
-        const SizedBox(height: Space.s8),
-        Container(
-          width: double.infinity,
-          padding: const EdgeInsets.only(top: Space.s3),
-          decoration: BoxDecoration(border: Border(top: BorderSide(color: Colors.white.withValues(alpha: 0.18)))),
-          child: Text(s('home2.sampleCase'), style: TextStyle(color: white70, fontSize: 13)),
-        ),
-        const SizedBox(height: Space.s3),
-        Wrap(spacing: 8, runSpacing: 10, children: widget.sample),
+        Text(s('home2.heroLead'), style: TextStyle(color: white70, fontSize: 14.5, height: 1.45)),
       ]),
     );
   }

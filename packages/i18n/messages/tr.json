@@ -926,11 +926,31 @@
     },
     "termTitle": "Günün terimi",
     "draftNote": "Taslak içerik, editör kontrolü bekliyor.",
-    "heroTitle": "Polimer mühendisliğinin başvuru rafı",
-    "heroLead": "{polymers} polimer ailesi, {tests} test yöntemi, kaynağı belli özellik değerleri ve üretim hesaplayıcıları. Türkçe ve İngilizce.",
+    "heroTitle": "Doğru plastiği seç, üretimdeki sorunu çöz.",
+    "heroLead": "Plastik üretiminde çalışan mühendis ve teknisyenler için kaynağı belli malzeme verisi, test yöntemleri ve üretim hatası çözümleri. Türkçe ve İngilizce.",
     "recommendLabel": "Parçanın neye ihtiyacı olduğunu yazın",
     "sampleCase": "Sık kullanılan polimerler",
-    "allMaterials": "Tüm {count} polimer"
+    "allMaterials": "Tüm {count} polimer",
+    "tasksTitle": "Bugün ne yapmak istiyorsun?",
+    "task": {
+      "find": {
+        "title": "Malzeme bul",
+        "body": "{count} polimeri ara, özelliklerini gör"
+      },
+      "compare": {
+        "title": "Karşılaştır",
+        "body": "2–4 polimeri yan yana koy"
+      },
+      "recommend": {
+        "title": "Malzeme öner",
+        "body": "İhtiyacını yaz, aday polimerleri gör"
+      },
+      "fix": {
+        "title": "Hatayı çöz",
+        "body": "Çapak, çökme izi, kırılma ve {count} hata daha"
+      }
+    },
+    "stats": "{polymers} polimer · {tests} test yöntemi · {defects} üretim hatası rehberi"
   },
   "materials": {
     "title": "Malzemeler",
