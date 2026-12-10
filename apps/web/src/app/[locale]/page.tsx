@@ -360,7 +360,7 @@ function DefectPreview({ locale, labels, anim }: { locale: string; labels: { fro
               </div>
             ))}
           </dl>
-          <Link href="/processes/troubleshooting" className="mt-4 inline-block text-sm font-semibold text-teal hover:underline">
+          <Link href={`/processes/troubleshooting/${d.slug}`} className="mt-4 inline-block text-sm font-semibold text-teal hover:underline">
             {labels.open}
           </Link>
         </div>

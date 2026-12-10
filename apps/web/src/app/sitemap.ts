@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { CALCULATORS } from '@polywa/calc';
-import { ADDITIVES, MARKETS, POLYMER_INDEX, PROCESSES, RECYCLED_POLYMERS, TEST_METHODS, GLOSSARY } from '@polywa/content';
+import { ADDITIVES, MARKETS, POLYMER_INDEX, PROCESSES, RECYCLED_POLYMERS, TEST_METHODS, GLOSSARY, PROCESS_DEFECTS } from '@polywa/content';
 import { routing } from '@/i18n/routing';
 import { publicEnv } from '@/lib/env';
 import type { PagePath } from '@/lib/seo';
@@ -15,6 +15,7 @@ export function sitemapPaths(): PagePath[] {
     ...TEST_METHODS.map((m) => `/test-methods/${m.slug}` as const),
     '/markets',
     ...MARKETS.map((m) => `/markets/${m.slug}` as const),
+    ...PROCESS_DEFECTS.map((d) => `/processes/troubleshooting/${d.slug}` as const),
     '/compare',
     '/recommend',
     '/calculators',

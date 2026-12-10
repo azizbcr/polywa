@@ -70,6 +70,7 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
               <span aria-hidden className="text-xl text-fg-muted transition group-open:rotate-45">+</span>
             </summary>
             {x.slug === 'flash' && <FlashAnimation labels={flashLabels} className="mb-5 max-w-xl" />}
+            <Link href={`/processes/troubleshooting/${x.slug}`} className="mb-4 inline-block rounded-sm border border-primary/50 px-3 py-1 text-sm font-semibold text-primary hover:bg-primary/10">{t('defect.openDetail')}</Link>
             <div className="grid gap-5 pb-5 text-sm md:grid-cols-3">
               <div><h3 className="mb-1.5 font-semibold text-fg">{t('symptoms')}</h3><MarkList items={pick(x.symptoms, locale)} mark="•" tone="text-primary" /></div>
               <div><h3 className="mb-1.5 font-semibold text-fg">{t('causes')}</h3><MarkList items={pick(x.causes, locale)} mark="?" tone="text-warning" /></div>
