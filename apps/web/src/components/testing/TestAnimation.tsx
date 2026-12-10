@@ -1,7 +1,8 @@
 import { Ash, CSS2, Density, Flexural, Shore, Tga } from './TestAnimation2';
+import { Colour, CSS3, Defs3, Ftir, Rheo, Sem } from './TestAnimation3';
 
-export type AnimatedTest = 'mfi-mfr' | 'tensile' | 'dsc' | 'charpy' | 'izod' | 'flexural' | 'shore-a' | 'shore-d' | 'density' | 'tga' | 'ash-content';
-export const ANIMATED_TESTS: readonly AnimatedTest[] = ['mfi-mfr', 'tensile', 'dsc', 'charpy', 'izod', 'flexural', 'shore-a', 'shore-d', 'density', 'tga', 'ash-content'];
+export type AnimatedTest = 'mfi-mfr' | 'tensile' | 'dsc' | 'charpy' | 'izod' | 'flexural' | 'shore-a' | 'shore-d' | 'density' | 'tga' | 'ash-content' | 'ftir' | 'rheology' | 'color-measurement' | 'sem';
+export const ANIMATED_TESTS: readonly AnimatedTest[] = ['mfi-mfr', 'tensile', 'dsc', 'charpy', 'izod', 'flexural', 'shore-a', 'shore-d', 'density', 'tga', 'ash-content', 'ftir', 'rheology', 'color-measurement', 'sem'];
 
 /** Four captions plus the small labels drawn inside the picture (keys depend on the test). */
 export type TestAnimationLabels = { title: string; steps: [string, string, string, string]; text: Record<string, string> };
@@ -19,6 +20,10 @@ const WINDOWS: Record<AnimatedTest, [number, number][]> = {
   density: [[0, 40], [40, 56], [56, 72], [72, 98]],
   tga: [[0, 15], [15, 40], [40, 70], [70, 98]],
   'ash-content': [[0, 15], [15, 40], [40, 70], [70, 98]],
+  ftir: [[0, 16], [16, 36], [36, 66], [66, 98]],
+  rheology: [[0, 14], [14, 40], [40, 66], [66, 98]],
+  'color-measurement': [[0, 20], [20, 44], [44, 66], [66, 98]],
+  sem: [[0, 16], [16, 40], [40, 66], [66, 98]],
 };
 
 /**
@@ -29,7 +34,7 @@ export function TestAnimation({ test, labels, className = '' }: { test: Animated
   const L = labels.text;
   return (
     <figure className={`ta t-${test} overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(120%_90%_at_40%_40%,#132033_0%,#0A0F16_70%)] ${className}`}>
-      <style>{CSS + CSS2 + captionCss(WINDOWS[test])}</style>
+      <style>{CSS + CSS2 + CSS3 + captionCss(WINDOWS[test])}</style>
       <svg viewBox="0 0 640 300" role="img" aria-label={`${labels.title}: ${labels.steps.join(', ')}`} className="block w-full">
         <defs>
           <linearGradient id="ta-steel" x1="0" y1="0" x2="0" y2="1">
@@ -57,6 +62,7 @@ export function TestAnimation({ test, labels, className = '' }: { test: Animated
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
+          <Defs3 />
         </defs>
         <path d="M0 284H640" stroke="#FFFFFF" strokeOpacity="0.06" />
         {test === 'mfi-mfr' && <Mfi L={L} />}
@@ -68,6 +74,10 @@ export function TestAnimation({ test, labels, className = '' }: { test: Animated
         {test === 'density' && <Density L={L} />}
         {test === 'tga' && <Tga L={L} />}
         {test === 'ash-content' && <Ash L={L} />}
+        {test === 'ftir' && <Ftir L={L} />}
+        {test === 'rheology' && <Rheo L={L} />}
+        {test === 'color-measurement' && <Colour L={L} />}
+        {test === 'sem' && <Sem L={L} />}
       </svg>
       <figcaption className="relative grid min-h-12 border-t border-white/10 px-4 py-2.5 text-sm leading-snug text-white/85">
         {labels.steps.map((s, i) => (
