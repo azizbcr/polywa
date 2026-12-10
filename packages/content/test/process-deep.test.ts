@@ -38,3 +38,21 @@ describe('car parts', () => {
     expect(JSON.stringify(CAR_PARTS)).not.toMatch(NUMERIC_WITH_UNIT);
   });
 });
+
+import { MARKET_SCENES, MARKETS } from '../src';
+describe('market scenes', () => {
+  for (const [slug, scene] of Object.entries(MARKET_SCENES)) {
+    it(`${slug}: known market and polymers, bilingual, areas used`, () => {
+      expect(MARKETS.some((m) => m.slug === slug)).toBe(true);
+      const known = new Set(POLYMER_INDEX.map((p) => p.slug));
+      const areas = new Set(scene.areas.map((a) => a.key));
+      expect(new Set(scene.parts.map((p) => p.key)).size).toBe(scene.parts.length);
+      bilingual(scene, slug);
+      for (const part of scene.parts) {
+        expect(areas.has(part.area), `${slug}.${part.key} area`).toBe(true);
+        for (const s of part.polymers) expect(known.has(s), `${slug}.${part.key}:${s}`).toBe(true);
+      }
+      expect(JSON.stringify(scene)).not.toMatch(NUMERIC_WITH_UNIT);
+    });
+  }
+});

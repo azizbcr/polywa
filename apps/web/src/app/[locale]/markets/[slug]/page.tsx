@@ -1,12 +1,23 @@
+import type { ReactNode } from 'react';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { CAR_AREAS, CAR_PARTS, MARKET_PHOTOS, MARKETS, POLYMER_INDEX, getMarket, photoUrl, polymersForMarket } from '@polywa/content';
+import { MARKET_SCENES, MARKET_PHOTOS, MARKETS, POLYMER_INDEX, getMarket, photoUrl, polymersForMarket } from '@polywa/content';
 import { CarExplorer } from '@/components/markets/CarExplorer';
+import { PackagingScene } from '@/components/markets/PackagingScene';
+import { HouseScene } from '@/components/markets/HouseScene';
+import type { SceneLabels, ScenePart } from '@/components/markets/SceneExplorer';
+
 import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { DraftNote } from '@/components/content/DraftNote';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
+
+const SCENES: Partial<Record<string, (p: { parts: ScenePart[]; labels: SceneLabels }) => ReactNode>> = {
+  automotive: CarExplorer,
+  packaging: PackagingScene,
+  construction: HouseScene,
+};
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
@@ -28,6 +39,8 @@ export default async function MarketPage({ params }: Params) {
   const m = getMarket(slug);
   if (!m) notFound();
   const t = await getTranslations('markets');
+  const scene = MARKET_SCENES[m.slug];
+  const Scene = SCENES[m.slug];
   const list = polymersForMarket(slug).map((p) => ({ ...p, entry: POLYMER_INDEX.find((x) => x.slug === p.slug) })).filter((p) => p.entry);
 
   return (
@@ -42,14 +55,14 @@ export default async function MarketPage({ params }: Params) {
           <p className="mt-4 text-sm font-medium text-teal">{t('count', { count: list.length })}</p>
         </div>
       </header>
-      {m.slug === 'automotive' && (
+      {scene && Scene && (
         <section className="space-y-4">
           <div className="max-w-3xl">
-            <h2 className="font-display text-[1.75rem] font-bold leading-tight text-fg sm:text-[2rem]">{t('car.title')}</h2>
-            <p className="mt-2 text-fg-muted">{t('car.lead')}</p>
+            <h2 className="font-display text-[1.75rem] font-bold leading-tight text-fg sm:text-[2rem]">{pick(scene.title, locale)}</h2>
+            <p className="mt-2 text-fg-muted">{pick(scene.lead, locale)}</p>
           </div>
-          <CarExplorer
-            parts={CAR_PARTS.map((p) => ({
+          <Scene
+            parts={scene.parts.map((p) => ({
               key: p.key,
               area: p.area,
               name: pick(p.name, locale),
@@ -60,9 +73,9 @@ export default async function MarketPage({ params }: Params) {
               }),
             }))}
             labels={{
-              title: t('car.title'),
+              title: pick(scene.title, locale),
               all: t('car.all'),
-              areas: Object.fromEntries(CAR_AREAS.map((a) => [a.key, pick(a.name, locale)])),
+              areas: Object.fromEntries(scene.areas.map((a) => [a.key, pick(a.name, locale)])),
               why: t('car.why'),
               polymers: t('car.polymers'),
               hint: t('car.hint'),
