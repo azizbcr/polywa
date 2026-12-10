@@ -5,6 +5,8 @@ import { MARKET_SCENES, MARKET_PHOTOS, MARKETS, POLYMER_INDEX, getMarket, photoU
 import { CarExplorer } from '@/components/markets/CarExplorer';
 import { PackagingScene } from '@/components/markets/PackagingScene';
 import { HouseScene } from '@/components/markets/HouseScene';
+import { ElectricalScene } from '@/components/markets/ElectricalScene';
+import { MedicalScene } from '@/components/markets/MedicalScene';
 import type { SceneLabels, ScenePart } from '@/components/markets/SceneExplorer';
 
 import { routing } from '@/i18n/routing';
@@ -17,6 +19,8 @@ const SCENES: Partial<Record<string, (p: { parts: ScenePart[]; labels: SceneLabe
   automotive: CarExplorer,
   packaging: PackagingScene,
   construction: HouseScene,
+  electrical: ElectricalScene,
+  medical: MedicalScene,
 };
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
