@@ -210,7 +210,15 @@ class _Hero extends StatelessWidget {
     final outcome = cut > 0 ? title.substring(cut + 2) : '';
     const titleStyle = TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 31, height: 1.08, fontWeight: FontWeight.w700, letterSpacing: -0.8);
     return Stack(children: [
-      Positioned.fill(child: Image.asset('assets/img/hero-pellets.jpg', fit: BoxFit.cover, alignment: const Alignment(0.6, 0))),
+      // Chemical plant at night by waa towaw (Unsplash License); falls back to the bundled image offline.
+      Positioned.fill(
+        child: Image.network(
+          'https://images.unsplash.com/photo-1768128834332-7d3479c8d634?w=1400&q=80&fm=jpg&fit=crop',
+          fit: BoxFit.cover,
+          alignment: const Alignment(0.3, 0.1),
+          errorBuilder: (_, _, _) => Image.asset('assets/img/hero-pellets.jpg', fit: BoxFit.cover, alignment: const Alignment(0.6, 0)),
+        ),
+      ),
       const Positioned.fill(
         child: DecoratedBox(
           decoration: BoxDecoration(

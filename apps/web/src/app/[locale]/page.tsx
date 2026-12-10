@@ -21,6 +21,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 /** Quick links under the search box: polymers people open most. */
 const POPULAR = ['pp', 'pa6', 'abs', 'pc', 'peek'];
 
+// Hero photo: chemical plant at night by waa towaw, Unsplash License (free commercial use).
+// Hotlinked from Unsplash's CDN, which resizes per request.
+const HERO_PHOTO = {
+  id: 'photo-1768128834332-7d3479c8d634',
+  page: 'https://unsplash.com/photos/M2PPBz3p5a8',
+  credit: 'Photo: waa towaw / Unsplash',
+};
+const heroPhoto = (w: number) => `https://images.unsplash.com/${HERO_PHOTO.id}?w=${w}&q=80&fm=jpg&fit=crop&auto=format`;
+
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -57,10 +66,20 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <div className="space-y-14 lg:space-y-20">
-      {/* Hero: full-bleed rendered pellet image, purpose, product finder. */}
+      {/* Hero: full-bleed plant-at-night photo, purpose, product finder. */}
       <section className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img src="/img/hero-pellets.jpg" alt="" fetchPriority="high" className="absolute inset-0 size-full object-cover object-[70%_50%] opacity-80" />
+        <img
+          src={heroPhoto(1920)}
+          srcSet={[960, 1600, 2400, 3200].map((w) => `${heroPhoto(w)} ${w}w`).join(', ')}
+          sizes="100vw"
+          alt=""
+          fetchPriority="high"
+          className="absolute inset-0 size-full object-cover object-[65%_55%] opacity-90"
+        />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgb(14_19_26/0.97)_0%,rgb(14_19_26/0.88)_38%,rgb(14_19_26/0.35)_75%,rgb(14_19_26/0.2))] max-lg:bg-[linear-gradient(180deg,rgb(14_19_26/0.75),rgb(14_19_26/0.94)_55%)]" />
+        <a href={HERO_PHOTO.page} target="_blank" rel="noopener" className="absolute right-3 top-2 z-10 text-[11px] text-white/45 hover:text-white/80">
+          {HERO_PHOTO.credit}
+        </a>
         <div className="relative mx-auto flex min-h-[34rem] max-w-6xl flex-col justify-center px-4 pb-20 pt-10 lg:min-h-[40rem] lg:px-8 lg:pb-28 lg:pt-16">
           <p className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-black/30 px-3 py-1 text-[13px] text-[#B8C4D3] backdrop-blur">
             <span aria-hidden className="size-1.5 rounded-full bg-teal shadow-[0_0_8px_#22D3EE]" />
@@ -269,7 +288,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       {/* Closing call to action. */}
       <section className="relative overflow-hidden rounded-2xl border border-white/10 bg-navy px-6 py-10 text-white sm:px-10 lg:py-14">
-        <img src="/img/hero-pellets.jpg" alt="" loading="lazy" className="absolute inset-0 size-full object-cover opacity-50" />
+        <img src={heroPhoto(1600)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover object-[70%_50%] opacity-60" />
         <div aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgb(14_19_26/0.96)_35%,rgb(14_19_26/0.55))]" />
         <div className="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div>
