@@ -6,7 +6,8 @@ import { Link } from '@/i18n/navigation';
 import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
 import { TermText } from '@/components/content/TermText';
-import { FlashAnimation } from '@/components/defects/FlashAnimation';
+import { ANIMATED_DEFECTS, MouldingDefectAnimation, type MouldingDefect } from '@/components/defects/MouldingDefectAnimation';
+import { defectAnimLabels } from '@/components/defects/labels';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
 
@@ -35,7 +36,6 @@ export default async function DefectPage({ params }: Params) {
   if (!d) notFound();
   const t = await getTranslations('processes');
   const tcalc = await getTranslations('calc');
-  const ta = await getTranslations('defectAnim.flash');
   const other = locale === 'tr' ? 'en' : 'tr';
   const processName = pick(PROCESSES.find((x) => x.slug === d.process)!.name, locale);
   const symptoms = pick(d.symptoms, locale);
@@ -45,7 +45,9 @@ export default async function DefectPage({ params }: Params) {
   const testName = (s: string) => pick(TEST_METHODS.find((m) => m.slug === s)!.name, locale);
   const termName = (s: string) => pick(GLOSSARY.find((g) => g.slug === s)!.term, locale);
   const photo = d.process === 'extrusion' ? 'productionLine' : 'moldingLine';
-  const hasAnim = d.slug === 'flash';
+  const variant = ANIMATED_DEFECTS.find((v) => v === d.slug) as MouldingDefect | undefined;
+  const hasAnim = Boolean(variant);
+  const animLabels = variant ? await defectAnimLabels(variant) : null;
   // Each section links a term once, so a reader who jumps straight to "what to try" still gets the help.
   const seenBy: Record<string, Set<string>> = {};
   const seenFor = (id: string) => (seenBy[id[0]] ??= new Set<string>([d.slug]));
@@ -69,9 +71,7 @@ export default async function DefectPage({ params }: Params) {
           {hasAnim && (
             <div>
               <p className="mb-2 text-sm font-semibold text-teal">{t('defect.howItForms')}</p>
-              <FlashAnimation
-                labels={{ title: ta('title'), close: ta('close'), inject: ta('inject'), flash: ta('flash'), eject: ta('eject'), cool: ta('cool'), pressure: ta('pressure'), fin: ta('fin') }}
-              />
+              <MouldingDefectAnimation variant={variant!} labels={animLabels!} />
             </div>
           )}
         </div>

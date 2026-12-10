@@ -1,16 +1,21 @@
-export type FlashAnimationLabels = { title: string; close: string; inject: string; flash: string; cool: string; eject: string; fin: string; pressure: string };
+export type MouldingDefect = 'flash' | 'short-shot' | 'sink-marks' | 'warpage' | 'weld-lines';
+export const ANIMATED_DEFECTS: readonly MouldingDefect[] = ['short-shot', 'flash', 'sink-marks', 'warpage', 'weld-lines'];
+/** Five captions (close, inject, defect, cool, eject), the lens tag and the gauge label. */
+export type DefectAnimationLabels = { title: string; steps: [string, string, string, string, string]; tag: string; pressure: string };
 
 /**
- * Looping cross-section of one injection moulding cycle that ends in flash. Pellets drop from the hopper,
+ * Looping cross-section of one injection moulding cycle that ends in a defect. The machine is shared;
+ * the variant changes the flow, the gauge, the part and the close-up in the lens.
+ * Flash (the first variant): pellets drop from the hopper,
  * the screw turns and pushes melt through the sprue, the melt front runs round a cup-shaped cavity, the
  * pressure gauge swings into the red and melt seeps out along the parting line, cooling channels pull the
  * heat out, the mould opens, ejector pins push the cup off the core and a lens shows the fins.
  * Pure SVG + CSS keyframes, no JS. With reduced motion it shows the last frame only.
  */
-export function FlashAnimation({ labels, className = '' }: { labels: FlashAnimationLabels; className?: string }) {
-  const steps = [labels.close, labels.inject, labels.flash, labels.cool, labels.eject];
+export function MouldingDefectAnimation({ variant, labels, className = '' }: { variant: MouldingDefect; labels: DefectAnimationLabels; className?: string }) {
+  const steps = labels.steps;
   return (
-    <figure className={`fa overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(120%_90%_at_60%_40%,#132033_0%,#0A0F16_70%)] ${className}`}>
+    <figure className={`fa v-${variant} overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(120%_90%_at_60%_40%,#132033_0%,#0A0F16_70%)] ${className}`}>
       <style>{CSS}</style>
       <svg viewBox="0 0 640 300" role="img" aria-label={`${labels.title}: ${steps.join(', ')}`} className="block w-full">
         <defs>
@@ -101,7 +106,7 @@ export function FlashAnimation({ labels, className = '' }: { labels: FlashAnimat
             <rect x="392" y="128" width="40" height="5" rx="1" />
             <rect x="392" y="167" width="40" height="5" rx="1" />
           </g>
-          {[[405, 84], [405, 216]].map(([x, y]) => <circle key={`${x}-${y}`} className="fa-chan" cx={x} cy={y} r="4.5" fill="#1D4ED8" stroke="#60A5FA" strokeWidth="1" />)}
+          {[[405, 84], [405, 216]].map(([x, y]) => <circle key={`${x}-${y}`} className="fa-chan fa-chan-m" cx={x} cy={y} r="4.5" fill="#1D4ED8" stroke="#60A5FA" strokeWidth="1" />)}
           <rect x="420" y="38" width="30" height="224" rx="3" fill="url(#fa-steel-h)" stroke="#6B7C92" strokeWidth="1" />
           <rect x="450" y="132" width="190" height="36" rx="3" fill="url(#fa-steel)" stroke="#6B7C92" strokeWidth="1" />
         </g>
@@ -114,29 +119,19 @@ export function FlashAnimation({ labels, className = '' }: { labels: FlashAnimat
           <path className="fa-flowA" d="M262 148H333V107H392" fill="none" stroke="url(#fa-hot)" strokeWidth="14" strokeLinejoin="miter" pathLength="100" />
           <path className="fa-flowB" d="M333 148V193H392" fill="none" stroke="url(#fa-hot)" strokeWidth="14" strokeLinejoin="miter" pathLength="100" />
         </g>
-        <g className="fa-part">
-          <g className="fa-fins" filter="url(#fa-glow)">
-            <path d="M355 100l1.2-5-1.8-4 2.6-5 .8-6 2 5 1.6 4.5-1 4.5 2.6 6z" fill="#FFB020" />
-            <path d="M355 200l1.2 5-1.8 4 2.6 5 .8 6 2-5 1.6-4.5-1-4.5 2.6-6z" fill="#FFB020" />
-            <path d="M392 103l7-1.5 5 1-5 1.2z M392 197l7 1.5 5-1-5-1.2z" fill="#FFB020" opacity="0.85" />
-          </g>
-          <path className="fa-cup" d="M326 100H392V114H340V186H392V200H326Z" fill="url(#fa-cold)" />
-          <path className="fa-cup" d="M326 100H392V103H329V197H392V200H326Z" fill="#FFFFFF" opacity="0.25" />
-        </g>
+        <Part variant={variant} />
 
-        {/* Lens: magnified fin on the ejected cup. */}
+        {/* Lens: magnified view of the defect on the ejected part. */}
         <g className="fa-lens">
           <path d="M450 86L522 78" stroke="#FBBF24" strokeWidth="1.5" strokeDasharray="3 3" />
           <circle cx="566" cy="76" r="44" fill="#0A0F16" />
           <g clipPath="url(#fa-lens)">
-            <rect x="500" y="88" width="140" height="40" fill="url(#fa-cold)" />
-            <path d="M562 88l1.5-14-2-11 3.5-11 2 9 2.2 13-1 14z" fill="#FFB020" filter="url(#fa-glow)" />
-            <path d="M548 88h40" stroke="#FFFFFF" strokeOpacity="0.35" />
+            <Lens variant={variant} />
           </g>
           <circle cx="566" cy="76" r="44" fill="none" stroke="#FBBF24" strokeWidth="2.5" />
           <circle className="fa-ring" cx="566" cy="76" r="44" fill="none" stroke="#FBBF24" strokeWidth="2" />
-          <rect x="532" y="130" width="68" height="22" rx="11" fill="#FBBF24" />
-          <text x="566" y="145.5" textAnchor="middle" fill="#0A0F16" fontSize="13" fontWeight="700" fontFamily="var(--font-display, sans-serif)">{labels.fin}</text>
+          <rect x={566 - tagW(labels.tag) / 2} y="130" width={tagW(labels.tag)} height="22" rx="11" fill="#FBBF24" />
+          <text x="566" y="145.5" textAnchor="middle" fill="#0A0F16" fontSize="13" fontWeight="700" fontFamily="var(--font-display, sans-serif)">{labels.tag}</text>
         </g>
 
         {/* Parting line marker. */}
@@ -155,8 +150,109 @@ export function FlashAnimation({ labels, className = '' }: { labels: FlashAnimat
   );
 }
 
+const tagW = (t: string) => Math.max(68, t.length * 8 + 20);
+
+const CUP = 'M326 100H392V114H340V186H392V200H326Z';
+const SHINE = 'M326 100H392V103H329V197H392V200H326Z';
+
+function Part({ variant }: { variant: MouldingDefect }) {
+  if (variant === 'short-shot')
+    return (
+      <g className="fa-part">
+        {/* The lower leg never filled: the frozen front stops short with a rounded end. */}
+        <path className="fa-cup" d="M326 100H392V114H340V186H366Q372 193 366 200H326Z" fill="url(#fa-cold)" />
+        <path className="fa-cup" d="M366 186H392V200H366" fill="none" stroke="#FBBF24" strokeWidth="1.5" strokeDasharray="3 3" />
+        <path className="fa-cup" d={SHINE} fill="#FFFFFF" opacity="0.25" />
+      </g>
+    );
+  if (variant === 'sink-marks')
+    return (
+      <g className="fa-part">
+        <path className="fa-cup" d="M326 100H392V114H340V141H354V157H340V186H392V200H326Z" fill="url(#fa-cold)" />
+        <path className="fa-cup" d={SHINE} fill="#FFFFFF" opacity="0.25" />
+        {/* The thick rib root stays hot longest, then the surface opposite it is pulled in. */}
+        <circle className="fa-core" cx="342" cy="149" r="7" fill="#FF8A2A" filter="url(#fa-glow)" />
+        <path className="fa-sink" d="M326 139Q335 149 326 159Z" fill="#070B10" />
+      </g>
+    );
+  if (variant === 'warpage')
+    return (
+      <g className="fa-part">
+        <g className="fa-straight">
+          <path className="fa-cup" d={CUP} fill="url(#fa-cold)" />
+          <path className="fa-cup" d={SHINE} fill="#FFFFFF" opacity="0.25" />
+        </g>
+        {/* After ejection the hotter side keeps shrinking and the legs pull in. */}
+        <path className="fa-warped" d="M326 100Q364 100 390 112L386 126Q362 114 340 114V186Q362 186 386 174L390 188Q364 200 326 200Z" fill="url(#fa-cold)" />
+        <path className="fa-warped" d={CUP} fill="none" stroke="#FBBF24" strokeWidth="1.2" strokeDasharray="3 3" />
+      </g>
+    );
+  return (
+    <g className="fa-part">
+      {variant === 'flash' && (
+        <g className="fa-fins" filter="url(#fa-glow)">
+          <path d="M355 100l1.2-5-1.8-4 2.6-5 .8-6 2 5 1.6 4.5-1 4.5 2.6 6z" fill="#FFB020" />
+          <path d="M355 200l1.2 5-1.8 4 2.6 5 .8 6 2-5 1.6-4.5-1-4.5 2.6-6z" fill="#FFB020" />
+          <path d="M392 103l7-1.5 5 1-5 1.2z M392 197l7 1.5 5-1-5-1.2z" fill="#FFB020" opacity="0.85" />
+        </g>
+      )}
+      <path className="fa-cup" d={CUP} fill="url(#fa-cold)" />
+      <path className="fa-cup" d={SHINE} fill="#FFFFFF" opacity="0.25" />
+      {variant === 'weld-lines' && <path className="fa-cup" d="M326 150H340" stroke="#FBBF24" strokeWidth="1.5" />}
+    </g>
+  );
+}
+
+function Lens({ variant }: { variant: MouldingDefect }) {
+  switch (variant) {
+    case 'short-shot':
+      return (
+        <>
+          <path d="M500 60H566Q586 76 566 92H500Z" fill="url(#fa-cold)" />
+          <path d="M566 60H640M566 92H640M600 60V92" stroke="#FBBF24" strokeWidth="1.5" strokeDasharray="4 4" fill="none" />
+          <path d="M500 60H566" stroke="#FFFFFF" strokeOpacity="0.35" />
+        </>
+      );
+    case 'sink-marks':
+      return (
+        <>
+          {/* Wall seen from the side: rib below, shallow dip in the outer surface above it. */}
+          <path d="M500 56H546Q566 70 586 56H640V86H500Z" fill="url(#fa-cold)" />
+          <rect x="556" y="86" width="20" height="40" fill="url(#fa-cold)" />
+          <path d="M500 56H546Q566 70 586 56H640" fill="none" stroke="#FFFFFF" strokeOpacity="0.45" />
+          <path d="M546 50H586" stroke="#FBBF24" strokeWidth="1.5" strokeDasharray="3 3" />
+        </>
+      );
+    case 'warpage':
+      return (
+        <>
+          <path d="M510 70Q566 96 622 70L622 80Q566 106 510 80Z" fill="url(#fa-cold)" />
+          <path d="M510 70H622" stroke="#FBBF24" strokeWidth="1.5" strokeDasharray="4 4" />
+        </>
+      );
+    case 'weld-lines':
+      return (
+        <>
+          {/* Top view of a wall with a hole: the two fronts meet behind it and leave a line. */}
+          <rect x="510" y="40" width="112" height="80" fill="url(#fa-cold)" />
+          <circle cx="566" cy="62" r="10" fill="#0A0F16" stroke="#FFFFFF" strokeOpacity="0.35" />
+          <path className="fa-weld" d="M566 72V120" stroke="#FBBF24" strokeWidth="2" pathLength="100" />
+          <path d="M540 62Q550 84 562 92M592 62Q582 84 570 92" fill="none" stroke="#FFFFFF" strokeOpacity="0.5" strokeWidth="1.5" strokeDasharray="3 3" />
+        </>
+      );
+    default:
+      return (
+        <>
+          <rect x="500" y="88" width="140" height="40" fill="url(#fa-cold)" />
+          <path d="M562 88l1.5-14-2-11 3.5-11 2 9 2.2 13-1 14z" fill="#FFB020" filter="url(#fa-glow)" />
+          <path d="M548 88h40" stroke="#FFFFFF" strokeOpacity="0.35" />
+        </>
+      );
+  }
+}
+
 const D = '10s';
-const CYCLE = ['fa-dim', 'fa-moving', 'fa-screw', 'fa-flowA', 'fa-flowB', 'fa-cup', 'fa-fins', 'fa-part', 'fa-pins', 'fa-needle', 'fa-redzone', 'fa-chan', 'fa-lens', 'fa-cap', 'fa-progress'];
+const CYCLE = ['fa-core', 'fa-sink', 'fa-straight', 'fa-warped', 'fa-weld', 'fa-dim', 'fa-moving', 'fa-screw', 'fa-flowA', 'fa-flowB', 'fa-cup', 'fa-fins', 'fa-part', 'fa-pins', 'fa-needle', 'fa-redzone', 'fa-chan', 'fa-lens', 'fa-cap', 'fa-progress'];
 const CSS = `
 .fa *{transform-box:fill-box}
 ${CYCLE.map((c) => `.fa .${c}`).join(',')}{animation-duration:${D};animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.45,0,.25,1)}
@@ -205,12 +301,40 @@ ${CYCLE.map((c) => `.fa .${c}`).join(',')}{animation-duration:${D};animation-ite
 @keyframes fa-c4{0%,58%{opacity:0}60%,96%{opacity:1}98%,100%{opacity:0}}
 .fa .fa-progress{animation-name:fa-prog;animation-timing-function:linear}
 @keyframes fa-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* Short shot: too little pressure, the lower front freezes half way. */
+.fa.v-short-shot .fa-flowB{animation-name:fa-flowB-short}
+@keyframes fa-flowB-short{0%,24%{stroke-dashoffset:100;opacity:1}40%,50%{stroke-dashoffset:52;opacity:1}58%,100%{stroke-dashoffset:52;opacity:0}}
+.fa.v-short-shot .fa-needle,.fa.v-weld-lines .fa-needle,.fa.v-warpage .fa-needle,.fa.v-sink-marks .fa-needle{animation-name:fa-needle-ok}
+@keyframes fa-needle-ok{0%,15%{transform:rotate(-120deg)}32%{transform:rotate(-30deg)}46%{transform:rotate(-10deg)}58%{transform:rotate(-70deg)}70%,100%{transform:rotate(-120deg)}}
+.fa.v-short-shot .fa-needle{animation-name:fa-needle-low}
+@keyframes fa-needle-low{0%,15%{transform:rotate(-120deg)}34%{transform:rotate(-55deg)}46%{transform:rotate(-60deg)}58%{transform:rotate(-95deg)}70%,100%{transform:rotate(-120deg)}}
+.fa:not(.v-flash) .fa-redzone{animation-name:none}
+/* Sink: the rib root glows longest, then the opposite surface dips. */
+.fa .fa-core,.fa .fa-sink{opacity:0}
+.fa.v-sink-marks .fa-core{animation-name:fa-core}
+@keyframes fa-core{0%,50%{opacity:0}53%,60%{opacity:1}66%,100%{opacity:0}}
+.fa.v-sink-marks .fa-sink{transform-origin:left center;animation-name:fa-sink}
+@keyframes fa-sink{0%,52%{opacity:0;transform:scaleX(0)}60%,95%{opacity:1;transform:scaleX(1)}98%,100%{opacity:0}}
+/* Warpage: the moving half runs hot, the ejected part bows. */
+.fa.v-warpage .fa-chan-m{animation-name:fa-chan-hot}
+@keyframes fa-chan-hot{0%,44%{fill:#1D4ED8;filter:none}50%,56%{fill:#F97316;filter:drop-shadow(0 0 5px #F97316)}62%,100%{fill:#1D4ED8;filter:none}}
+.fa.v-warpage .fa-straight{animation-name:fa-straight}
+@keyframes fa-straight{0%,72%{opacity:1}76%,100%{opacity:0}}
+.fa .fa-warped{opacity:0}
+.fa.v-warpage .fa-warped{animation-name:fa-warped}
+@keyframes fa-warped{0%,72%{opacity:0}76%,96%{opacity:1}98%,100%{opacity:0}}
+/* Weld line: the line in the lens draws itself as the fronts meet. */
+.fa .fa-weld{stroke-dasharray:100 100;animation-name:fa-weld}
+@keyframes fa-weld{0%,80%{stroke-dashoffset:100}88%,100%{stroke-dashoffset:0}}
 @media (prefers-reduced-motion: reduce){
 .fa *{animation:none!important}
 .fa .fa-moving{transform:translateX(120px)}
 .fa .fa-part{transform:translate(86px,6px)}
 .fa .fa-flowA,.fa .fa-flowB,.fa .fa-cap0,.fa .fa-cap1,.fa .fa-cap2,.fa .fa-cap3,.fa .fa-progress{opacity:0}
-.fa .fa-cap4,.fa .fa-lens,.fa .fa-cup,.fa .fa-fins{opacity:1}
+.fa .fa-cap4,.fa .fa-lens,.fa .fa-cup,.fa .fa-fins,.fa.v-sink-marks .fa-sink,.fa.v-warpage .fa-warped{opacity:1}
+.fa.v-warpage .fa-straight{opacity:0}
+.fa .fa-weld{stroke-dashoffset:0}
+.fa.v-short-shot .fa-flowB{opacity:0}
 .fa .fa-dim{opacity:.6}
 .fa .fa-needle{transform:rotate(-120deg)}
 }

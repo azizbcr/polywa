@@ -1351,15 +1351,45 @@
     }
   },
   "defectAnim": {
-    "flash": {
-      "title": "How flash forms",
+    "common": {
       "close": "The mould closes",
       "inject": "The screw pushes melt into the cavity",
-      "flash": "Pressure runs too high: melt seeps out where the mould halves meet",
-      "eject": "The mould opens and ejector pins push the part out, with thin fins at its edges",
-      "fin": "Flash",
-      "cool": "Cooling channels take the heat out of the part",
       "pressure": "Pressure"
+    },
+    "flash": {
+      "title": "How flash forms",
+      "defect": "Pressure runs too high: melt seeps out where the mould halves meet",
+      "cool": "Cooling channels take the heat out of the part",
+      "eject": "The mould opens and ejector pins push the part out, with thin fins at its edges",
+      "tag": "Flash"
+    },
+    "short-shot": {
+      "title": "How a short shot forms",
+      "defect": "Too little melt or pressure: one flow front slows down and freezes before the end of the cavity",
+      "cool": "The part cools with the unfilled end still empty",
+      "eject": "Out comes an incomplete part with a rounded edge where the melt stopped",
+      "tag": "Short"
+    },
+    "sink-marks": {
+      "title": "How a sink mark forms",
+      "defect": "Holding pressure packs the cavity, but the gate freezes while the thick rib root is still molten",
+      "cool": "The thick section cools last and shrinks, pulling the outer surface in",
+      "eject": "The part comes out with a shallow dip on the face opposite the rib",
+      "tag": "Sink"
+    },
+    "warpage": {
+      "title": "How warpage forms",
+      "defect": "The cavity fills and packs normally",
+      "cool": "One mould half runs hotter than the other, so the two sides cool unevenly",
+      "eject": "After ejection the hotter side keeps shrinking and the part bows out of shape",
+      "tag": "Warp"
+    },
+    "weld-lines": {
+      "title": "How a weld line forms",
+      "defect": "The melt splits around an obstacle such as a hole and flows on as two fronts",
+      "cool": "The fronts meet behind it after they have cooled a little, so they fuse poorly",
+      "eject": "A fine line stays where the fronts met; the part is weaker along it",
+      "tag": "Weld line"
     }
   }
 }

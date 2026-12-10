@@ -1351,15 +1351,45 @@
     }
   },
   "defectAnim": {
-    "flash": {
-      "title": "Çapak nasıl oluşur",
+    "common": {
       "close": "Kalıp kapanır",
       "inject": "Vida eriyiği kalıp boşluğuna basar",
-      "flash": "Basınç fazla gelir: eriyik, kalıp yarılarının birleştiği çizgiden dışarı sızar",
-      "eject": "Kalıp açılır, iticiler parçayı çıkarır: kenarlarında ince çapak var",
-      "fin": "Çapak",
-      "cool": "Parça, kalıptaki soğutma kanallarıyla soğur",
       "pressure": "Basınç"
+    },
+    "flash": {
+      "title": "Çapak nasıl oluşur",
+      "defect": "Basınç fazla gelir: eriyik, kalıp yarılarının birleştiği çizgiden dışarı sızar",
+      "cool": "Parça, kalıptaki soğutma kanallarıyla soğur",
+      "eject": "Kalıp açılır, iticiler parçayı çıkarır: kenarlarında ince çapak var",
+      "tag": "Çapak"
+    },
+    "short-shot": {
+      "title": "Eksik baskı nasıl oluşur",
+      "defect": "Eriyik ya da basınç yetmez: akış cephelerinden biri yavaşlar ve kalıbın sonuna varmadan donar",
+      "cool": "Parça, dolmayan ucu boş kalmış hâlde soğur",
+      "eject": "Kalıptan eksik bir parça çıkar; eriyiğin durduğu yerde kenar yuvarlaktır",
+      "tag": "Eksik"
+    },
+    "sink-marks": {
+      "title": "Çökme izi nasıl oluşur",
+      "defect": "Ütüleme basıncı boşluğu doldurur, ama kalın nervür kökü hâlâ eriyikken giriş donar",
+      "cool": "Kalın bölge en son soğur ve çekerek dış yüzeyi içeri doğru çeker",
+      "eject": "Parça, nervürün karşısındaki yüzünde sığ bir çukurla çıkar",
+      "tag": "Çökme"
+    },
+    "warpage": {
+      "title": "Çarpılma nasıl oluşur",
+      "defect": "Kalıp boşluğu normal şekilde dolar ve ütülenir",
+      "cool": "Kalıp yarılarından biri diğerinden sıcaktır, iki taraf eşit soğumaz",
+      "eject": "Kalıptan çıktıktan sonra sıcak taraf çekmeye devam eder ve parça eğilir",
+      "tag": "Çarpılma"
+    },
+    "weld-lines": {
+      "title": "Birleşme izi nasıl oluşur",
+      "defect": "Eriyik delik gibi bir engelin etrafında ikiye ayrılır, iki cephe olarak ilerler",
+      "cool": "Cepheler engelin arkasında biraz soğumuş olarak buluşur ve iyi kaynaşmaz",
+      "eject": "Buluştukları yerde ince bir çizgi kalır; parça bu çizgi boyunca daha zayıftır",
+      "tag": "Birleşme izi"
     }
   }
 }
