@@ -1126,7 +1126,12 @@
       "analytical": "Analytical",
       "optical": "Colour and appearance"
     },
-    "category": "Category"
+    "category": "Category",
+    "howItRuns": "How it runs",
+    "inDefects": "Troubleshooting guides that use it",
+    "inAdditives": "Additives it helps check",
+    "sameCategory": "Other tests in this group",
+    "termHint": "Underlined terms open a short explanation."
   },
   "recommend": {
     "title": "Material recommender",
@@ -1390,6 +1395,63 @@
       "cool": "The fronts meet behind it after they have cooled a little, so they fuse poorly",
       "eject": "A fine line stays where the fronts met; the part is weaker along it",
       "tag": "Weld line"
+    }
+  },
+  "testAnim": {
+    "mfi-mfr": {
+      "title": "How a melt flow test runs",
+      "s0": "Pellets go into a heated barrel and melt",
+      "s1": "A standard weight presses the piston down on the melt",
+      "s2": "Melt flows out of a small die; the strand is cut at fixed intervals",
+      "s3": "The cut pieces are weighed: the flow rate is worked out from their mass",
+      "weight": "Weight",
+      "weigh": "Weighed"
+    },
+    "tensile": {
+      "title": "How a tensile test runs",
+      "s0": "A dog-bone specimen is clamped in two grips",
+      "s1": "The crosshead pulls at a constant speed; at first the curve is a straight line, its slope is the modulus",
+      "s2": "At the yield point the specimen narrows in one place (necking) and keeps stretching",
+      "s3": "The specimen breaks: strength and elongation at break are read from the curve",
+      "stress": "Stress",
+      "strain": "Strain",
+      "modulus": "Modulus",
+      "yield": "Yield",
+      "break": "Break"
+    },
+    "dsc": {
+      "title": "How a DSC scan runs",
+      "s0": "A few milligrams of sample go into a small pan, next to an empty reference pan",
+      "s1": "Both pans are heated at a steady rate; the instrument records the difference in heat flow",
+      "s2": "At the glass transition the baseline steps: the amorphous part starts to move",
+      "s3": "Crystals melt and absorb heat: a peak marks the melting temperature",
+      "sample": "Sample",
+      "reference": "Reference",
+      "heatFlow": "Heat flow",
+      "temperature": "Temperature",
+      "tg": "Tg",
+      "tm": "Melting",
+      "endo": "endothermic"
+    },
+    "charpy": {
+      "title": "How a Charpy impact test runs",
+      "s0": "A notched bar lies on two supports; the pendulum is raised to a set height",
+      "s1": "The pendulum is released and swings down",
+      "s2": "It hits the bar behind the notch and breaks it",
+      "s3": "It swings on less high than it started: the difference is the energy the bar absorbed",
+      "start": "Start height",
+      "end": "End height",
+      "absorbed": "Absorbed energy"
+    },
+    "izod": {
+      "title": "How an Izod impact test runs",
+      "s0": "A notched bar is clamped upright; the pendulum is raised to a set height",
+      "s1": "The pendulum is released and swings down",
+      "s2": "It hits the free end on the notched side and breaks it",
+      "s3": "It swings on less high than it started: the difference is the energy the bar absorbed",
+      "start": "Start height",
+      "end": "End height",
+      "absorbed": "Absorbed energy"
     }
   }
 }
