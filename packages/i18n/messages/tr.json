@@ -687,7 +687,10 @@
       "causesHint": "Biri ya da birkaçı aynı anda etkili olabilir",
       "otherDefects": "Diğer hatalar",
       "howItForms": "Nasıl oluşur",
-      "related": "Daha fazlası"
+      "related": "Daha fazlası",
+      "termOpen": "Sözlükte ayrıntısını aç",
+      "termClose": "Kapat",
+      "termHint": "Altı noktalı terimlere dokun, kısa açıklaması açılır."
     }
   },
   "testing": {

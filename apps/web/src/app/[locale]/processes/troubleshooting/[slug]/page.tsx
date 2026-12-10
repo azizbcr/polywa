@@ -5,6 +5,7 @@ import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
+import { TermText } from '@/components/content/TermText';
 import { FlashAnimation } from '@/components/defects/FlashAnimation';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
@@ -45,6 +46,11 @@ export default async function DefectPage({ params }: Params) {
   const termName = (s: string) => pick(GLOSSARY.find((g) => g.slug === s)!.term, locale);
   const photo = d.process === 'extrusion' ? 'productionLine' : 'moldingLine';
   const hasAnim = d.slug === 'flash';
+  // Each section links a term once, so a reader who jumps straight to "what to try" still gets the help.
+  const seenBy: Record<string, Set<string>> = {};
+  const seenFor = (id: string) => (seenBy[id[0]] ??= new Set<string>([d.slug]));
+  const termLabels = { open: t('defect.termOpen'), close: t('defect.termClose') };
+  const tt = (text: string, id: string) => <TermText text={text} locale={locale} seen={seenFor(id)} idPrefix={id} labels={termLabels} />;
 
   return (
     <article className="space-y-12">
@@ -58,6 +64,7 @@ export default async function DefectPage({ params }: Params) {
             <h1 className="mt-3 font-display text-[2.4rem] font-bold leading-[1.05] sm:text-6xl">{pick(d.name, locale)}</h1>
             <p className="mt-1 font-display text-lg text-[#93A3B5]" lang={other}>{d.name[other]}</p>
             <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-[#C9D3DF]">{symptoms[0]}</p>
+            <p className="mt-4 text-sm text-[#93A3B5]"><span aria-hidden className="mr-1.5 underline decoration-teal decoration-dotted decoration-2 underline-offset-4">Aa</span>{t('defect.termHint')}</p>
           </div>
           {hasAnim && (
             <div>
@@ -74,7 +81,7 @@ export default async function DefectPage({ params }: Params) {
         <h2 id="symptoms" className="font-display text-2xl font-bold text-fg">{t('symptoms')}</h2>
         <ul className={`grid gap-3 ${symptoms.length > 1 ? 'sm:grid-cols-2' : ''}`}>
           {symptoms.map((s) => (
-            <li key={s} className="rounded-lg border border-border border-l-4 border-l-primary bg-surface p-5 text-[17px] leading-relaxed text-fg">{s}</li>
+            <li key={s} className="rounded-lg border border-border border-l-4 border-l-primary bg-surface p-5 text-[17px] leading-relaxed text-fg">{tt(s, `s${symptoms.indexOf(s)}`)}</li>
           ))}
         </ul>
       </section>
@@ -88,7 +95,7 @@ export default async function DefectPage({ params }: Params) {
           {causes.map((c) => (
             <li key={c} className="flex gap-3 rounded-lg border border-border bg-surface p-4 text-[15px] leading-relaxed text-fg">
               <span aria-hidden className="mt-1 size-2.5 shrink-0 rotate-45 bg-warning" />
-              <span>{c}</span>
+              <span>{tt(c, `c${causes.indexOf(c)}`)}</span>
             </li>
           ))}
         </ul>
@@ -105,7 +112,7 @@ export default async function DefectPage({ params }: Params) {
               <li key={a} className="relative flex gap-4 pb-5 last:pb-0">
                 {i < actions.length - 1 && <span aria-hidden className="absolute left-[15px] top-8 bottom-0 w-px bg-border" />}
                 <span className="relative z-10 grid size-8 shrink-0 place-items-center rounded-full border border-success/50 bg-success/15 font-mono text-sm font-semibold text-success">{i + 1}</span>
-                <span className="pt-1 text-[15px] leading-relaxed text-fg">{a}</span>
+                <span className="pt-1 text-[15px] leading-relaxed text-fg">{tt(a, `a${i}`)}</span>
               </li>
             ))}
           </ol>
