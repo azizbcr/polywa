@@ -1211,7 +1211,9 @@
       "little": "little effect"
     },
     "matrixCaption": "Typical trend versus the unmodified polymer. Open a row for details.",
-    "additive": "Additive"
+    "additive": "Additive",
+    "basePolymer": "Polymer",
+    "compassTitle": "Effect at a glance"
   },
   "recycling": {
     "title": "Recycling",
