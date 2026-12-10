@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { pick } from '@/lib/content/locale';
 import { dayIndex, tipHref } from '@/lib/content/links';
 import { MORE } from '@/components/layout/nav';
+import { IconCompare, IconFactory, IconMaterials, IconRecommend } from '@/components/layout/Icons';
 import { Plaque, type PlaqueFinish } from '@/components/polymers/Plaque';
 import { pageMeta } from '@/lib/seo';
 
@@ -33,21 +34,35 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const counts = { materials: POLYMER_INDEX.length, testing: TEST_METHODS.length, defects: PROCESS_DEFECTS.length };
   // The four jobs people come here for, in the order they usually arise: pick, weigh up, shortlist, fix.
   const tasks = [
-    { key: 'find', href: '/polymers', count: counts.materials, accent: 'border-t-primary' },
-    { key: 'compare', href: '/compare', count: 0, accent: 'border-t-fg' },
-    { key: 'recommend', href: '/recommend', count: 0, accent: 'border-t-fg' },
-    { key: 'fix', href: '/processes/troubleshooting', count: Math.max(counts.defects - 3, 0), accent: 'border-t-[#B5562B]' },
+    { key: 'find', href: '/polymers', count: counts.materials, Icon: IconMaterials },
+    { key: 'compare', href: '/compare', count: 0, Icon: IconCompare },
+    { key: 'recommend', href: '/recommend', count: 0, Icon: IconRecommend },
+    { key: 'fix', href: '/processes/troubleshooting', count: Math.max(counts.defects - 3, 0), Icon: IconFactory },
   ] as const;
+  // The hero headline is two clauses; the second (the outcome) carries the brand gradient.
+  const title = t('heroTitle');
+  const cut = title.indexOf(', ');
+  const [lead, outcome] = cut > 0 ? [title.slice(0, cut + 1), title.slice(cut + 2)] : [title, ''];
   const sample = CASE.map((s) => POLYMER_INDEX.find((p) => p.slug === s)).filter((p) => p !== undefined);
 
   return (
     <div className="space-y-14 lg:space-y-20">
       {/* Hero: full-bleed ink band. Left: what Polywa is + the recommender box. Right: the sample case. */}
-      <section className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden bg-navy text-white lg:-mt-10">
+      <section className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-40 size-[34rem] rounded-full bg-[radial-gradient(closest-side,rgb(34_211_238/0.16),transparent)]" />
+        <HexChain />
         <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] gap-10 px-4 pb-12 pt-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:px-8 lg:pb-16 lg:pt-16">
           <div>
-            <h1 className="max-w-[16ch] font-display text-[2.35rem] font-bold leading-[1.04] sm:text-5xl lg:text-[3.6rem]">{t('heroTitle')}</h1>
-            <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-white/72">{t('heroLead')}</p>
+            <h1 className="relative max-w-[17ch] font-display text-[2.3rem] lg:max-w-[20ch] font-bold leading-[1.06] sm:text-5xl lg:text-[3.25rem]">
+              {lead}
+              {outcome && (
+                <>
+                  {' '}
+                  <span className="text-gradient">{outcome}</span>
+                </>
+              )}
+            </h1>
+            <p className="relative mt-5 max-w-[46ch] text-[17px] leading-relaxed text-[#93A3B5]">{t('heroLead')}</p>
           </div>
           <div aria-labelledby="case-h" className="hidden lg:block">
             <div className="mb-3 flex items-baseline justify-between gap-4">
@@ -74,9 +89,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section aria-labelledby="tasks-h" className="-mt-6 lg:-mt-10">
         <h2 id="tasks-h" className="text-base font-semibold text-fg">{t('tasksTitle')}</h2>
         <ul className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-          {tasks.map(({ key, href, count, accent }) => (
+          {tasks.map(({ key, href, count, Icon }) => (
             <li key={key}>
-              <Link href={href} className={`group flex h-full min-h-[7.5rem] flex-col rounded-[4px] border border-border border-t-4 ${accent} bg-surface p-4 transition-colors hover:border-fg/40 lg:min-h-[9rem] lg:p-5`}>
+              <Link href={href} className="group flex h-full min-h-[8.5rem] flex-col rounded-xl border border-border bg-surface p-4 transition-colors hover:border-primary/60 lg:min-h-[10rem] lg:p-5">
+                <span aria-hidden className="bg-gradient-brand mb-3 grid size-9 place-items-center rounded-lg text-[#06111F]">
+                  <Icon className="size-5" />
+                </span>
                 <span className="font-display text-lg font-bold leading-tight text-fg group-hover:text-primary lg:text-xl">{t(`task.${key}.title`)}</span>
                 <span className="mt-1.5 text-sm leading-snug text-fg-muted">{t(`task.${key}.body`, { count })}</span>
               </Link>
@@ -114,7 +132,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16">
         <section aria-labelledby="tools-h">
           <h2 id="tools-h" className="font-display text-2xl font-bold text-fg sm:text-3xl">{t('toolsTitle')}</h2>
-          <ul className="mt-5 grid border-t border-fg/80 sm:grid-cols-2 sm:gap-x-8">
+          <ul className="mt-5 grid border-t border-border sm:grid-cols-2 sm:gap-x-8">
             {MORE.map(({ key, href, Icon }) => (
               <li key={key} className="border-b border-border">
                 <Link href={href} className="group flex items-center gap-3 py-3.5 text-[15px] font-medium text-fg hover:text-primary">
@@ -136,5 +154,26 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </section>
       </div>
     </div>
+  );
+}
+
+/** Hero motif: a short chain of hexagonal rings (a polymer backbone), drawn in hairline blue and cyan. */
+function HexChain() {
+  const ring = (x: number, y: number) => `M${x} ${y - 26} l22.5 13 v26 l-22.5 13 l-22.5 -13 v-26 z`;
+  const rings = [
+    [40, 40], [85, 66], [130, 40], [175, 66], [220, 40], [265, 66],
+  ];
+  return (
+    <svg aria-hidden viewBox="0 0 300 110" className="pointer-events-none absolute -right-6 top-2 w-[17rem] opacity-35 lg:hidden">
+      <defs>
+        <linearGradient id="hx" x1="0" x2="1">
+          <stop offset="0" stopColor="#3B82F6" />
+          <stop offset="1" stopColor="#22D3EE" />
+        </linearGradient>
+      </defs>
+      {rings.map(([x, y]) => (
+        <path key={`${x}`} d={ring(x!, y!)} fill="none" stroke="url(#hx)" strokeWidth="1.6" />
+      ))}
+    </svg>
   );
 }

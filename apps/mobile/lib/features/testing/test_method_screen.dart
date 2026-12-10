@@ -34,7 +34,7 @@ class TestMethodScreen extends StatelessWidget {
                   Text('${s('testing2.instrument')} · ${s('testing2.categories.${m.category}')}',
                       style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 12.5)),
                   const SizedBox(height: 4),
-                  Text(m.instrument.of(locale), style: const TextStyle(fontFamily: 'Archivo', color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700)),
+                  Text(m.instrument.of(locale), style: const TextStyle(fontFamily: 'SpaceGrotesk', color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700)),
                 ]),
               ),
             ]),

@@ -57,11 +57,11 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-sm focus:bg-surface focus:px-3 focus:py-2">
         {t('skipToContent')}
       </a>
-      <header className="print:hidden sticky top-0 z-30 border-b border-black/20 bg-navy text-white">
+      <header className="print:hidden sticky top-0 z-30 border-b border-white/10 bg-navy/90 text-white backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 lg:h-16 lg:px-8">
           <Link href="/" className="mr-4 flex items-center gap-2.5" aria-label="Polywa">
             <Logo />
-            <span className="font-display text-[21px] font-bold tracking-[-0.01em] [font-stretch:85%]">Polywa</span>
+            <span className="font-display text-[21px] font-bold tracking-[-0.02em]">polywa<span className="text-teal">.</span></span>
           </Link>
           <nav aria-label={tt('mainNav')} className="hidden h-full items-stretch md:flex">
             {TABS.filter((x) => x.key !== 'home').map(({ key, href }) => (
@@ -94,7 +94,9 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
               <span className="text-navy dark:text-white">
                 <Logo />
               </span>
-              Polywa
+              <span className="tracking-[-0.02em]">
+                polywa<span className="text-accent">.</span>
+              </span>
             </p>
             <p className="mt-3 text-sm leading-relaxed text-fg-muted">{tf('principles')}</p>
           </div>

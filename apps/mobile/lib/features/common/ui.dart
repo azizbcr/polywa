@@ -75,7 +75,7 @@ class Plaque extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 2),
               child: FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(abbreviation, style: TextStyle(fontFamily: 'Archivo', fontWeight: FontWeight.w700, fontSize: fs, color: fg, letterSpacing: -0.2)),
+                child: Text(abbreviation, style: TextStyle(fontFamily: 'SpaceGrotesk', fontWeight: FontWeight.w700, fontSize: fs, color: fg, letterSpacing: -0.2)),
               ),
             ),
           ),

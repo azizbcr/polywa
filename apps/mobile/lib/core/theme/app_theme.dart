@@ -63,8 +63,8 @@ abstract final class AppTheme {
     final radius = BorderRadius.circular(Radii.md);
     final base = (brightness == Brightness.light ? Typography.material2021().black : Typography.material2021().white)
         .apply(bodyColor: text, displayColor: text, fontFamily: AppFonts.text);
-    // Display styles use the semi-condensed Archivo cut, like the web headings.
-    TextStyle? display(TextStyle? t, FontWeight w) => t?.copyWith(fontFamily: AppFonts.display, fontWeight: w, letterSpacing: -0.2);
+    // Display styles use Space Grotesk, like the web headings; it runs wide, so tighten it a little.
+    TextStyle? display(TextStyle? t, FontWeight w) => t?.copyWith(fontFamily: AppFonts.display, fontWeight: w, letterSpacing: -0.4);
     final textTheme = base.copyWith(
       displayLarge: display(base.displayLarge, FontWeight.w700),
       displayMedium: display(base.displayMedium, FontWeight.w700),
@@ -83,12 +83,12 @@ abstract final class AppTheme {
       scaffoldBackgroundColor: bg,
       dividerColor: border,
       dividerTheme: DividerThemeData(color: border, thickness: 1, space: 1),
-      appBarTheme: AppBarTheme(
-        backgroundColor: brightness == Brightness.light ? BrandColors.navy : surface,
+      appBarTheme: const AppBarTheme(
+        backgroundColor: BrandColors.navy,
         foregroundColor: Colors.white,
         elevation: 0,
         scrolledUnderElevation: 0,
-        titleTextStyle: const TextStyle(fontFamily: AppFonts.display, fontWeight: FontWeight.w700, fontSize: 20, color: Colors.white),
+        titleTextStyle: TextStyle(fontFamily: AppFonts.display, fontWeight: FontWeight.w700, fontSize: 20, color: Colors.white),
       ),
       cardTheme: CardThemeData(
         color: surface,
@@ -98,27 +98,25 @@ abstract final class AppTheme {
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: surface,
-        indicatorColor: text.withValues(alpha: 0.08),
+        indicatorColor: accent.withValues(alpha: 0.14),
         indicatorShape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.md)),
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         height: 66,
-        iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(color: s.contains(WidgetState.selected) ? text : textMuted)),
+        iconTheme: WidgetStateProperty.resolveWith((s) => IconThemeData(color: s.contains(WidgetState.selected) ? accent : textMuted)),
         labelTextStyle: WidgetStateProperty.resolveWith(
-          (s) => TextStyle(fontFamily: AppFonts.text, fontSize: 11, fontWeight: s.contains(WidgetState.selected) ? FontWeight.w600 : FontWeight.w500, color: s.contains(WidgetState.selected) ? text : textMuted),
+          (s) => TextStyle(fontFamily: AppFonts.text, fontSize: 10.5, letterSpacing: -0.1, fontWeight: s.contains(WidgetState.selected) ? FontWeight.w600 : FontWeight.w500, color: s.contains(WidgetState.selected) ? accent : textMuted),
         ),
       ),
+      // Selected chips take a cyan/teal tint instead of inverting, so the label colour never depends on state.
       chipTheme: ChipThemeData(
-        shape: sharp,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.md)),
         side: BorderSide(color: border),
         backgroundColor: surface,
-        selectedColor: text,
-        checkmarkColor: bg,
+        selectedColor: accent.withValues(alpha: 0.18),
         showCheckmark: false,
-        labelStyle: WidgetStateTextStyle.resolveWith(
-          (s) => TextStyle(fontFamily: AppFonts.text, color: s.contains(WidgetState.selected) ? bg : text, fontWeight: FontWeight.w500),
-        ),
-        secondaryLabelStyle: TextStyle(color: bg, fontWeight: FontWeight.w600),
+        labelStyle: TextStyle(fontFamily: AppFonts.text, color: text, fontWeight: FontWeight.w500),
+        secondaryLabelStyle: TextStyle(fontFamily: AppFonts.text, color: text, fontWeight: FontWeight.w600),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(shape: sharp, textStyle: const TextStyle(fontFamily: AppFonts.text, fontWeight: FontWeight.w600)),
@@ -159,6 +157,6 @@ abstract final class AppTheme {
 
 /// Font families bundled in pubspec.yaml.
 abstract final class AppFonts {
-  static const display = 'Archivo';
-  static const text = 'IBMPlexSans';
+  static const display = 'SpaceGrotesk';
+  static const text = 'Inter';
 }

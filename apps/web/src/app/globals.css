@@ -25,20 +25,23 @@
   --color-cls-thermoset: var(--pw-cls-thermoset);
   --color-cls-elastomer: var(--pw-cls-elastomer);
   --color-cls-tpe: var(--pw-cls-tpe);
-  --radius-sm: 3px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
-  --radius-xl: 10px;
-  --radius-2xl: 12px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
 }
 
 html { color-scheme: light; }
 html.dark { color-scheme: dark; }
 body { background: var(--pw-bg); color: var(--pw-text); }
 .tnum { font-variant-numeric: tabular-nums; }
-/* Archivo is variable in width: headings run semi-condensed, which keeps long Turkish words on one line. */
-.font-display { font-stretch: 88%; letter-spacing: -0.01em; }
-h1.font-display, .display-xl { font-stretch: 82%; letter-spacing: -0.02em; }
+/* Space Grotesk runs wide: tighten headings slightly. */
+.font-display { letter-spacing: -0.015em; }
+h1.font-display, .display-xl { letter-spacing: -0.03em; }
+/* Signature: blue-to-cyan gradient used for the hero's second line and task icons. */
+.text-gradient { background: linear-gradient(90deg, #3B82F6, #22D3EE); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.bg-gradient-brand { background-image: linear-gradient(135deg, #3B82F6, #22D3EE); }
 :focus-visible { outline: 2px solid var(--pw-focus); outline-offset: 2px; }
 
 /* Structure-class hues used by the polymer chart (thermoplastic / thermoset / elastomer / TPE). */
@@ -58,7 +61,7 @@ html.dark {
 
 /* Categorical series hues for comparison charts, fixed order by selection slot (never by rank). */
 :root {
-  --pw-series-1: #1F4E9C;
+  --pw-series-1: #2563EB;
   --pw-series-2: #C4581F;
   --pw-series-3: #2C8A6E;
   --pw-series-4: #B08300;

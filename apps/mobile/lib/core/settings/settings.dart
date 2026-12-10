@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AppSettings {
-  const AppSettings({this.locale, this.themeMode = ThemeMode.system});
+  const AppSettings({this.locale, this.themeMode = ThemeMode.dark});
   final Locale? locale; // null → follow device
   final ThemeMode themeMode;
   AppSettings copyWith({Locale? locale, bool clearLocale = false, ThemeMode? themeMode}) =>
@@ -20,7 +20,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
   AppSettings build() {
     final p = ref.read(sharedPrefsProvider);
     final code = p.getString(_kLocale);
-    final theme = ThemeMode.values.firstWhere((m) => m.name == p.getString(_kTheme), orElse: () => ThemeMode.system);
+    final theme = ThemeMode.values.firstWhere((m) => m.name == p.getString(_kTheme), orElse: () => ThemeMode.dark);
     return AppSettings(locale: code == null ? null : Locale(code), themeMode: theme);
   }
 
