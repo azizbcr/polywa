@@ -27,18 +27,19 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
   const tt = (text: string, id: string) => <TermText text={text} locale={locale} seen={(seenBy[id.split('-')[0]] ??= new Set([guide.slug]))} idPrefix={id} labels={termLabels} />;
   const zoneNames = deep.stages.map((z) => z.name[loc]) as [string, string, string];
   const stagesTitle = deep.stagesTitle?.[loc] ?? td('zones');
+  const h = (k: 'line' | 'lineHint' | 'startup' | 'compare' | 'defects') => deep.headings?.[k]?.[loc] ?? td(k);
   const stagesLead = deep.stagesLead?.[loc] ?? td('zonesLead');
   const machineParts = deep.parts.map((p) => ({ key: p.key, name: p.name[loc], does: p.does[loc], watch: p.watch[loc] }));
-  const machineLabels = { title: td('line'), does: td('does'), watch: td('watch'), hint: td('lineHint') };
+  const machineLabels = { title: h('line'), does: td('does'), watch: td('watch'), hint: h('lineHint') };
 
   const toc = [
-    ['line', td('line')],
+    ['line', h('line')],
     ['zones', stagesTitle],
     ['settings', td('settings')],
     ['products', td('products')],
-    ['startup', td('startup')],
-    ['compare', td('compare')],
-    ['defects', td('defects')],
+    ['startup', h('startup')],
+    ['compare', h('compare')],
+    ['defects', h('defects')],
   ] as const;
   const heading = 'font-display text-[1.75rem] font-bold leading-tight text-fg sm:text-[2rem]';
 
@@ -66,7 +67,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
 
       <section id="line" className="scroll-mt-24 space-y-5">
         <div className="max-w-3xl">
-          <h2 className={heading}>{td('line')}</h2>
+          <h2 className={heading}>{h('line')}</h2>
           <p className="mt-2 text-fg-muted">{deep.lineLead?.[loc] ?? td('lineLead')}</p>
         </div>
         {guide.slug === 'injection-molding' ? (
@@ -157,7 +158,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
 
       <section id="startup" className="scroll-mt-24 grid gap-6 lg:grid-cols-[18rem_1fr]">
         <div>
-          <h2 className={heading}>{td('startup')}</h2>
+          <h2 className={heading}>{h('startup')}</h2>
           <p className="mt-2 text-sm text-fg-muted">{td('startupLead')}</p>
         </div>
         <ol>
@@ -172,7 +173,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
       </section>
 
       <section id="compare" className="scroll-mt-24 space-y-5">
-        <h2 className={heading}>{td('compare')}</h2>
+        <h2 className={heading}>{h('compare')}</h2>
         <div className="overflow-x-auto rounded-xl border border-border">
           <table className="w-full min-w-[36rem] text-left text-[15px]">
             <thead className="bg-surface text-sm">
@@ -198,7 +199,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
       {defects.length > 0 && (
         <section id="defects" className="scroll-mt-24 space-y-5">
           <div className="max-w-3xl">
-            <h2 className={heading}>{td('defects')}</h2>
+            <h2 className={heading}>{h('defects')}</h2>
             <p className="mt-2 text-fg-muted">{td('defectsLead')}</p>
           </div>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
