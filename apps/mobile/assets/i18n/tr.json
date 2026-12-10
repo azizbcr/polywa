@@ -1126,7 +1126,12 @@
       "analytical": "Analitik",
       "optical": "Renk ve görünüm"
     },
-    "category": "Kategori"
+    "category": "Kategori",
+    "howItRuns": "Nasıl yapılır",
+    "inDefects": "Bu testin geçtiği hata rehberleri",
+    "inAdditives": "Kontrolünde kullanıldığı katkılar",
+    "sameCategory": "Aynı gruptaki diğer testler",
+    "termHint": "Altı çizili terimlere dokununca kısa açıklama açılır."
   },
   "recommend": {
     "title": "Malzeme önerici",
@@ -1390,6 +1395,63 @@
       "cool": "Cepheler engelin arkasında biraz soğumuş olarak buluşur ve iyi kaynaşmaz",
       "eject": "Buluştukları yerde ince bir çizgi kalır; parça bu çizgi boyunca daha zayıftır",
       "tag": "Birleşme izi"
+    }
+  },
+  "testAnim": {
+    "mfi-mfr": {
+      "title": "Eriyik akış testi nasıl yapılır",
+      "s0": "Granül ısıtılmış bir silindire konur ve erir",
+      "s1": "Standart bir ağırlık pistonu eriyiğin üzerine bastırır",
+      "s2": "Eriyik küçük bir kalıptan (die) akar; çıkan iplik belirli aralıklarla kesilir",
+      "s3": "Kesilen parçalar tartılır: akış hızı bunların kütlesinden hesaplanır",
+      "weight": "Ağırlık",
+      "weigh": "Tartılır"
+    },
+    "tensile": {
+      "title": "Çekme testi nasıl yapılır",
+      "s0": "Kemik şeklindeki numune iki çeneye sıkıştırılır",
+      "s1": "Travers sabit hızla çeker; eğri önce düz bir çizgidir, eğimi modülü verir",
+      "s2": "Akma noktasında numune bir yerde incelir (boyun verme) ve uzamaya devam eder",
+      "s3": "Numune kopar: kopma dayanımı ve kopma uzaması eğriden okunur",
+      "stress": "Gerilme",
+      "strain": "Uzama",
+      "modulus": "Modül",
+      "yield": "Akma",
+      "break": "Kopma"
+    },
+    "dsc": {
+      "title": "DSC taraması nasıl yapılır",
+      "s0": "Birkaç miligram numune küçük bir kaba, yanına boş bir referans kabı konur",
+      "s1": "İki kap sabit hızla ısıtılır; cihaz ısı akışındaki farkı kaydeder",
+      "s2": "Camsı geçişte taban çizgisi basamak yapar: amorf kısım hareketlenir",
+      "s3": "Kristaller erir ve ısı çeker: bir pik erime sıcaklığını gösterir",
+      "sample": "Numune",
+      "reference": "Referans",
+      "heatFlow": "Isı akışı",
+      "temperature": "Sıcaklık",
+      "tg": "Tg",
+      "tm": "Erime",
+      "endo": "endotermik"
+    },
+    "charpy": {
+      "title": "Charpy darbe testi nasıl yapılır",
+      "s0": "Çentikli çubuk iki desteğin üzerine yatırılır; sarkaç belirli bir yüksekliğe kaldırılır",
+      "s1": "Sarkaç bırakılır ve aşağı salınır",
+      "s2": "Çubuğa çentiğin arkasından çarpar ve kırar",
+      "s3": "Başladığından daha az yükselir: aradaki fark çubuğun soğurduğu enerjidir",
+      "start": "Başlangıç yüksekliği",
+      "end": "Son yükseklik",
+      "absorbed": "Soğurulan enerji"
+    },
+    "izod": {
+      "title": "Izod darbe testi nasıl yapılır",
+      "s0": "Çentikli çubuk dik olarak sıkıştırılır; sarkaç belirli bir yüksekliğe kaldırılır",
+      "s1": "Sarkaç bırakılır ve aşağı salınır",
+      "s2": "Serbest uca çentikli taraftan çarpar ve kırar",
+      "s3": "Başladığından daha az yükselir: aradaki fark çubuğun soğurduğu enerjidir",
+      "start": "Başlangıç yüksekliği",
+      "end": "Son yükseklik",
+      "absorbed": "Soğurulan enerji"
     }
   }
 }

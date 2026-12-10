@@ -1,11 +1,15 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { TEST_METHODS, getTestMethod } from '@polywa/content';
+import { ADDITIVES, PROCESS_DEFECTS, TEST_METHODS, getTestMethod, photoUrl } from '@polywa/content';
 import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { DraftNote } from '@/components/content/DraftNote';
+import { ChipLinks } from '@/components/content/ChipLinks';
+import { TermText } from '@/components/content/TermText';
 import { pick } from '@/lib/content/locale';
 import { IconTesting } from '@/components/layout/Icons';
+import { ANIMATED_TESTS, TestAnimation, type AnimatedTest } from '@/components/testing/TestAnimation';
+import { testAnimLabels } from '@/components/testing/labels';
 import { pageMeta } from '@/lib/seo';
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
@@ -27,53 +31,78 @@ export default async function TestMethodPage({ params }: Params) {
   if (!m) notFound();
   const t = await getTranslations('testing');
   const t2 = await getTranslations('testing2');
+  const tp = await getTranslations('processes');
+  const anim = ANIMATED_TESTS.find((x) => x === slug) as AnimatedTest | undefined;
+  const animLabels = anim ? await testAnimLabels(anim) : null;
+  const defects = PROCESS_DEFECTS.filter((d) => d.relatedTests.includes(slug));
+  const additives = ADDITIVES.filter((a) => a.relatedTests?.includes(slug));
+  const siblings = TEST_METHODS.filter((x) => x.category === m.category && x.slug !== slug);
+  const seen = new Set<string>();
+  const termLabels = { open: tp('defect.termOpen'), close: tp('defect.termClose') };
+  const tt = (text: string, id: string) => <TermText text={text} locale={locale} seen={seen} idPrefix={id} labels={termLabels} />;
+  const heading = 'font-display text-[1.75rem] font-bold leading-tight text-fg';
 
   return (
-    <article className="space-y-10">
-      <nav aria-label="breadcrumb" className="text-sm text-fg-muted">
-        <Link href="/test-methods" className="hover:text-primary hover:underline">{t2('title')}</Link>
-        <span aria-hidden className="mx-2">/</span>
-        <span>{t2(`categories.${m.category}`)}</span>
-      </nav>
-      <header className="max-w-3xl">
-        <h1 className="font-display text-[2.2rem] font-bold leading-[1.05] text-fg sm:text-5xl">{pick(m.name, locale)}</h1>
-        <p className="mt-4 text-lg leading-relaxed text-fg sm:text-xl">{pick(m.measures, locale)}</p>
-      </header>
-      <dl className="grid max-w-4xl border-y border-border sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <div className="flex gap-3 py-4 sm:pr-6">
-          <IconTesting className="mt-0.5 size-6 shrink-0 text-fg-muted" />
+    <article className="space-y-12">
+      <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
+        <img src={photoUrl('testLab', 2000)} alt="" className="absolute inset-0 size-full object-cover opacity-25" />
+        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(14_19_26/0.97)_35%,rgb(14_19_26/0.75))]" />
+        <div className={`relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:px-8 lg:py-14 ${anim ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center' : ''}`}>
           <div>
-            <dt className="text-[13px] text-fg-muted">{t2('instrument')}</dt>
-            <dd className="mt-0.5 font-medium text-fg">{pick(m.instrument, locale)}</dd>
+            <Link href="/test-methods" className="inline-block text-sm text-teal hover:underline">← {t2('title')}</Link>
+            <p className="mt-6 w-fit rounded-full border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{t2(`categories.${m.category}`)}</p>
+            <h1 className="mt-3 font-display text-[2.3rem] font-bold leading-[1.05] sm:text-5xl">{pick(m.name, locale)}</h1>
+            <p className="mt-5 max-w-[48ch] text-[17px] leading-relaxed text-[#C9D3DF]">{pick(m.measures, locale)}</p>
+            <p className="mt-5 flex max-w-[48ch] items-start gap-2.5 text-sm text-[#C9D3DF]">
+              <IconTesting className="mt-0.5 size-5 shrink-0 text-teal" />
+              <span><span className="text-[#93A3B5]">{t2('instrument')}: </span>{pick(m.instrument, locale)}</span>
+            </p>
+            <p className="mt-4 text-sm text-[#93A3B5]"><span aria-hidden className="mr-1.5 underline decoration-teal decoration-dotted decoration-2 underline-offset-4">Aa</span>{t2('termHint')}</p>
           </div>
+          {anim && animLabels && (
+            <div>
+              <p className="mb-2 text-sm font-semibold text-teal">{t2('howItRuns')}</p>
+              <TestAnimation test={anim} labels={animLabels} />
+            </div>
+          )}
         </div>
-        <div className="border-t border-border py-4 sm:border-l sm:border-t-0 sm:pl-6">
-          <dt className="text-[13px] text-fg-muted">{t2('category')}</dt>
-          <dd className="mt-0.5 font-medium text-fg">{t2(`categories.${m.category}`)}</dd>
-        </div>
-      </dl>
-      <DraftNote />
-      <section className="max-w-3xl">
-        <h2 className="font-display text-2xl font-bold text-fg">{t('principle')}</h2>
-        <p className="mt-3 text-[17px] leading-relaxed text-fg">{pick(m.principle, locale)}</p>
+      </header>
+
+      <section className="grid gap-6 lg:grid-cols-[14rem_1fr]">
+        <h2 className={heading}>{t('principle')}</h2>
+        <p className="max-w-[68ch] text-[17px] leading-relaxed text-fg">{tt(pick(m.principle, locale), 'p')}</p>
       </section>
-      <div className="grid max-w-4xl gap-10 md:grid-cols-2">
-        <section>
-          <h2 className="border-b border-fg/80 pb-2 font-display text-xl font-bold text-fg">{t('useItFor')}</h2>
-          <ul>{pick(m.useItFor, locale).map((x) => <li key={x} className="border-b border-border py-3 text-[15px] leading-snug">{x}</li>)}</ul>
+
+      <section className="grid gap-6 lg:grid-cols-[14rem_1fr]">
+        <h2 className={heading}>{t('useItFor')}</h2>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {pick(m.useItFor, locale).map((x, i) => (
+            <li key={x} className="rounded-lg border border-border border-l-4 border-l-primary bg-surface p-4 text-[15px] leading-relaxed text-fg">{tt(x, `u${i}`)}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="grid gap-6 lg:grid-cols-[14rem_1fr]">
+        <h2 className={heading}>{t('report')}</h2>
+        <ul className="grid gap-2 sm:grid-cols-2">
+          {pick(m.report, locale).map((x) => (
+            <li key={x} className="flex items-start gap-3 rounded-lg border border-border bg-surface p-4 text-[15px] leading-snug text-fg">
+              <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-[4px] border-[1.5px] border-teal text-[11px] font-bold text-teal">✓</span>
+              {x}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {(defects.length > 0 || additives.length > 0 || siblings.length > 0) && (
+        <section className="space-y-5 rounded-xl border border-border bg-surface p-5 sm:p-6">
+          <ChipLinks label={t2('inDefects')} items={defects.map((d) => ({ href: `/processes/troubleshooting/${d.slug}`, text: pick(d.name, locale) }))} />
+          <ChipLinks label={t2('inAdditives')} items={additives.map((a) => ({ href: `/additives/${a.slug}`, text: pick(a.name, locale) }))} />
+          <ChipLinks label={t2('sameCategory')} items={siblings.map((x) => ({ href: `/test-methods/${x.slug}`, text: pick(x.name, locale) }))} />
         </section>
-        <section>
-          <h2 className="border-b border-fg/80 pb-2 font-display text-xl font-bold text-fg">{t('report')}</h2>
-          <ul>
-            {pick(m.report, locale).map((x) => (
-              <li key={x} className="flex gap-3 border-b border-border py-3 text-[15px] leading-snug">
-                <span aria-hidden className="mt-1 size-3.5 shrink-0 rounded-[2px] border-[1.5px] border-fg/60" />
-                {x}
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+      )}
+
+      <DraftNote />
       <p className="max-w-3xl text-sm text-fg-muted">{t('standardsNote')}</p>
     </article>
   );
