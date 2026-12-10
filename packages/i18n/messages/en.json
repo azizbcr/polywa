@@ -1245,9 +1245,11 @@
       "title": "How flash forms",
       "close": "The mould closes",
       "inject": "The screw pushes melt into the cavity",
-      "flash": "Melt seeps out where the mould halves meet",
-      "eject": "The part comes out with thin fins at its edges",
-      "fin": "Flash"
+      "flash": "Pressure runs too high: melt seeps out where the mould halves meet",
+      "eject": "The mould opens and ejector pins push the part out, with thin fins at its edges",
+      "fin": "Flash",
+      "cool": "Cooling channels take the heat out of the part",
+      "pressure": "Pressure"
     }
   }
 }

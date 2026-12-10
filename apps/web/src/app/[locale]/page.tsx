@@ -183,7 +183,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <img src={photoUrl('moldingLine', 1200)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover opacity-60" />
             <span aria-hidden className="absolute inset-0 bg-[rgb(14_19_26/0.35)]" />
             <div className="relative">
-          <DefectPreview locale={locale} labels={{ from: t('previewFrom'), symptom: t('previewSymptom'), cause: t('previewCause'), action: t('previewAction'), open: t('previewOpen') }} anim={{ title: ta('title'), close: ta('close'), inject: ta('inject'), flash: ta('flash'), eject: ta('eject'), fin: ta('fin') }} />
+          <DefectPreview locale={locale} labels={{ from: t('previewFrom'), symptom: t('previewSymptom'), cause: t('previewCause'), action: t('previewAction'), open: t('previewOpen') }} anim={{ title: ta('title'), close: ta('close'), inject: ta('inject'), flash: ta('flash'), eject: ta('eject'), cool: ta('cool'), pressure: ta('pressure'), fin: ta('fin') }} />
             </div>
           </div>
         </div>

@@ -27,7 +27,7 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
   const t = await getTranslations('processes');
   const tcalc = await getTranslations('calc');
   const ta = await getTranslations('defectAnim.flash');
-  const flashLabels = { title: ta('title'), close: ta('close'), inject: ta('inject'), flash: ta('flash'), eject: ta('eject'), fin: ta('fin') };
+  const flashLabels = { title: ta('title'), close: ta('close'), inject: ta('inject'), flash: ta('flash'), eject: ta('eject'), cool: ta('cool'), pressure: ta('pressure'), fin: ta('fin') };
   const active = FILTERS.find((f) => f === p);
   const items = active ? PROCESS_DEFECTS.filter((x) => x.process === active) : PROCESS_DEFECTS;
   const processName = (slug: string) => pick(PROCESSES.find((x) => x.slug === slug)!.name, locale);

@@ -1245,9 +1245,11 @@
       "title": "Çapak nasıl oluşur",
       "close": "Kalıp kapanır",
       "inject": "Vida eriyiği kalıp boşluğuna basar",
-      "flash": "Eriyik, kalıp yarılarının birleştiği çizgiden dışarı sızar",
-      "eject": "Parça, kenarlarında ince çapakla çıkar",
-      "fin": "Çapak"
+      "flash": "Basınç fazla gelir: eriyik, kalıp yarılarının birleştiği çizgiden dışarı sızar",
+      "eject": "Kalıp açılır, iticiler parçayı çıkarır: kenarlarında ince çapak var",
+      "fin": "Çapak",
+      "cool": "Parça, kalıptaki soğutma kanallarıyla soğur",
+      "pressure": "Basınç"
     }
   }
 }
