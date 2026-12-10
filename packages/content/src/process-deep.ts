@@ -1267,5 +1267,264 @@ export const BLOW_DEEP: ProcessDeepDive = {
   ],
 };
 
-export const PROCESS_DEEP_DIVES: ProcessDeepDive[] = [EXTRUSION_DEEP, INJECTION_DEEP, COMPOUNDING_DEEP, BLOW_DEEP];
+export const THERMO_DEEP: ProcessDeepDive = {
+  slug: 'thermoforming',
+  review: d,
+  headings: {
+    startup: { en: 'Setting up a new tool', tr: 'Yeni bir kalıbı devreye alma' },
+    compare: { en: 'Thin gauge or heavy gauge?', tr: 'İnce levha mı, kalın levha mı?' },
+  },
+  lead: {
+    en: 'A plastic sheet is warmed until it is soft like leather, pulled into a cold mould by vacuum and pressure, cooled for a moment and punched out. Yoghurt cups, food trays, blister packs and fridge liners are made this way.',
+    tr: 'Plastik bir levha deri kıvamında yumuşayana kadar ısıtılır, vakum ve basınçla soğuk bir kalıba çekilir, kısa süre soğutulur ve kesilip çıkarılır. Yoğurt kapları, gıda tepsileri, blister ambalajlar ve buzdolabı iç kabinleri böyle üretilir.',
+  },
+  lineLead: {
+    en: 'An inline thin-gauge thermoforming line for cups, left to right. Tap a number to see what each station does.',
+    tr: 'Bardak üreten, hat içi ince levha termoform hattı, soldan sağa. Numaralara dokun, her istasyonun ne yaptığını gör.',
+  },
+  parts: [
+    {
+      key: 'roll',
+      name: { en: 'Sheet roll and chain rails', tr: 'Levha rulosu ve zincir rayları' },
+      does: {
+        en: 'The sheet comes off a roll (or straight from an extruder) and is gripped at both edges by spiked chains that carry it through every station.',
+        tr: 'Levha bir rulodan (veya doğrudan ekstrüderden) gelir ve her iki kenarından, onu tüm istasyonlardan taşıyan çivili zincirlerle tutulur.',
+      },
+      watch: {
+        en: 'Sheet with uneven thickness or frozen-in orientation heats and shrinks unevenly, so the formed parts differ across the web.',
+        tr: 'Kalınlığı düzensiz ya da donmuş yönlenmesi olan levha düzensiz ısınır ve çeker; bu yüzden şekillenen parçalar levha genişliği boyunca farklı çıkar.',
+      },
+    },
+    {
+      key: 'oven',
+      name: { en: 'Oven (heaters)', tr: 'Fırın (ısıtıcılar)' },
+      does: {
+        en: 'Rows of ceramic, quartz or halogen heaters above and below the sheet bring it to forming temperature. Each zone can be set separately to heat edges or corners more.',
+        tr: 'Levhanın üstündeki ve altındaki seramik, kuvars veya halojen ısıtıcı sıraları levhayı şekillendirme sıcaklığına getirir. Kenarları veya köşeleri daha çok ısıtmak için her bölge ayrı ayarlanabilir.',
+      },
+      watch: {
+        en: 'The sheet must be soft through its whole thickness. Too fast heating burns the surface while the core is still stiff; too much sag lets the sheet touch the lower heaters.',
+        tr: 'Levha tüm kalınlığı boyunca yumuşamalıdır. Çok hızlı ısıtma, çekirdek hâlâ sertken yüzeyi yakar; aşırı sarkma levhanın alt ısıtıcılara değmesine yol açar.',
+      },
+    },
+    {
+      key: 'plug',
+      name: { en: 'Plug assist', tr: 'Ön gerdirme zımbası' },
+      does: {
+        en: 'Plugs push the soft sheet into each cavity before the vacuum pulls, carrying material to the bottom so the cup is not too thin there.',
+        tr: 'Zımbalar, vakum çekmeden önce yumuşak levhayı her gözün içine iter; malzemeyi tabana taşıyarak bardağın orada fazla incelmesini önler.',
+      },
+      watch: {
+        en: 'Plug material, temperature, shape and depth decide the wall thickness profile. A cold plug chills the sheet and leaves marks.',
+        tr: 'Zımbanın malzemesi, sıcaklığı, şekli ve derinliği et kalınlığı dağılımını belirler. Soğuk zımba levhayı soğutur ve iz bırakır.',
+      },
+    },
+    {
+      key: 'mould',
+      name: { en: 'Forming mould, vacuum and air', tr: 'Şekillendirme kalıbı, vakum ve hava' },
+      does: {
+        en: 'A water-cooled aluminium mould with small vent holes. Vacuum from below and compressed air from above press the sheet onto the mould surface, which copies the shape and cools it.',
+        tr: 'Küçük hava delikleri olan, su ile soğutulan alüminyum kalıp. Alttan vakum ve üstten basınçlı hava levhayı kalıp yüzeyine bastırır; yüzey şekli kopyalar ve levhayı soğutur.',
+      },
+      watch: {
+        en: 'Blocked vent holes leave soft corners and poor detail; webbing appears when too much sheet is drawn into a tight corner.',
+        tr: 'Tıkalı hava delikleri yumuşak köşe ve zayıf detay bırakır; dar bir köşeye fazla levha çekildiğinde katlanma (webbing) oluşur.',
+      },
+    },
+    {
+      key: 'trim',
+      name: { en: 'Trim press', tr: 'Kesme presi' },
+      does: {
+        en: 'Steel-rule or matched punch-and-die tools cut the formed parts out of the sheet in register with the forming station.',
+        tr: 'Çelik bıçaklı ya da eşleşmiş zımba-matris kalıpları, şekillendirme istasyonuyla hizalı olarak parçaları levhadan keser.',
+      },
+      watch: {
+        en: 'Cutting a sheet that is still warm gives angel hair and burrs; a shrinking web drifts out of register with the tool.',
+        tr: 'Hâlâ ılık olan levhayı kesmek ince tel çapaklar (angel hair) ve çapak bırakır; çeken levha kalıpla hizasından kayar.',
+      },
+    },
+    {
+      key: 'stacker',
+      name: { en: 'Stacker', tr: 'İstifleyici' },
+      does: {
+        en: 'Counts and nests the cut parts into stacks for packing.',
+        tr: 'Kesilen parçaları sayar ve paketleme için iç içe istifler.',
+      },
+      watch: {
+        en: 'Parts that stick together in the stack usually have too little draft or were stacked while still warm.',
+        tr: 'İstifte birbirine yapışan parçaların genellikle kalıp çıkma açısı yetersizdir ya da hâlâ ılıkken istiflenmiştir.',
+      },
+    },
+    {
+      key: 'skeleton',
+      name: { en: 'Skeleton winder or granulator', tr: 'İskelet sarıcı veya kırıcı' },
+      does: {
+        en: 'What is left of the sheet after trimming, the skeleton, is wound up or ground straight back into flakes for the sheet extruder.',
+        tr: 'Kesimden sonra levhadan geriye kalan iskelet sarılır ya da doğrudan levha ekstrüderi için pul halinde kırılır.',
+      },
+      watch: {
+        en: 'Skeleton is often a large share of the sheet, so it must be kept clean and returned at a steady ratio.',
+        tr: 'İskelet çoğu zaman levhanın büyük bir kısmıdır; bu yüzden temiz tutulmalı ve sabit bir oranda geri verilmelidir.',
+      },
+    },
+  ],
+  stagesTitle: { en: 'One cycle, step by step', tr: 'Bir çevrim, adım adım' },
+  stagesLead: {
+    en: 'All stations work at the same time on different parts of the web; each index moves the sheet one step forward.',
+    tr: 'Tüm istasyonlar aynı anda levhanın farklı bölümleri üzerinde çalışır; her ilerletme levhayı bir adım ileri taşır.',
+  },
+  stages: [
+    {
+      key: 'index',
+      name: { en: 'Index', tr: 'İlerletme' },
+      does: { en: 'The chains move the heated sheet into the former and the formed parts into the trim press.', tr: 'Zincirler ısınmış levhayı şekillendirme istasyonuna, şekillenmiş parçaları kesme presine taşır.' },
+    },
+    {
+      key: 'close',
+      name: { en: 'Close and plug', tr: 'Kapama ve zımba' },
+      does: { en: 'The mould rises and seals against the sheet; the plugs push the sheet into the cavities.', tr: 'Kalıp yükselir ve levhaya sızdırmaz şekilde dayanır; zımbalar levhayı gözlerin içine iter.' },
+    },
+    {
+      key: 'form',
+      name: { en: 'Vacuum and pressure forming', tr: 'Vakum ve basınçla şekillendirme' },
+      does: { en: 'Vacuum and air press the sheet against the cold cavity walls.', tr: 'Vakum ve hava levhayı soğuk göz duvarlarına bastırır.' },
+    },
+    {
+      key: 'cool',
+      name: { en: 'Cooling', tr: 'Soğutma' },
+      does: { en: 'The parts stay on the mould until they are stiff enough to keep their shape.', tr: 'Parçalar şekillerini koruyacak kadar sertleşene dek kalıpta kalır.' },
+    },
+    {
+      key: 'release',
+      name: { en: 'Release', tr: 'Ayırma' },
+      does: { en: 'A short air blow frees the parts, the mould drops and the plugs lift.', tr: 'Kısa bir hava üflemesi parçaları ayırır, kalıp iner ve zımbalar kalkar.' },
+    },
+    {
+      key: 'trim',
+      name: { en: 'Trim and stack', tr: 'Kesme ve istifleme' },
+      does: { en: 'The previous set of parts is punched out and stacked; the skeleton moves on.', tr: 'Bir önceki parça grubu kesilir ve istiflenir; iskelet yoluna devam eder.' },
+    },
+  ],
+  settings: [
+    {
+      key: 'heater',
+      name: { en: 'Heater settings and heating time', tr: 'Isıtıcı ayarları ve ısıtma süresi' },
+      affects: { en: 'Sheet temperature and how even it is across the web and through the thickness.', tr: 'Levha sıcaklığını ve bunun levha boyunca ve kalınlık içinde ne kadar eşit olduğunu belirler.' },
+      tooHigh: { en: 'Excess sag, webbing, thin spots, blistering or a glossy, degraded surface.', tr: 'Aşırı sarkma, katlanma, ince noktalar, kabarma veya parlak, bozulmuş yüzey.' },
+      tooLow: { en: 'Poor detail, stress whitening, cracking in corners, parts that spring back.', tr: 'Zayıf detay, gerilme beyazlaması, köşelerde çatlama, geri esneyen parçalar.' },
+    },
+    {
+      key: 'plug-depth',
+      name: { en: 'Plug depth and timing', tr: 'Zımba derinliği ve zamanlaması' },
+      affects: { en: 'How material is shared between bottom, walls and rim.', tr: 'Malzemenin taban, duvarlar ve ağız arasında nasıl paylaştırıldığını belirler.' },
+      tooHigh: { en: 'Thin rims and side walls, plug marks on the bottom.', tr: 'İnce ağız ve yan duvarlar, tabanda zımba izleri.' },
+      tooLow: { en: 'Thin bottoms and corners that fail top-load or drop tests.', tr: 'Üstten yük veya düşürme testlerinde kalan ince taban ve köşeler.' },
+    },
+    {
+      key: 'vacuum-air',
+      name: { en: 'Vacuum and forming air', tr: 'Vakum ve şekillendirme havası' },
+      affects: { en: 'How sharply the sheet copies the mould and how fast it cools.', tr: 'Levhanın kalıbı ne kadar keskin kopyaladığını ve ne kadar hızlı soğuduğunu belirler.' },
+      tooHigh: { en: 'Sheet torn at thin spots, marks from vent holes.', tr: 'İnce noktalarda yırtılan levha, hava deliklerinden kalan izler.' },
+      tooLow: { en: 'Rounded corners, unclear embossing, slow cooling.', tr: 'Yuvarlaklaşmış köşeler, belirsiz kabartma, yavaş soğuma.' },
+    },
+    {
+      key: 'mould-temp',
+      name: { en: 'Mould temperature', tr: 'Kalıp sıcaklığı' },
+      affects: { en: 'Cooling speed, gloss, shrinkage and, for PP and PET, crystallinity.', tr: 'Soğuma hızını, parlaklığı, çekmeyi ve PP ile PET’te kristalliği etkiler.' },
+      tooHigh: { en: 'Slower cycle, parts that deform after release.', tr: 'Yavaşlayan çevrim, ayrıldıktan sonra deforme olan parçalar.' },
+      tooLow: { en: 'Chill marks, frozen-in stress, parts that warp later.', tr: 'Soğuk izleri, donmuş gerilme, sonradan çarpılan parçalar.' },
+    },
+    {
+      key: 'cycle',
+      name: { en: 'Cycle rate', tr: 'Çevrim hızı' },
+      affects: { en: 'Output; also the time the sheet spends in the oven and on the mould.', tr: 'Kapasiteyi; ayrıca levhanın fırında ve kalıpta geçirdiği süreyi belirler.' },
+      tooHigh: { en: 'Under-heated sheet and parts released too warm.', tr: 'Yeterince ısınmamış levha ve fazla sıcak ayrılan parçalar.' },
+      tooLow: { en: 'Lost output; the sheet may overheat if the oven is not turned down.', tr: 'Kapasite kaybı; fırın kısılmazsa levha aşırı ısınabilir.' },
+    },
+  ],
+  products: [
+    {
+      key: 'cups',
+      name: { en: 'Cups and dairy pots', tr: 'Bardak ve süt ürünü kapları' },
+      how: { en: 'Multi-cavity, plug-assisted forming with in-line trimming and stacking at high speed.', tr: 'Yüksek hızda, zımba destekli, çok gözlü şekillendirme; hat içi kesme ve istifleme.' },
+      polymers: ['pp', 'ps', 'pla'],
+    },
+    {
+      key: 'trays',
+      name: { en: 'Food trays and clamshells', tr: 'Gıda tepsileri ve menteşeli kaplar' },
+      how: { en: 'Clear or coloured sheet, often with a barrier layer for meat and ready meals.', tr: 'Şeffaf veya renkli levha; et ve hazır yemek için çoğunlukla bariyer katmanlı.' },
+      polymers: ['pet', 'pp', 'ps'],
+    },
+    {
+      key: 'blister',
+      name: { en: 'Blister packs', tr: 'Blister ambalajlar' },
+      how: { en: 'Small cavities in thin clear film, sealed to foil or card; pharmaceuticals and small goods.', tr: 'İnce şeffaf filmde küçük gözler, folyo veya kartona yapıştırılır; ilaç ve küçük ürünler.' },
+      polymers: ['pvc', 'pet'],
+    },
+    {
+      key: 'liners',
+      name: { en: 'Fridge liners and bath tubs', tr: 'Buzdolabı iç kabini ve küvetler' },
+      how: { en: 'Heavy-gauge single sheets formed one at a time, often with deep draws.', tr: 'Tek tek şekillendirilen kalın levhalar, çoğunlukla derin çekmeyle.' },
+      polymers: ['abs', 'ps', 'pmma'],
+    },
+    {
+      key: 'panels',
+      name: { en: 'Vehicle and machine panels', tr: 'Araç ve makine panelleri' },
+      how: { en: 'Large parts in low volumes where an injection mould would cost too much.', tr: 'Enjeksiyon kalıbının fazla pahalıya geleceği düşük adetli büyük parçalar.' },
+      polymers: ['abs', 'pc', 'hdpe'],
+    },
+    {
+      key: 'clear',
+      name: { en: 'Clear displays and covers', tr: 'Şeffaf teşhir ve kapaklar' },
+      how: { en: 'Clear sheet dried before heating to avoid bubbles.', tr: 'Kabarcık oluşmaması için ısıtmadan önce kurutulmuş şeffaf levha.' },
+      polymers: ['petg', 'pc', 'pmma'],
+    },
+  ],
+  startup: {
+    en: [
+      'Dry the sheet if it is hygroscopic (PC, PMMA, PETG), and check its thickness across the width.',
+      'Heat the oven zones and the mould water; set the chain width to the sheet.',
+      'Run sheet through the oven and check sag and surface temperature across the web.',
+      'Start forming with gentle vacuum, then add plug depth and forming air until the shape is complete.',
+      'Cut sections from parts and measure wall thickness in bottoms and corners; adjust plug and heater zones.',
+      'Set the trim press in register, start stacking and record the settings.',
+    ],
+    tr: [
+      'Levha nem çekiyorsa (PC, PMMA, PETG) kurut ve genişlik boyunca kalınlığını kontrol et.',
+      'Fırın bölgelerini ve kalıp suyunu ısıt; zincir genişliğini levhaya göre ayarla.',
+      'Levhayı fırından geçir; levha boyunca sarkmayı ve yüzey sıcaklığını kontrol et.',
+      'Hafif vakumla şekillendirmeye başla; ardından şekil tamamlanana kadar zımba derinliği ve şekillendirme havası ekle.',
+      'Parçalardan kesit al, taban ve köşelerde et kalınlığını ölç; zımbayı ve ısıtıcı bölgelerini ayarla.',
+      'Kesme presini hizala, istiflemeyi başlat ve ayarları kaydet.',
+    ],
+  },
+  compareHeads: {
+    a: { en: 'Thin gauge (roll-fed)', tr: 'İnce levha (rulodan beslemeli)' },
+    b: { en: 'Heavy gauge (sheet-fed)', tr: 'Kalın levha (plaka beslemeli)' },
+  },
+  compare: [
+    {
+      aspect: { en: 'Material form', tr: 'Malzeme biçimi' },
+      a: { en: 'Thin sheet or film on a roll', tr: 'Ruloda ince levha veya film' },
+      b: { en: 'Cut sheets, loaded one by one', tr: 'Tek tek yüklenen kesilmiş levhalar' },
+    },
+    {
+      aspect: { en: 'Speed and volume', tr: 'Hız ve adet' },
+      a: { en: 'Very fast, millions of parts', tr: 'Çok hızlı, milyonlarca parça' },
+      b: { en: 'Slow, small to medium series', tr: 'Yavaş, küçük ve orta seriler' },
+    },
+    {
+      aspect: { en: 'Trimming', tr: 'Kesme' },
+      a: { en: 'In line, punched in the machine', tr: 'Hat içinde, makinede zımbayla' },
+      b: { en: 'Often by CNC router afterwards', tr: 'Çoğunlukla sonradan CNC freze ile' },
+    },
+    {
+      aspect: { en: 'Typical products', tr: 'Tipik ürünler' },
+      a: { en: 'Cups, trays, lids, blisters', tr: 'Bardak, tepsi, kapak, blister' },
+      b: { en: 'Liners, panels, covers, pallets', tr: 'İç kabinler, paneller, kapaklar, paletler' },
+    },
+  ],
+};
+
+export const PROCESS_DEEP_DIVES: ProcessDeepDive[] = [EXTRUSION_DEEP, INJECTION_DEEP, COMPOUNDING_DEEP, BLOW_DEEP, THERMO_DEEP];
 export const getProcessDeepDive = (slug: string) => PROCESS_DEEP_DIVES.find((p) => p.slug === slug);

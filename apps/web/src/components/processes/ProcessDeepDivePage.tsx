@@ -8,12 +8,13 @@ import { ExtrusionLine } from '@/components/processes/ExtrusionLine';
 import { InjectionMachine } from '@/components/processes/InjectionMachine';
 import { CompoundingLine } from '@/components/processes/CompoundingLine';
 import { BlowMachine } from '@/components/processes/BlowMachine';
+import { ThermoformLine } from '@/components/processes/ThermoformLine';
 import { pick } from '@/lib/content/locale';
 import { polymerNames } from '@/lib/content/polymer-names';
 
 const PRODUCT_PHOTOS: Partial<Record<string, PhotoKey>> = { pipe: 'pipes', cable: 'cables' };
 const ZONE_TONES = ['border-t-[#5B9BFF]', 'border-t-[#F0A030]', 'border-t-[#FF7A3C]', 'border-t-[#22D3EE]', 'border-t-[#93A3B5]', 'border-t-[#34D399]'];
-const HERO_PHOTOS: Partial<Record<string, PhotoKey>> = { 'injection-molding': 'moldingLine', 'twin-screw-compounding': 'masterbatch', 'blow-molding': 'bottles' };
+const HERO_PHOTOS: Partial<Record<string, PhotoKey>> = { 'injection-molding': 'moldingLine', 'twin-screw-compounding': 'masterbatch', 'blow-molding': 'bottles', thermoforming: 'containers' };
 
 /** Long-form process page: interactive line, screw zones, settings, products, start-up, comparison, defects. */
 export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: ProcessGuide; deep: ProcessDeepDive; locale: string }) {
@@ -74,6 +75,8 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
         </div>
         {guide.slug === 'injection-molding' ? (
           <InjectionMachine parts={machineParts} labels={{ ...machineLabels, stages: zoneNames }} />
+        ) : guide.slug === 'thermoforming' ? (
+          <ThermoformLine parts={machineParts} labels={{ ...machineLabels, stages: zoneNames }} />
         ) : guide.slug === 'blow-molding' ? (
           <BlowMachine parts={machineParts} labels={{ ...machineLabels, stages: zoneNames }} />
         ) : guide.slug === 'twin-screw-compounding' ? (
