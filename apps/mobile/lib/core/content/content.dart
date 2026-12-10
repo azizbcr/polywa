@@ -187,6 +187,19 @@ class RecyclingProblem {
   final List<String> relatedTests;
 }
 
+/// Shop-floor processing notes for one polymer (POLYMER_PROCESSING): drying need, tips, linked defects.
+class PolymerProcessing {
+  PolymerProcessing.fromJson(Map<String, dynamic> j)
+      : drying = j['drying'] as String,
+        dryingNote = Bi.from(j['dryingNote']),
+        tips = BiList.from(j['tips']),
+        prone = [for (final x in j['prone'] as List) (defect: x['defect'] as String, why: Bi.from(x['why']))];
+  final String drying;
+  final Bi dryingNote;
+  final BiList tips;
+  final List<({String defect, Bi why})> prone;
+}
+
 class ProcessDefect {
   ProcessDefect.fromJson(Map<String, dynamic> j)
       : slug = j['slug'] as String,
@@ -378,7 +391,8 @@ class Content {
         aliases = {for (final e in (j['aliases'] as Map<String, dynamic>).entries) e.key: List<String>.from(e.value as List)},
         markets = [for (final m in j['markets'] as List) Market.fromJson(m as Map<String, dynamic>)],
         processDeep = {for (final d in j['processDeep'] as List) d['slug'] as String: ProcessDeep.fromJson(d as Map<String, dynamic>)},
-        marketScenes = {for (final e in (j['marketScenes'] as Map<String, dynamic>).entries) e.key: MarketScene.fromJson(e.value as Map<String, dynamic>)};
+        marketScenes = {for (final e in (j['marketScenes'] as Map<String, dynamic>).entries) e.key: MarketScene.fromJson(e.value as Map<String, dynamic>)},
+        polymerProcessing = {for (final p in j['polymerProcessing'] as List) p['slug'] as String: PolymerProcessing.fromJson(p as Map<String, dynamic>)};
 
   final List<PolymerEntry> polymers;
   final Map<String, Bi> categories;
@@ -403,6 +417,20 @@ class Content {
   final List<Market> markets;
   final Map<String, ProcessDeep> processDeep;
   final Map<String, MarketScene> marketScenes;
+  final Map<String, PolymerProcessing> polymerProcessing;
+
+  /// Scene parts commonly made of this polymer, grouped by market slug (same as polymerInScenes()).
+  Map<String, List<({String key, Bi name})>> scenesFor(String slug) => {
+        for (final e in marketScenes.entries)
+          if (e.value.parts.any((p) => p.polymers.contains(slug))) e.key: [for (final p in e.value.parts) if (p.polymers.contains(slug)) (key: p.key, name: p.name)],
+      };
+
+  /// Process deep-dive products that commonly use this polymer (same as polymerInProcesses()).
+  List<({String process, Bi name})> processesFor(String slug) => [
+        for (final d in processDeep.values)
+          for (final p in d.products)
+            if (p.polymers.contains(slug)) (process: d.slug, name: p.name),
+      ];
 
   /// Text searched for one polymer: abbreviation, both names and aliases, folded (same as polymerSearchText()).
   String polymerSearchText(String slug) {
