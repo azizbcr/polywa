@@ -1,0 +1,217 @@
+import { getTranslations } from 'next-intl/server';
+import { PROCESS_DEFECTS, photoUrl, type ProcessDeepDive, type ProcessGuide, type PhotoKey } from '@polywa/content';
+import { Link } from '@/i18n/navigation';
+import { DraftNote } from '@/components/content/DraftNote';
+import { ChipLinks } from '@/components/content/ChipLinks';
+import { TermText } from '@/components/content/TermText';
+import { ExtrusionLine } from '@/components/processes/ExtrusionLine';
+import { pick } from '@/lib/content/locale';
+import { polymerNames } from '@/lib/content/polymer-names';
+
+const PRODUCT_PHOTOS: Partial<Record<string, PhotoKey>> = { pipe: 'pipes', cable: 'cables' };
+const ZONE_TONES = ['border-t-[#5B9BFF]', 'border-t-[#F0A030]', 'border-t-[#FF7A3C]'];
+
+/** Long-form process page: interactive line, screw zones, settings, products, start-up, comparison, defects. */
+export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: ProcessGuide; deep: ProcessDeepDive; locale: string }) {
+  const t = await getTranslations('processes');
+  const td = await getTranslations('processes.deep');
+  const tc = await getTranslations('content');
+  const tcalc = await getTranslations('calc');
+  const name = await polymerNames(locale);
+  const loc = locale === 'tr' ? 'tr' : 'en';
+  const defects = PROCESS_DEFECTS.filter((x) => x.process === guide.slug);
+  const termLabels = { open: t('defect.termOpen'), close: t('defect.termClose') };
+  const seenBy: Record<string, Set<string>> = {};
+  const tt = (text: string, id: string) => <TermText text={text} locale={locale} seen={(seenBy[id.split('-')[0]] ??= new Set([guide.slug]))} idPrefix={id} labels={termLabels} />;
+  const zoneNames = deep.screwZones.map((z) => z.name[loc]) as [string, string, string];
+
+  const toc = [
+    ['line', td('line')],
+    ['zones', td('zones')],
+    ['settings', td('settings')],
+    ['products', td('products')],
+    ['startup', td('startup')],
+    ['compare', td('compare')],
+    ['defects', td('defects')],
+  ] as const;
+  const heading = 'font-display text-[1.75rem] font-bold leading-tight text-fg sm:text-[2rem]';
+
+  return (
+    <article className="space-y-16">
+      <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
+        <img src={photoUrl('productionLine', 2000)} alt="" className="absolute inset-0 size-full object-cover opacity-35" />
+        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(95deg,rgb(14_19_26/0.97)_30%,rgb(14_19_26/0.6))]" />
+        <div className="relative mx-auto max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
+          <Link href="/processes" className="text-sm text-teal hover:underline">← {t('title')}</Link>
+          <h1 className="mt-4 font-display text-[2.6rem] font-bold leading-[1.02] sm:text-7xl">{pick(guide.name, locale)}</h1>
+          <p className="mt-4 max-w-[54ch] text-lg leading-relaxed text-[#C9D3DF]">{deep.lead[loc]}</p>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {pick(guide.goodFor, locale).map((g) => (
+              <li key={g} className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-sm text-white/80">{g}</li>
+            ))}
+          </ul>
+          <nav aria-label={td('onThisPage')} className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/10 pt-4 text-sm">
+            {toc.map(([id, label]) => (
+              <a key={id} href={`#${id}`} className="text-white/60 hover:text-teal">{label}</a>
+            ))}
+          </nav>
+        </div>
+      </header>
+
+      <section id="line" className="scroll-mt-24 space-y-5">
+        <div className="max-w-3xl">
+          <h2 className={heading}>{td('line')}</h2>
+          <p className="mt-2 text-fg-muted">{td('lineLead')}</p>
+        </div>
+        <ExtrusionLine
+          parts={deep.parts.map((p) => ({ key: p.key, name: p.name[loc], does: p.does[loc], watch: p.watch[loc] }))}
+          labels={{ title: td('line'), does: td('does'), watch: td('watch'), zones: zoneNames, hint: td('lineHint') }}
+        />
+      </section>
+
+      <section id="zones" className="scroll-mt-24 space-y-5">
+        <div className="max-w-3xl">
+          <h2 className={heading}>{td('zones')}</h2>
+          <p className="mt-2 text-fg-muted">{td('zonesLead')}</p>
+        </div>
+        <ol className="grid gap-4 md:grid-cols-3">
+          {deep.screwZones.map((z, i) => (
+            <li key={z.key} className={`rounded-xl border border-border border-t-4 ${ZONE_TONES[i]} bg-surface p-5`}>
+              <p className="font-mono text-xs text-fg-muted">{i + 1} / {deep.screwZones.length}</p>
+              <h3 className="mt-1 font-display text-lg font-bold text-fg">{z.name[loc]}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-fg">{tt(z.does[loc], `z-${i}`)}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="settings" className="scroll-mt-24 space-y-5">
+        <div className="max-w-3xl">
+          <h2 className={heading}>{td('settings')}</h2>
+          <p className="mt-2 text-fg-muted">{td('settingsLead')}</p>
+        </div>
+        <div className="overflow-hidden rounded-xl border border-border">
+          <div className="hidden grid-cols-[13rem_1.2fr_1fr_1fr] gap-4 border-b border-border bg-surface px-5 py-3 text-xs font-semibold text-fg-muted lg:grid">
+            <span />
+            <span>{td('affects')}</span>
+            <span className="text-[#F5B544]">↑ {td('tooHigh')}</span>
+            <span className="text-primary">↓ {td('tooLow')}</span>
+          </div>
+          {deep.settings.map((s, i) => (
+            <div key={s.key} className="grid gap-3 border-b border-border px-5 py-4 last:border-b-0 lg:grid-cols-[13rem_1.2fr_1fr_1fr] lg:gap-4">
+              <h3 className="font-display text-base font-bold text-fg">{s.name[loc]}</h3>
+              <p className="text-[15px] leading-relaxed text-fg">{tt(s.affects[loc], `s${i}-a`)}</p>
+              <p className="text-sm leading-relaxed text-fg-muted">
+                <span className="mr-1 font-semibold text-[#F5B544] lg:hidden">↑ {td('tooHigh')}:</span>
+                {tt(s.tooHigh[loc], `s${i}-h`)}
+              </p>
+              <p className="text-sm leading-relaxed text-fg-muted">
+                <span className="mr-1 font-semibold text-primary lg:hidden">↓ {td('tooLow')}:</span>
+                {tt(s.tooLow[loc], `s${i}-l`)}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="products" className="scroll-mt-24 space-y-5">
+        <div className="max-w-3xl">
+          <h2 className={heading}>{td('products')}</h2>
+          <p className="mt-2 text-fg-muted">{td('productsLead')}</p>
+        </div>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {deep.products.map((p) => {
+            const photo = PRODUCT_PHOTOS[p.key];
+            return (
+              <li key={p.key} className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface">
+                {photo ? (
+                  <img src={photoUrl(photo, 800)} alt="" loading="lazy" className="h-32 w-full object-cover" />
+                ) : (
+                  <span aria-hidden className="block h-1.5 bg-gradient-brand" />
+                )}
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="font-display text-lg font-bold text-fg">{p.name[loc]}</h3>
+                  <p className="mt-2 flex-1 text-[15px] leading-relaxed text-fg-muted">{p.how[loc]}</p>
+                  <ul className="mt-4 flex flex-wrap gap-1.5">
+                    {p.polymers.map((s) => (
+                      <li key={s}>
+                        <Link href={`/polymers/${s}`} title={name(s).name} className="inline-block rounded-sm border border-border px-2 py-0.5 font-mono text-xs text-fg hover:border-primary hover:text-primary">
+                          {name(s).abbreviation}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section id="startup" className="scroll-mt-24 grid gap-6 lg:grid-cols-[18rem_1fr]">
+        <div>
+          <h2 className={heading}>{td('startup')}</h2>
+          <p className="mt-2 text-sm text-fg-muted">{td('startupLead')}</p>
+        </div>
+        <ol>
+          {deep.startup[loc].map((s, i, all) => (
+            <li key={s} className="relative flex gap-4 pb-5 last:pb-0">
+              {i < all.length - 1 && <span aria-hidden className="absolute bottom-0 left-[15px] top-8 w-px bg-border" />}
+              <span className="relative z-10 grid size-8 shrink-0 place-items-center rounded-full border border-teal/50 bg-teal/10 font-mono text-sm font-semibold text-teal">{i + 1}</span>
+              <span className="pt-1 text-[15px] leading-relaxed text-fg">{tt(s, `u${i}`)}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section id="compare" className="scroll-mt-24 space-y-5">
+        <h2 className={heading}>{td('compare')}</h2>
+        <div className="overflow-x-auto rounded-xl border border-border">
+          <table className="w-full min-w-[36rem] text-left text-[15px]">
+            <thead className="bg-surface text-sm">
+              <tr>
+                <th scope="col" className="px-5 py-3 font-semibold text-fg-muted">{td('aspect')}</th>
+                <th scope="col" className="px-5 py-3 font-display font-bold text-fg">{deep.compareHeads.a[loc]}</th>
+                <th scope="col" className="px-5 py-3 font-display font-bold text-teal">{deep.compareHeads.b[loc]}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {deep.compare.map((r) => (
+                <tr key={r.aspect.en} className="border-t border-border align-top">
+                  <th scope="row" className="px-5 py-3 text-sm font-semibold text-fg-muted">{r.aspect[loc]}</th>
+                  <td className="px-5 py-3 text-fg">{r.a[loc]}</td>
+                  <td className="px-5 py-3 text-fg">{r.b[loc]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {defects.length > 0 && (
+        <section id="defects" className="scroll-mt-24 space-y-5">
+          <div className="max-w-3xl">
+            <h2 className={heading}>{td('defects')}</h2>
+            <p className="mt-2 text-fg-muted">{td('defectsLead')}</p>
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {defects.map((x) => (
+              <li key={x.slug}>
+                <Link href={`/processes/troubleshooting/${x.slug}`} className="group block h-full rounded-xl border border-border bg-surface p-5 hover:border-primary">
+                  <span className="block font-display text-lg font-bold text-fg group-hover:text-primary">{pick(x.name, locale)}</span>
+                  <span className="mt-1 line-clamp-2 block text-sm text-fg-muted">{pick(x.symptoms, locale)[0]}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div className="space-y-5 border-t border-border pt-8">
+        <ChipLinks label={td('polymers')} items={guide.typicalPolymers.map((s) => ({ href: `/polymers/${s}`, text: name(s).abbreviation, title: name(s).name }))} />
+        <ChipLinks label={tc('calculatorsLink')} items={(guide.relatedCalculators ?? []).map((k) => ({ href: `/calculators/${k}`, text: tcalc(`items.${k}.title` as 'items.density.title') }))} />
+      </div>
+      <DraftNote />
+    </article>
+  );
+}
