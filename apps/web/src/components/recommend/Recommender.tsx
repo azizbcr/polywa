@@ -70,7 +70,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery }: { polymer
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start">
       {/* Input */}
       <div className="space-y-4 lg:sticky lg:top-24">
-        <div className="rounded-lg bg-navy p-5 text-white">
+        <div className="rounded-xl bg-navy p-5 text-white ring-1 ring-inset ring-teal/30">
           <label htmlFor="rec-q" className="text-sm font-semibold text-white/80">{t('inputLabel')}</label>
           <textarea
             id="rec-q"
@@ -78,7 +78,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery }: { polymer
             value={text}
             onChange={(e) => onText(e.target.value)}
             placeholder={t('placeholder')}
-            className="mt-2 w-full resize-none rounded-md bg-white px-3.5 py-2.5 text-[15px] text-[#13242B] placeholder:text-[#4F5E64]/80 focus:outline-none focus:ring-2 focus:ring-teal"
+            className="mt-2 w-full resize-none rounded-lg bg-white/5 px-3.5 py-2.5 text-[15px] text-white ring-1 ring-inset ring-white/15 placeholder:text-white/45 focus:outline-none focus:ring-2 focus:ring-teal"
           />
           <p className="mt-3 text-xs font-semibold text-white/60">{t('examples')}</p>
           <div className="-mx-4 mt-1.5 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0">

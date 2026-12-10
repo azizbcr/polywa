@@ -245,7 +245,7 @@ export function CalculatorView({ calcKey }: { calcKey: string }) {
       </form>
 
       <section aria-live="polite" className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-        <div className="rounded-lg bg-navy p-5 text-white shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)]">
+        <div className="rounded-xl bg-navy p-5 text-white ring-1 ring-inset ring-teal/30">
           <div className="flex items-center justify-between border-b border-white/15 pb-3">
             <h2 className="font-display text-lg font-semibold">{t('common.result')}</h2>
             <button type="button" onClick={copy} disabled={!result.ok} className="rounded-sm border border-white/30 px-3 py-1 text-xs text-white hover:bg-white/10 disabled:opacity-40">

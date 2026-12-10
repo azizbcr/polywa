@@ -126,7 +126,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
               padding: const EdgeInsets.all(Space.s4),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  Expanded(child: Text(s('common.result'), style: const TextStyle(fontFamily: 'Archivo', color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700))),
+                  Expanded(child: Text(s('common.result'), style: const TextStyle(fontFamily: 'SpaceGrotesk', color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700))),
                   TextButton.icon(
                     onPressed: result is CalcOk
                         ? () async {
@@ -148,7 +148,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                     child: Row(children: [
                       Expanded(child: Text(s(o.label), style: TextStyle(color: Colors.white.withValues(alpha: 0.72)))),
                       Text('${fmtNum(o.value)} ${o.unit ?? ''}',
-                          style: const TextStyle(fontFamily: 'Archivo', color: Colors.white, fontSize: 22, fontWeight: FontWeight.w600, fontFeatures: [FontFeature.tabularFigures()])),
+                          style: const TextStyle(fontFamily: 'SpaceGrotesk', color: Colors.white, fontSize: 22, fontWeight: FontWeight.w600, fontFeatures: [FontFeature.tabularFigures()])),
                     ]),
                   ),
               ]),

@@ -66,7 +66,7 @@ class RecyclingScreen extends StatelessWidget {
             RuledRow(
               leading: SizedBox(
                 width: 56,
-                child: Text('r${r.slug.substring(1).toUpperCase()}', style: const TextStyle(fontFamily: 'Archivo', fontWeight: FontWeight.w700, fontSize: 18, color: BrandColors.teal)),
+                child: Text('r${r.slug.substring(1).toUpperCase()}', style: const TextStyle(fontFamily: 'SpaceGrotesk', fontWeight: FontWeight.w700, fontSize: 18, color: BrandColors.teal)),
               ),
               title: r.name.of(locale),
               onTap: () => context.push('/recycling/${r.slug}'),
