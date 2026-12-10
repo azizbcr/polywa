@@ -16,6 +16,9 @@ import { Plaque } from '@/components/polymers/Plaque';
 import { pageMeta } from '@/lib/seo';
 import { UnitNote, Val } from '@/components/units/Val';
 import { UnitToggle } from '@/components/units/UnitToggle';
+import { RadarChart } from '@/components/compare/RadarChart';
+import { getPolymerProfile } from '@/lib/content/profile';
+import { profileAxes } from '@/lib/content/profile-core';
 
 export const revalidate = 3600;
 
@@ -60,6 +63,9 @@ export default async function PolymerPage({ params }: Params) {
   const processing = getPolymerProcessing(slug);
   const scenes = polymerInScenes(slug);
   const made = polymerInProcesses(slug);
+  const profile = await getPolymerProfile(slug, locale);
+  const nf = new Intl.NumberFormat(locale, { maximumSignificantDigits: 4 });
+  const fmt = (n: number) => nf.format(n);
 
   // Glossary terms become small popovers; each term is linked once per section.
   const termLabels = { open: tp('defect.termOpen'), close: tp('defect.termClose') };
@@ -99,6 +105,7 @@ export default async function PolymerPage({ params }: Params) {
     ...(scenes.length ? [{ id: 'where', label: t('deep.whereUsed') }] : []),
     ...(made.length ? [{ id: 'made', label: t('deep.processedBy') }] : []),
     ...(processing ? [{ id: 'processing', label: t('deep.processing') }] : []),
+    ...(profile.length ? [{ id: 'profile', label: t('profile.title') }] : []),
     { id: 'properties', label: t('properties') },
     { id: 'grades', label: t('grades') },
     ...(related.length ? [{ id: 'related', label: t('related') }] : []),
@@ -274,6 +281,49 @@ export default async function PolymerPage({ params }: Params) {
               </ul>
             </div>
           )}
+        </section>
+      )}
+
+      {profile.length > 0 && (
+        <section id="profile" aria-labelledby="profile-h" className="scroll-mt-24 space-y-5">
+          <div>
+            <h2 id="profile-h" className={heading}>{t('profile.title')}</h2>
+            <p className="mt-1 max-w-[62ch] text-[15px] leading-relaxed text-fg-muted">{t('profile.lead')}</p>
+          </div>
+          <div className="grid items-center gap-6 rounded-xl border border-border bg-surface p-5 lg:grid-cols-2">
+            <div className="px-4 sm:px-8">
+              <RadarChart
+                axes={profileAxes(profile).map((a) => ({ ...a, name: t(`profile.axis.${a.key}` as 'profile.axis.density') }))}
+                series={[polymer.abbreviation]}
+                format={fmt}
+                labelClassName="text-[24px] font-medium sm:text-[17px]"
+              />
+            </div>
+            <ul className="divide-y divide-border">
+              {profile.map((r) => {
+                const pct = Math.round(r.position * 100);
+                return (
+                  <li key={r.key} className="py-3 first:pt-0 last:pb-0">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span className="text-[15px] font-medium text-fg">{r.name}</span>
+                      <span className="tnum shrink-0 font-display text-lg font-bold text-fg">
+                        {fmt(r.value)}
+                        {r.unit && <span className="ml-1 font-sans text-sm font-normal text-fg-muted">{r.unit}</span>}
+                      </span>
+                    </div>
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-border" aria-hidden="true">
+                      <div className="h-full rounded-full bg-gradient-to-r from-primary to-accent" style={{ width: `${Math.max(4, pct)}%` }} />
+                    </div>
+                    <div className="mt-1.5 text-[13px] text-fg-muted">
+                      {t('profile.peers', { count: r.peers })}, {t('profile.higherThan', { pct })}
+                      {r.grade && <>; {t('profile.grade', { grade: r.grade })}</>}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <p className="max-w-[70ch] text-[13px] leading-relaxed text-fg-muted">{t('profile.note')}</p>
         </section>
       )}
 
