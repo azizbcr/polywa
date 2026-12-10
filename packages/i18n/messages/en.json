@@ -691,6 +691,30 @@
       "termOpen": "Open in glossary",
       "termClose": "Close",
       "termHint": "Tap a dotted term to see a short explanation."
+    },
+    "deep": {
+      "line": "Meet the line",
+      "lineLead": "A pipe extrusion line, left to right. Tap a number to see what each section does and what to watch.",
+      "lineHint": "The drawing is schematic; real lines vary in length and order with the product.",
+      "does": "What it does",
+      "watch": "Watch out",
+      "zones": "Inside the screw",
+      "zonesLead": "Pellets pass three zones along the screw. Most of the melting comes from the screw turning, not from the heaters.",
+      "settings": "Settings and what they change",
+      "settingsLead": "Changing one setting usually changes something else too. Change one at a time.",
+      "affects": "What it affects",
+      "tooHigh": "Too high",
+      "tooLow": "Too low",
+      "products": "What it makes",
+      "productsLead": "The same extruder gives very different products once the die and the downstream equipment change.",
+      "startup": "Starting up the line",
+      "startupLead": "The order setters usually follow. The machine’s own manual always comes first.",
+      "compare": "Single screw or twin screw?",
+      "aspect": "Aspect",
+      "defects": "Common extrusion defects",
+      "defectsLead": "Each has its own page with causes and what to try.",
+      "onThisPage": "On this page",
+      "polymers": "Commonly used polymers"
     }
   },
   "testing": {

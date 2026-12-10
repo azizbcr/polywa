@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { PROCESSES, PROCESS_DEFECTS, getProcess } from '@polywa/content';
+import { PROCESSES, PROCESS_DEFECTS, getProcess, getProcessDeepDive } from '@polywa/content';
+import { ProcessDeepDivePage } from '@/components/processes/ProcessDeepDivePage';
 import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { DraftNote } from '@/components/content/DraftNote';
@@ -28,6 +29,8 @@ export default async function ProcessPage({ params }: Params) {
   setRequestLocale(locale);
   const p = getProcess(slug);
   if (!p) notFound();
+  const deep = getProcessDeepDive(slug);
+  if (deep) return <ProcessDeepDivePage guide={p} deep={deep} locale={locale} />;
   const t = await getTranslations('processes');
   const tc = await getTranslations('content');
   const tcalc = await getTranslations('calc');
@@ -75,7 +78,7 @@ export default async function ProcessPage({ params }: Params) {
       {defects.length > 0 && (
         <ChipLinks
           label={t('troubleshooting')}
-          items={defects.map((x) => ({ href: `/processes/troubleshooting?p=${p.slug}#${x.slug}`, text: pick(x.name, locale) }))}
+          items={defects.map((x) => ({ href: `/processes/troubleshooting/${x.slug}`, text: pick(x.name, locale) }))}
         />
       )}
 

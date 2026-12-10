@@ -691,6 +691,30 @@
       "termOpen": "Sözlükte ayrıntısını aç",
       "termClose": "Kapat",
       "termHint": "Altı noktalı terimlere dokun, kısa açıklaması açılır."
+    },
+    "deep": {
+      "line": "Hattı tanı",
+      "lineLead": "Bir boru ekstrüzyon hattı, soldan sağa. Numaralara dokun, her bölümün ne işe yaradığını ve nelere dikkat edileceğini gör.",
+      "lineHint": "Çizim temsilidir; gerçek hatlarda bölümlerin boyu ve sırası ürüne göre değişir.",
+      "does": "Ne yapar",
+      "watch": "Dikkat",
+      "zones": "Vidanın içinde",
+      "zonesLead": "Granül vidanın boyunca üç bölgeden geçer. Erime ısıtıcılardan çok vidanın dönmesiyle oluşan sürtünmeden gelir.",
+      "settings": "Ayarlar ve etkileri",
+      "settingsLead": "Bir ayarı değiştirmek genellikle başka bir şeyi de değiştirir. Her seferinde tek ayar değiştir.",
+      "affects": "Neyi etkiler",
+      "tooHigh": "Fazla olursa",
+      "tooLow": "Az olursa",
+      "products": "Ne üretilir",
+      "productsLead": "Aynı ekstrüder, kalıp ve hat sonu ekipmanı değişince çok farklı ürünler verir.",
+      "startup": "Hattı devreye alma",
+      "startupLead": "Ayarcıların genelde izlediği sıra. Makinenin kendi talimatı her zaman önceliklidir.",
+      "compare": "Tek vida mı, çift vida mı?",
+      "aspect": "Konu",
+      "defects": "Ekstrüzyonda sık görülen hatalar",
+      "defectsLead": "Her birinin nedenlerini ve denenecekleri ayrı sayfasında bulabilirsin.",
+      "onThisPage": "Bu sayfada",
+      "polymers": "Sık kullanılan polimerler"
     }
   },
   "testing": {

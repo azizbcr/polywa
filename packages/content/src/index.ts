@@ -33,3 +33,5 @@ export const additivesForPolymer = (polymer: string) => ADDITIVES.filter((a) => 
 export const recyclingForPolymer = (polymer: string) => RECYCLED_POLYMERS.find((r) => r.polymers.includes(polymer));
 export { PHOTOS, photoUrl, MARKET_PHOTOS, FAMILY_PHOTOS } from './photos';
 export type { Photo, PhotoKey } from './photos';
+export { PROCESS_DEEP_DIVES, EXTRUSION_DEEP, getProcessDeepDive } from './process-deep';
+export type { ProcessDeepDive, LinePart, ProcessSetting, ProcessProduct } from './process-deep';
