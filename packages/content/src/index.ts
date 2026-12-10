@@ -37,3 +37,5 @@ export { PROCESS_DEEP_DIVES, EXTRUSION_DEEP, INJECTION_DEEP, COMPOUNDING_DEEP, B
 export type { ProcessDeepDive, LinePart, ProcessSetting, ProcessProduct } from './process-deep';
 export { CAR_PARTS, CAR_AREAS } from './car-parts';
 export type { CarPart, CarArea } from './car-parts';
+export { MARKET_SCENES } from './market-scenes';
+export type { MarketScene, ScenePartContent } from './market-scenes';
