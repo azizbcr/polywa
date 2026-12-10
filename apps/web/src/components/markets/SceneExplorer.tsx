@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from '@/i18n/navigation';
 
 export type ScenePart = { key: string; area: string; name: string; why: string; polymers: { slug: string; abbr: string; name: string }[] };
@@ -36,6 +36,15 @@ export function SceneExplorer({
   const [area, setArea] = useState<string>('all');
   const visible = parts.filter((p) => area === 'all' || p.area === area);
   const [active, setActive] = useState(parts[0]?.key ?? '');
+  const ref = useRef<HTMLElement>(null);
+  // A link like /markets/automotive#p-bumper opens the scene with that part picked.
+  useEffect(() => {
+    const key = window.location.hash.startsWith('#p-') ? decodeURIComponent(window.location.hash.slice(3)) : '';
+    if (key && parts.some((p) => p.key === key)) {
+      setActive(key);
+      ref.current?.scrollIntoView({ block: 'start' });
+    }
+  }, [parts]);
   const part = parts.find((p) => p.key === active) ?? visible[0];
   const xray = xrayAreas.includes(area);
   const pick = (key: string) => setActive(key);
@@ -46,7 +55,7 @@ export function SceneExplorer({
   };
 
   return (
-    <figure className={`sx overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(120%_100%_at_50%_20%,#15243A_0%,#0A0F16_75%)] ${xray ? 'sx-xray' : ''}`}>
+    <figure ref={ref} className={`sx scroll-mt-24 overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(120%_100%_at_50%_20%,#15243A_0%,#0A0F16_75%)] ${xray ? 'sx-xray' : ''}`}>
       <style>{CSS}</style>
       <div className="flex flex-wrap gap-1.5 border-b border-white/10 px-4 py-3 sm:px-5" role="group" aria-label={labels.title}>
         {[['all', labels.all], ...Object.entries(labels.areas)].map(([k, v]) => (

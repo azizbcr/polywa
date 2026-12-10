@@ -40,3 +40,5 @@ export { CAR_PARTS, CAR_AREAS } from './car-parts';
 export type { CarPart, CarArea } from './car-parts';
 export { MARKET_SCENES } from './market-scenes';
 export type { MarketScene, ScenePartContent } from './market-scenes';
+export { POLYMER_PROCESSING, getPolymerProcessing, polymerInScenes, polymerInProcesses } from './polymer-processing';
+export type { PolymerProcessing, DryingNeed } from './polymer-processing';
