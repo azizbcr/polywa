@@ -9,12 +9,15 @@ import { InjectionMachine } from '@/components/processes/InjectionMachine';
 import { CompoundingLine } from '@/components/processes/CompoundingLine';
 import { BlowMachine } from '@/components/processes/BlowMachine';
 import { ThermoformLine } from '@/components/processes/ThermoformLine';
+import { RotoMachine } from '@/components/processes/RotoMachine';
+import { PressMachine } from '@/components/processes/PressMachine';
+import { InfusionSetup } from '@/components/processes/InfusionSetup';
 import { pick } from '@/lib/content/locale';
 import { polymerNames } from '@/lib/content/polymer-names';
 
 const PRODUCT_PHOTOS: Partial<Record<string, PhotoKey>> = { pipe: 'pipes', cable: 'cables' };
 const ZONE_TONES = ['border-t-[#5B9BFF]', 'border-t-[#F0A030]', 'border-t-[#FF7A3C]', 'border-t-[#22D3EE]', 'border-t-[#93A3B5]', 'border-t-[#34D399]'];
-const HERO_PHOTOS: Partial<Record<string, PhotoKey>> = { 'injection-molding': 'moldingLine', 'twin-screw-compounding': 'masterbatch', 'blow-molding': 'bottles', thermoforming: 'containers' };
+const HERO_PHOTOS: Partial<Record<string, PhotoKey>> = { 'injection-molding': 'moldingLine', 'twin-screw-compounding': 'masterbatch', 'blow-molding': 'bottles', thermoforming: 'containers', 'composite-processing': 'hexagons' };
 
 /** Long-form process page: interactive line, screw zones, settings, products, start-up, comparison, defects. */
 export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: ProcessGuide; deep: ProcessDeepDive; locale: string }) {
@@ -42,7 +45,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
     ['products', td('products')],
     ['startup', h('startup')],
     ['compare', h('compare')],
-    ['defects', h('defects')],
+    ...(defects.length > 0 ? ([['defects', h('defects')]] as const) : []),
   ] as const;
   const heading = 'font-display text-[1.75rem] font-bold leading-tight text-fg sm:text-[2rem]';
 
@@ -75,6 +78,12 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
         </div>
         {guide.slug === 'injection-molding' ? (
           <InjectionMachine parts={machineParts} labels={{ ...machineLabels, stages: zoneNames }} />
+        ) : guide.slug === 'compression-molding' || guide.slug === 'transfer-molding' ? (
+          <PressMachine parts={machineParts} labels={{ ...machineLabels, stages: zoneNames }} mode={guide.slug === 'transfer-molding' ? 'transfer' : 'compression'} />
+        ) : guide.slug === 'composite-processing' ? (
+          <InfusionSetup parts={machineParts} labels={{ ...machineLabels, stages: zoneNames }} />
+        ) : guide.slug === 'rotational-molding' ? (
+          <RotoMachine parts={machineParts} labels={{ ...machineLabels, stages: zoneNames }} />
         ) : guide.slug === 'thermoforming' ? (
           <ThermoformLine parts={machineParts} labels={{ ...machineLabels, stages: zoneNames }} />
         ) : guide.slug === 'blow-molding' ? (
@@ -134,7 +143,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
       <section id="products" className="scroll-mt-24 space-y-5">
         <div className="max-w-3xl">
           <h2 className={heading}>{td('products')}</h2>
-          <p className="mt-2 text-fg-muted">{td('productsLead')}</p>
+          <p className="mt-2 text-fg-muted">{deep.productsLead?.[loc] ?? td('productsLead')}</p>
         </div>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {deep.products.map((p) => {
