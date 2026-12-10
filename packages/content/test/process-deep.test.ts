@@ -19,9 +19,22 @@ describe('process deep dives', () => {
       expect(PROCESSES.some((p) => p.slug === d.slug)).toBe(true);
       bilingual(d, d.slug);
       expect(JSON.stringify(d)).not.toMatch(NUMERIC_WITH_UNIT);
-      expect(d.screwZones).toHaveLength(3);
+      expect(d.stages.length).toBeGreaterThanOrEqual(3);
       const known = new Set(POLYMER_INDEX.map((p) => p.slug));
       for (const p of d.products) for (const s of p.polymers) expect(known.has(s), s).toBe(true);
     });
   }
+});
+
+import { CAR_PARTS } from '../src';
+describe('car parts', () => {
+  it('bilingual, qualitative, known polymers, unique keys', () => {
+    const known = new Set(POLYMER_INDEX.map((p) => p.slug));
+    expect(new Set(CAR_PARTS.map((p) => p.key)).size).toBe(CAR_PARTS.length);
+    for (const p of CAR_PARTS) {
+      bilingual(p, p.key);
+      for (const s of p.polymers) expect(known.has(s), `${p.key}:${s}`).toBe(true);
+    }
+    expect(JSON.stringify(CAR_PARTS)).not.toMatch(NUMERIC_WITH_UNIT);
+  });
 });

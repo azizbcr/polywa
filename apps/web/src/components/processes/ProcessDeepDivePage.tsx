@@ -5,11 +5,13 @@ import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
 import { TermText } from '@/components/content/TermText';
 import { ExtrusionLine } from '@/components/processes/ExtrusionLine';
+import { InjectionMachine } from '@/components/processes/InjectionMachine';
 import { pick } from '@/lib/content/locale';
 import { polymerNames } from '@/lib/content/polymer-names';
 
 const PRODUCT_PHOTOS: Partial<Record<string, PhotoKey>> = { pipe: 'pipes', cable: 'cables' };
-const ZONE_TONES = ['border-t-[#5B9BFF]', 'border-t-[#F0A030]', 'border-t-[#FF7A3C]'];
+const ZONE_TONES = ['border-t-[#5B9BFF]', 'border-t-[#F0A030]', 'border-t-[#FF7A3C]', 'border-t-[#22D3EE]', 'border-t-[#93A3B5]', 'border-t-[#34D399]'];
+const HERO_PHOTOS: Partial<Record<string, PhotoKey>> = { 'injection-molding': 'moldingLine' };
 
 /** Long-form process page: interactive line, screw zones, settings, products, start-up, comparison, defects. */
 export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: ProcessGuide; deep: ProcessDeepDive; locale: string }) {
@@ -23,11 +25,15 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
   const termLabels = { open: t('defect.termOpen'), close: t('defect.termClose') };
   const seenBy: Record<string, Set<string>> = {};
   const tt = (text: string, id: string) => <TermText text={text} locale={locale} seen={(seenBy[id.split('-')[0]] ??= new Set([guide.slug]))} idPrefix={id} labels={termLabels} />;
-  const zoneNames = deep.screwZones.map((z) => z.name[loc]) as [string, string, string];
+  const zoneNames = deep.stages.map((z) => z.name[loc]) as [string, string, string];
+  const stagesTitle = deep.stagesTitle?.[loc] ?? td('zones');
+  const stagesLead = deep.stagesLead?.[loc] ?? td('zonesLead');
+  const machineParts = deep.parts.map((p) => ({ key: p.key, name: p.name[loc], does: p.does[loc], watch: p.watch[loc] }));
+  const machineLabels = { title: td('line'), does: td('does'), watch: td('watch'), hint: td('lineHint') };
 
   const toc = [
     ['line', td('line')],
-    ['zones', td('zones')],
+    ['zones', stagesTitle],
     ['settings', td('settings')],
     ['products', td('products')],
     ['startup', td('startup')],
@@ -39,7 +45,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
   return (
     <article className="space-y-16">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img src={photoUrl('productionLine', 2000)} alt="" className="absolute inset-0 size-full object-cover opacity-35" />
+        <img src={photoUrl(HERO_PHOTOS[guide.slug] ?? 'productionLine', 2000)} alt="" className="absolute inset-0 size-full object-cover opacity-35" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(95deg,rgb(14_19_26/0.97)_30%,rgb(14_19_26/0.6))]" />
         <div className="relative mx-auto max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
           <Link href="/processes" className="text-sm text-teal hover:underline">← {t('title')}</Link>
@@ -61,23 +67,24 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
       <section id="line" className="scroll-mt-24 space-y-5">
         <div className="max-w-3xl">
           <h2 className={heading}>{td('line')}</h2>
-          <p className="mt-2 text-fg-muted">{td('lineLead')}</p>
+          <p className="mt-2 text-fg-muted">{deep.lineLead?.[loc] ?? td('lineLead')}</p>
         </div>
-        <ExtrusionLine
-          parts={deep.parts.map((p) => ({ key: p.key, name: p.name[loc], does: p.does[loc], watch: p.watch[loc] }))}
-          labels={{ title: td('line'), does: td('does'), watch: td('watch'), zones: zoneNames, hint: td('lineHint') }}
-        />
+        {guide.slug === 'injection-molding' ? (
+          <InjectionMachine parts={machineParts} labels={{ ...machineLabels, stages: zoneNames }} />
+        ) : (
+          <ExtrusionLine parts={machineParts} labels={{ ...machineLabels, zones: zoneNames }} />
+        )}
       </section>
 
       <section id="zones" className="scroll-mt-24 space-y-5">
         <div className="max-w-3xl">
-          <h2 className={heading}>{td('zones')}</h2>
-          <p className="mt-2 text-fg-muted">{td('zonesLead')}</p>
+          <h2 className={heading}>{stagesTitle}</h2>
+          <p className="mt-2 text-fg-muted">{stagesLead}</p>
         </div>
         <ol className="grid gap-4 md:grid-cols-3">
-          {deep.screwZones.map((z, i) => (
+          {deep.stages.map((z, i) => (
             <li key={z.key} className={`rounded-xl border border-border border-t-4 ${ZONE_TONES[i]} bg-surface p-5`}>
-              <p className="font-mono text-xs text-fg-muted">{i + 1} / {deep.screwZones.length}</p>
+              <p className="font-mono text-xs text-fg-muted">{i + 1} / {deep.stages.length}</p>
               <h3 className="mt-1 font-display text-lg font-bold text-fg">{z.name[loc]}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-fg">{tt(z.does[loc], `z-${i}`)}</p>
             </li>

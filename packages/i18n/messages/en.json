@@ -1275,7 +1275,16 @@
     "back": "All applications",
     "explore": "See the polymers",
     "homeTitle": "Applications",
-    "homeLead": "Start from your industry: see which polymers are typically used there, and where."
+    "homeLead": "Start from your industry: see which polymers are typically used there, and where.",
+    "car": {
+      "title": "Which plastic goes where in a car?",
+      "lead": "Tap a number to see which polymers a part is made of and why they are chosen. The interior and under-the-hood views show the car like an x-ray.",
+      "all": "All",
+      "why": "Why these materials",
+      "polymers": "Commonly used polymers",
+      "hint": "Typical examples; the same part can be made from other materials depending on the maker and model. Not a ranking or a recommendation.",
+      "listTitle": "Polymers used in this sector"
+    }
   },
   "defectAnim": {
     "flash": {
