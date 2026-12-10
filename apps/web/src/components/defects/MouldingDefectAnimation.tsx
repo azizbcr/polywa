@@ -143,9 +143,9 @@ export function MouldingDefectAnimation({ variant, labels, className = '' }: { v
         {/* Parting line marker. */}
         <path d="M360 30v36M360 234v40" stroke="#93A3B5" strokeOpacity="0.6" strokeDasharray="2 4" />
       </svg>
-      <figcaption className="relative h-12 border-t border-white/10 px-4 text-sm text-white/85">
+      <figcaption className="relative grid min-h-12 border-t border-white/10 px-4 py-2.5 text-sm leading-snug text-white/85">
         {steps.map((s, i) => (
-          <span key={s} className={`fa-cap fa-cap${i} absolute inset-x-4 top-1/2 flex -translate-y-1/2 items-center gap-2.5`}>
+          <span key={s} className={`fa-cap fa-cap${i} col-start-1 row-start-1 flex items-center gap-2.5`}>
             <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#3B82F6,#22D3EE)] text-[11px] font-bold text-[#06111F]">{i + 1}</span>
             {s}
           </span>

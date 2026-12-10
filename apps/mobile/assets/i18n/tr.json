@@ -1106,7 +1106,16 @@
     },
     "insightsTitle": "Bilgi bankası",
     "heroCta": "Malzemeleri keşfet",
-    "heroCta2": "Karşılaştırmayı dene"
+    "heroCta2": "Karşılaştırmayı dene",
+    "watch": {
+      "title": "İzleyerek öğren",
+      "lead": "Laboratuvar testleri, hatalar ve makineler adım adım canlandırıldı. Her biri nedenleri, ipuçları ve bağlantılarıyla tam bir sayfaya açılır.",
+      "test": "Çekme testi",
+      "defect": "Eksik baskı",
+      "extrusion": "Eriyik kırılması",
+      "recycling": "Geri dönüşüm hattı",
+      "open": "Aç"
+    }
   },
   "materials": {
     "title": "Malzemeler",

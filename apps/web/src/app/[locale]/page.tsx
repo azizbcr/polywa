@@ -8,7 +8,10 @@ import { MORE } from '@/components/layout/nav';
 import { IconCalculator, IconCompare, IconFactory, IconMaterials, IconRecommend } from '@/components/layout/Icons';
 import { MarketTile } from '@/components/markets/MarketTile';
 import { MouldingDefectAnimation, type DefectAnimationLabels } from '@/components/defects/MouldingDefectAnimation';
-import { defectAnimLabels } from '@/components/defects/labels';
+import { defectAnimLabels, extrusionAnimLabels } from '@/components/defects/labels';
+import { testAnimLabels } from '@/components/testing/labels';
+import { TestAnimation } from '@/components/testing/TestAnimation';
+import { ExtrusionDefectAnimation } from '@/components/defects/ExtrusionDefectAnimation';
 import { pageMeta } from '@/lib/seo';
 
 export const revalidate = 3600;
@@ -38,6 +41,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations('home2');
   const tm = await getTranslations('markets');
   const flashAnim = await defectAnimLabels('flash');
+  const shortAnim = await defectAnimLabels('short-shot');
+  const tensileAnim = await testAnimLabels('tensile');
+  const fractureAnim = await extrusionAnimLabels('melt-fracture');
 
   // Rotate the tips so a different one leads each day.
   const start = dayIndex(POLYMER_TIPS.length);
@@ -187,6 +193,29 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <DefectPreview locale={locale} labels={{ from: t('previewFrom'), symptom: t('previewSymptom'), cause: t('previewCause'), action: t('previewAction'), open: t('previewOpen') }} anim={flashAnim} />
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Learn by watching: three of the animations, each opening its page. */}
+      <section aria-labelledby="watch-h" className="space-y-6">
+        <div className="max-w-3xl">
+          <h2 id="watch-h" className="font-display text-2xl font-bold text-fg sm:text-[2.2rem] sm:leading-tight">{t('watch.title')}</h2>
+          <p className="mt-3 text-[17px] leading-relaxed text-fg-muted">{t('watch.lead')}</p>
+        </div>
+        <div className="grid gap-5 lg:grid-cols-3">
+          {[
+            { href: '/test-methods/tensile', title: t('watch.test'), node: <TestAnimation test="tensile" labels={tensileAnim} /> },
+            { href: '/processes/troubleshooting/short-shot', title: t('watch.defect'), node: <MouldingDefectAnimation variant="short-shot" labels={shortAnim} /> },
+            { href: '/processes/troubleshooting/melt-fracture', title: t('watch.extrusion'), node: <ExtrusionDefectAnimation variant="melt-fracture" labels={fractureAnim} /> },
+          ].map((c) => (
+            <Link key={c.href} href={c.href} className="group flex flex-col rounded-2xl border border-border bg-surface p-3 transition hover:border-primary/60">
+              {c.node}
+              <span className="mt-auto flex items-center justify-between px-1 pb-1 pt-3">
+                <span className="font-display text-lg font-bold text-fg group-hover:text-primary">{c.title}</span>
+                <span className="text-sm font-semibold text-teal">{t('watch.open')} ›</span>
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
