@@ -922,7 +922,8 @@
       "processes": "Manufacturing",
       "glossary": "Dictionary",
       "additives": "Additives",
-      "recycling": "Recycling"
+      "recycling": "Recycling",
+      "markets": "Applications"
     },
     "termTitle": "Term of the day",
     "draftNote": "Draft content, pending editorial review.",
@@ -950,7 +951,58 @@
         "body": "Flash, sink marks, cracking and {count} more"
       }
     },
-    "stats": "{polymers} polymers · {tests} test methods · {defects} defect guides"
+    "stats": "{polymers} polymers · {tests} test methods · {defects} defect guides",
+    "heroBadge": "{count} polymers · English and Turkish",
+    "searchLabel": "Search Polywa",
+    "searchHint": "Search a polymer, property or defect: PA6, flash, MFI",
+    "searchButton": "Search",
+    "popular": "Often viewed",
+    "previewFrom": "From the defect guide",
+    "previewSymptom": "Symptom",
+    "previewCause": "Likely cause",
+    "previewAction": "Try first",
+    "previewOpen": "Open the guide",
+    "statLabels": {
+      "polymers": "polymers",
+      "tests": "test methods",
+      "defects": "defect guides",
+      "calculators": "calculators",
+      "terms": "glossary terms"
+    },
+    "trustTitle": "Why Polywa?",
+    "trustLead": "Wrong data is expensive in plastics. That is why every value shows where it came from.",
+    "trust": {
+      "sourced": {
+        "title": "Every value is sourced",
+        "body": "Each value names the grade it was measured on, the test standard, the conditions and a link to the source."
+      },
+      "noGuess": {
+        "title": "No guessing",
+        "body": "A value without a source stays empty. Unverified values are clearly marked."
+      },
+      "shopfloor": {
+        "title": "Written for production",
+        "body": "The defect guide, calculators and test equipment pages follow the questions asked at the machine."
+      }
+    },
+    "sampleRow": "This is what a value row looks like",
+    "sampleProperty": "Tensile strength at yield",
+    "sampleVerified": "Verified",
+    "sampleSource": "Source",
+    "familiesTitle": "Polymer families",
+    "familyCount": "{count} polymers",
+    "ctaTitle": "Find the material you need",
+    "ctaBody": "Browse by family, compare side by side, and fix production defects step by step.",
+    "ctaPrimary": "Explore materials",
+    "ctaSecondary": "Open the calculators",
+    "featureFix": {
+      "title": "Fix production defects step by step",
+      "body": "Flash, sink marks, warpage, silver streaks… Start from the symptom, see the likely causes and learn what to try first. {count} defect guides for injection moulding and extrusion.",
+      "cta": "Open the defect guide"
+    },
+    "insightsTitle": "Knowledge base",
+    "heroCta": "Explore materials",
+    "heroCta2": "Try a comparison"
   },
   "materials": {
     "title": "Materials",
@@ -1175,6 +1227,17 @@
     "reference": "Reference",
     "tools": "Tools",
     "principles": "An engineering reference for polymers in English and Turkish. Every property value names its source and test standard, values awaiting an editor are marked, and gaps stay empty rather than estimated.",
-    "note": "Values are for orientation. Always confirm with the current datasheet of the grade you buy."
+    "note": "Values are for orientation. Always confirm with the current datasheet of the grade you buy.",
+    "markets": "Applications"
+  },
+  "markets": {
+    "title": "Applications",
+    "lead": "Which polymers are used in which industry? The list is compiled from the typical applications in the polymer overviews; it is not a ranking or a recommendation.",
+    "count": "{count} polymers",
+    "matched": "Typical uses in this area",
+    "back": "All applications",
+    "explore": "See the polymers",
+    "homeTitle": "Applications",
+    "homeLead": "Start from your industry: see which polymers are typically used there, and where."
   }
 }

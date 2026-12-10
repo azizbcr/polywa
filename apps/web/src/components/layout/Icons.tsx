@@ -52,3 +52,7 @@ export const IconAdditive = ({ className }: P) => (
 export const IconRecycle = ({ className }: P) => (
   <svg {...base} className={className}><path d="M7.5 19.5H4.4a1.4 1.4 0 0 1-1.2-2.1l2.3-4" /><path d="m3.6 11.8 1.9 1.6 1.7-2" /><path d="M10.5 4.6 12 2.3l1.5 2.3 2.6 4.4" /><path d="m16.8 6.8-.7 2.2-2.3-.6" /><path d="M20.8 13.4l2 3.5a1.4 1.4 0 0 1-1.2 2.1H12" /><path d="m14 21.2-2-2.2 2-1.8" /></svg>
 );
+/** Grid of four tiles with one highlighted: application areas (markets). */
+export const IconMarkets = ({ className }: P) => (
+  <svg {...base} className={className}><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" /><path d="M17.25 13.5v7.5M13.5 17.25H21" /></svg>
+);

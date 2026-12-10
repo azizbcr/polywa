@@ -12,6 +12,8 @@ export { POLYMER_ALIASES, foldSearch, polymerSearchText, matchesSearch } from '.
 export { RECYCLING_TOPICS, RECYCLED_POLYMERS, RECYCLING_PROBLEMS, RECYCLING_QC } from './recycling';
 export { PROCESS_DEFECTS, getDefect } from './defects';
 export { MFI_SHIFTS, MFI_TESTING_RULES } from './mfi-guide';
+export { MARKETS, getMarket, polymersForMarket } from './markets';
+export type { Market } from './markets';
 
 import { GLOSSARY } from './glossary';
 import { PROCESSES } from './processes';
