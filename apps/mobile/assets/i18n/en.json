@@ -1240,7 +1240,9 @@
     "forPolymer": "Recycling",
     "openGuide": "Recycling guide",
     "readGuide": "Read guide",
-    "tools": "Tools and guides"
+    "tools": "Tools and guides",
+    "lineHint": "Tap a number on the drawing or a step above. The line is schematic; real plants combine and repeat steps differently.",
+    "lineDoes": "What happens here"
   },
   "notFound": {
     "title": "Page not found",

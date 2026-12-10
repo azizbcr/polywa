@@ -1240,7 +1240,9 @@
     "forPolymer": "Geri dönüşüm",
     "openGuide": "Geri dönüşüm rehberi",
     "readGuide": "Rehberi oku",
-    "tools": "Araçlar ve rehberler"
+    "tools": "Araçlar ve rehberler",
+    "lineHint": "Çizimdeki bir numaraya ya da yukarıdaki bir adıma dokun. Hat şematiktir; gerçek tesisler adımları farklı birleştirir ve tekrarlar.",
+    "lineDoes": "Burada ne olur"
   },
   "notFound": {
     "title": "Sayfa bulunamadı",
