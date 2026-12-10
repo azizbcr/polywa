@@ -1,5 +1,6 @@
 import type { MachinePart, MachineSpot } from './MachineExplorer';
 import { MachineExplorer } from './MachineExplorer';
+import { PhaseCaption, phaseCss } from './PhaseCaption';
 
 export type InjectionMachineLabels = { title: string; does: string; watch: string; hint: string; stages: string[] };
 
@@ -27,13 +28,6 @@ const PART = 'M262 112H308V188H262V176H296V124H262Z';
  * names the current phase. CSS keyframes (plus SMIL for the toggle links) on one shared loop.
  */
 export function InjectionMachine({ parts, labels }: { parts: MachinePart[]; labels: InjectionMachineLabels }) {
-  const stageCss = WINDOWS.map(([a, b], i) => {
-    const on = `${a === 0 ? 0 : a + 0.01}%,${b === 100 ? 100 : b - 0.01}%{opacity:1}`;
-    const pre = a > 0 ? `0%,${a}%{opacity:0}` : '';
-    const post = b < 100 ? `${b}%,100%{opacity:0}` : '';
-    return `@keyframes im-s${i}{${pre}${on}${post}}.im .im-s${i}{animation:im-s${i} ${CYCLE}s linear infinite}`;
-  }).join('\n');
-
   return (
     <MachineExplorer
       parts={parts}
@@ -43,7 +37,7 @@ export function InjectionMachine({ parts, labels }: { parts: MachinePart[]; labe
       className="im"
       art={
         <>
-          <style>{CSS + stageCss}</style>
+          <style>{CSS + phaseCss('im', WINDOWS, CYCLE)}</style>
           <defs>
             <linearGradient id="im-steel" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#5A6B81" />
@@ -80,22 +74,7 @@ export function InjectionMachine({ parts, labels }: { parts: MachinePart[]; labe
           <rect x="18" y="236" width="964" height="14" rx="3" fill="#1A2330" stroke="#263244" />
           <path d="M18 250H982" stroke="#263244" />
 
-          {/* phase caption */}
-          <g fontFamily="var(--font-display), system-ui, sans-serif">
-            {labels.stages.map((s, i) => (
-              <g key={s} className={`im-s${i}`} opacity="0">
-                <text x="430" y="34" fontSize="17" fontWeight="700" fill="#E8EEF5">
-                  {s}
-                </text>
-              </g>
-            ))}
-            {labels.stages.map((s, i) => (
-              <g key={`d${s}`}>
-                <rect x={430 + i * 19} y="46" width="15" height="4" rx="2" fill="#263244" />
-                <rect className={`im-s${i}`} opacity="0" x={430 + i * 19} y="46" width="15" height="4" rx="2" fill="#22D3EE" />
-              </g>
-            ))}
-          </g>
+          <PhaseCaption prefix="im" stages={labels.stages} x={430} y={34} />
 
           {/* clamp: cylinder, rear platen, tie bars */}
           <rect x="24" y="128" width="88" height="44" rx="5" fill="url(#im-steel)" stroke="#6B7C92" />

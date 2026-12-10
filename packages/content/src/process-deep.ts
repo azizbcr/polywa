@@ -1006,5 +1006,266 @@ export const COMPOUNDING_DEEP: ProcessDeepDive = {
   ],
 };
 
-export const PROCESS_DEEP_DIVES: ProcessDeepDive[] = [EXTRUSION_DEEP, INJECTION_DEEP, COMPOUNDING_DEEP];
+export const BLOW_DEEP: ProcessDeepDive = {
+  slug: 'blow-molding',
+  review: d,
+  headings: {
+    line: { en: 'Meet the machine', tr: 'Makineyi tanı' },
+    lineHint: { en: 'The drawing is schematic: a single-station extrusion blow moulder. Real machines often shuttle several moulds.', tr: 'Çizim temsilidir: tek istasyonlu bir ekstrüzyon şişirme makinesi. Gerçek makineler çoğu zaman birkaç kalıbı mekik gibi taşır.' },
+    startup: { en: 'Setting up a new bottle', tr: 'Yeni bir ürünü devreye alma' },
+    compare: { en: 'Extrusion blow or injection stretch blow?', tr: 'Ekstrüzyon şişirme mi, enjeksiyon gerdirme şişirme mi?' },
+  },
+  lead: {
+    en: 'A soft tube of melt hangs from a die head, a cold mould closes around it, air blows it against the walls, and a hollow part comes out in one piece: bottles, jerrycans, fuel tanks, ducts.',
+    tr: 'Bir kalıp kafasından yumuşak bir eriyik tüpü sarkar, soğuk kalıp etrafında kapanır, hava onu duvarlara yapıştırır ve tek parça içi boş bir ürün çıkar: şişe, bidon, yakıt deposu, kanal.',
+  },
+  lineLead: {
+    en: 'An extrusion blow moulding machine running one cycle, then trimming and leak testing. Tap a number to see what each part does.',
+    tr: 'Bir ekstrüzyon şişirme makinesi bir çevrimi oynatıyor; ardından çapak alma ve sızdırmazlık testi geliyor. Numaralara dokun, her parçanın ne yaptığını gör.',
+  },
+  parts: [
+    {
+      key: 'extruder',
+      name: { en: 'Extruder', tr: 'Ekstrüder' },
+      does: {
+        en: 'Melts the polymer continuously and feeds the die head. Regrind from trimmed flash is usually fed back here together with virgin material.',
+        tr: 'Polimeri sürekli eritir ve kalıp kafasını besler. Kesilen çapaktan gelen kırma genellikle buraya ham malzemeyle birlikte geri verilir.',
+      },
+      watch: {
+        en: 'A changing regrind ratio changes melt strength and parison length from cycle to cycle.',
+        tr: 'Değişen kırma oranı, eriyik mukavemetini ve parison boyunu çevrimden çevrime değiştirir.',
+      },
+    },
+    {
+      key: 'head',
+      name: { en: 'Die head and parison', tr: 'Kalıp kafası ve parison' },
+      does: {
+        en: 'Turns the melt downwards and forms a tube, the parison. A moving mandrel changes the gap while the parison comes out, so the wall can be thicker where the part will be stretched most.',
+        tr: 'Eriyiği aşağı çevirir ve parison denen bir tüp oluşturur. Hareketli bir maça parison çıkarken aralığı değiştirir; böylece parçanın en çok gerileceği yerlerde et daha kalın bırakılabilir.',
+      },
+      watch: {
+        en: 'The parison hangs under its own weight and thins at the top (sag). Melt strength and parison programming decide whether the wall stays even.',
+        tr: 'Parison kendi ağırlığıyla sarkar ve üstte incelir. Etin eşit kalıp kalmayacağını eriyik mukavemeti ve parison programlama belirler.',
+      },
+    },
+    {
+      key: 'mould',
+      name: { en: 'Mould and pinch-off', tr: 'Kalıp ve kapanma (pinch-off)' },
+      does: {
+        en: 'Two cooled halves close around the parison. Sharp pinch-off edges squeeze the ends shut and weld them; the surplus becomes flash.',
+        tr: 'Soğutulmuş iki yarı parisonun etrafında kapanır. Keskin kapanma kenarları uçları sıkıştırıp kaynatır; fazlası çapak olur.',
+      },
+      watch: {
+        en: 'The pinch-off weld is often the weakest spot of the part, so drop tests usually start there.',
+        tr: 'Kapanma kaynağı çoğu zaman parçanın en zayıf noktasıdır; bu yüzden düşürme testleri genellikle oradan başlar.',
+      },
+    },
+    {
+      key: 'blowpin',
+      name: { en: 'Blow pin', tr: 'Şişirme iğnesi' },
+      does: {
+        en: 'Enters the neck, blows compressed air into the parison and at the same time calibrates the inside of the neck.',
+        tr: 'Boyundan girer, parisonun içine basınçlı hava üfler ve aynı anda boynun iç ölçüsünü kalibre eder.',
+      },
+      watch: {
+        en: 'Blowing too early or too hard can blow out a thin spot; too little air leaves the part not touching the mould, with a poor surface.',
+        tr: 'Erken ya da sert şişirme ince bir noktayı patlatabilir; az hava, parçanın kalıba tam değmemesine ve kötü yüzeye yol açar.',
+      },
+    },
+    {
+      key: 'cooling',
+      name: { en: 'Mould cooling', tr: 'Kalıp soğutma' },
+      does: {
+        en: 'Cold water in the mould halves takes heat out through the wall that the air pressure presses against them. Cooling sets the cycle time.',
+        tr: 'Kalıp yarılarındaki soğuk su, hava basıncının kalıba bastırdığı duvar üzerinden ısıyı alır. Çevrim süresini soğutma belirler.',
+      },
+      watch: {
+        en: 'Thick pinch-off areas and handles cool last; releasing them too early gives warped bottoms and shrink marks.',
+        tr: 'Kalın kapanma bölgeleri ve kulplar en son soğur; erken bırakmak çarpık tabana ve çekme izlerine yol açar.',
+      },
+    },
+    {
+      key: 'deflash',
+      name: { en: 'Deflashing (trimming)', tr: 'Çapak alma' },
+      does: {
+        en: 'Punches or knives remove the tail, the neck flash and handle slugs. The flash is ground and returned to the extruder.',
+        tr: 'Zımba veya bıçaklar kuyruğu, boyun çapağını ve kulp boşluğundaki parçayı keser. Çapak öğütülüp ekstrüdere geri verilir.',
+      },
+      watch: {
+        en: 'Flash that is still warm tears instead of breaking cleanly and leaves rough edges.',
+        tr: 'Hâlâ sıcak olan çapak temiz kopmak yerine yırtılır ve pürüzlü kenar bırakır.',
+      },
+    },
+    {
+      key: 'leaktest',
+      name: { en: 'Leak tester', tr: 'Sızdırmazlık testi' },
+      does: {
+        en: 'Each container is pressurised briefly and the pressure drop is checked, so pinholes and weak welds are rejected in line.',
+        tr: 'Her kap kısa süre basınçlandırılır ve basınç düşüşü kontrol edilir; böylece iğne delikleri ve zayıf kaynaklar hatta ayıklanır.',
+      },
+      watch: {
+        en: 'A rising reject rate usually points back to the parison or the pinch-off, not to the tester.',
+        tr: 'Artan ret oranı genellikle test cihazına değil, parisona ya da kapanma bölgesine işaret eder.',
+      },
+    },
+  ],
+  stagesTitle: { en: 'One cycle, step by step', tr: 'Bir çevrim, adım adım' },
+  stagesLead: {
+    en: 'The animation above runs this loop. On fast machines the next parison is already growing while the last part cools.',
+    tr: 'Yukarıdaki animasyon bu döngüyü oynatır. Hızlı makinelerde son parça soğurken bir sonraki parison zaten uzamaya başlar.',
+  },
+  stages: [
+    {
+      key: 'parison',
+      name: { en: 'Parison extrusion', tr: 'Parison çıkışı' },
+      does: { en: 'The tube grows down from the die head between the open mould halves.', tr: 'Tüp, açık kalıp yarıları arasında kalıp kafasından aşağı doğru uzar.' },
+    },
+    {
+      key: 'close',
+      name: { en: 'Close and cut', tr: 'Kapama ve kesme' },
+      does: { en: 'The mould closes and pinches the bottom; a hot knife cuts the parison free at the top.', tr: 'Kalıp kapanır ve alt ucu sıkıştırır; sıcak bir bıçak parisonu üstten keser.' },
+    },
+    {
+      key: 'blow',
+      name: { en: 'Blowing', tr: 'Şişirme' },
+      does: { en: 'The blow pin enters and air inflates the parison against the mould walls.', tr: 'Şişirme iğnesi girer ve hava parisonu kalıp duvarlarına doğru şişirir.' },
+    },
+    {
+      key: 'cool',
+      name: { en: 'Cooling', tr: 'Soğutma' },
+      does: { en: 'Air pressure stays on while the cold mould sets the wall.', tr: 'Soğuk kalıp duvarı dondururken hava basıncı devam eder.' },
+    },
+    {
+      key: 'open',
+      name: { en: 'Open and take out', tr: 'Açma ve alma' },
+      does: { en: 'Air is released, the pin retracts and the mould opens; the part is taken out.', tr: 'Hava boşaltılır, iğne geri çekilir ve kalıp açılır; parça alınır.' },
+    },
+    {
+      key: 'finish',
+      name: { en: 'Trim and test', tr: 'Çapak alma ve test' },
+      does: { en: 'Flash is trimmed off and every part is leak tested before packing.', tr: 'Çapak kesilir ve her parça paketlemeden önce sızdırmazlık testinden geçer.' },
+    },
+  ],
+  settings: [
+    {
+      key: 'melt-temp',
+      name: { en: 'Melt temperature', tr: 'Eriyik sıcaklığı' },
+      affects: { en: 'Melt strength, parison sag and surface gloss.', tr: 'Eriyik mukavemetini, parison sarkmasını ve yüzey parlaklığını etkiler.' },
+      tooHigh: { en: 'Parison sags and thins at the top, long cooling, weak pinch-off.', tr: 'Parison sarkar ve üstte incelir, soğutma uzar, kapanma zayıflar.' },
+      tooLow: { en: 'Rough or matt surface, melt fracture, poor weld at the pinch-off.', tr: 'Pürüzlü veya mat yüzey, eriyik kırılması, kapanmada zayıf kaynak.' },
+    },
+    {
+      key: 'programming',
+      name: { en: 'Parison wall programming', tr: 'Parison et programlama' },
+      affects: { en: 'Where the wall ends up thick or thin in the finished part.', tr: 'Bitmiş parçada etin nerede kalın, nerede ince kalacağını belirler.' },
+      tooHigh: { en: 'Too much material: heavy parts, long cooling, wasted resin.', tr: 'Fazla malzeme: ağır parça, uzun soğutma, boşa giden reçine.' },
+      tooLow: { en: 'Thin corners and shoulders, failed drop or top-load tests.', tr: 'İnce köşe ve omuzlar, düşürme veya üstten yük testinde kalma.' },
+    },
+    {
+      key: 'blow-pressure',
+      name: { en: 'Blow pressure and timing', tr: 'Şişirme basıncı ve zamanlaması' },
+      affects: { en: 'How well the wall copies the mould and how fast it cools.', tr: 'Duvarın kalıbı ne kadar iyi kopyaladığını ve ne kadar hızlı soğuduğunu belirler.' },
+      tooHigh: { en: 'Blow-outs at thin spots, flash forced into vents.', tr: 'İnce noktalarda patlama, havalandırma kanallarına zorlanan çapak.' },
+      tooLow: { en: 'Poor detail and engraving, rough surface, slow cooling.', tr: 'Zayıf detay ve yazı, pürüzlü yüzey, yavaş soğuma.' },
+    },
+    {
+      key: 'cooling-time',
+      name: { en: 'Cooling time', tr: 'Soğutma süresi' },
+      affects: { en: 'Cycle time and whether the part keeps its shape after release.', tr: 'Çevrim süresini ve parçanın bırakıldıktan sonra şeklini koruyup korumadığını belirler.' },
+      tooHigh: { en: 'Lost output.', tr: 'Kapasite kaybı.' },
+      tooLow: { en: 'Bulging, rocker bottoms, shrinkage and warpage after demoulding.', tr: 'Şişkinlik, sallanan taban, kalıptan sonra çekme ve çarpılma.' },
+    },
+    {
+      key: 'mould-temp',
+      name: { en: 'Mould temperature', tr: 'Kalıp sıcaklığı' },
+      affects: { en: 'Surface finish and the balance between cycle time and residual stress.', tr: 'Yüzey kalitesini ve çevrim süresi ile iç gerilme arasındaki dengeyi etkiler.' },
+      tooHigh: { en: 'Longer cycles, sticking, more post-shrinkage.', tr: 'Uzun çevrim, yapışma, daha fazla sonradan çekme.' },
+      tooLow: { en: 'Condensation on the mould, water marks, more frozen-in stress.', tr: 'Kalıpta yoğuşma, su izleri, daha fazla donmuş gerilme.' },
+    },
+  ],
+  products: [
+    {
+      key: 'bottles',
+      name: { en: 'Household and dairy bottles', tr: 'Deterjan ve süt şişeleri' },
+      how: { en: 'Extrusion blow moulding, often with several parisons and moulds side by side.', tr: 'Ekstrüzyon şişirme, çoğunlukla yan yana birkaç parison ve kalıpla.' },
+      polymers: ['hdpe', 'pp'],
+    },
+    {
+      key: 'pet',
+      name: { en: 'Water and soft-drink bottles', tr: 'Su ve meşrubat şişeleri' },
+      how: { en: 'Injection stretch blow moulding of PET preforms: stretched lengthwise and blown sideways for strength and clarity.', tr: 'PET preformların enjeksiyon gerdirme şişirmesi: dayanım ve şeffaflık için boyuna gerilir, yanlara şişirilir.' },
+      polymers: ['pet'],
+    },
+    {
+      key: 'jerrycans',
+      name: { en: 'Jerrycans and drums', tr: 'Bidon ve variller' },
+      how: { en: 'Accumulator heads push out a large parison quickly so it does not sag; handles are pinched in the mould.', tr: 'Akümülatörlü kafalar büyük bir parisonu sarkmadan hızlıca iter; kulplar kalıpta sıkıştırılarak oluşturulur.' },
+      polymers: ['hdpe'],
+    },
+    {
+      key: 'fuel-tanks',
+      name: { en: 'Automotive fuel tanks', tr: 'Otomotiv yakıt depoları' },
+      how: { en: 'Multi-layer co-extruded parisons with a barrier layer, very large moulds.', tr: 'Bariyer katmanlı, çok katmanlı ko-ekstrüzyon parisonlar ve çok büyük kalıplar.' },
+      polymers: ['hdpe'],
+    },
+    {
+      key: 'ducts',
+      name: { en: 'Air ducts and technical hollow parts', tr: 'Hava kanalları ve teknik içi boş parçalar' },
+      how: { en: '3D blow moulding where the parison is laid into a curved mould by a robot to keep flash low.', tr: 'Çapağı az tutmak için parisonun robotla eğri bir kalıba yerleştirildiği 3B şişirme.' },
+      polymers: ['pp', 'pa6', 'tpe'],
+    },
+    {
+      key: 'toys',
+      name: { en: 'Toys and garden furniture', tr: 'Oyuncak ve bahçe mobilyası' },
+      how: { en: 'Large hollow shapes that would be heavy and costly as solid mouldings.', tr: 'Dolu olarak kalıplansa ağır ve pahalı olacak büyük içi boş şekiller.' },
+      polymers: ['hdpe', 'ldpe', 'pp'],
+    },
+  ],
+  startup: {
+    en: [
+      'Heat the extruder and head; purge until the parison is clean and drops straight.',
+      'Set parison length and drop time so the tube reaches the bottom pinch-off just as the mould closes.',
+      'Adjust the parison programme until the wall comes out even; weigh parts and cut sections to check.',
+      'Set blow pressure, blow delay and cooling time; check the neck and the pinch-off weld.',
+      'Start deflashing and leak testing, return flash as regrind at a constant ratio.',
+      'Run drop and top-load tests on samples, then record the settings.',
+    ],
+    tr: [
+      'Ekstrüderi ve kafayı ısıt; parison temiz ve düz düşene kadar boşalt (pürj).',
+      'Parison boyunu ve düşme süresini, tüp kalıp kapanırken tam alt kapanma bölgesine ulaşacak şekilde ayarla.',
+      'Et eşit çıkana kadar parison programını ayarla; kontrol için parçaları tart ve kesit al.',
+      'Şişirme basıncını, şişirme gecikmesini ve soğutma süresini ayarla; boyun ve kapanma kaynağını kontrol et.',
+      'Çapak alma ve sızdırmazlık testini başlat; çapağı sabit oranda kırma olarak geri ver.',
+      'Numunelerde düşürme ve üstten yük testleri yap, ardından ayarları kaydet.',
+    ],
+  },
+  compareHeads: {
+    a: { en: 'Extrusion blow moulding', tr: 'Ekstrüzyon şişirme' },
+    b: { en: 'Injection stretch blow moulding', tr: 'Enjeksiyon gerdirme şişirme' },
+  },
+  compare: [
+    {
+      aspect: { en: 'Starting shape', tr: 'Başlangıç şekli' },
+      a: { en: 'A continuous tube (parison)', tr: 'Sürekli bir tüp (parison)' },
+      b: { en: 'An injection-moulded preform with a finished neck', tr: 'Boynu bitmiş, enjeksiyonla basılmış bir preform' },
+    },
+    {
+      aspect: { en: 'Flash and scrap', tr: 'Çapak ve fire' },
+      a: { en: 'Flash to trim and regrind', tr: 'Kesilip kırılacak çapak var' },
+      b: { en: 'No flash', tr: 'Çapak yok' },
+    },
+    {
+      aspect: { en: 'Shapes', tr: 'Şekiller' },
+      a: { en: 'Handles, offset necks, large and odd shapes', tr: 'Kulp, kaçık boyun, büyük ve düzensiz şekiller' },
+      b: { en: 'Round or near-round bottles', tr: 'Yuvarlak veya yuvarlağa yakın şişeler' },
+    },
+    {
+      aspect: { en: 'Typical material', tr: 'Tipik malzeme' },
+      a: { en: 'HDPE, PP, PVC', tr: 'HDPE, PP, PVC' },
+      b: { en: 'PET (stretching gives strength and clarity)', tr: 'PET (gerdirme dayanım ve şeffaflık verir)' },
+    },
+  ],
+};
+
+export const PROCESS_DEEP_DIVES: ProcessDeepDive[] = [EXTRUSION_DEEP, INJECTION_DEEP, COMPOUNDING_DEEP, BLOW_DEEP];
 export const getProcessDeepDive = (slug: string) => PROCESS_DEEP_DIVES.find((p) => p.slug === slug);
