@@ -1441,6 +1441,20 @@
       "cool": "Eriyiğin geri kalanı soğumuş yılanın etrafını doldurur ama onunla tam kaynaşamaz",
       "eject": "Girişin yakınında yüzeyde dalgalı, solucan gibi bir iz kalır",
       "tag": "Jetting"
+    },
+    "brittle-parts": {
+      "title": "Kırılgan parça nasıl oluşur",
+      "defect": "Islak veya aşırı ısınmış eriyik kovanda uzun süre kalır; uzun zincirler kısalır",
+      "cool": "Parça kalıpta soğurken normal görünür",
+      "eject": "Zincirleri kısalan parça küçük bir yük ya da darbede çatlar",
+      "tag": "Çatlak"
+    },
+    "black-specks-molding": {
+      "title": "Parçaya siyah nokta nasıl girer",
+      "defect": "Vida ucu ve memenin ölü bölgelerinde yanıp yapışan eriyik pul pul kopar ve kalıba taşınır",
+      "cool": "Pullar yüzeyin içinde donar",
+      "eject": "Özellikle açık renklerde küçük siyah veya kahverengi noktalar görünür",
+      "tag": "Siyah nokta"
     }
   },
   "testAnim": {
@@ -1605,6 +1619,20 @@
       "result": "Gaz, ürünün içinde boşluk ve kabarcık bırakır",
       "tag": "Boşluk",
       "cue": "Nem"
+    },
+    "gels": {
+      "title": "Film ve levhada jel nasıl oluşur",
+      "cause": "Çapraz bağlı ya da erimemiş bir parçacık vidadan ve elekten erimeden geçer",
+      "result": "Üründe kuyruklu, küçük şeffaf bir topak olarak görünür",
+      "tag": "Jel",
+      "cue": "Erimemiş"
+    },
+    "dimensions-off": {
+      "title": "Ekstrüde ürünün boyutları neden kayar",
+      "cause": "Çekici hızı çıkışla uyumlu değil ya da kalıp merkezlenmemiş",
+      "result": "Çap ve et kalınlığı tolerans bandının dışına çıkar",
+      "tag": "Düzensiz et",
+      "cue": "Çekici"
     }
   }
 }

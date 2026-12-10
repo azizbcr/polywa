@@ -1441,6 +1441,20 @@
       "cool": "The rest of the melt fills around the cooled snake but cannot fuse it in fully",
       "eject": "A wavy, worm-like mark stays on the surface near the gate",
       "tag": "Jetting"
+    },
+    "brittle-parts": {
+      "title": "How brittle parts come about",
+      "defect": "Wet or over-heated melt sits too long in the barrel; the long chains are cut into shorter ones",
+      "cool": "The part looks normal while it cools in the mould",
+      "eject": "With shorter chains it cracks under a small load or impact",
+      "tag": "Crack"
+    },
+    "black-specks-molding": {
+      "title": "How black specks get into a part",
+      "defect": "Melt baked onto dead spots of the screw tip and nozzle breaks off in flakes and rides into the cavity",
+      "cool": "The flakes freeze into the surface",
+      "eject": "Small black or brown specks show, most clearly in light colours",
+      "tag": "Black specks"
     }
   },
   "testAnim": {
@@ -1605,6 +1619,20 @@
       "result": "The gas leaves voids and bubbles inside the extrudate",
       "tag": "Voids",
       "cue": "Moisture"
+    },
+    "gels": {
+      "title": "How gels form in film and sheet",
+      "cause": "A cross-linked or unmelted particle passes through the screw and screen without melting in",
+      "result": "It shows as a small clear lump with a tail in the extrudate",
+      "tag": "Gel",
+      "cue": "Unmelted"
+    },
+    "dimensions-off": {
+      "title": "Why extrudate dimensions drift",
+      "cause": "Haul-off speed does not match the output, or the die is not centred",
+      "result": "Diameter and wall thickness leave the tolerance band",
+      "tag": "Uneven wall",
+      "cue": "Haul-off"
     }
   }
 }
