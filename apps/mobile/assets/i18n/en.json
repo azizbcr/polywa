@@ -1402,6 +1402,27 @@
       "cool": "The fronts meet behind it after they have cooled a little, so they fuse poorly",
       "eject": "A fine line stays where the fronts met; the part is weaker along it",
       "tag": "Weld line"
+    },
+    "burn-marks": {
+      "title": "How a burn mark forms",
+      "defect": "Air pushed ahead of the melt cannot escape through a blocked vent; squeezed hard, it heats up and scorches the melt",
+      "cool": "The part cools with the scorched spot at the end of flow",
+      "eject": "Black or brown marks remain where the flow ended",
+      "tag": "Burn"
+    },
+    "splay": {
+      "title": "How splay forms",
+      "defect": "Moisture in the pellets turns to steam in the barrel; the bubbles are dragged along the surface as the cavity fills",
+      "cool": "The surface freezes with the bubble trails in it",
+      "eject": "Silver streaks point in the flow direction on the surface",
+      "tag": "Splay"
+    },
+    "jetting-flow-marks": {
+      "title": "How jetting forms",
+      "defect": "Through a small gate at high speed, the melt shoots in like a snake instead of spreading as a steady front",
+      "cool": "The rest of the melt fills around the cooled snake but cannot fuse it in fully",
+      "eject": "A wavy, worm-like mark stays on the surface near the gate",
+      "tag": "Jetting"
     }
   },
   "testAnim": {

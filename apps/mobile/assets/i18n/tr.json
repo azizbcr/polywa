@@ -1402,6 +1402,27 @@
       "cool": "Cepheler engelin arkasında biraz soğumuş olarak buluşur ve iyi kaynaşmaz",
       "eject": "Buluştukları yerde ince bir çizgi kalır; parça bu çizgi boyunca daha zayıftır",
       "tag": "Birleşme izi"
+    },
+    "burn-marks": {
+      "title": "Yanık izi nasıl oluşur",
+      "defect": "Eriyiğin önünde itilen hava tıkalı hava tahliyesinden çıkamaz; sıkıştıkça ısınır ve eriyiği yakar",
+      "cool": "Parça, akış sonundaki yanık noktasıyla soğur",
+      "eject": "Akışın bittiği yerde siyah ya da kahverengi izler kalır",
+      "tag": "Yanık"
+    },
+    "splay": {
+      "title": "Gümüş çizgi nasıl oluşur",
+      "defect": "Granüldeki nem kovanda buhara döner; kalıp dolarken kabarcıklar yüzey boyunca sürüklenir",
+      "cool": "Yüzey, içindeki kabarcık izleriyle birlikte donar",
+      "eject": "Yüzeyde akış yönünü gösteren gümüş çizgiler kalır",
+      "tag": "Gümüş çizgi"
+    },
+    "jetting-flow-marks": {
+      "title": "Jetting nasıl oluşur",
+      "defect": "Küçük bir girişten yüksek hızla gelen eriyik, düzgün bir cephe gibi yayılmak yerine yılan gibi fışkırır",
+      "cool": "Eriyiğin geri kalanı soğumuş yılanın etrafını doldurur ama onunla tam kaynaşamaz",
+      "eject": "Girişin yakınında yüzeyde dalgalı, solucan gibi bir iz kalır",
+      "tag": "Jetting"
     }
   },
   "testAnim": {
