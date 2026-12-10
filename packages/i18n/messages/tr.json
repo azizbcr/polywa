@@ -530,7 +530,52 @@
     "gradeCode": "Kalite",
     "description": "Açıklama",
     "related": "İlgili",
-    "sheetNote": "Her değerin yanında ölçüldüğü kalite, test standardı ve koşulları ile kaynağı yazar."
+    "sheetNote": "Her değerin yanında ölçüldüğü kalite, test standardı ve koşulları ile kaynağı yazar.",
+    "morph": {
+      "title": "İçeriden bakış",
+      "lead": "Zincirler oda sıcaklığında nasıl duruyor, ısıtınca ne değişiyor. Çizim temsilidir.",
+      "cold": "Oda sıcaklığı",
+      "hot": "Isıt",
+      "relaxed": "Serbest",
+      "stretched": "Ger",
+      "semi": {
+        "cold": "Zincirlerin bir kısmı katlanarak düzenli kristal katmanlar (lamel) oluşturur; aradaki amorf bölgeler bağ zincirleriyle birbirine bağlanır. Kristaller rijitlik ve kimyasal dayanım verir, ama oluşurken hacim küçüldüğü için çekme yüksektir.",
+        "hot": "Erime sıcaklığının üstünde kristaller çözülür ve tüm zincirler rastgele yumaklar halinde birbirinin üzerinden kayar. Erime keskindir; eriyik birden akışkanlaşır ve hızlı donar."
+      },
+      "amorph": {
+        "cold": "Zincirler rastgele yumaklar halinde, hiçbir düzen olmadan donmuştur. Işığı saçan bir yapı olmadığından birçok amorf polimer şeffaf olabilir; çekme düşük ve eşittir.",
+        "hot": "Camsı geçişin üstünde zincirler hareketlenir: malzeme yumuşar ve geniş bir aralıkta giderek daha kolay akar; keskin bir erime noktası yoktur."
+      },
+      "thermoset": {
+        "cold": "Kür sırasında zincirler kimyasal bağlarla (çapraz bağ) birbirine kilitlenip tek bir ağ olmuştur.",
+        "hot": "Isı bu ağı eritmez: biraz yumuşayabilir, fazla ısı ise onu bozundurur. Bu yüzden termoset yeniden eritilip şekillendirilemez."
+      },
+      "elastomer": {
+        "cold": "Zincirler yumak halindedir ve birkaç çapraz bağla birbirine tutturulmuştur.",
+        "hot": "Çekilince yumaklar açılır ve uzar; bırakınca çapraz bağlar onları geri çeker. Kauçuğun esnekliği buradan gelir."
+      },
+      "tpe": {
+        "cold": "Yumuşak zincir parçaları, fiziksel çapraz bağ gibi davranan sert bölgelerle bir arada tutulur. Sert bölgeler ısıtınca erir; bu yüzden TPE termoplastik gibi işlenir.",
+        "hot": "Çekilince yumuşak parçalar uzar; bırakınca sert bölgeler onları eski şekline çeker."
+      }
+    },
+    "deep": {
+      "whereUsed": "Nerede karşına çıkar",
+      "whereUsedLead": "Sektör sahnelerimizde genellikle bu polimerden yapılan parçalar. Birine dokun, sahnesinde gör.",
+      "processedBy": "Nasıl işlenir",
+      "processedByLead": "Süreç sayfalarımızda bu polimeri kullanan ürünler.",
+      "processing": "İşleme notları",
+      "drying": "Kurutma",
+      "dryingNeed": {
+        "must": "Mutlaka kurutulmalı",
+        "recommended": "Kurutma önerilir",
+        "usually-not": "Genellikle kurutma gerekmez"
+      },
+      "tips": "Akılda tut",
+      "prone": "Dikkat edilecek hatalar",
+      "proneLead": "Her birinin nedenleri ve denenecekleriyle ayrı rehberi var.",
+      "datasheet": "Kurutma koşulları ve sıcaklıklar ilgili tipin teknik föyünden alınır."
+    }
   },
   "auth": {
     "signIn": "Giriş yap",

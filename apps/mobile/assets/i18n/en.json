@@ -530,7 +530,52 @@
     "gradeCode": "Grade",
     "description": "Description",
     "related": "Related",
-    "sheetNote": "Each value shows the grade it was measured on, the test standard and conditions, and its source."
+    "sheetNote": "Each value shows the grade it was measured on, the test standard and conditions, and its source.",
+    "morph": {
+      "title": "A look inside",
+      "lead": "How the chains sit at room temperature and what changes when you heat it. The drawing is schematic.",
+      "cold": "Room temperature",
+      "hot": "Heat it",
+      "relaxed": "At rest",
+      "stretched": "Stretch it",
+      "semi": {
+        "cold": "Part of the chains fold into ordered crystal layers (lamellae); the amorphous regions between them are linked by tie chains. The crystals give stiffness and chemical resistance, but the volume drops as they form, so shrinkage is high.",
+        "hot": "Above the melting temperature the crystals dissolve and all chains slide past each other as random coils. Melting is sharp, so the melt turns runny at once and freezes quickly."
+      },
+      "amorph": {
+        "cold": "The chains are frozen as random coils with no order. Nothing scatters light, so many amorphous polymers can be clear; shrinkage is low and even.",
+        "hot": "Above the glass transition the chains start to move: the material softens and flows more and more easily over a wide range, with no sharp melting point."
+      },
+      "thermoset": {
+        "cold": "During cure the chains were locked to each other by chemical bonds (crosslinks) into one network.",
+        "hot": "Heat does not melt the network: it may soften a little, and too much heat decomposes it. That is why a thermoset cannot be remelted and reshaped."
+      },
+      "elastomer": {
+        "cold": "The chains are coiled and tied to each other by a few crosslinks.",
+        "hot": "Pulled, the coils open up and stretch; let go and the crosslinks pull them back. This is where rubber gets its elasticity."
+      },
+      "tpe": {
+        "cold": "Soft chain segments are held together by hard domains that act as physical crosslinks. The hard domains melt when heated, so a TPE is processed like a thermoplastic.",
+        "hot": "Pulled, the soft segments stretch; let go and the hard domains pull them back into shape."
+      }
+    },
+    "deep": {
+      "whereUsed": "Where you find it",
+      "whereUsedLead": "Parts on our sector scenes that are commonly made of this polymer. Tap one to see it in its scene.",
+      "processedBy": "How it is processed",
+      "processedByLead": "Products on our process pages that use this polymer.",
+      "processing": "Processing notes",
+      "drying": "Drying",
+      "dryingNeed": {
+        "must": "Must be dried",
+        "recommended": "Drying recommended",
+        "usually-not": "Usually no drying"
+      },
+      "tips": "Keep in mind",
+      "prone": "Defects to watch for",
+      "proneLead": "Each one has its own guide with causes and what to try.",
+      "datasheet": "Drying conditions and temperatures come from the grade’s datasheet."
+    }
   },
   "auth": {
     "signIn": "Sign in",
