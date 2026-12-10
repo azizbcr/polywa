@@ -7,6 +7,9 @@ import { PackagingScene } from '@/components/markets/PackagingScene';
 import { HouseScene } from '@/components/markets/HouseScene';
 import { ElectricalScene } from '@/components/markets/ElectricalScene';
 import { MedicalScene } from '@/components/markets/MedicalScene';
+import { ConsumerScene } from '@/components/markets/ConsumerScene';
+import { IndustrialScene } from '@/components/markets/IndustrialScene';
+import { TextileScene } from '@/components/markets/TextileScene';
 import type { SceneLabels, ScenePart } from '@/components/markets/SceneExplorer';
 
 import { routing } from '@/i18n/routing';
@@ -21,6 +24,9 @@ const SCENES: Partial<Record<string, (p: { parts: ScenePart[]; labels: SceneLabe
   construction: HouseScene,
   electrical: ElectricalScene,
   medical: MedicalScene,
+  consumer: ConsumerScene,
+  industrial: IndustrialScene,
+  textile: TextileScene,
 };
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
