@@ -6,6 +6,7 @@ import '../../core/i18n/strings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.g.dart';
 import '../common/ui.dart';
+import '../learn/markets_screen.dart';
 
 /// Home: what Polywa is for, the four main jobs, then "Did you know?", other tools and the term of the day.
 class HomeScreen extends StatelessWidget {
@@ -41,6 +42,7 @@ class HomeScreen extends StatelessWidget {
           ('fix', '/processes/troubleshooting', defects > 3 ? defects - 3 : 0, Icons.build_outlined, true),
         ];
         final tools = [
+          ('markets', '/markets'),
           ('calculators', '/calculate'),
           ('additives', '/additives'),
           ('recycling', '/recycling'),
@@ -80,7 +82,36 @@ class HomeScreen extends StatelessWidget {
               child: Text(s('home2.stats', {'polymers': c.polymers.length, 'tests': c.testMethods.length, 'defects': defects}),
                   style: theme.textTheme.bodySmall?.copyWith(color: muted)),
             ),
-            SectionTitle(s('home2.tipsTitle')),
+            SectionTitle(s('markets.homeTitle')),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.s4, Space.s2, Space.s4, 0),
+              child: Text(s('markets.homeLead'), style: theme.textTheme.bodyMedium?.copyWith(color: muted, height: 1.4)),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0),
+              child: Column(children: [
+                MarketTile(market: c.markets.first, locale: locale, count: s('markets.count', {'count': c.markets.first.polymers.length}), showBlurb: true, height: 190),
+                const SizedBox(height: 10),
+                for (var i = 1; i < c.markets.length; i += 2)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Row(children: [
+                      for (final m in c.markets.skip(i).take(2)) ...[
+                        if (m != c.markets[i]) const SizedBox(width: 10),
+                        Expanded(child: MarketTile(market: m, locale: locale, count: s('markets.count', {'count': m.polymers.length}))),
+                      ],
+                    ]),
+                  ),
+              ]),
+            ),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Space.s2),
+                child: TextButton(onPressed: () => context.push('/markets'), child: Text(s('markets.back'))),
+              ),
+            ),
+            SectionTitle(s('home2.insightsTitle')),
             for (final t in tips)
               Builder(builder: (context) {
                 final route = tipRoute(t);
@@ -178,11 +209,17 @@ class _Hero extends StatelessWidget {
     final lead = cut > 0 ? title.substring(0, cut + 1) : title;
     final outcome = cut > 0 ? title.substring(cut + 2) : '';
     const titleStyle = TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 31, height: 1.08, fontWeight: FontWeight.w700, letterSpacing: -0.8);
-    return Container(
-      decoration: const BoxDecoration(
-        gradient: RadialGradient(center: Alignment(1.1, -1.0), radius: 1.1, colors: [Color(0xFF13303A), BrandColors.navy]),
-        border: Border(bottom: BorderSide(color: Color(0x1AFFFFFF))),
+    return Stack(children: [
+      Positioned.fill(child: Image.asset('assets/img/hero-pellets.jpg', fit: BoxFit.cover, alignment: const Alignment(0.6, 0))),
+      const Positioned.fill(
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xB30E131A), Color(0xF20E131A)], stops: [0, 0.6]),
+            border: Border(bottom: BorderSide(color: Color(0x1AFFFFFF))),
+          ),
+        ),
       ),
+      Padding(
       padding: EdgeInsets.fromLTRB(Space.s4, MediaQuery.paddingOf(context).top + Space.s1, Space.s4, Space.s6),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
@@ -201,8 +238,46 @@ class _Hero extends StatelessWidget {
             child: Text(outcome, style: titleStyle),
           ),
         const SizedBox(height: Space.s3),
-        Text(s('home2.heroLead'), style: TextStyle(color: white70.withValues(alpha: 0.8), fontSize: 14.5, height: 1.45)),
+        Text(s('home2.heroLead'), style: TextStyle(color: white70, fontSize: 14.5, height: 1.45)),
+        const SizedBox(height: Space.s4),
+        // Product finder: opens global search.
+        Material(
+          color: const Color(0x66000000),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.md), side: const BorderSide(color: Color(0x33FFFFFF))),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () => context.push('/search'),
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(Space.s3, 6, 6, 6),
+              child: Row(children: [
+                Icon(Icons.search, color: white70, size: 20),
+                const SizedBox(width: Space.s2),
+                Expanded(child: Text(s('home2.searchHint'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.55), fontSize: 14))),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                  decoration: BoxDecoration(gradient: brandGradient, borderRadius: BorderRadius.circular(Radii.sm)),
+                  child: Text(s('home2.searchButton'), style: const TextStyle(color: Color(0xFF06111F), fontWeight: FontWeight.w700, fontSize: 13.5)),
+                ),
+              ]),
+            ),
+          ),
+        ),
+        const SizedBox(height: Space.s3),
+        Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          Text('${s('home2.popular')}:', style: TextStyle(color: white70, fontSize: 13)),
+          for (final p in const [('pp', 'PP'), ('pa6', 'PA6'), ('abs', 'ABS'), ('pc', 'PC'), ('peek', 'PEEK')])
+            InkWell(
+              onTap: () => context.go('/materials/${p.$1}'),
+              borderRadius: BorderRadius.circular(Radii.sm),
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                decoration: BoxDecoration(color: const Color(0x4D000000), border: Border.all(color: const Color(0x33FFFFFF)), borderRadius: BorderRadius.circular(Radii.sm)),
+                child: Text(p.$2, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13)),
+              ),
+            ),
+        ]),
       ]),
-    );
+      ),
+    ]);
   }
 }

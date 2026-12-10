@@ -28,6 +28,8 @@ flutter:
   assets:
     - assets/i18n/
     - assets/content/
+    - assets/img/
+    - assets/img/markets/
   fonts:
     # Static, Latin-subset instances of the variable Google Fonts (OFL, licences in assets/fonts/).
     - family: SpaceGrotesk
