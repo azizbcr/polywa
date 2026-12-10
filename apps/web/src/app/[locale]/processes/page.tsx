@@ -5,6 +5,7 @@ import { RuledLink } from '@/components/ui/RuledLink';
 import { DraftNote } from '@/components/content/DraftNote';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
+import { PageHero } from '@/components/layout/PageHero';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -18,10 +19,7 @@ export default async function ProcessesPage({ params }: { params: Promise<{ loca
   const t = await getTranslations('processes');
   return (
     <div className="space-y-6">
-      <header className="max-w-3xl">
-        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
-        <p className="mt-2 text-fg-muted">{t('subtitle')}</p>
-      </header>
+      <PageHero photo="moldingLine" title={t('title')} lead={t('subtitle')} />
       <DraftNote />
       <RuledLink href="/processes/troubleshooting" title={t('troubleshootingCta')} body={t('troubleshootingCtaBody')} className="max-w-3xl" />
       <ul className="divide-y divide-border border-b border-border border-t-2 border-t-fg">

@@ -1,13 +1,14 @@
+import { MARKET_PHOTOS, photoUrl } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
 
-/** Photo tile for an application area: rendered pellet image, ink gradient, name and polymer count. */
+/** Photo tile for an application area: stock photo, ink gradient, name and polymer count. */
 export function MarketTile({ slug, name, count, blurb, large = false }: { slug: string; name: string; count: string; blurb?: string; large?: boolean }) {
   return (
     <Link
       href={`/markets/${slug}`}
       className={`group relative flex overflow-hidden rounded-xl border border-white/10 bg-navy text-white ${large ? 'min-h-[15rem] lg:min-h-[18rem]' : 'min-h-[11rem] lg:min-h-[13rem]'}`}
     >
-      <img src={`/img/markets/${slug}.jpg`} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none" />
+      <img src={photoUrl(MARKET_PHOTOS[slug as keyof typeof MARKET_PHOTOS], large ? 1200 : 700)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none" />
       <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(14_19_26/0.05)_20%,rgb(14_19_26/0.92))]" />
       <span className="relative mt-auto block p-4 lg:p-5">
         <span className="block font-display text-lg font-bold leading-tight lg:text-xl">{name}</span>

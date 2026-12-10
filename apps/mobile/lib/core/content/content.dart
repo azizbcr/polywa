@@ -261,10 +261,14 @@ class Market {
       : slug = j['slug'] as String,
         name = Bi.from(j['name']),
         blurb = Bi.from(j['blurb']),
+        photo = j['photo'] as String?,
         polymers = [for (final p in j['polymers'] as List) (slug: p['slug'] as String, applications: BiList.from(p['applications']))];
   final String slug;
   final Bi name;
   final Bi blurb;
+
+  /// Stock photo (Unsplash CDN URL); the bundled [image] is the offline fallback.
+  final String? photo;
   final List<({String slug, BiList applications})> polymers;
 
   /// Bundled rendered image for this market's tile.

@@ -5,6 +5,7 @@ import { pick } from '@/lib/content/locale';
 import { Notice } from '@/components/content/Notice';
 import { PolymerBrowser, type BrowserItem } from '@/components/polymers/PolymerBrowser';
 import { pageMeta } from '@/lib/seo';
+import { PageHero } from '@/components/layout/PageHero';
 
 export const revalidate = 3600;
 
@@ -34,10 +35,7 @@ export default async function MaterialsPage({ params }: { params: Promise<{ loca
 
   return (
     <div className="space-y-4">
-      <header>
-        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
-        <p className="mt-1 text-fg-muted">{t('subtitle')}</p>
-      </header>
+      <PageHero photo="granules" title={t('title')} lead={t('subtitle')} />
       {!fromDb && <Notice tone="info">{t('fallback')}</Notice>}
       {res.status === 'ok' && res.data.some((p) => p.isDemo) && <Notice tone="info">{tc('demoBanner')}</Notice>}
       <PolymerBrowser items={items} categories={categories} />

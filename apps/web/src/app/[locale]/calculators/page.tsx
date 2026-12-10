@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { CALCULATORS, type CalculatorGroup } from '@polywa/calc';
 import { Link } from '@/i18n/navigation';
 import { pageMeta } from '@/lib/seo';
+import { PageHero } from '@/components/layout/PageHero';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -17,10 +18,7 @@ export default async function CalculatorsPage({ params }: { params: Promise<{ lo
   const t = await getTranslations('calc');
   return (
     <div className="space-y-10">
-      <header className="max-w-3xl">
-        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
-        <p className="mt-2 text-fg-muted">{t('subtitle')}</p>
-      </header>
+      <PageHero photo="gears" title={t('title')} lead={t('subtitle')} />
       <div className="grid gap-x-12 gap-y-10 lg:grid-cols-2">
         {GROUPS.map((g) => (
           <section key={g} aria-labelledby={`g-${g}`}>

@@ -4,6 +4,7 @@ import { MarketTile } from '@/components/markets/MarketTile';
 import { DraftNote } from '@/components/content/DraftNote';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
+import { PageHero } from '@/components/layout/PageHero';
 
 export const revalidate = 3600;
 
@@ -19,10 +20,7 @@ export default async function MarketsPage({ params }: { params: Promise<{ locale
   const t = await getTranslations('markets');
   return (
     <div className="space-y-6">
-      <header>
-        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
-        <p className="mt-1 max-w-[62ch] text-fg-muted">{t('lead')}</p>
-      </header>
+      <PageHero photo="plantReflection" title={t('title')} lead={t('lead')} />
       <DraftNote />
       <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 lg:gap-4">
         {MARKETS.map((m) => (

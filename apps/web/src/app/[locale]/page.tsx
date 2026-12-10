@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { GLOSSARY, getProcess, MARKETS, polymersForMarket, POLYMER_CATEGORIES, POLYMER_INDEX, POLYMER_TIPS, PROCESS_DEFECTS, TEST_METHODS } from '@polywa/content';
+import { FAMILY_PHOTOS, GLOSSARY, getProcess, MARKET_PHOTOS, MARKETS, photoUrl, polymersForMarket, POLYMER_CATEGORIES, POLYMER_INDEX, POLYMER_TIPS, PROCESS_DEFECTS, TEST_METHODS } from '@polywa/content';
 import { CALCULATORS } from '@polywa/calc';
 import { Link } from '@/i18n/navigation';
 import { pick } from '@/lib/content/locale';
@@ -177,7 +177,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               {t('featureFix.cta')}
             </Link>
           </div>
+          <div className="relative overflow-hidden rounded-2xl bg-navy p-4 sm:p-8">
+            <img src={photoUrl('moldingLine', 1200)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover opacity-60" />
+            <span aria-hidden className="absolute inset-0 bg-[rgb(14_19_26/0.35)]" />
+            <div className="relative">
           <DefectPreview locale={locale} labels={{ from: t('previewFrom'), symptom: t('previewSymptom'), cause: t('previewCause'), action: t('previewAction'), open: t('previewOpen') }} />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -200,9 +206,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             ))}
           </ul>
         </div>
-        <SampleValueRow
+<div className="relative overflow-hidden rounded-2xl bg-navy p-4 sm:p-8">
+          <img src={photoUrl('testLab', 1200)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover opacity-55" />
+          <span aria-hidden className="absolute inset-0 bg-[rgb(14_19_26/0.4)]" />
+          <div className="relative">
+                    <SampleValueRow
           labels={{ caption: t('sampleRow'), property: t('sampleProperty'), verified: t('sampleVerified'), source: t('sampleSource') }}
         />
+          </div>
+        </div>
       </section>
 
       {/* Families: the catalogue's shape, one tap into each part. */}
@@ -214,7 +226,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <ul className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-3 lg:gap-4">
           {families.map((f) => (
             <li key={f.slug}>
-              <Link href="/polymers" className="group flex h-full flex-col rounded-xl border border-border bg-surface p-4 transition-colors hover:border-primary/60 lg:p-5">
+              <Link href="/polymers" className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-primary/60">
+                <span className="relative block h-24 overflow-hidden bg-navy lg:h-32">
+                  <img src={photoUrl(FAMILY_PHOTOS[f.slug] ?? 'granules', 640)} alt="" loading="lazy" className="size-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-[1.05] motion-reduce:transition-none" />
+                </span>
+                <span className="flex flex-1 flex-col p-4 lg:p-5">
                 <span className="flex items-baseline justify-between gap-2">
                   <span className="font-display text-[17px] font-bold leading-tight text-fg group-hover:text-primary lg:text-lg">{pick(f.name, locale)}</span>
                 </span>
@@ -223,6 +239,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   {f.sample.map((a) => (
                     <span key={a} className="rounded-md bg-surface-muted px-2 py-0.5 font-mono text-xs text-fg">{a}</span>
                   ))}
+                </span>
                 </span>
               </Link>
             </li>
@@ -241,7 +258,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <li key={tip.slug} className="w-[82%] shrink-0 snap-start sm:w-[46%] lg:w-auto">
               <article className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface">
                 <div className="relative h-28 overflow-hidden">
-                  <img src={`/img/markets/${MARKETS[(i + start) % MARKETS.length]!.slug}.jpg`} alt="" loading="lazy" className="size-full object-cover opacity-80" />
+                  <img src={photoUrl(MARKET_PHOTOS[MARKETS[(i + start) % MARKETS.length]!.slug], 640)} alt="" loading="lazy" className="size-full object-cover opacity-80" />
                   <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgb(14_19_26/0.6))]" />
                   <span className={`absolute bottom-2.5 left-4 rounded-md bg-black/55 px-2 py-0.5 text-xs font-semibold backdrop-blur ${tip.kind === 'fact' ? 'text-[#8AB8FF]' : 'text-teal'}`}>{t(`tipKind.${tip.kind}`)}</span>
                 </div>

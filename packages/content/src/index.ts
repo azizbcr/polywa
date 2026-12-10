@@ -31,3 +31,5 @@ export const getRecycledPolymer = (slug: string) => RECYCLED_POLYMERS.find((r) =
 /** Additives commonly used with a polymer, and the recycling guide that covers it (if any). */
 export const additivesForPolymer = (polymer: string) => ADDITIVES.filter((a) => a.typicalPolymers.includes(polymer));
 export const recyclingForPolymer = (polymer: string) => RECYCLED_POLYMERS.find((r) => r.polymers.includes(polymer));
+export { PHOTOS, photoUrl, MARKET_PHOTOS, FAMILY_PHOTOS } from './photos';
+export type { Photo, PhotoKey } from './photos';

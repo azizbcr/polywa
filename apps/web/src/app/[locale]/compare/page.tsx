@@ -14,6 +14,7 @@ import { pageMeta } from '@/lib/seo';
 import { formatValue } from '@/lib/format';
 import { UnitLabel, UnitNote, Val } from '@/components/units/Val';
 import { UnitToggle } from '@/components/units/UnitToggle';
+import { PageHero } from '@/components/layout/PageHero';
 
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ p?: string | string[]; only?: string | string[] }> };
 
@@ -47,10 +48,7 @@ export default async function ComparePage({ params, searchParams }: Props) {
 
   const list = await listPolymers(locale);
   const header = (
-    <header>
-      <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
-      <p className="mt-1 text-fg-muted">{t('subtitle')}</p>
-    </header>
+    <PageHero photo="hexagons" title={t('title')} lead={t('subtitle')} />
   );
   if (list.status !== 'ok')
     return (

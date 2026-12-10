@@ -5,6 +5,7 @@ import { DraftNote } from '@/components/content/DraftNote';
 import { TrendMark } from '@/components/additives/Trend';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
+import { PageHero } from '@/components/layout/PageHero';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -24,10 +25,7 @@ export default async function AdditivesPage({ params }: { params: Promise<{ loca
 
   return (
     <div className="space-y-6">
-      <header className="max-w-3xl">
-        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
-        <p className="mt-1 text-fg-muted">{t('subtitle')}</p>
-      </header>
+      <PageHero photo="masterbatch" title={t('title')} lead={t('subtitle')} />
       <DraftNote />
       <p className="max-w-3xl border-l-2 border-warning pl-4 text-sm text-fg">{t('caveat')}</p>
 

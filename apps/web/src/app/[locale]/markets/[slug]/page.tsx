@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { MARKETS, POLYMER_INDEX, getMarket, polymersForMarket } from '@polywa/content';
+import { MARKET_PHOTOS, MARKETS, POLYMER_INDEX, getMarket, photoUrl, polymersForMarket } from '@polywa/content';
 import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { DraftNote } from '@/components/content/DraftNote';
@@ -32,7 +32,7 @@ export default async function MarketPage({ params }: Params) {
   return (
     <article className="space-y-8">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img src={`/img/markets/${slug}.jpg`} alt="" className="absolute inset-0 size-full object-cover opacity-70" />
+        <img src={photoUrl(MARKET_PHOTOS[m.slug], 2000)} alt="" className="absolute inset-0 size-full object-cover opacity-70" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgb(14_19_26/0.95)_30%,rgb(14_19_26/0.4))]" />
         <div className="relative mx-auto max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
           <Link href="/markets" className="text-sm text-teal hover:underline">← {t('back')}</Link>
