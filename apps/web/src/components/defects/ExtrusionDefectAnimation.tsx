@@ -1,5 +1,5 @@
-export type ExtrusionDefect = 'melt-fracture' | 'die-lines' | 'surging' | 'bubbles-extrusion';
-export const EXTRUSION_ANIMATED: readonly ExtrusionDefect[] = ['melt-fracture', 'die-lines', 'surging', 'bubbles-extrusion'];
+export type ExtrusionDefect = 'melt-fracture' | 'die-lines' | 'surging' | 'bubbles-extrusion' | 'gels' | 'dimensions-off';
+export const EXTRUSION_ANIMATED: readonly ExtrusionDefect[] = ['melt-fracture', 'die-lines', 'surging', 'bubbles-extrusion', 'gels', 'dimensions-off'];
 
 /** Three captions (melt, cause, result), the lens tag and the gauge label. */
 export type ExtrusionAnimationLabels = { title: string; steps: [string, string, string]; tag: string; pressure: string; cue: string };
@@ -61,6 +61,7 @@ export function ExtrusionDefectAnimation({ variant, labels, className = '' }: { 
           </g>
         </g>
         <rect x="230" y="125" width="86" height="10" fill="#FF8A2A" opacity="0.8" />
+        {variant === 'gels' && <circle className="xa-gel-in" cx="236" cy="130" r="3.4" fill="#F8FAFC" stroke="#94A3B8" strokeWidth="1" />}
 
         {/* Die and its lips. */}
         <path d="M330 104h30l12 14v24l-12 14h-30z" fill="url(#xa-steel)" stroke="#6B7C92" />
@@ -84,8 +85,24 @@ export function ExtrusionDefectAnimation({ variant, labels, className = '' }: { 
                 <path key={k} d={`M${372 + k * 120 - 240} ${ROD_Y}q30-7 60 0t60 0V${ROD_Y + ROD_H}q-30 7-60 0t-60 0z`} fill="url(#xa-cold)" />
               ))}
             </g>
+          ) : variant === 'dimensions-off' ? (
+            <g className="xa-dim">
+              <rect x="372" y={ROD_Y} width="268" height={ROD_H} fill="url(#xa-rod)" />
+            </g>
           ) : (
             <rect x="372" y={ROD_Y} width="268" height={ROD_H} fill="url(#xa-rod)" />
+          )}
+          {variant === 'gels' && (
+            <g className="xa-bubbles">
+              <g className="xa-move">
+                {Array.from({ length: 6 }, (_, i) => 372 - 120 + i * 60).map((x, i) => (
+                  <g key={x}>
+                    <path d={`M${x - 14} ${ROD_Y + 6 + (i % 2) * 4}h12`} stroke="#E8EEF5" strokeOpacity="0.45" strokeWidth="1.5" />
+                    <ellipse cx={x} cy={ROD_Y + 6 + (i % 2) * 4} rx="4" ry="3.2" fill="#F8FAFC" fillOpacity="0.85" stroke="#94A3B8" strokeWidth="0.8" />
+                  </g>
+                ))}
+              </g>
+            </g>
           )}
           {variant === 'melt-fracture' && (
             <g className="xa-rough">
@@ -132,6 +149,21 @@ export function ExtrusionDefectAnimation({ variant, labels, className = '' }: { 
           <g className="xa-cue">
             <rect x="388" y="72" width="104" height="24" rx="12" fill="#FBBF24" />
             <text x="440" y="88" textAnchor="middle" fill="#0A0F16" fontSize="12" fontWeight="700" fontFamily="var(--font-display, sans-serif)">{labels.cue}</text>
+          </g>
+        )}
+        {variant === 'dimensions-off' && (
+          <g>
+            <path d={`M440 ${ROD_Y - 3}H548M440 ${ROD_Y + ROD_H + 3}H548`} stroke="#FBBF24" strokeWidth="1.2" strokeDasharray="4 3" />
+            <g className="xa-cue">
+              <rect x="540" y="56" width="92" height="24" rx="12" fill="#FBBF24" />
+              <text x="586" y="72" textAnchor="middle" fill="#0A0F16" fontSize="12" fontWeight="700" fontFamily="var(--font-display, sans-serif)">{labels.cue}</text>
+            </g>
+          </g>
+        )}
+        {variant === 'gels' && (
+          <g className="xa-cue">
+            <rect x="200" y="56" width="92" height="24" rx="12" fill="#FBBF24" />
+            <text x="246" y="72" textAnchor="middle" fill="#0A0F16" fontSize="12" fontWeight="700" fontFamily="var(--font-display, sans-serif)">{labels.cue}</text>
           </g>
         )}
         {variant === 'surging' && (
@@ -192,6 +224,24 @@ function Lens({ variant }: { variant: ExtrusionDefect }) {
           <path d={`M430 ${y + 8}H510M430 ${y + 19}H510`} stroke="#0B1A2E" strokeWidth="2.5" />
         </>
       );
+    case 'gels':
+      return (
+        <>
+          <rect x="430" y="190" width="80" height="48" fill="url(#xa-cold)" opacity="0.55" />
+          <path d="M440 214h22" stroke="#E8EEF5" strokeOpacity="0.6" strokeWidth="3" strokeLinecap="round" />
+          <ellipse cx="470" cy="214" rx="10" ry="8" fill="#F8FAFC" fillOpacity="0.9" stroke="#94A3B8" strokeWidth="1.2" />
+          <ellipse cx="467" cy="211" rx="3" ry="2" fill="#FFFFFF" />
+        </>
+      );
+    case 'dimensions-off':
+      return (
+        <>
+          {/* Pipe cross-section with an off-centre bore: the wall is thick on one side, thin on the other. */}
+          <circle cx="470" cy="214" r="27" fill="url(#xa-cold)" />
+          <circle cx="478" cy="210" r="16" fill="#0A0F16" />
+          <path d="M443 214h8M497 214h-3" stroke="#FBBF24" strokeWidth="2" />
+        </>
+      );
     case 'surging':
       return (
         <>
@@ -209,7 +259,7 @@ function Lens({ variant }: { variant: ExtrusionDefect }) {
   }
 }
 
-const ANIM = ['xa-cap', 'xa-progress', 'xa-lens', 'xa-rough', 'xa-lines', 'xa-deposit', 'xa-cue', 'xa-bubbles', 'xa-needle'];
+const ANIM = ['xa-dim', 'xa-gel-in', 'xa-cap', 'xa-progress', 'xa-lens', 'xa-rough', 'xa-lines', 'xa-deposit', 'xa-cue', 'xa-bubbles', 'xa-needle'];
 const CSS = `
 ${[...ANIM, 'xa-flights', 'xa-move', 'xa-move-s', 'xa-wet', 'xa-band', 'xa-belt'].map((c) => `.xa .${c}`).join(',')}{transform-box:fill-box}
 ${ANIM.map((c) => `.xa .${c}`).join(',')}{animation-duration:8s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
@@ -252,6 +302,12 @@ ${ANIM.map((c) => `.xa .${c}`).join(',')}{animation-duration:8s;animation-iterat
 .xa .xa-deposit{opacity:0;transform-origin:left center;animation-name:xa-deposit}
 @keyframes xa-deposit{0%,26%{opacity:0;transform:scale(.3)}34%,94%{opacity:1;transform:scale(1)}98%,100%{opacity:0}}
 .xa .xa-bubbles{opacity:0;animation-name:xa-rough}
+.xa .xa-gel-in{opacity:0;animation-name:xa-gel-in}
+@keyframes xa-gel-in{0%,28%{opacity:0;transform:none}32%{opacity:1;transform:none}52%{opacity:1;transform:translateX(130px)}56%,100%{opacity:0;transform:translateX(140px)}}
+.xa .xa-dim{transform-origin:center;animation-name:xa-dim}
+@keyframes xa-dim{0%,32%{transform:none}44%{transform:scaleY(1.7)}58%{transform:scaleY(.5)}70%{transform:scaleY(1.6)}82%,94%{transform:scaleY(.55)}100%{transform:none}}
+.xa.v-dimensions-off .xa-belt{animation-name:xa-belt-v;animation-duration:8s;animation-timing-function:linear}
+@keyframes xa-belt-v{0%,32%{stroke-dashoffset:0}100%{stroke-dashoffset:-140}}
 @media (prefers-reduced-motion: reduce){
 .xa *{animation:none!important}
 .xa .xa-cap{opacity:0}.xa .xa-cap2,.xa .xa-lens,.xa .xa-rough,.xa .xa-bubbles,.xa .xa-deposit,.xa .xa-cue{opacity:1}
