@@ -1,5 +1,5 @@
-export type MouldingDefect = 'flash' | 'short-shot' | 'sink-marks' | 'warpage' | 'weld-lines';
-export const ANIMATED_DEFECTS: readonly MouldingDefect[] = ['short-shot', 'flash', 'sink-marks', 'warpage', 'weld-lines'];
+export type MouldingDefect = 'flash' | 'short-shot' | 'sink-marks' | 'warpage' | 'weld-lines' | 'burn-marks' | 'splay' | 'jetting-flow-marks';
+export const ANIMATED_DEFECTS: readonly MouldingDefect[] = ['short-shot', 'flash', 'sink-marks', 'warpage', 'weld-lines', 'burn-marks', 'splay', 'jetting-flow-marks'];
 /** Five captions (close, inject, defect, cool, eject), the lens tag and the gauge label. */
 export type DefectAnimationLabels = { title: string; steps: [string, string, string, string, string]; tag: string; pressure: string };
 
@@ -64,6 +64,11 @@ export function MouldingDefectAnimation({ variant, labels, className = '' }: { v
           {[[70, 30], [80, 34], [92, 29], [104, 33], [75, 40], [88, 41], [100, 40], [82, 48], [94, 49]].map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="3" opacity="0.9" />)}
           {[0, 1, 2].map((i) => <circle key={i} className={`fa-drop fa-drop${i}`} cx={88} cy={66} r="2.6" />)}
         </g>
+        {variant === 'splay' && (
+          <g fill="#60A5FA">
+            {[[72, 27], [97, 36], [84, 45]].map(([x, y]) => <path key={x} className="fa-wet" d={`M${x} ${y - 5}q3.5 4.5 0 7q-3.5-2.5 0-7z`} />)}
+          </g>
+        )}
 
         {/* Barrel with glowing heater bands, turning screw and nozzle. */}
         <rect x="40" y="130" width="212" height="30" rx="5" fill="url(#fa-steel)" stroke="#6B7C92" strokeWidth="1" />
@@ -119,6 +124,7 @@ export function MouldingDefectAnimation({ variant, labels, className = '' }: { v
           <path className="fa-flowA" d="M262 148H333V107H392" fill="none" stroke="url(#fa-hot)" strokeWidth="14" strokeLinejoin="miter" pathLength="100" />
           <path className="fa-flowB" d="M333 148V193H392" fill="none" stroke="url(#fa-hot)" strokeWidth="14" strokeLinejoin="miter" pathLength="100" />
         </g>
+        <Extra variant={variant} />
         <Part variant={variant} />
 
         {/* Lens: magnified view of the defect on the ejected part. */}
@@ -187,6 +193,16 @@ function Part({ variant }: { variant: MouldingDefect }) {
         <path className="fa-warped" d={CUP} fill="none" stroke="#FBBF24" strokeWidth="1.2" strokeDasharray="3 3" />
       </g>
     );
+  if (variant === 'burn-marks' || variant === 'splay' || variant === 'jetting-flow-marks')
+    return (
+      <g className="fa-part">
+        <path className="fa-cup" d={CUP} fill="url(#fa-cold)" />
+        <path className="fa-cup" d={SHINE} fill="#FFFFFF" opacity="0.25" />
+        {variant === 'burn-marks' && <path className="fa-cup" d="M380 100h12v14h-12q-4-7 0-14z" fill="#2A1608" />}
+        {variant === 'splay' && <path className="fa-cup" d="M336 110v24M330 160v26M346 104h28M346 196h30" stroke="#E8EEF5" strokeWidth="1.2" strokeDasharray="5 3" opacity="0.9" />}
+        {variant === 'jetting-flow-marks' && <path className="fa-cup" d="M333 146q-4-5 0-10t0-10 0-10 0-10" fill="none" stroke="#1D4ED8" strokeWidth="2" opacity="0.9" />}
+      </g>
+    );
   return (
     <g className="fa-part">
       {variant === 'flash' && (
@@ -203,8 +219,57 @@ function Part({ variant }: { variant: MouldingDefect }) {
   );
 }
 
+/** Things that happen inside the cavity during filling, drawn over the melt. */
+function Extra({ variant }: { variant: MouldingDefect }) {
+  if (variant === 'burn-marks')
+    return (
+      <g>
+        {/* Air pushed ahead of the front, squeezed at the blocked vent, flashes hot. */}
+        <circle className="fa-gas" cx="386" cy="107" r="6" fill="#E8EEF5" opacity="0.5" />
+        <circle className="fa-burn" cx="386" cy="107" r="6" fill="#FF3B1F" filter="url(#fa-glow)" />
+        <path d="M392 103h10M392 111h10" stroke="#EF4444" strokeWidth="1.5" />
+        <path d="M398 100l8 14M406 100l-8 14" stroke="#EF4444" strokeWidth="1.5" className="fa-vent" />
+      </g>
+    );
+  if (variant === 'splay')
+    return (
+      <g fill="#FFFFFF">
+        {[[333, 135], [333, 120], [350, 107], [372, 107], [333, 165], [350, 193], [372, 193]].map(([x, y], i) => (
+          <circle key={i} className="fa-steam" style={{ animationDelay: `${i * 0.12}s` }} cx={x} cy={y} r="2.4" />
+        ))}
+      </g>
+    );
+  if (variant === 'jetting-flow-marks')
+    return <path className="fa-jet" d="M333 148q-6-5 0-10t0-10 0-10 0-10" fill="none" stroke="#FFB020" strokeWidth="5" strokeLinecap="round" pathLength="100" filter="url(#fa-glow)" />;
+  return null;
+}
+
 function Lens({ variant }: { variant: MouldingDefect }) {
   switch (variant) {
+    case 'burn-marks':
+      return (
+        <>
+          <rect x="500" y="56" width="100" height="40" fill="url(#fa-cold)" />
+          <path d="M576 56h24v40h-24q-10-20 0-40z" fill="#2A1608" />
+          <path d="M570 60q6 16 0 32" stroke="#7C2D12" strokeWidth="3" fill="none" />
+        </>
+      );
+    case 'splay':
+      return (
+        <>
+          <rect x="500" y="40" width="140" height="80" fill="url(#fa-cold)" />
+          {[52, 64, 76, 88, 100].map((y, i) => <path key={y} d={`M${530 + (i % 2) * 8} ${y}h${44 + (i % 3) * 8}`} stroke="#F1F5F9" strokeWidth="2" strokeLinecap="round" strokeDasharray="10 4" opacity="0.9" />)}
+          <path d="M600 76l10 0l-4-4M610 76l-4 4" stroke="#FBBF24" strokeWidth="1.5" fill="none" />
+        </>
+      );
+    case 'jetting-flow-marks':
+      return (
+        <>
+          <rect x="500" y="40" width="140" height="80" fill="url(#fa-cold)" />
+          <path d="M520 76q10-18 20 0t20 0 20 0 20 0" fill="none" stroke="#1E3A8A" strokeWidth="5" strokeLinecap="round" opacity="0.85" />
+          <path d="M520 76q10-18 20 0t20 0 20 0 20 0" fill="none" stroke="#93C5FD" strokeWidth="1.2" strokeLinecap="round" />
+        </>
+      );
     case 'short-shot':
       return (
         <>
@@ -252,7 +317,7 @@ function Lens({ variant }: { variant: MouldingDefect }) {
 }
 
 const D = '10s';
-const CYCLE = ['fa-core', 'fa-sink', 'fa-straight', 'fa-warped', 'fa-weld', 'fa-dim', 'fa-moving', 'fa-screw', 'fa-flowA', 'fa-flowB', 'fa-cup', 'fa-fins', 'fa-part', 'fa-pins', 'fa-needle', 'fa-redzone', 'fa-chan', 'fa-lens', 'fa-cap', 'fa-progress'];
+const CYCLE = ['fa-gas', 'fa-burn', 'fa-steam', 'fa-jet', 'fa-core', 'fa-sink', 'fa-straight', 'fa-warped', 'fa-weld', 'fa-dim', 'fa-moving', 'fa-screw', 'fa-flowA', 'fa-flowB', 'fa-cup', 'fa-fins', 'fa-part', 'fa-pins', 'fa-needle', 'fa-redzone', 'fa-chan', 'fa-lens', 'fa-cap', 'fa-progress'];
 const CSS = `
 .fa *{transform-box:fill-box}
 ${CYCLE.map((c) => `.fa .${c}`).join(',')}{animation-duration:${D};animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.45,0,.25,1)}
@@ -304,11 +369,26 @@ ${CYCLE.map((c) => `.fa .${c}`).join(',')}{animation-duration:${D};animation-ite
 /* Short shot: too little pressure, the lower front freezes half way. */
 .fa.v-short-shot .fa-flowB{animation-name:fa-flowB-short}
 @keyframes fa-flowB-short{0%,24%{stroke-dashoffset:100;opacity:1}40%,50%{stroke-dashoffset:52;opacity:1}58%,100%{stroke-dashoffset:52;opacity:0}}
-.fa.v-short-shot .fa-needle,.fa.v-weld-lines .fa-needle,.fa.v-warpage .fa-needle,.fa.v-sink-marks .fa-needle{animation-name:fa-needle-ok}
+.fa.v-short-shot .fa-needle,.fa.v-weld-lines .fa-needle,.fa.v-burn-marks .fa-needle,.fa.v-splay .fa-needle,.fa.v-jetting-flow-marks .fa-needle,.fa.v-warpage .fa-needle,.fa.v-sink-marks .fa-needle{animation-name:fa-needle-ok}
 @keyframes fa-needle-ok{0%,15%{transform:rotate(-120deg)}32%{transform:rotate(-30deg)}46%{transform:rotate(-10deg)}58%{transform:rotate(-70deg)}70%,100%{transform:rotate(-120deg)}}
 .fa.v-short-shot .fa-needle{animation-name:fa-needle-low}
 @keyframes fa-needle-low{0%,15%{transform:rotate(-120deg)}34%{transform:rotate(-55deg)}46%{transform:rotate(-60deg)}58%{transform:rotate(-95deg)}70%,100%{transform:rotate(-120deg)}}
 .fa:not(.v-flash) .fa-redzone{animation-name:none}
+/* Burn marks: the trapped air bubble shrinks, flashes red, leaves a scorch. */
+.fa .fa-gas,.fa .fa-burn,.fa .fa-steam,.fa .fa-jet{opacity:0}
+.fa.v-burn-marks .fa-gas{transform-origin:center;animation-name:fa-gas}
+@keyframes fa-gas{0%,22%{opacity:0;transform:scale(1.6)}26%{opacity:.6;transform:scale(1.6)}36%{opacity:.7;transform:scale(.6)}40%,100%{opacity:0;transform:scale(.4)}}
+.fa.v-burn-marks .fa-burn{transform-origin:center;animation-name:fa-burn}
+@keyframes fa-burn{0%,35%{opacity:0;transform:scale(.4)}38%{opacity:1;transform:scale(1.2)}44%{opacity:.8;transform:scale(.9)}50%,100%{opacity:0}}
+/* Splay: wet pellets, steam bubbles dragged along the flow. */
+.fa .fa-wet{animation:fa-wet 1.6s ease-in-out infinite alternate}
+@keyframes fa-wet{from{opacity:.5}to{opacity:1}}
+.fa.v-splay .fa-steam{animation-name:fa-steam}
+@keyframes fa-steam{0%,20%{opacity:0;transform:translate(-6px,0) scale(.5)}28%,44%{opacity:.95;transform:translate(0,0) scale(1)}52%,100%{opacity:0}}
+/* Jetting: a snake of melt shoots in before the front spreads. */
+.fa.v-jetting-flow-marks .fa-jet{stroke-dasharray:100 100;animation-name:fa-jet}
+@keyframes fa-jet{0%,15%{opacity:0;stroke-dashoffset:100}16%{opacity:1;stroke-dashoffset:100}26%{opacity:1;stroke-dashoffset:0}34%{opacity:1}40%,100%{opacity:0;stroke-dashoffset:0}}
+.fa.v-jetting-flow-marks .fa-flowA,.fa.v-jetting-flow-marks .fa-flowB{animation-delay:.8s}
 /* Sink: the rib root glows longest, then the opposite surface dips. */
 .fa .fa-core,.fa .fa-sink{opacity:0}
 .fa.v-sink-marks .fa-core{animation-name:fa-core}
