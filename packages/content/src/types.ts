@@ -18,6 +18,8 @@ export interface GlossaryTerm {
   term: Bi<string>;
   definition: Bi<string>;
   related?: string[];
+  /** Other words for the term, used only to find it in running text. */
+  aliases?: Bi<string[]>;
   review: ReviewState;
 }
 

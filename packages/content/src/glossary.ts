@@ -200,6 +200,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   {
     slug: 'viscosity', category: 'rheology', review: d,
     term: { en: 'Melt viscosity', tr: 'Eriyik viskozitesi' },
+    aliases: { en: ['viscosity'], tr: ['viskozite'] },
     definition: {
       en: 'Resistance of the molten polymer to flow. Most polymer melts are shear-thinning: their viscosity falls as the shear rate rises, which is why processing conditions matter as much as the material.',
       tr: 'Eriyik polimerin akmaya karşı direnci. Çoğu polimer eriyiği kayma ile incelir: kayma hızı arttıkça viskozite düşer. Bu yüzden işleme koşulları malzeme kadar önemlidir.',
@@ -770,5 +771,65 @@ export const GLOSSARY: GlossaryTerm[] = [
       tr: 'Bir malzemenin kırılmadan önce enerji soğurma ve plastik şekil değiştirme yeteneği. Darbe testleri bunun pratik bir ölçüsüdür.',
     },
     related: ['impact-strength', 'notch-sensitivity', 'elongation-at-break'],
+  },
+  // ── Moulding vocabulary used in the defect guide (added 2026-12-10) ─────
+  {
+    slug: 'parting-line', category: 'processing', review: d,
+    term: { en: 'Parting line', tr: 'Ayırma çizgisi' },
+    definition: {
+      en: 'The line on the part where the two mould halves meet. A faint witness line there is normal; flash shows up first at this line when the halves are pushed apart.',
+      tr: 'Parça üzerinde iki kalıp yarısının birleştiği çizgi. Burada hafif bir iz normaldir; kalıp yarıları birbirinden itildiğinde çapak ilk bu çizgide görünür.',
+    },
+    aliases: { en: ['parting surface'], tr: ['ayırma yüzey'] },
+    related: ['flash', 'clamp-force', 'injection-molding'],
+  },
+  {
+    slug: 'clamp-force', category: 'processing', review: d,
+    term: { en: 'Clamp force', tr: 'Kapama kuvveti' },
+    definition: {
+      en: 'The force the machine uses to hold the mould closed. It must resist the opening force of the melt pressure acting on the projected area of the part; if it cannot, the mould opens slightly and flash forms.',
+      tr: 'Makinenin kalıbı kapalı tutmak için uyguladığı kuvvet. Eriyik basıncının parçanın izdüşüm alanına etki ederek oluşturduğu açma kuvvetine karşı koymalıdır; koyamazsa kalıp hafifçe aralanır ve çapak oluşur.',
+    },
+    aliases: { en: ['clamping force'], tr: ['kilitleme kuvvet'] },
+    related: ['projected-area', 'flash', 'injection-molding'],
+  },
+  {
+    slug: 'projected-area', category: 'processing', review: d,
+    term: { en: 'Projected area', tr: 'İzdüşüm alanı' },
+    definition: {
+      en: 'The area of the part, and of the runners, as seen looking along the mould opening direction. Cavity pressure acting on this area is what tries to push the mould open.',
+      tr: 'Parçanın ve yollukların, kalıp açılma yönünden bakıldığında görünen alanı. Kalıp gözündeki basınç bu alana etki ederek kalıbı açmaya çalışır.',
+    },
+    related: ['clamp-force', 'injection-molding'],
+  },
+  {
+    slug: 'switch-over', category: 'processing', review: d,
+    term: { en: 'Switch-over (V/P)', tr: 'Ütülemeye geçiş (V/P geçişi)' },
+    definition: {
+      en: 'The point where the machine stops filling at a set speed and starts holding at a set pressure. Switching too late gives a pressure peak and flash; too early can leave the part short.',
+      tr: 'Makinenin belirli bir hızla doldurmayı bırakıp belirli bir basınçla ütülemeye başladığı an. Geç geçiş basınç tepesine ve çapağa, erken geçiş eksik baskıya yol açabilir.',
+    },
+    aliases: { en: ['switch over', 'switchover'], tr: ['ütülemeye geç', 'geçiş noktası'] },
+    related: ['holding-pressure', 'flash', 'short-shot'],
+  },
+  {
+    slug: 'melt-temperature', category: 'processing', review: d,
+    term: { en: 'Melt temperature', tr: 'Eriyik sıcaklığı' },
+    definition: {
+      en: 'The temperature of the plastic melt as it is injected, which is not the same as the barrel set points. Higher melt temperature lowers viscosity and helps filling but raises the risk of flash and degradation.',
+      tr: 'Plastik eriyiğin enjekte edilirken sahip olduğu sıcaklık; kovan ayar değerleriyle aynı değildir. Yüksek eriyik sıcaklığı viskoziteyi düşürüp dolumu kolaylaştırır, ama çapak ve bozunma riskini artırır.',
+    },
+    aliases: { en: ['melt too hot'], tr: ['eriyik çok sıcak'] },
+    related: ['viscosity', 'thermal-degradation', 'flash'],
+  },
+  {
+    slug: 'ejector-pin', category: 'processing', review: d,
+    term: { en: 'Ejector pin', tr: 'İtici pim' },
+    definition: {
+      en: 'A pin in the moving mould half that pushes the cooled part out when the mould opens. Pins can leave small round marks, and flash can creep into a worn pin clearance.',
+      tr: 'Kalıp açıldığında soğumuş parçayı dışarı iten, hareketli kalıp yarısındaki pim. Parçada küçük yuvarlak izler bırakabilir; aşınmış pim boşluğuna çapak sızabilir.',
+    },
+    aliases: { en: ['ejector'], tr: ['itici'] },
+    related: ['flash', 'injection-molding'],
   },
 ];

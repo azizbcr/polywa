@@ -687,7 +687,10 @@
       "causesHint": "One or several may act at the same time",
       "otherDefects": "Other defects",
       "howItForms": "How it forms",
-      "related": "Go further"
+      "related": "Go further",
+      "termOpen": "Open in glossary",
+      "termClose": "Close",
+      "termHint": "Tap a dotted term to see a short explanation."
     }
   },
   "testing": {
