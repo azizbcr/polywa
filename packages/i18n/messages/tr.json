@@ -1275,7 +1275,16 @@
     "back": "Tüm uygulama alanları",
     "explore": "Polimerleri gör",
     "homeTitle": "Uygulama alanları",
-    "homeLead": "Sektörüne göre başla: o alanda tipik olarak kullanılan polimerleri ve nerede kullanıldıklarını gör."
+    "homeLead": "Sektörüne göre başla: o alanda tipik olarak kullanılan polimerleri ve nerede kullanıldıklarını gör.",
+    "car": {
+      "title": "Bir otomobilde hangi plastik nerede?",
+      "lead": "Numaralara dokun: her parçanın hangi polimerlerden yapıldığını ve neden onların seçildiğini gör. İç ve motor bölmesi görünümleri aracı röntgen gibi gösterir.",
+      "all": "Tümü",
+      "why": "Neden bu malzemeler",
+      "polymers": "Sık kullanılan polimerler",
+      "hint": "Tipik örneklerdir; aynı parça üreticiye ve modele göre farklı malzemeden yapılabilir. Sıralama ya da tavsiye değildir.",
+      "listTitle": "Bu alanda kullanılan polimerler"
+    }
   },
   "defectAnim": {
     "flash": {

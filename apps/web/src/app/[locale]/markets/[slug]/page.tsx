@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { MARKET_PHOTOS, MARKETS, POLYMER_INDEX, getMarket, photoUrl, polymersForMarket } from '@polywa/content';
+import { CAR_AREAS, CAR_PARTS, MARKET_PHOTOS, MARKETS, POLYMER_INDEX, getMarket, photoUrl, polymersForMarket } from '@polywa/content';
+import { CarExplorer } from '@/components/markets/CarExplorer';
 import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { DraftNote } from '@/components/content/DraftNote';
@@ -41,6 +42,35 @@ export default async function MarketPage({ params }: Params) {
           <p className="mt-4 text-sm font-medium text-teal">{t('count', { count: list.length })}</p>
         </div>
       </header>
+      {m.slug === 'automotive' && (
+        <section className="space-y-4">
+          <div className="max-w-3xl">
+            <h2 className="font-display text-[1.75rem] font-bold leading-tight text-fg sm:text-[2rem]">{t('car.title')}</h2>
+            <p className="mt-2 text-fg-muted">{t('car.lead')}</p>
+          </div>
+          <CarExplorer
+            parts={CAR_PARTS.map((p) => ({
+              key: p.key,
+              area: p.area,
+              name: pick(p.name, locale),
+              why: pick(p.why, locale),
+              polymers: p.polymers.map((s) => {
+                const e = POLYMER_INDEX.find((x) => x.slug === s)!;
+                return { slug: s, abbr: e.abbreviation, name: pick(e.name, locale) };
+              }),
+            }))}
+            labels={{
+              title: t('car.title'),
+              all: t('car.all'),
+              areas: Object.fromEntries(CAR_AREAS.map((a) => [a.key, pick(a.name, locale)])),
+              why: t('car.why'),
+              polymers: t('car.polymers'),
+              hint: t('car.hint'),
+            }}
+          />
+          <h2 className="pt-6 font-display text-xl font-bold text-fg">{t('car.listTitle')}</h2>
+        </section>
+      )}
       <DraftNote />
       <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-2 lg:grid-cols-3">
         {list.map(({ slug: s, entry, applications }) => (

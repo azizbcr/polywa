@@ -30,7 +30,12 @@ export interface ProcessDeepDive {
   review: ReviewState;
   lead: Bi<string>;
   parts: LinePart[];
-  screwZones: { key: string; name: Bi<string>; does: Bi<string> }[];
+  /** Screw zones for extrusion, cycle phases for moulding. Title and lead override the default heading. */
+  stages: { key: string; name: Bi<string>; does: Bi<string> }[];
+  stagesTitle?: Bi<string>;
+  /** Intro under the machine drawing heading; the page has a default. */
+  lineLead?: Bi<string>;
+  stagesLead?: Bi<string>;
   settings: ProcessSetting[];
   products: ProcessProduct[];
   startup: Bi<string[]>;
@@ -157,7 +162,7 @@ export const EXTRUSION_DEEP: ProcessDeepDive = {
       },
     },
   ],
-  screwZones: [
+  stages: [
     {
       key: 'feed',
       name: { en: 'Feed zone', tr: 'Besleme bölgesi' },
@@ -372,5 +377,333 @@ export const EXTRUSION_DEEP: ProcessDeepDive = {
   ],
 };
 
-export const PROCESS_DEEP_DIVES: ProcessDeepDive[] = [EXTRUSION_DEEP];
+export const INJECTION_DEEP: ProcessDeepDive = {
+  slug: 'injection-molding',
+  review: d,
+  lineLead: {
+    en: 'A toggle-clamp injection moulding machine running one full cycle. Tap a number to see what each part does and what to watch.',
+    tr: 'Mafsallı kapama üniteli bir enjeksiyon makinesi tam bir çevrimi oynatıyor. Numaralara dokun, her parçanın ne işe yaradığını ve nelere dikkat edileceğini gör.',
+  },
+  lead: {
+    en: 'A screw melts a measured shot, pushes it into a closed steel mould, holds it under pressure while it shrinks, then the mould opens and the part drops out. The same cycle repeats every few seconds, thousands of times a day.',
+    tr: 'Vida ölçülü bir atımı eritir, kapalı çelik kalıba basar, çekerken basınç altında tutar; sonra kalıp açılır ve parça düşer. Aynı çevrim birkaç saniyede bir, günde binlerce kez tekrarlanır.',
+  },
+  parts: [
+    {
+      key: 'hopper',
+      name: { en: 'Hopper and dryer', tr: 'Huni ve kurutucu' },
+      does: {
+        en: 'Feeds pellets into the barrel. For hygroscopic polymers such as PA, PC, PET or PBT a dryer sits on top or beside the machine and keeps the material dry until it enters the throat.',
+        tr: 'Granülü kovana besler. PA, PC, PET veya PBT gibi nem çeken polimerlerde makinenin üstünde ya da yanında bir kurutucu bulunur ve malzemeyi boğaza girene kadar kuru tutar.',
+      },
+      watch: {
+        en: 'Wet material gives silver streaks, bubbles and brittle parts, and the damage is done before the defect is visible.',
+        tr: 'Nemli malzeme gümüş çizgi, kabarcık ve kırılgan parça verir; hasar, hata görünür olmadan önce oluşur.',
+      },
+    },
+    {
+      key: 'barrel',
+      name: { en: 'Barrel and heater bands', tr: 'Kovan ve ısıtıcı bantlar' },
+      does: {
+        en: 'Holds the screw and is heated in several zones. Unlike extrusion, the melt waits in the barrel between shots, so residence time matters.',
+        tr: 'Vidayı taşır ve birkaç bölgede ısıtılır. Ekstrüzyondan farklı olarak eriyik atımlar arasında kovanda bekler; bu yüzden bekleme süresi önemlidir.',
+      },
+      watch: {
+        en: 'A small shot in a large barrel keeps the melt hot for many cycles and can degrade it: black specks, discolouration, gas.',
+        tr: 'Büyük kovanda küçük atım, eriyiği birçok çevrim boyunca sıcakta tutar ve bozabilir: siyah noktalar, renk değişimi, gaz.',
+      },
+    },
+    {
+      key: 'screw',
+      name: { en: 'Reciprocating screw', tr: 'İleri geri hareketli vida' },
+      does: {
+        en: 'While the part cools, the screw turns and pulls back, collecting the next shot in front of its tip. Then it stops turning and moves forward like a plunger to inject. A check ring at the tip stops melt flowing backwards.',
+        tr: 'Parça soğurken vida döner ve geri çekilerek bir sonraki atımı ucunun önünde toplar. Sonra dönmeyi bırakır ve bir piston gibi ileri giderek enjekte eder. Uçtaki çek valf eriyiğin geri kaçmasını önler.',
+      },
+      watch: {
+        en: 'A worn check ring lets melt leak back: the cushion drifts and shots vary from cycle to cycle.',
+        tr: 'Aşınmış çek valf eriyiği geri kaçırır: yastık kayar ve atımlar çevrimden çevrime değişir.',
+      },
+    },
+    {
+      key: 'nozzle',
+      name: { en: 'Nozzle', tr: 'Meme (nozul)' },
+      does: {
+        en: 'The heated tip of the barrel that presses against the mould’s sprue bushing and passes the melt into the mould.',
+        tr: 'Kovanın ısıtılmış ucu; kalıbın yolluk burcuna dayanır ve eriyiği kalıba aktarır.',
+      },
+      watch: {
+        en: 'Too cold and it freezes off (a cold slug enters the part); too hot and it drools or strings between shots.',
+        tr: 'Fazla soğuksa donar (parçaya soğuk tıkaç girer); fazla sıcaksa atımlar arasında akıtır veya iplik çeker.',
+      },
+    },
+    {
+      key: 'mould',
+      name: { en: 'Mould: sprue, runner, gate, cavity', tr: 'Kalıp: yolluk, dağıtıcı, giriş, göz' },
+      does: {
+        en: 'Melt travels down the sprue, along the runners and through a small gate into the cavity, which has the shape of the part. The two mould halves meet at the parting line.',
+        tr: 'Eriyik yolluktan iner, dağıtıcı kanallardan geçer ve küçük bir girişten parçanın şeklindeki kalıp gözüne dolar. İki kalıp yarısı ayırma çizgisinde birleşir.',
+      },
+      watch: {
+        en: 'Gate position decides where weld lines form and which area is packed last. Vents let the trapped air out; blocked vents cause burn marks and short shots.',
+        tr: 'Girişin yeri, birleşme izlerinin nerede oluşacağını ve en son hangi bölgenin ütüleneceğini belirler. Hava tahliyeleri sıkışan havayı dışarı atar; tıkalı tahliye yanık izi ve eksik baskı yapar.',
+      },
+    },
+    {
+      key: 'cooling',
+      name: { en: 'Cooling channels', tr: 'Soğutma kanalları' },
+      does: {
+        en: 'Water or oil runs through drilled channels in both halves and takes the heat out of the part. Cooling is usually the longest phase of the cycle.',
+        tr: 'Her iki kalıp yarısındaki delinmiş kanallardan su veya yağ geçer ve parçanın ısısını alır. Soğutma genellikle çevrimin en uzun fazıdır.',
+      },
+      watch: {
+        en: 'If one half runs warmer than the other, the part shrinks unevenly and warps once it is out of the mould.',
+        tr: 'Bir yarı diğerinden sıcak çalışırsa parça düzensiz çeker ve kalıptan çıktıktan sonra çarpılır.',
+      },
+    },
+    {
+      key: 'clamp',
+      name: { en: 'Clamp unit (toggle)', tr: 'Kapama ünitesi (mafsal)' },
+      does: {
+        en: 'Opens and closes the mould and holds it shut during injection. A toggle linkage straightens out when the mould closes, multiplying the force of a small cylinder; tie bars carry the load.',
+        tr: 'Kalıbı açar, kapatır ve enjeksiyon sırasında kapalı tutar. Mafsallı bağlantı kalıp kapanırken düzleşir ve küçük bir silindirin kuvvetini katlar; yükü kolonlar taşır.',
+      },
+      watch: {
+        en: 'Too little clamp force for the projected area gives flash; far more than needed wears the mould and the machine.',
+        tr: 'İzdüşüm alanına göre yetersiz kapama kuvveti çapak yapar; gerekenden çok fazlası kalıbı ve makineyi yıpratır.',
+      },
+    },
+    {
+      key: 'ejector',
+      name: { en: 'Ejector system', tr: 'İtici sistemi' },
+      does: {
+        en: 'When the mould opens, the part stays on the core side. An ejector plate pushes pins or a stripper plate forward and the part falls onto a conveyor or is picked by a robot.',
+        tr: 'Kalıp açıldığında parça maça tarafında kalır. İtici plakası pimleri ya da sıyırıcı plakayı ileri iter; parça konveyöre düşer veya robot tarafından alınır.',
+      },
+      watch: {
+        en: 'Ejecting too early or too fast leaves white stress marks or deforms the part; too little draft angle makes the part stick.',
+        tr: 'Erken veya hızlı itme beyaz gerilme izleri bırakır ya da parçayı deforme eder; yetersiz kalıp çıkma açısı parçanın yapışmasına yol açar.',
+      },
+    },
+  ],
+  stagesTitle: { en: 'One cycle, step by step', tr: 'Bir çevrim, adım adım' },
+  stagesLead: {
+    en: 'The six phases repeat in a loop. The animation above runs the same loop; plasticising happens at the same time as cooling.',
+    tr: 'Altı faz döngü halinde tekrarlanır. Yukarıdaki animasyon aynı döngüyü oynatır; plastikleştirme soğutmayla aynı anda yapılır.',
+  },
+  stages: [
+    {
+      key: 'close',
+      name: { en: 'Close and lock', tr: 'Kapama ve kilitleme' },
+      does: {
+        en: 'The moving platen closes the mould quickly, slows down just before contact (mould protection) and then builds full clamp force.',
+        tr: 'Hareketli tabla kalıbı hızla kapatır, temasa yakın yavaşlar (kalıp koruma) ve ardından tam kapama kuvvetini uygular.',
+      },
+    },
+    {
+      key: 'inject',
+      name: { en: 'Injection (filling)', tr: 'Enjeksiyon (dolum)' },
+      does: {
+        en: 'The screw moves forward under speed control and fills most of the cavity. Fill speed affects surface finish, weld lines and how much the melt is sheared.',
+        tr: 'Vida hız kontrollü olarak ileri gider ve kalıp gözünün büyük kısmını doldurur. Dolum hızı yüzey kalitesini, birleşme izlerini ve eriyiğin ne kadar kesmeye uğradığını etkiler.',
+      },
+    },
+    {
+      key: 'hold',
+      name: { en: 'Switch-over and holding', tr: 'Geçiş ve ütüleme' },
+      does: {
+        en: 'Just before the cavity is full the machine switches to pressure control. Holding pressure packs in more melt as the part shrinks, until the gate freezes.',
+        tr: 'Kalıp gözü tam dolmadan makine basınç kontrolüne geçer. Ütüleme basıncı, parça çekerken giriş donana kadar içeri ek eriyik basar.',
+      },
+    },
+    {
+      key: 'cool',
+      name: { en: 'Cooling and plasticising', tr: 'Soğutma ve plastikleştirme' },
+      does: {
+        en: 'The part solidifies in the closed mould. Meanwhile the screw turns, builds back pressure and collects the next shot.',
+        tr: 'Parça kapalı kalıpta katılaşır. Bu sırada vida döner, karşı basınç oluşturur ve bir sonraki atımı toplar.',
+      },
+    },
+    {
+      key: 'open',
+      name: { en: 'Mould opening', tr: 'Kalıp açma' },
+      does: {
+        en: 'The clamp releases and the moving half pulls back, carrying the part on the core.',
+        tr: 'Kapama bırakılır, hareketli yarı geri çekilir ve parçayı maça üzerinde taşır.',
+      },
+    },
+    {
+      key: 'eject',
+      name: { en: 'Ejection', tr: 'Parça itme' },
+      does: {
+        en: 'Ejector pins push the part off the core. The mould closes again and the next cycle starts.',
+        tr: 'İtici pimler parçayı maçadan iter. Kalıp yeniden kapanır ve bir sonraki çevrim başlar.',
+      },
+    },
+  ],
+  settings: [
+    {
+      key: 'melt-temp',
+      name: { en: 'Melt temperature', tr: 'Eriyik sıcaklığı' },
+      affects: {
+        en: 'Viscosity and flow length, surface gloss, residual stress and the risk of degradation.',
+        tr: 'Viskoziteyi ve akış boyunu, yüzey parlaklığını, iç gerilmeyi ve bozunma riskini etkiler.',
+      },
+      tooHigh: { en: 'Flash, burn marks, black specks, longer cooling, brittle parts.', tr: 'Çapak, yanık izi, siyah noktalar, uzayan soğutma, kırılgan parça.' },
+      tooLow: { en: 'Short shots, visible weld lines, flow marks, high injection pressure.', tr: 'Eksik baskı, belirgin birleşme izleri, akış izleri, yüksek enjeksiyon basıncı.' },
+    },
+    {
+      key: 'mould-temp',
+      name: { en: 'Mould temperature', tr: 'Kalıp sıcaklığı' },
+      affects: {
+        en: 'Surface finish, crystallinity of semi-crystalline polymers, shrinkage, warpage and cycle time.',
+        tr: 'Yüzey kalitesini, yarı kristal polimerlerde kristalliği, çekmeyi, çarpılmayı ve çevrim süresini etkiler.',
+      },
+      tooHigh: { en: 'Longer cycle, more shrinkage after moulding, parts sticking.', tr: 'Uzun çevrim, kalıptan sonra daha fazla çekme, parçanın yapışması.' },
+      tooLow: { en: 'Dull surface, flow marks, frozen-in stress, post-shrinkage later in use.', tr: 'Mat yüzey, akış izleri, donmuş gerilme, kullanımda sonradan çekme.' },
+    },
+    {
+      key: 'speed',
+      name: { en: 'Injection speed', tr: 'Enjeksiyon hızı' },
+      affects: { en: 'How the melt front moves: surface, weld line strength, orientation and shear heating.', tr: 'Eriyik cephesinin ilerleyişini: yüzeyi, birleşme izi dayanımını, yönlenmeyi ve kesme ısınmasını etkiler.' },
+      tooHigh: { en: 'Jetting, burn marks from trapped air, flash, degradation by shear.', tr: 'Jetleme, sıkışan havadan yanık izi, çapak, kesmeyle bozunma.' },
+      tooLow: { en: 'Short shots, cold weld lines, flow lines, the melt freezing before the end of fill.', tr: 'Eksik baskı, soğuk birleşme izleri, akış çizgileri, dolum bitmeden eriyiğin donması.' },
+    },
+    {
+      key: 'switch',
+      name: { en: 'Switch-over point', tr: 'Ütülemeye geçiş noktası' },
+      affects: { en: 'How full the cavity is when pressure control takes over. Usually set by screw position.', tr: 'Basınç kontrolü devreye girdiğinde kalıp gözünün ne kadar dolu olduğunu belirler. Genellikle vida konumuyla ayarlanır.' },
+      tooHigh: { en: 'Switching too late: pressure peak, flash, overpacked parts that stick.', tr: 'Geç geçiş: basınç tepesi, çapak, aşırı ütülenmiş ve yapışan parçalar.' },
+      tooLow: { en: 'Switching too early: short shots or sink marks that holding cannot fix.', tr: 'Erken geçiş: ütülemenin kapatamadığı eksik baskı veya çökme izleri.' },
+    },
+    {
+      key: 'holding',
+      name: { en: 'Holding pressure and time', tr: 'Ütüleme basıncı ve süresi' },
+      affects: { en: 'Part weight, sink marks, voids and dimensions. Holding time should last until the gate is frozen.', tr: 'Parça ağırlığını, çökme izlerini, boşlukları ve ölçüleri etkiler. Ütüleme süresi giriş donana kadar sürmelidir.' },
+      tooHigh: { en: 'Flash, residual stress around the gate, parts sticking in the mould.', tr: 'Çapak, giriş çevresinde iç gerilme, parçanın kalıba yapışması.' },
+      tooLow: { en: 'Sink marks, voids, undersized parts, weight changing from shot to shot.', tr: 'Çökme izleri, boşluklar, ölçü altı parçalar, atımdan atıma değişen ağırlık.' },
+    },
+    {
+      key: 'cooling-time',
+      name: { en: 'Cooling time', tr: 'Soğutma süresi' },
+      affects: { en: 'Whether the part is stiff enough to eject without deforming, and the cycle time.', tr: 'Parçanın deforme olmadan itilecek kadar sertleşip sertleşmediğini ve çevrim süresini belirler.' },
+      tooHigh: { en: 'Lost output; for some parts, more sticking on the core.', tr: 'Kapasite kaybı; bazı parçalarda maçaya daha çok yapışma.' },
+      tooLow: { en: 'Ejector marks, warpage, dimensions drifting after ejection.', tr: 'İtici izleri, çarpılma, itildikten sonra kayan ölçüler.' },
+    },
+    {
+      key: 'back-pressure',
+      name: { en: 'Back pressure and screw speed', tr: 'Karşı basınç ve vida devri' },
+      affects: { en: 'Melt homogeneity, colour mixing and melt temperature during plasticising.', tr: 'Plastikleştirme sırasında eriyiğin homojenliğini, renk karışımını ve sıcaklığını etkiler.' },
+      tooHigh: { en: 'Extra shear heat, longer plasticising, degradation of sensitive or glass-filled grades.', tr: 'Fazladan kesme ısısı, uzayan plastikleştirme, hassas veya cam elyaflı tiplerde bozunma.' },
+      tooLow: { en: 'Streaky colour, unmelted particles, air in the shot.', tr: 'Çizgili renk, erimemiş parçacıklar, atımda hava.' },
+    },
+  ],
+  products: [
+    {
+      key: 'automotive',
+      name: { en: 'Automotive interior and under-the-hood parts', tr: 'Otomotiv iç ve motor bölmesi parçaları' },
+      how: {
+        en: 'Large multi-cavity or family moulds, often with hot runners; glass-filled grades for parts near the engine.',
+        tr: 'Büyük çok gözlü ya da aile kalıplar, çoğunlukla sıcak yolluklu; motora yakın parçalarda cam elyaf takviyeli tipler.',
+      },
+      polymers: ['pp', 'abs', 'pa66', 'pbt', 'pc'],
+    },
+    {
+      key: 'closures',
+      name: { en: 'Caps and closures', tr: 'Kapak ve kapamalar' },
+      how: {
+        en: 'High-cavitation hot-runner moulds with unscrewing cores and very short cycles.',
+        tr: 'Döner maçalı, çok gözlü sıcak yolluk kalıplar ve çok kısa çevrimler.',
+      },
+      polymers: ['pp', 'hdpe'],
+    },
+    {
+      key: 'packaging',
+      name: { en: 'Thin-wall packaging', tr: 'İnce cidarlı ambalaj' },
+      how: {
+        en: 'Very fast injection on high-speed machines; often in-mould labelling.',
+        tr: 'Yüksek hızlı makinelerde çok hızlı enjeksiyon; çoğunlukla kalıp içi etiketleme.',
+      },
+      polymers: ['pp', 'ps'],
+    },
+    {
+      key: 'technical',
+      name: { en: 'Gears and technical parts', tr: 'Dişliler ve teknik parçalar' },
+      how: {
+        en: 'Tight tolerances, controlled mould temperature and dried material; dimensions checked after conditioning.',
+        tr: 'Dar toleranslar, kontrollü kalıp sıcaklığı ve kurutulmuş malzeme; ölçüler kondisyonlamadan sonra kontrol edilir.',
+      },
+      polymers: ['pom', 'pa6', 'pbt', 'peek'],
+    },
+    {
+      key: 'medical',
+      name: { en: 'Medical disposables', tr: 'Tek kullanımlık medikal ürünler' },
+      how: {
+        en: 'Clean-room moulding of syringes, connectors and housings with tight process documentation.',
+        tr: 'Şırınga, konnektör ve gövdelerin, sıkı proses dokümantasyonuyla temiz odada kalıplanması.',
+      },
+      polymers: ['pp', 'pc', 'abs'],
+    },
+    {
+      key: 'housings',
+      name: { en: 'Electronics housings', tr: 'Elektronik gövdeler' },
+      how: {
+        en: 'Visible surfaces, so gate position and weld lines are planned; flame-retardant grades where needed.',
+        tr: 'Görünür yüzeyler olduğu için giriş yeri ve birleşme izleri önceden planlanır; gerekirse alev geciktiricili tipler.',
+      },
+      polymers: ['abs', 'pc', 'pbt'],
+    },
+  ],
+  startup: {
+    en: [
+      'Dry the material if it is hygroscopic, and check that the mould temperature controllers have reached their set point.',
+      'Heat the barrel, purge until the melt is clean, and check the nozzle seats properly on the sprue bushing.',
+      'Fill study: start with a small shot and increase it until the part is nearly full under speed control only.',
+      'Set the switch-over point at that position, then add holding pressure until the part is complete without flash.',
+      'Gate freeze study: increase holding time until part weight stops rising, then add a small margin.',
+      'Reduce cooling time step by step while parts still eject cleanly and stay in tolerance; record the final settings.',
+    ],
+    tr: [
+      'Malzeme nem çekiyorsa kurut; kalıp sıcaklık cihazlarının ayar değerine ulaştığını kontrol et.',
+      'Kovanı ısıt, eriyik temiz gelene kadar boşalt (pürj) ve memenin yolluk burcuna düzgün oturduğunu kontrol et.',
+      'Dolum çalışması: küçük bir atımla başla ve yalnızca hız kontrolüyle parça neredeyse dolana kadar atımı artır.',
+      'Ütülemeye geçiş noktasını bu konuma ayarla; ardından parça çapaksız tamamlanana kadar ütüleme basıncı ekle.',
+      'Giriş donma çalışması: parça ağırlığı artmayı bırakana kadar ütüleme süresini uzat, sonra küçük bir pay ekle.',
+      'Parçalar temiz itildiği ve toleransta kaldığı sürece soğutma süresini adım adım kısalt; son ayarları kaydet.',
+    ],
+  },
+  compareHeads: {
+    a: { en: 'Cold runner', tr: 'Soğuk yolluk' },
+    b: { en: 'Hot runner', tr: 'Sıcak yolluk' },
+  },
+  compare: [
+    {
+      aspect: { en: 'What happens to the runner', tr: 'Yolluğa ne olur' },
+      a: { en: 'It freezes with the part and is ejected as scrap or regrind', tr: 'Parçayla birlikte donar; hurda veya kırma olarak çıkar' },
+      b: { en: 'Stays molten in heated channels; only the part is ejected', tr: 'Isıtılmış kanallarda eriyik kalır; yalnızca parça çıkar' },
+    },
+    {
+      aspect: { en: 'Mould cost', tr: 'Kalıp maliyeti' },
+      a: { en: 'Lower, simpler to build and maintain', tr: 'Daha düşük; yapımı ve bakımı daha basit' },
+      b: { en: 'Higher, with heaters, thermocouples and a controller', tr: 'Daha yüksek; ısıtıcı, termokupl ve kontrol cihazı gerekir' },
+    },
+    {
+      aspect: { en: 'Cycle time', tr: 'Çevrim süresi' },
+      a: { en: 'Often set by the thick sprue that must cool', tr: 'Çoğu zaman soğuması gereken kalın yolluk belirler' },
+      b: { en: 'Shorter: no runner to cool', tr: 'Daha kısa: soğutulacak yolluk yok' },
+    },
+    {
+      aspect: { en: 'Colour and material change', tr: 'Renk ve malzeme değişimi' },
+      a: { en: 'Easy', tr: 'Kolay' },
+      b: { en: 'Slower; melt in the manifold must be flushed', tr: 'Daha yavaş; dağıtıcıdaki eriyik temizlenmelidir' },
+    },
+    {
+      aspect: { en: 'Best for', tr: 'En uygun olduğu durum' },
+      a: { en: 'Short runs, prototypes, frequent colour changes', tr: 'Kısa seriler, prototipler, sık renk değişimi' },
+      b: { en: 'High volumes and many cavities', tr: 'Yüksek adet ve çok gözlü kalıplar' },
+    },
+  ],
+};
+
+export const PROCESS_DEEP_DIVES: ProcessDeepDive[] = [EXTRUSION_DEEP, INJECTION_DEEP];
 export const getProcessDeepDive = (slug: string) => PROCESS_DEEP_DIVES.find((p) => p.slug === slug);
