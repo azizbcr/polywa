@@ -7,6 +7,7 @@ import { dayIndex, tipHref } from '@/lib/content/links';
 import { MORE } from '@/components/layout/nav';
 import { IconCalculator, IconCompare, IconFactory, IconMaterials, IconRecommend } from '@/components/layout/Icons';
 import { MarketTile } from '@/components/markets/MarketTile';
+import { FlashAnimation } from '@/components/defects/FlashAnimation';
 import { pageMeta } from '@/lib/seo';
 
 export const revalidate = 3600;
@@ -35,6 +36,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations('home2');
   const tm = await getTranslations('markets');
+  const ta = await getTranslations('defectAnim.flash');
 
   // Rotate the tips so a different one leads each day.
   const start = dayIndex(POLYMER_TIPS.length);
@@ -181,7 +183,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <img src={photoUrl('moldingLine', 1200)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover opacity-60" />
             <span aria-hidden className="absolute inset-0 bg-[rgb(14_19_26/0.35)]" />
             <div className="relative">
-          <DefectPreview locale={locale} labels={{ from: t('previewFrom'), symptom: t('previewSymptom'), cause: t('previewCause'), action: t('previewAction'), open: t('previewOpen') }} />
+          <DefectPreview locale={locale} labels={{ from: t('previewFrom'), symptom: t('previewSymptom'), cause: t('previewCause'), action: t('previewAction'), open: t('previewOpen') }} anim={{ title: ta('title'), close: ta('close'), inject: ta('inject'), flash: ta('flash'), eject: ta('eject'), fin: ta('fin') }} />
             </div>
           </div>
         </div>
@@ -329,7 +331,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 }
 
 /** Feature preview: one real entry from the defect guide, set as an app window. Content comes from packages/content. */
-function DefectPreview({ locale, labels }: { locale: string; labels: { from: string; symptom: string; cause: string; action: string; open: string } }) {
+function DefectPreview({ locale, labels, anim }: { locale: string; labels: { from: string; symptom: string; cause: string; action: string; open: string }; anim: Parameters<typeof FlashAnimation>[0]['labels'] }) {
   const d = PROCESS_DEFECTS.find((x) => x.slug === 'flash') ?? PROCESS_DEFECTS[0]!;
   const rows = [
     { label: labels.symptom, text: pick(d.symptoms, locale)[0], tone: 'text-[#93A3B5]' },
@@ -349,6 +351,7 @@ function DefectPreview({ locale, labels }: { locale: string; labels: { from: str
         <div className="rounded-xl border border-white/8 bg-[#151C26] p-5">
           <p className="text-xs text-white/50">{getProcess(d.process) ? pick(getProcess(d.process)!.name, locale) : d.process}</p>
           <p className="mt-1 font-display text-2xl font-bold">{pick(d.name, locale)}</p>
+          <FlashAnimation labels={anim} className="mt-4" />
           <dl className="mt-4 space-y-3">
             {rows.map((r) => (
               <div key={r.label} className="rounded-lg border border-white/8 bg-white/[0.03] px-3.5 py-3">

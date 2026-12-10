@@ -1239,5 +1239,15 @@
     "explore": "See the polymers",
     "homeTitle": "Applications",
     "homeLead": "Start from your industry: see which polymers are typically used there, and where."
+  },
+  "defectAnim": {
+    "flash": {
+      "title": "How flash forms",
+      "close": "The mould closes",
+      "inject": "The screw pushes melt into the cavity",
+      "flash": "Melt seeps out where the mould halves meet",
+      "eject": "The part comes out with thin fins at its edges",
+      "fin": "Flash"
+    }
   }
 }

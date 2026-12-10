@@ -1239,5 +1239,15 @@
     "explore": "Polimerleri gör",
     "homeTitle": "Uygulama alanları",
     "homeLead": "Sektörüne göre başla: o alanda tipik olarak kullanılan polimerleri ve nerede kullanıldıklarını gör."
+  },
+  "defectAnim": {
+    "flash": {
+      "title": "Çapak nasıl oluşur",
+      "close": "Kalıp kapanır",
+      "inject": "Vida eriyiği kalıp boşluğuna basar",
+      "flash": "Eriyik, kalıp yarılarının birleştiği çizgiden dışarı sızar",
+      "eject": "Parça, kenarlarında ince çapakla çıkar",
+      "fin": "Çapak"
+    }
   }
 }
