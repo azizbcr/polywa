@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/i18n/strings.dart';
 import '../../core/theme/tokens.g.dart';
+import '../common/anim/figures.dart';
 import '../common/ui.dart';
 
 const _groups = ['reinforcement', 'filler', 'impact_modifier', 'compatibilizer', 'stabilizer', 'flame_retardant', 'processing', 'plasticizer', 'colour'];
@@ -114,6 +115,11 @@ class AdditiveDetailScreen extends StatelessWidget {
               Text(a.name.of(locale), style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
               const SizedBox(height: Space.s2),
               Text(a.summary.of(locale), style: theme.textTheme.bodyLarge),
+              const SizedBox(height: Space.s4),
+              EffectCompass(
+                center: s('additives.basePolymer'),
+                effects: [for (final e in a.effects) (s('additives.areas.${e.area}'), e.trend, s('additives.trends.${e.trend}'))],
+              ),
             ]),
           ),
           DraftNote(s('content.draftNote')),

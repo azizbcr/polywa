@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:polywa/features/common/anim/extrusion_scene.dart';
 import 'package:polywa/features/common/anim/moulding_scene.dart';
 import 'package:polywa/features/common/anim/scene.dart';
+import 'package:polywa/features/common/anim/figures.dart';
 import 'package:polywa/features/common/anim/machines.dart';
 import 'package:polywa/features/common/anim/market_scenes.dart' show marketArtFor;
 import 'package:polywa/features/common/anim/svg_path.dart';
@@ -99,5 +100,21 @@ void main() {
       }
     }
     expect(drawn, greaterThanOrEqualTo(4));
+  });
+
+  testWidgets('effect compass and recycle loop render', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: Scaffold(
+        body: SingleChildScrollView(
+          child: Column(children: [
+            EffectCompass(center: 'Polymer', effects: [('Stiffness', 'up', 'up'), ('Impact', 'mixed', 'depends'), ('Density', 'down', 'down'), ('Dimensional stability', 'little', 'little')]),
+            RecycleLoop(center: 'rPET', stations: ['a', 'b', 'c', 'd', 'e'], note: 'note'),
+          ]),
+        ),
+      ),
+    ));
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.byType(CustomPaint), findsWidgets);
+    expect(find.text('note'), findsOneWidget);
   });
 }
