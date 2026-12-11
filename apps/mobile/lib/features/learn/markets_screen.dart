@@ -5,6 +5,7 @@ import '../../core/content/content.dart';
 import '../../core/i18n/strings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.g.dart';
+import '../common/anim/market_scenes.dart';
 import '../common/ui.dart';
 import 'process_deep_screen.dart';
 
@@ -226,7 +227,7 @@ class MarketScreen extends StatelessWidget {
               ),
               SliverList.list(
                 children: [
-                  if (c.marketScenes[m.slug] case final scene?) MarketSceneSection(scene: scene, content: c, locale: locale),
+                  if (c.marketScenes[m.slug] case final scene?) MarketSceneSection(scene: scene, content: c, locale: locale, art: marketArtFor(m.slug)),
                   DraftNote(s('content.draftNote')),
                   const SizedBox(height: Space.s2),
                   if (c.marketScenes.containsKey(m.slug))

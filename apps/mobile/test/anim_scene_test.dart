@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -6,6 +8,7 @@ import 'package:polywa/features/common/anim/extrusion_scene.dart';
 import 'package:polywa/features/common/anim/moulding_scene.dart';
 import 'package:polywa/features/common/anim/scene.dart';
 import 'package:polywa/features/common/anim/machines.dart';
+import 'package:polywa/features/common/anim/market_scenes.dart' show marketArtFor;
 import 'package:polywa/features/common/anim/svg_path.dart';
 import 'package:polywa/features/common/anim/test_scene.dart';
 
@@ -15,6 +18,12 @@ void main() {
     expect(b.left, 10);
     expect(b.right, 35); // getBounds includes control points
     expect(b.bottom, 40);
+  });
+
+  test('svgPath draws arcs', () {
+    final b = svgPath('M0 0A10 10 0 0 0 20 0').getBounds();
+    expect(b.right, closeTo(20, .01));
+    expect(b.bottom, closeTo(10, .5));
   });
 
   test('kf interpolates and holds', () {
@@ -70,5 +79,25 @@ void main() {
         rec.endRecording();
       }
     }
+  });
+
+  test('market scenes paint and have a dot for every part', () {
+    final json = jsonDecode(File('assets/content/content.json').readAsStringSync()) as Map<String, dynamic>;
+    final scenes = json['marketScenes'] as Map<String, dynamic>;
+    var drawn = 0;
+    for (final MapEntry(:key, :value) in scenes.entries) {
+      final art = marketArtFor(key);
+      if (art == null) continue;
+      drawn++;
+      for (final p in (value as Map<String, dynamic>)['parts'] as List) {
+        expect(art.dots.containsKey(p['key']), isTrue, reason: '$key/${p['key']}');
+      }
+      for (var s = 0.0; s < 4; s += .4) {
+        final rec = ui.PictureRecorder();
+        art.paint(Canvas(rec), s, s / 4, const {});
+        rec.endRecording();
+      }
+    }
+    expect(drawn, greaterThanOrEqualTo(4));
   });
 }

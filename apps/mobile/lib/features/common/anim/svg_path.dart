@@ -2,11 +2,11 @@ import 'dart:ui';
 
 final Map<String, Path> _cache = {};
 
-/// Parses SVG path data (M L H V C S Q T Z, absolute and relative; no arcs) into a [Path].
+/// Parses SVG path data (M L H V C S Q T A Z, absolute and relative; arc flags must be separated) into a [Path].
 /// Results are cached, so the same strings as the web SVG animations can be used every frame.
 Path svgPath(String d) => _cache.putIfAbsent(d, () => _parse(d));
 
-final _token = RegExp(r'[MmLlHhVvCcSsQqTtZz]|-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?');
+final _token = RegExp(r'[MmLlHhVvCcSsQqTtAaZz]|-?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?');
 
 Path _parse(String d) {
   final p = Path();
@@ -76,6 +76,11 @@ Path _parse(String d) {
         p.quadraticBezierTo(x1, y1, x, y);
         cx2 = x1;
         cy2 = y1;
+      case 'A':
+        final rx = n(), ry = n(), rot = n(), large = n() != 0, sweep = n() != 0;
+        x = ox + n();
+        y = oy + n();
+        p.arcToPoint(Offset(x, y), radius: Radius.elliptical(rx, ry), rotation: rot, largeArc: large, clockwise: sweep);
       case 'Z':
         p.close();
         x = sx;
