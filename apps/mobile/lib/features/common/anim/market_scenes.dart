@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import 'market_art.dart';
+import 'scene.dart';
 import 'svg_path.dart';
 
 export 'market_art.dart';
@@ -14,6 +15,10 @@ MarketArt? marketArtFor(String slug) => switch (slug) {
       'packaging' => const PackagingArt(),
       'construction' => const HouseArt(),
       'electrical' => const ElectricalArt(),
+      'medical' => const MedicalArt(),
+      'consumer' => const ConsumerArt(),
+      'industrial' => const IndustrialArt(),
+      'textile' => const TextileArt(),
       _ => null,
     };
 
@@ -446,5 +451,565 @@ class ElectricalArt extends MarketArt {
       sr(c, 882 + i * 23.0, 78, 18, 52, rx: 2, fill: hex(0xF8FAFC), stroke: hex(0x94A3B8));
       sr(c, 886 + i * 23.0, i == 2 ? 108 : 88, 10, 12, rx: 1.5, fill: i == 2 ? hex(0xEF4444) : hex(0x334155));
     }
+  }
+}
+
+// ---- medical ------------------------------------------------------------------------------------
+
+class MedicalArt extends MarketArt {
+  const MedicalArt();
+
+  @override
+  Rect get view => const Rect.fromLTWH(0, 0, 1000, 370);
+  @override
+  Map<String, Offset> get dots => const {
+        'iv-bag': Offset(168, 66),
+        'tubing': Offset(146, 196),
+        'syringe': Offset(418, 262),
+        'connectors': Offset(520, 250),
+        'catheter': Offset(236, 300),
+        'gloves': Offset(612, 262),
+        'labware': Offset(470, 168),
+        'monitor': Offset(880, 54),
+        'implant-spine': Offset(742, 238),
+        'implant-joint': Offset(900, 238),
+      };
+
+  @override
+  void paint(Canvas c, double sec, double xray, Map<String, String> areaNames) {
+    final pole = hex(0x94A3B8);
+    sr(c, 0, 340, 1000, 30, fill: hex(0x1A2330));
+
+    // IV stand, bag, drip chamber
+    sp(c, 'M120 20V330M90 336H150', stroke: pole, sw: 4);
+    sp(c, 'M120 24H186', stroke: pole, sw: 3);
+    sp(c, 'M150 30H186V120Q186 132 174 132H162Q150 132 150 120Z', grad: [hex(0xE0F2FE, .5), hex(0x7DD3FC, .35)], stroke: hex(0xBAE6FD));
+    sr(c, 156, 70, 24, 20, rx: 2, fill: hex(0xE8EEF5, .8));
+    sr(c, 162, 132, 12, 26, rx: 3, fill: hex(0xE0F2FE, .5), stroke: hex(0xBAE6FD));
+    final dp = loop(sec, 1.2);
+    final dy = dp < .9 ? 14 * (dp / .9) * (dp / .9) : 14.0;
+    final dop = dp < .2 ? dp / .2 : dp < .9 ? 1.0 : (1 - dp) / .1;
+    sc(c, 168, 140 + dy, 2.2, fill: hex(0x7DD3FC), op: dop);
+
+    // tubing to pump and catheter
+    sp(c, 'M168 158Q170 200 200 214H226', stroke: hex(0xE0F2FE, .8), sw: 3);
+    sr(c, 226, 190, 90, 62, rx: 8, fill: hex(0xCBD5E1), stroke: pole);
+    sr(c, 236, 200, 44, 22, rx: 3, fill: hex(0x0F172A));
+    stext(c, 'ml/h', 258, 215, size: 10, color: hex(0x22D3EE), weight: FontWeight.w500, align: TextAlign.center);
+    sc(c, 298, 210, 4, fill: hex(0x22C55E), op: .35 + .65 * pulse(sec, 1.2));
+    sp(c, 'M316 236Q330 280 290 300H262', stroke: hex(0xE0F2FE, .8), sw: 3);
+    sp(c, 'M168 158Q170 200 200 214H226M316 236Q330 280 290 300H262', stroke: hex(0x7DD3FC), sw: 1.5, dash: const [2, 8], dashOffset: 10 * loop(sec, 1.4));
+    sp(c, 'M262 300H214', stroke: hex(0xF0ABFC), sw: 3, cap: StrokeCap.round);
+    sr(c, 250, 294, 12, 12, rx: 2, fill: hex(0xF472B6));
+
+    // tray
+    sr(c, 370, 280, 290, 14, rx: 5, fill: pole);
+    sp(c, 'M376 294L384 330H646L654 294', fill: hex(0x64748B));
+    // syringe
+    sr(c, 384, 258, 74, 16, rx: 3, fill: hex(0xE0F2FE, .6), stroke: hex(0xBAE6FD));
+    for (var i = 0; i < 6; i++) {
+      sp(c, 'M${394 + i * 10} 258v5', stroke: hex(0x334155));
+    }
+    sr(c, 458, 262, 22, 8, fill: hex(0xCBD5E1));
+    sp(c, 'M374 266H384M480 266H492', stroke: pole, sw: 3);
+    sp(c, 'M362 266H374', stroke: hex(0xE8EEF5), sw: 1.2);
+    // connectors
+    for (var i = 0; i < 2; i++) {
+      sr(c, 504 + i * 30.0, 256, 20, 20, rx: 4, fill: hex(0xE0F2FE, .55), stroke: hex(0x7DD3FC));
+      sr(c, 510 + i * 30.0, 248, 8, 10, rx: 2, fill: hex(0xA78BFA));
+    }
+    // gloves
+    sp(c, 'M578 274Q576 248 590 246L592 236Q596 230 600 236L602 244L606 232Q610 226 614 232L614 244L620 236Q624 232 626 238L622 256Q632 250 634 256Q628 268 618 276Z', fill: hex(0x60A5FA, .85));
+
+    // sample tubes and petri dish
+    sr(c, 400, 180, 170, 8, rx: 3, fill: pole);
+    const caps = [0xEF4444, 0xA78BFA, 0x22C55E, 0xF59E0B, 0x3B82F6];
+    for (var i = 0; i < 5; i++) {
+      final x = 412 + i * 18.0;
+      sr(c, x, 128, 10, 52, rx: 5, fill: hex(0xE0F2FE, .45), stroke: hex(0xBAE6FD));
+      sr(c, x, 122, 10, 8, rx: 2, fill: hex(caps[i]));
+      sr(c, x + 1, 150 + (i % 3) * 6.0, 8, 28 - (i % 3) * 6.0, rx: 4, fill: hex(0xF87171, .5));
+    }
+    se(c, 530, 172, 30, 8, hex(0xE0F2FE, .35), hex(0xBAE6FD));
+    sc(c, 522, 171, 3, fill: hex(0xFDE68A));
+    sc(c, 536, 173, 2, fill: hex(0xFDE68A));
+
+    // monitor
+    sr(c, 764, 36, 192, 120, rx: 10, fill: hex(0xCBD5E1), stroke: pole);
+    sr(c, 772, 44, 176, 104, rx: 6, fill: hex(0x0F172A));
+    clipped(c, rectPath(772, 44, 176, 104, 6), () {
+      shifted(c, -120 * loop(sec, 2.4), 0, () {
+        sp(c, 'M772 96H800L808 80L816 112L824 96H860L868 80L876 112L884 96H920L928 80L936 112L944 96H980L988 80L996 112L1004 96H1040L1048 80L1056 112L1064 96H1100', stroke: hex(0x22C55E), sw: 2);
+      });
+      stext(c, '72', 934, 68, size: 16, color: hex(0x22C55E), weight: FontWeight.w500, align: TextAlign.right);
+      sp(c, 'M780 134H830', stroke: hex(0x38BDF8), sw: 3, cap: StrokeCap.round);
+    });
+    sp(c, 'M860 156V330M820 336H900', stroke: pole, sw: 4);
+
+    // implants display
+    sr(c, 700, 214, 250, 120, rx: 12, fill: hex(0x111824), stroke: hex(0x263244));
+    sr(c, 722, 258, 44, 34, rx: 6, fill: hex(0xD6C7A1), stroke: hex(0xA08A5A));
+    for (var i = 0; i < 3; i++) {
+      sp(c, 'M${728 + i * 13} 262V288', stroke: hex(0xA08A5A));
+    }
+    sc(c, 744, 275, 5, fill: hex(0x0E131A, .5));
+    sp(c, 'M862 300Q850 270 870 254Q890 244 906 258L900 268Q888 260 878 268Q868 280 876 300Z', fill: pole);
+    sp(c, 'M878 268Q888 260 900 268Q904 280 896 290Q886 296 878 290Q872 280 878 268Z', fill: hex(0xF8FAFC), stroke: hex(0xCBD5E1));
+    sc(c, 890, 252, 12, fill: hex(0xCBD5E1), stroke: hex(0x64748B));
+  }
+}
+
+// ---- consumer -----------------------------------------------------------------------------------
+
+class ConsumerArt extends MarketArt {
+  const ConsumerArt();
+
+  @override
+  Rect get view => const Rect.fromLTWH(0, 0, 1000, 380);
+  @override
+  Map<String, Offset> get dots => const {
+        'kettle': Offset(92, 140),
+        'blender': Offset(178, 104),
+        'box': Offset(268, 166),
+        'washer': Offset(266, 252),
+        'vacuum': Offset(660, 296),
+        'chair': Offset(404, 188),
+        'sofa': Offset(596, 196),
+        'carpet': Offset(520, 352),
+        'helmet': Offset(792, 84),
+        'toy': Offset(918, 104),
+        'shoe': Offset(846, 296),
+        'toothbrush': Offset(936, 196),
+      };
+
+  @override
+  void paint(Canvas c, double sec, double xray, Map<String, String> areaNames) {
+    const round = StrokeCap.round;
+    sr(c, 0, 0, 1000, 344, grad: [hex(0x17202C), hex(0x111821)]);
+    sp(c, 'M340 0V344M720 0V344', stroke: hex(0x263244), sw: 2);
+    sr(c, 0, 344, 1000, 36, fill: hex(0x2A211C));
+    for (var r = 0; r < 6; r++) {
+      for (var k = 0; k < 10; k++) {
+        sr(c, 14 + k * 31.0, 40 + r * 26.0, 29, 24, fill: hex(0x1C2733), stroke: hex(0x22303F), sw: .8);
+      }
+    }
+
+    // kitchen counter and cabinets
+    sr(c, 10, 226, 320, 10, rx: 2, fill: hex(0x475569));
+    sr(c, 16, 236, 180, 108, fill: hex(0x1E293B), stroke: hex(0x334155));
+    sp(c, 'M106 236V344', stroke: hex(0x334155));
+    sc(c, 96, 290, 2.5, fill: hex(0x94A3B8));
+    sc(c, 116, 290, 2.5, fill: hex(0x94A3B8));
+
+    // kettle
+    sp(c, 'M66 224L72 168Q92 160 112 168L118 224Z', fill: hex(0xE8EEF5), stroke: hex(0x94A3B8));
+    sp(c, 'M118 178Q136 184 130 210L118 214', stroke: hex(0xE8EEF5), sw: 7, cap: round);
+    sp(c, 'M70 182L56 172', stroke: hex(0xE8EEF5), sw: 7, cap: round);
+    sr(c, 74, 186, 6, 28, rx: 2, fill: hex(0x7DD3FC, .6));
+    sr(c, 62, 222, 60, 6, rx: 2, fill: hex(0x334155));
+    final ledT = loop(sec, 3.2);
+    sc(c, 104, 216, 2.5, fill: hex(0x22D3EE), op: .4 + .6 * (ledT < .5 ? ledT * 2 : 2 - ledT * 2));
+    for (var k = 0; k < 3; k++) {
+      final p = loop(sec, 2.2, delay: k * .6);
+      final e = 1 - (1 - p) * (1 - p);
+      final o = p < .3 ? p / .3 * .8 : .8 * (1 - (p - .3) / .7);
+      shifted(c, 0, 6 - 24 * e, () => sp(c, 'M${54 + k * 5} 164q-6 -10 0 -20q6 -10 0 -20', stroke: hex(0xE8EEF5, .5), sw: 2, op: o));
+    }
+
+    // blender
+    sp(c, 'M154 120H204L198 196H160Z', fill: hex(0x7DD3FC, .15), stroke: hex(0xBAE6FD), sw: 1.5);
+    sr(c, 152, 112, 54, 9, rx: 3, fill: hex(0x0F172A));
+    sp(c, 'M160 168Q180 150 198 168V196H160Z', fill: hex(0xF472B6, .55));
+    rotated(c, 360 * loop(sec, .35), 179, 192, () => sp(c, 'M166 192H192M179 186V198', stroke: hex(0xE8EEF5), sw: 2.5, cap: round));
+    sr(c, 154, 198, 50, 28, rx: 5, fill: hex(0x1E293B), stroke: hex(0x64748B));
+    sc(c, 179, 212, 5, fill: hex(0x0E131A), stroke: hex(0x22D3EE));
+
+    // storage boxes
+    for (var i = 0; i < 2; i++) {
+      sr(c, 232, 202 - i * 26.0, 72, 22, rx: 4, fill: hex(0xE8EEF5, .18), stroke: hex(0xCBD5E1));
+      sr(c, 230, 198 - i * 26.0, 76, 6, rx: 3, fill: hex(i == 1 ? 0x22D3EE : 0x34D399));
+    }
+    sr(c, 242, 212, 20, 10, rx: 2, fill: hex(0xF59E0B, .7));
+    sr(c, 268, 210, 26, 12, rx: 2, fill: hex(0x84CC16, .6));
+
+    // washing machine
+    sr(c, 204, 236, 122, 108, rx: 4, fill: hex(0xE2E8F0), stroke: hex(0x94A3B8));
+    sr(c, 212, 242, 54, 10, rx: 2, fill: hex(0xCBD5E1));
+    sc(c, 306, 247, 4, fill: hex(0x64748B));
+    sc(c, 265, 296, 36, fill: hex(0x94A3B8));
+    sc(c, 265, 296, 29, fill: hex(0x0F172A));
+    rotated(c, 360 * loop(sec, 2.6), 265, 296, () {
+      drawShape(c, Path()..addOval(Rect.fromCircle(center: const Offset(265, 296), radius: 22)), stroke: hex(0x475569), dash: const [4, 4]);
+      sp(c, 'M252 290Q265 276 278 290Q270 306 258 304Z', fill: hex(0x60A5FA, .7));
+      sp(c, 'M262 308Q276 302 280 312', stroke: hex(0xF472B6), sw: 5, cap: round);
+    });
+    sc(c, 265, 296, 29, fill: hex(0x7DD3FC, .08));
+
+    // living room window
+    sr(c, 400, 40, 140, 110, rx: 4, fill: hex(0x0B1A2B), stroke: hex(0x334155), sw: 3);
+    sp(c, 'M470 40V150M400 95H540', stroke: hex(0x334155), sw: 3);
+    sc(c, 510, 68, 10, fill: hex(0xFDE68A, .8));
+
+    // carpet
+    sp(c, 'M372 322H704L690 350H386Z', fill: hex(0x7C3AED, .35), stroke: hex(0xA78BFA, .5));
+    sp(c, 'M392 330H684M398 340H678', stroke: hex(0xC4B5FD, .35), dash: const [3, 5]);
+
+    // moulded chair
+    sp(c, 'M378 196Q404 188 430 196L428 262H380Z', fill: hex(0xF97316));
+    sp(c, 'M372 262H438L432 276H378Z', fill: hex(0xEA580C));
+    sp(c, 'M380 276L374 330M430 276L436 330M392 276L394 326M418 276L416 326', stroke: hex(0xEA580C), sw: 6, cap: round);
+
+    // sofa
+    sr(c, 498, 206, 196, 64, rx: 16, fill: hex(0x1E3A5F));
+    sr(c, 486, 236, 24, 78, rx: 10, fill: hex(0x244A75));
+    sr(c, 682, 236, 24, 78, rx: 10, fill: hex(0x244A75));
+    sr(c, 508, 262, 88, 36, rx: 10, fill: hex(0x2F5D8F));
+    sr(c, 598, 262, 88, 36, rx: 10, fill: hex(0x2F5D8F));
+    sr(c, 504, 296, 186, 20, rx: 6, fill: hex(0x1E3A5F));
+    rotated(c, -8, 540, 239, () => sr(c, 520, 222, 40, 34, rx: 10, fill: hex(0xF59E0B, .8)));
+
+    // canister vacuum
+    sp(c, 'M650 342Q622 342 622 322Q622 302 650 302H674Q690 302 690 322Q690 342 674 342Z', fill: hex(0xDC2626));
+    sc(c, 636, 338, 6, fill: hex(0x0F172A));
+    sc(c, 678, 338, 6, fill: hex(0x0F172A));
+    sp(c, 'M624 324Q606 338 588 337', stroke: hex(0x64748B), sw: 5, cap: round);
+    sp(c, 'M588 337H476', stroke: hex(0x94A3B8), sw: 4, cap: round);
+    sr(c, 452, 331, 26, 10, rx: 3, fill: hex(0x334155), stroke: hex(0x64748B));
+    sr(c, 648, 308, 26, 8, rx: 3, fill: hex(0xFCA5A5, .7));
+
+    // hall shelf
+    sr(c, 738, 140, 250, 8, rx: 2, fill: hex(0x78553A));
+    sr(c, 738, 246, 250, 8, rx: 2, fill: hex(0x78553A));
+    sp(c, 'M744 148V156M982 148V156M744 254V262M982 254V262', stroke: hex(0x5B4030), sw: 4);
+
+    // bike helmet
+    sp(c, 'M752 140Q752 88 800 86Q848 88 848 140Z', fill: hex(0x22D3EE));
+    sp(c, 'M760 136Q760 100 800 98Q840 100 840 136', stroke: hex(0x0E131A), sw: 3);
+    for (var i = 0; i < 3; i++) {
+      sp(c, 'M${774 + i * 20} 96L${780 + i * 18} 126', stroke: hex(0x0E131A), sw: 5, cap: round);
+    }
+    sp(c, 'M752 140H848', stroke: hex(0xE8EEF5), sw: 4);
+
+    // toy bricks
+    for (final (x, y, col) in const [(872.0, 116.0, 0xEF4444), (912.0, 116.0, 0x3B82F6), (890.0, 92.0, 0xFACC15)]) {
+      sr(c, x, y, 40, 24, rx: 2, fill: hex(col));
+      for (var k = 0; k < 3; k++) {
+        sr(c, x + 5 + k * 12, y - 5, 8, 5, rx: 1, fill: hex(col));
+      }
+    }
+
+    // toothbrush cup
+    sp(c, 'M916 246L912 206H952L948 246Z', fill: hex(0xE8EEF5, .22), stroke: hex(0xCBD5E1));
+    sp(c, 'M924 208L918 166', stroke: hex(0x22D3EE), sw: 5, cap: round);
+    sp(c, 'M916 172L912 160', stroke: hex(0xE8EEF5), sw: 6, dash: const [1.5, 1.5]);
+    sp(c, 'M940 208L946 170', stroke: hex(0xA78BFA), sw: 5, cap: round);
+    sp(c, 'M948 176L950 164', stroke: hex(0xE8EEF5), sw: 6, dash: const [1.5, 1.5]);
+
+    // running shoes
+    for (var i = 0; i < 2; i++) {
+      shifted(c, i * 70, 0, () {
+        sp(c, 'M784 330Q786 304 810 300L826 308Q846 316 858 320Q864 326 862 334H784Z', fill: hex(0xF8FAFC));
+        sp(c, 'M784 334H862V342H786Z', fill: hex(0x334155));
+        sp(c, 'M784 326H862', stroke: hex(0x22D3EE), sw: 6);
+        sp(c, 'M810 304L818 316M816 302L824 312', stroke: hex(0x94A3B8), sw: 2);
+      });
+    }
+  }
+}
+
+// ---- industrial ---------------------------------------------------------------------------------
+
+class IndustrialArt extends MarketArt {
+  const IndustrialArt();
+
+  @override
+  Rect get view => const Rect.fromLTWH(0, -22, 1000, 402);
+  @override
+  Map<String, Offset> get dots => const {
+        'gear': Offset(468, 296),
+        'bushing': Offset(40, 262),
+        'wear-strip': Offset(300, 200),
+        'chain': Offset(180, 250),
+        'drag-chain': Offset(300, 6),
+        'pump': Offset(868, 342),
+        'tank': Offset(736, 112),
+        'pipe': Offset(946, 236),
+        'seal': Offset(916, 150),
+        'guard': Offset(108, 120),
+        'pallet': Offset(604, 256),
+      };
+
+  static void _links(Canvas c, Path p) => patternFill(c, p, 9, tileH: 12, (c) {
+        sr(c, 0, 0, 9, 12, fill: hex(0x1F2937));
+        sr(c, 1, 1.5, 7, 9, rx: 1.5, fill: hex(0xF59E0B));
+      });
+
+  @override
+  void paint(Canvas c, double sec, double xray, Map<String, String> areaNames) {
+    final steelG = [hex(0x94A3B8), hex(0x475569)];
+    // alternate 6 s ease-in-out travel of the gantry
+    var a = (sec % 12) / 6;
+    if (a > 1) a = 2 - a;
+    final m = kf(a * 100, const [(0, 0), (100, 1)]);
+
+    sr(c, 0, 344, 1000, 36, fill: hex(0x1C232D));
+    sp(c, 'M0 350H1000', stroke: hex(0xFACC15, .6), sw: 4, dash: const [18, 12]);
+
+    // gantry beam, carriage and cable carrier
+    sr(c, 88, 40, 262, 12, rx: 2, grad: steelG);
+    around(c, 100, 35, () => _links(c, rectPath(100, 30, 175, 10)), sx: 1 + .343 * m);
+    shifted(c, 60 * m, 0, () => sp(c, 'M275 30A10 10 0 0 1 275 10', stroke: hex(0xF59E0B), sw: 10));
+    around(c, 150, 5, () => _links(c, rectPath(150, 0, 125, 10)), dx: 120 * m, sx: 1 - .48 * m);
+    shifted(c, 120 * m, 0, () {
+      sr(c, 136, 38, 30, 20, rx: 3, fill: hex(0x1E293B), stroke: hex(0x94A3B8));
+      sr(c, 148, 58, 6, 96, fill: hex(0xCBD5E1));
+      final g = kf(loop(sec, 3) * 100, const [(0, 0), (30, 0), (45, 14), (60, 14), (75, 0), (100, 0)]);
+      shifted(c, 0, g, () => sp(c, 'M140 154H162M142 154V170M160 154V170', stroke: hex(0x22D3EE), sw: 4, cap: StrokeCap.round));
+    });
+
+    // conveyor
+    sp(c, 'M70 250V344M280 250V344M470 250V344', stroke: hex(0x475569), sw: 6);
+    sr(c, 30, 238, 482, 14, rx: 3, grad: steelG);
+    sr(c, 38, 224, 466, 12, fill: hex(0xF59E0B));
+    sp(c, 'M38 230H504', stroke: hex(0x1F2937), sw: 12, dash: const [2, 7], dashOffset: 9 * loop(sec, .15));
+    for (final x in const [40.0, 502.0]) {
+      sc(c, x, 236, 12, fill: hex(0x334155), stroke: hex(0x94A3B8));
+      sc(c, x, 236, 5, fill: hex(0x0E131A), stroke: hex(0x22D3EE), sw: 2.5);
+    }
+    sp(c, 'M40 206H504', stroke: hex(0x64748B), sw: 4);
+    sp(c, 'M40 212H504', stroke: hex(0xF8FAFC), sw: 5);
+    for (final x in const [80, 200, 320, 440]) {
+      sp(c, 'M$x 204V224', stroke: hex(0x64748B), sw: 3);
+    }
+    for (var k = 0; k < 3; k++) {
+      final p = loop(sec, 7.2, delay: -k * 2.4);
+      final o = p < .06 ? p / .06 : p > .9 ? (1 - p) / .1 : 1.0;
+      shifted(c, 410 * p, 0, () {
+        sr(c, 40, 194, 44, 30, rx: 3, fill: hex(0x2563EB), op: o);
+        sp(c, 'M44 204H80M44 214H80', stroke: hex(0x1D4ED8), sw: 3, op: o);
+      });
+    }
+
+    // gear drive
+    sr(c, 482, 252, 84, 64, rx: 6, fill: hex(0x1E293B), stroke: hex(0x475569));
+    rotated(c, 360 * loop(sec, 4), 508, 284, () {
+      drawShape(c, Path()..addOval(Rect.fromCircle(center: const Offset(508, 284), radius: 20)), stroke: hex(0xE8EEF5), sw: 7, dash: const [4.5, 3.4]);
+      sc(c, 508, 284, 15, fill: hex(0xE8EEF5));
+      sc(c, 508, 284, 4, fill: hex(0x1E293B));
+      sp(c, 'M508 272V296M496 284H520', stroke: hex(0x94A3B8), sw: 2);
+    });
+    rotated(c, -360 * loop(sec, 2.3), 543, 272, () {
+      drawShape(c, Path()..addOval(Rect.fromCircle(center: const Offset(543, 272), radius: 11)), stroke: hex(0x38BDF8), sw: 6, dash: const [3.6, 3.2]);
+      sc(c, 543, 272, 8, fill: hex(0x38BDF8));
+      sc(c, 543, 272, 2.5, fill: hex(0x1E293B));
+    });
+
+    // pallet with crates
+    sr(c, 548, 326, 116, 8, rx: 2, fill: hex(0x1F2937));
+    sr(c, 548, 336, 116, 8, rx: 2, fill: hex(0x1F2937));
+    for (final x in const [556.0, 598.0, 640.0]) {
+      sr(c, x, 332, 16, 6, fill: hex(0x111827));
+    }
+    for (final (x, y) in const [(552.0, 296.0), (608.0, 296.0), (580.0, 266.0)]) {
+      sr(c, x, y, 52, 30, rx: 3, fill: hex(0x2563EB));
+      sp(c, 'M${x + 4} ${y + 10}H${x + 48}M${x + 4} ${y + 20}H${x + 48}', stroke: hex(0x1D4ED8), sw: 3);
+    }
+
+    // polycarbonate guard
+    sp(c, 'M86 18V344M352 18V344M86 18H352', stroke: hex(0xFACC15), sw: 5);
+    sr(c, 88, 20, 262, 176, fill: hex(0x7DD3FC, .06));
+    sp(c, 'M110 180L180 30M130 180L200 30', stroke: hex(0xE0F2FE, .12), sw: 6);
+
+    // chemical tank
+    sp(c, 'M690 270V344M780 270V344', stroke: hex(0x475569), sw: 6);
+    sr(c, 680, 92, 110, 180, rx: 10, grad: [hex(0xCBD5E1), hex(0xF1F5F9), hex(0x94A3B8)], stops: const [0, .5, 1], begin: Alignment.centerLeft, end: Alignment.centerRight);
+    var lv = (sec % 14) / 7;
+    if (lv > 1) lv = 2 - lv;
+    clipped(c, rectPath(684, 96, 102, 172, 6), () => sr(c, 684, 150 + 24 * kf(lv * 100, const [(0, 0), (100, 1)]), 102, 120, fill: hex(0xA3E635, .35)));
+    se(c, 735, 92, 55, 8, hex(0xE2E8F0), hex(0x94A3B8));
+    sr(c, 694, 120, 10, 130, rx: 3, fill: hex(0x0E131A, .25));
+    sp(c, 'M716 180h38M716 196h30', stroke: hex(0x0E131A, .25), sw: 3);
+
+    // piping
+    final flow = 12 * loop(sec, 1);
+    for (final d in const ['M735 272V306H842', 'M868 280V120H1000']) {
+      sp(c, d, stroke: hex(0x64748B), sw: 12);
+      sp(c, d, stroke: hex(0xA3E635), sw: 3, dash: const [4, 8], dashOffset: flow);
+    }
+    sr(c, 856, 222, 24, 26, rx: 3, fill: hex(0x475569));
+    sp(c, 'M880 235H896', stroke: hex(0x94A3B8), sw: 4);
+    sc(c, 906, 235, 11, stroke: hex(0xEF4444), sw: 4);
+    sr(c, 852, 140, 32, 7, rx: 2, fill: hex(0x94A3B8));
+    sr(c, 852, 150, 32, 7, rx: 2, fill: hex(0x94A3B8));
+    sr(c, 856, 147, 24, 3, fill: hex(0xF97316));
+
+    // pump with impeller
+    sr(c, 820, 318, 150, 10, rx: 2, fill: hex(0x334155));
+    sc(c, 868, 296, 24, fill: hex(0xE2E8F0), stroke: hex(0x94A3B8), sw: 2);
+    sc(c, 868, 296, 17, fill: hex(0x0F172A));
+    rotated(c, 360 * loop(sec, .8), 868, 296, () {
+      for (final a in const [0.0, 60.0, 120.0, 180.0, 240.0, 300.0]) {
+        rotated(c, a, 868, 296, () => sp(c, 'M868 296q6 -8 3 -15', stroke: hex(0xA3E635), sw: 3, cap: StrokeCap.round));
+      }
+    });
+    sr(c, 894, 282, 70, 30, rx: 5, fill: hex(0x2563EB));
+    for (final x in const [904, 916, 928, 940, 952]) {
+      sp(c, 'M$x 286V308', stroke: hex(0x1D4ED8), sw: 3);
+    }
+  }
+}
+
+// ---- textile ------------------------------------------------------------------------------------
+
+class TextileArt extends MarketArt {
+  const TextileArt();
+
+  @override
+  Rect get view => const Rect.fromLTWH(0, 0, 1000, 380);
+  @override
+  Map<String, Offset> get dots => const {
+        'shirt': Offset(196, 120),
+        'leggings': Offset(150, 262),
+        'jacket': Offset(298, 96),
+        'sweater': Offset(282, 290),
+        'curtain': Offset(404, 112),
+        'upholstery': Offset(530, 244),
+        'carpet': Offset(612, 350),
+        'mask': Offset(930, 66),
+        'airbag': Offset(858, 168),
+        'seatbelt': Offset(728, 196),
+        'rope': Offset(940, 290),
+        'geotextile': Offset(726, 312),
+      };
+
+  static void _knit(Canvas c, Path p) => patternFill(c, p, 8, (c) {
+        sr(c, 0, 0, 8, 8, fill: hex(0xB45309));
+        sp(c, 'M0 0L4 6L8 0', stroke: hex(0xF59E0B), sw: 1.5);
+      });
+  static void _weave(Canvas c, Path p) => patternFill(c, p, 6, (c) {
+        sr(c, 0, 0, 6, 6, fill: hex(0x334155));
+        sp(c, 'M0 3H6M3 0V6', stroke: hex(0x64748B));
+      });
+
+  static void _skewX(Canvas c, double deg, double ox, double oy, void Function() draw) {
+    c.save();
+    c.translate(ox, oy);
+    c.skew(math.tan(deg * math.pi / 180), 0);
+    c.translate(-ox, -oy);
+    draw();
+    c.restore();
+  }
+
+  @override
+  void paint(Canvas c, double sec, double xray, Map<String, String> areaNames) {
+    sr(c, 0, 0, 1000, 346, fill: hex(0x141B24));
+    sp(c, 'M350 0V346M640 0V346', stroke: hex(0x263244), sw: 2);
+    sr(c, 0, 346, 1000, 34, fill: hex(0x2A211C));
+
+    // runner
+    sc(c, 118, 62, 20, fill: hex(0xC9A27E));
+    sp(c, 'M100 52Q118 34 136 52', fill: hex(0x1F2937));
+    sp(c, 'M84 92Q118 80 152 92L160 176H76Z', fill: hex(0x22D3EE));
+    sp(c, 'M84 92L60 146L72 152L92 112M152 92L176 146L164 152L144 112', fill: hex(0x22D3EE));
+    sp(c, 'M98 120H138', stroke: hex(0x0E7490), sw: 3);
+    sp(c, 'M78 176H158L156 228L144 318H124L118 222L112 318H92L80 228Z', fill: hex(0x1E1B4B));
+    sp(c, 'M84 196L94 318M152 196L140 318', stroke: hex(0xA78BFA), sw: 3);
+    sp(c, 'M84 318H124V332H80ZM118 318H158L162 332H118Z', fill: hex(0xF8FAFC));
+
+    // rain jacket
+    sp(c, 'M260 40V56', stroke: hex(0x94A3B8), sw: 3);
+    sp(c, 'M256 56Q260 50 264 56', stroke: hex(0x94A3B8), sw: 3);
+    sp(c, 'M236 64Q260 56 284 64L308 76L318 176L294 180L290 120L288 196H232L230 120L226 180L202 176L212 76Z', fill: hex(0xF97316));
+    sp(c, 'M260 66V196', stroke: hex(0xC2410C), sw: 2);
+    sp(c, 'M244 70Q260 84 276 70', stroke: hex(0xC2410C), sw: 3);
+    for (var k = 0; k < 4; k++) {
+      final p = loop(sec, 1.4, delay: k * .35) * 100;
+      final dx = kf(p, const [(0, 0), (55, 0), (70, -10), (100, -10)], linear: true);
+      final dy = kf(p, const [(0, 0), (55, 40), (70, 30), (100, 30)], linear: true);
+      final o = kf(p, const [(0, 0), (20, 1), (55, 1), (70, 0), (100, 0)], linear: true);
+      shifted(c, dx, dy, () => sp(c, 'M${222 + k * 22} ${14 + (k % 2) * 8}v10', stroke: hex(0x7DD3FC), sw: 2.5, cap: StrokeCap.round, op: o));
+    }
+    for (var k = 0; k < 2; k++) {
+      final p = loop(sec, 2.2, delay: k * 1.1);
+      final e = 1 - (1 - p) * (1 - p);
+      final o = p < .3 ? p / .3 * .9 : .9 * (1 - (p - .3) / .7);
+      shifted(c, 0, 8 - 34 * e, () => sp(c, 'M${236 + k * 40} 150q-6 -8 0 -16q6 -8 0 -16', stroke: hex(0xE8EEF5, .55), sw: 2, op: o));
+    }
+
+    // folded sweater on a stool
+    sr(c, 226, 314, 112, 8, rx: 2, fill: hex(0x78553A));
+    sp(c, 'M236 322V346M328 322V346', stroke: hex(0x5B4030), sw: 5);
+    for (var i = 0; i < 3; i++) {
+      final r = rectPath(234 - i * 2.0, 296 - i * 18.0, 96 + i * 4.0, 18, 5);
+      c.saveLayer(r.getBounds().inflate(2), Paint()..color = Colors.black.withValues(alpha: 1 - i * .12));
+      _knit(c, r);
+      drawShape(c, r, stroke: hex(0x78350F));
+      c.restore();
+    }
+
+    // window with swaying curtains
+    sr(c, 414, 40, 176, 130, fill: hex(0x0B1A2B), stroke: hex(0x334155), sw: 3);
+    sp(c, 'M502 40V170M414 105H590', stroke: hex(0x334155), sw: 3);
+    sp(c, 'M400 30H604', stroke: hex(0x94A3B8), sw: 4, cap: StrokeCap.round);
+    var sw = (sec % 10) / 5;
+    if (sw > 1) sw = 2 - sw;
+    final skew = -2 + 4 * kf(sw * 100, const [(0, 0), (100, 1)]);
+    _skewX(c, skew, 404, 30, () {
+      sp(c, 'M398 32H446Q440 110 452 196H398Z', fill: hex(0x14B8A6, .85));
+      sp(c, 'M410 34V196M424 34V196M436 34V196', stroke: hex(0x0F766E), sw: 2);
+    });
+    _skewX(c, -skew, 600, 30, () {
+      sp(c, 'M606 32H558Q564 110 552 196H606Z', fill: hex(0x14B8A6, .85));
+      sp(c, 'M594 34V196M580 34V196M568 34V196', stroke: hex(0x0F766E), sw: 2);
+    });
+
+    // sofa with woven upholstery
+    _weave(c, rectPath(414, 222, 190, 60, 16));
+    sr(c, 402, 250, 24, 70, rx: 10, fill: hex(0x475569));
+    sr(c, 592, 250, 24, 70, rx: 10, fill: hex(0x475569));
+    for (final x in const [424.0, 510.0]) {
+      final r = rectPath(x, 274, 84, 34, 10);
+      _weave(c, r);
+      drawShape(c, r, stroke: hex(0x475569));
+    }
+    sr(c, 420, 306, 180, 18, rx: 6, fill: hex(0x475569));
+
+    // rug
+    sp(c, 'M378 326H630L618 352H390Z', fill: hex(0xB91C1C, .55), stroke: hex(0xFCA5A5, .5));
+    sp(c, 'M400 334H608M404 344H604', stroke: hex(0xFECACA, .4), dash: const [5, 4]);
+
+    // car seat, belt, steering wheel, airbag
+    sp(c, 'M672 84Q700 74 726 86L734 230H676Z', fill: hex(0x1F2937), stroke: hex(0x475569));
+    sr(c, 680, 60, 44, 26, rx: 10, fill: hex(0x1F2937), stroke: hex(0x475569));
+    sp(c, 'M668 230H770Q780 230 778 244L772 270H676Z', fill: hex(0x1F2937), stroke: hex(0x475569));
+    sp(c, 'M700 270V300M752 270V300', stroke: hex(0x475569), sw: 6);
+    sp(c, 'M728 96L690 250', stroke: hex(0x9CA3AF), sw: 9, cap: StrokeCap.round);
+    sp(c, 'M672 236H770', stroke: hex(0x9CA3AF), sw: 8, cap: StrokeCap.round);
+    sr(c, 682, 230, 18, 12, rx: 2, fill: hex(0xE5E7EB));
+    sp(c, 'M830 220L800 270', stroke: hex(0x64748B), sw: 8, cap: StrokeCap.round);
+    rotated(c, -20, 834, 200, () => se(c, 834, 200, 14, 34, null, hex(0x475569), 7));
+    final ap = loop(sec, 5) * 100;
+    final as = kf(ap, const [(0, 0), (40, 0), (44, 1.08), (48, 1), (80, 1), (92, .2), (100, .2)]);
+    final ao = kf(ap, const [(0, 0), (40, 0), (44, 1), (80, 1), (92, 0), (100, 0)]);
+    if (as > .01) around(c, 837.2, 204.8, () => se(c, 822, 196, 38, 44, hex(0xF8FAFC, .9), hex(0xCBD5E1), 1, ao), sx: as, sy: as);
+
+    // face mask
+    sp(c, 'M930 22V36', stroke: hex(0x94A3B8), sw: 3);
+    sp(c, 'M898 56Q930 32 962 56', stroke: hex(0xE8EEF5), sw: 2);
+    sp(c, 'M900 56H960Q964 86 930 104Q896 86 900 56Z', fill: hex(0xBAE6FD));
+    sp(c, 'M904 66H956M904 78H956M908 90H952', stroke: hex(0x7DD3FC), sw: 2);
+
+    // rope coil
+    for (final (i, r) in const [34.0, 26.0, 18.0, 10.0].indexed) {
+      se(c, 930, 318, r + 14, r * .45 + 6, null, hex(i.isOdd ? 0xFBBF24 : 0xF59E0B), 7);
+    }
+    sp(c, 'M974 318Q992 300 984 270', stroke: hex(0xF59E0B), sw: 7, cap: StrokeCap.round);
+
+    // geotextile roll
+    sp(c, 'M700 330H860L850 344H690Z', fill: hex(0xE5E7EB, .85));
+    sp(c, 'M716 334H842M712 340H846', stroke: hex(0x94A3B8), dash: const [2, 3]);
+    sr(c, 664, 304, 44, 40, rx: 6, fill: hex(0xE5E7EB));
+    se(c, 664, 324, 9, 20, hex(0xCBD5E1));
+    se(c, 664, 324, 3, 7, hex(0x475569));
   }
 }
