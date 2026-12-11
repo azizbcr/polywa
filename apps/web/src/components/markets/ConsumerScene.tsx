@@ -191,5 +191,5 @@ const CSS = `
 @keyframes cs-spin{to{transform:rotate(360deg)}}
 .sx .cs-led{animation:cs-led 1.6s ease-in-out infinite alternate}
 @keyframes cs-led{from{opacity:.4}to{opacity:1}}
-@media (prefers-reduced-motion: reduce){.sx .cs-steam,.sx .cs-blade,.sx .cs-drum,.sx .cs-led{animation:none}}
+html.calm-motion{.sx .cs-steam,.sx .cs-blade,.sx .cs-drum,.sx .cs-led{animation:none}}
 `;

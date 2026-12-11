@@ -186,7 +186,7 @@ ${[0, 1, 2, 3, 4, 5, 6].map((i) => `.ta .tc-band${i}{animation-delay:${i * 0.08}
 @keyframes tc-image{0%,18%{transform:scaleY(0)}64%,96%{transform:scaleY(1)}100%{transform:scaleY(0)}}
 .ta .tc-line{animation-name:tc-line;animation-timing-function:linear}
 @keyframes tc-line{0%,18%{transform:translateY(0);opacity:1}64%{transform:translateY(182px);opacity:1}66%,100%{opacity:0}}
-@media (prefers-reduced-motion: reduce){
+html.calm-motion{
 .ta .tc-flash,.ta .tc-line{opacity:0}
 .ta .tc-coat{opacity:1}
 .ta .tc-beam{stroke-dashoffset:0}

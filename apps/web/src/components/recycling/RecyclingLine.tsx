@@ -174,5 +174,5 @@ const CSS = `
 .rl .rl-cutter{transform-origin:956px 170px;animation:rl-spin .7s linear infinite}
 .rl .rl-pellet{animation:rl-pellet 1.4s ease-in infinite}
 @keyframes rl-pellet{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(44px)}}
-@media (prefers-reduced-motion: reduce){.rl *{animation:none!important}.rl .rl-reject,.rl .rl-puff,.rl .rl-catch{opacity:1}}
+html.calm-motion{.rl *{animation:none!important}.rl .rl-reject,.rl .rl-puff,.rl .rl-catch{opacity:1}}
 `;

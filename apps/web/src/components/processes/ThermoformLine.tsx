@@ -177,5 +177,5 @@ const CSS = `
 @keyframes tf-cool{0%,40%{fill:#1C3A52}46%,62%{fill:#38BDF8}68%,100%{fill:#1C3A52}}
 .tf .tf-vac{animation:tf-vac ${T} linear infinite}
 @keyframes tf-vac{0%,28%{opacity:0}30%,44%{opacity:1;stroke-dashoffset:-10}46%,100%{opacity:0}}
-@media (prefers-reduced-motion: reduce){.tf *{animation:none!important}}
+html.calm-motion{.tf *{animation:none!important}}
 `;

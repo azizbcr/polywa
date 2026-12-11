@@ -147,5 +147,5 @@ const CSS = `
 @keyframes pk-bubble{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-120px);opacity:0}}
 .sx .pk-wrap{animation:pk-wrap 3s ease-in-out infinite}
 @keyframes pk-wrap{0%,100%{opacity:.75}50%{opacity:1}}
-@media (prefers-reduced-motion: reduce){.sx .pk-bubble,.sx .pk-wrap{animation:none}}
+html.calm-motion{.sx .pk-bubble,.sx .pk-wrap{animation:none}}
 `;

@@ -171,5 +171,5 @@ ${[0, 1, 2, 3].map(layer).join('\n')}
 @keyframes vi-lamp{0%,64%{fill:#3A2418}68%,82%{fill:#FFB020}86%,100%{fill:#3A2418}}
 .vi .vi-heat{animation:vi-heat ${T} linear infinite}
 @keyframes vi-heat{0%,64%{opacity:0}68%,82%{opacity:.6}86%,100%{opacity:0}}
-@media (prefers-reduced-motion: reduce){.vi *{animation:none!important}}
+html.calm-motion{.vi *{animation:none!important}}
 `;

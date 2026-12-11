@@ -373,7 +373,7 @@ ${CYCLE.map((c) => `.ta .${c}`).join(',')}{animation-duration:8s;animation-itera
 .ta .ta-energy{stroke-dasharray:100 100;animation-name:ta-energy}
 @keyframes ta-energy{0%,48%{stroke-dashoffset:100}60%,94%{stroke-dashoffset:45}98%,100%{stroke-dashoffset:100}}
 
-@media (prefers-reduced-motion: reduce){
+html.calm-motion{
 .ta *{animation:none!important}
 .ta .ta-cap{opacity:0}.ta .ta-cap3{opacity:1}
 .ta .ta-curve{stroke-dashoffset:0}

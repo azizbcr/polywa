@@ -127,5 +127,5 @@ const CSS = `
 @keyframes md-ecg{to{transform:translateX(-120px)}}
 .sx .md-led{animation:md-led 1.2s ease-in-out infinite}
 @keyframes md-led{0%,100%{opacity:.35}50%{opacity:1}}
-@media (prefers-reduced-motion: reduce){.sx [class^="md-"]{animation:none}}
+html.calm-motion{.sx [class^="md-"]{animation:none}}
 `;

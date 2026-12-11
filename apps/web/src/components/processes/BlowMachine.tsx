@@ -185,5 +185,5 @@ const CSS = `
 @keyframes bm-ok{0%,94%{opacity:0}96%,99%{opacity:1}100%{opacity:0}}
 .bm .bm-cool{animation:bm-cool ${T} linear infinite}
 @keyframes bm-cool{0%,46%{fill:#1C3A52}52%,64%{fill:#38BDF8}70%,100%{fill:#1C3A52}}
-@media (prefers-reduced-motion: reduce){.bm *{animation:none!important}.bm .bm-parison{opacity:0}}
+html.calm-motion{.bm *{animation:none!important}.bm .bm-parison{opacity:0}}
 `;

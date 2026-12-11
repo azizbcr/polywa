@@ -205,5 +205,5 @@ const CSS = `
 .mv.mv-on .mv-stretch{transform:scale(1.45,.62)}
 .mv .mv-cap{animation:mv-cap .35s ease-out}
 @keyframes mv-cap{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.mv *{animation:none!important;transition:none!important}}
+html.calm-motion{.mv *{animation:none!important;transition:none!important}}
 `;

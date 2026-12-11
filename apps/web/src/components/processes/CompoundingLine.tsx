@@ -206,5 +206,5 @@ const CSS = `
 @keyframes tc-spin{to{transform:rotate(360deg)}}
 .tc .tc-pellet{animation:tc-pellet .9s ease-in infinite}
 @keyframes tc-pellet{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(26px);opacity:0}}
-@media (prefers-reduced-motion: reduce){.tc *{animation:none!important}}
+html.calm-motion{.tc *{animation:none!important}}
 `;
