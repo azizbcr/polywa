@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../core/i18n/strings.dart';
+import '../../core/theme/tokens.g.dart';
+import '../common/anim/anim_widgets.dart';
 import '../common/ui.dart';
 
 class GlossaryScreen extends StatefulWidget {
@@ -46,7 +48,15 @@ class _GlossaryScreenState extends State<GlossaryScreen> {
               subtitle: Text(t.term.of(other)),
               childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               expandedCrossAxisAlignment: CrossAxisAlignment.start,
-              children: [Text(t.definition.of(locale))],
+              children: [
+                Text(t.definition.of(locale)),
+                if (glossaryLoop(s, t.slug) case final a?) ...[
+                  const SizedBox(height: 14),
+                  Text(s('glossary.inAction'), style: const TextStyle(fontWeight: FontWeight.w700, color: BrandColors.teal)),
+                  const SizedBox(height: 8),
+                  a,
+                ],
+              ],
             ),
           DraftNote(s('content.draftNote')),
           const SizedBox(height: 32),
