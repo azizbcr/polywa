@@ -7,11 +7,11 @@ import { dayIndex, tipHref } from '@/lib/content/links';
 import { MORE } from '@/components/layout/nav';
 import { IconCalculator, IconCompare, IconFactory, IconMaterials, IconRecommend } from '@/components/layout/Icons';
 import { MarketTile } from '@/components/markets/MarketTile';
-import { MouldingDefectAnimation, type DefectAnimationLabels } from '@/components/defects/MouldingDefectAnimation';
+import { ANIMATED_DEFECTS, MouldingDefectAnimation, type DefectAnimationLabels } from '@/components/defects/MouldingDefectAnimation';
 import { defectAnimLabels, extrusionAnimLabels } from '@/components/defects/labels';
 import { testAnimLabels } from '@/components/testing/labels';
-import { TestAnimation } from '@/components/testing/TestAnimation';
-import { ExtrusionDefectAnimation } from '@/components/defects/ExtrusionDefectAnimation';
+import { ANIMATED_TESTS, TestAnimation } from '@/components/testing/TestAnimation';
+import { EXTRUSION_ANIMATED, ExtrusionDefectAnimation } from '@/components/defects/ExtrusionDefectAnimation';
 import { pageMeta } from '@/lib/seo';
 
 export const revalidate = 3600;
@@ -214,6 +214,19 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <span className="font-display text-lg font-bold text-fg group-hover:text-primary">{c.title}</span>
                 <span className="text-sm font-semibold text-teal">{t('watch.open')} ›</span>
               </span>
+            </Link>
+          ))}
+        </div>
+        <div className="flex flex-wrap gap-3">
+          {[
+            { href: '/processes/troubleshooting', text: t('watch.allDefects', { count: ANIMATED_DEFECTS.length + EXTRUSION_ANIMATED.length }) },
+            { href: '/test-methods', text: t('watch.allTests', { count: ANIMATED_TESTS.length }) },
+          ].map((x) => (
+            <Link key={x.href} href={x.href} className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium text-fg hover:border-primary hover:text-primary">
+              <span aria-hidden className="grid size-5 place-items-center rounded-full bg-[linear-gradient(135deg,#3B82F6,#22D3EE)]">
+                <svg viewBox="0 0 24 24" className="size-2.5 translate-x-px fill-[#06111F]"><path d="M7 4.5v15l12-7.5z" /></svg>
+              </span>
+              {x.text}
             </Link>
           ))}
         </div>
