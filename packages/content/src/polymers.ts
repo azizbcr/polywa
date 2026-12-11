@@ -8,6 +8,8 @@ import { OVERVIEWS_EXTRA_6 } from './polymers-extra-6';
 
 const d = 'draft' as const;
 type P = Omit<PolymerOverview, 'review'>;
+/** Overviews an editor approved (aziz, 2026-12-11, approval list 1). */
+const REVIEWED = new Set(['pp', 'hdpe', 'abs', 'pa6', 'pc', 'pet', 'pom']);
 
 /** Qualitative overviews only. Every numeric property belongs in the database with a source. */
 const list: P[] = [
@@ -269,4 +271,4 @@ const list: P[] = [
   },
 ];
 
-export const POLYMER_OVERVIEWS: PolymerOverview[] = [...list, ...OVERVIEWS_EXTRA_1, ...OVERVIEWS_EXTRA_2, ...OVERVIEWS_EXTRA_3, ...OVERVIEWS_EXTRA_4, ...OVERVIEWS_EXTRA_5, ...OVERVIEWS_EXTRA_6].map((p) => ({ ...p, review: d }));
+export const POLYMER_OVERVIEWS: PolymerOverview[] = [...list, ...OVERVIEWS_EXTRA_1, ...OVERVIEWS_EXTRA_2, ...OVERVIEWS_EXTRA_3, ...OVERVIEWS_EXTRA_4, ...OVERVIEWS_EXTRA_5, ...OVERVIEWS_EXTRA_6].map((p) => ({ ...p, review: REVIEWED.has(p.slug) ? 'reviewed' : d }));

@@ -22,7 +22,7 @@ const tips = (en: string[], tr: string[]): Bi<string[]> => ({ en, tr });
 
 const PE_LIKE = (slug: string, extraEn: string, extraTr: string): PolymerProcessing => ({
   slug,
-  review: d,
+  review: slug === 'hdpe' ? 'reviewed' : d, // hdpe approved by aziz 2026-12-11
   drying: 'usually-not',
   dryingNote: {
     en: 'Polyethylene takes up almost no water, so it is normally run without drying. Damp regrind, wet fillers or condensation on cold pellets brought into a warm hall can still cause bubbles.',
@@ -50,7 +50,7 @@ const PE_LIKE = (slug: string, extraEn: string, extraTr: string): PolymerProcess
 export const POLYMER_PROCESSING: PolymerProcessing[] = [
   {
     slug: 'pp',
-    review: d,
+    review: 'reviewed',
     drying: 'usually-not',
     dryingNote: {
       en: 'PP takes up almost no water and is normally run straight from the bag. Filled grades (talc, glass, natural fibre) and damp regrind can still need a short drying.',
@@ -134,7 +134,7 @@ export const POLYMER_PROCESSING: PolymerProcessing[] = [
   },
   {
     slug: 'abs',
-    review: d,
+    review: 'reviewed',
     drying: 'recommended',
     dryingNote: {
       en: 'ABS takes up some moisture from the air. Drying is recommended for good surfaces, especially for visible and plated parts.',
@@ -161,7 +161,7 @@ export const POLYMER_PROCESSING: PolymerProcessing[] = [
   ...(['pa6', 'pa66'] as const).map(
     (slug): PolymerProcessing => ({
       slug,
-      review: d,
+      review: slug === 'pa6' ? 'reviewed' : d, // pa6 approved by aziz 2026-12-11
       drying: 'must',
       dryingNote: {
         en: 'Polyamides are strongly hygroscopic. Pellets from a sealed bag can often be run directly; an opened bag or regrind must be dried. Over-drying in hot air yellows the material.',
@@ -188,7 +188,7 @@ export const POLYMER_PROCESSING: PolymerProcessing[] = [
   ),
   {
     slug: 'pc',
-    review: d,
+    review: 'reviewed',
     drying: 'must',
     dryingNote: {
       en: 'PC must be dried thoroughly: moisture splits its chains in the melt (hydrolysis), which leaves silver streaks and brittle parts even when they look fine.',
@@ -214,7 +214,7 @@ export const POLYMER_PROCESSING: PolymerProcessing[] = [
   },
   {
     slug: 'pet',
-    review: d,
+    review: 'reviewed',
     drying: 'must',
     dryingNote: {
       en: 'PET must be dried very thoroughly, usually in a dehumidifying dryer. Moisture lowers the molecular weight in the melt and the bottle or fibre loses strength.',
@@ -265,7 +265,7 @@ export const POLYMER_PROCESSING: PolymerProcessing[] = [
   },
   {
     slug: 'pom',
-    review: d,
+    review: 'reviewed',
     drying: 'usually-not',
     dryingNote: {
       en: 'POM takes up little water and is usually run undried; a short drying helps when pellets have surface moisture.',

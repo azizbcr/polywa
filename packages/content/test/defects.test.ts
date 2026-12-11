@@ -11,7 +11,7 @@ describe('process defects (troubleshooting)', () => {
     const slugs = PROCESS_DEFECTS.map((x) => x.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const x of PROCESS_DEFECTS) {
-      expect(x.review).toBe('draft');
+      expect(['draft', 'reviewed']).toContain(x.review);
       expect(x.name.en.trim() && x.name.tr.trim(), x.slug).toBeTruthy();
       for (const k of lists) {
         expect(x[k].en.length, `${x.slug}.${k}`).toBeGreaterThan(0);
@@ -46,7 +46,7 @@ describe('MFI shift guide', () => {
     const seen = new Set<string>();
     expect(MFI_TESTING_RULES.tr.length).toBe(MFI_TESTING_RULES.en.length);
     for (const g of MFI_SHIFTS) {
-      expect(g.review).toBe('draft');
+      expect(['draft', 'reviewed']).toContain(g.review);
       for (const k of ['up', 'down', 'checks'] as const) {
         expect(g[k].en.length, `${g.slug}.${k}`).toBeGreaterThan(0);
         expect(g[k].tr.length, `${g.slug}.${k}`).toBe(g[k].en.length);

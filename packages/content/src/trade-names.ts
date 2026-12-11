@@ -7,7 +7,7 @@ import type { Bi, ReviewState } from './types';
  *
  * Ownership changes often (spin-offs, sales). Owners below were checked on 2026-12-11 where a change is known
  * (Celanese/DuPont M&M, Envalior, Syensqo, Delrin/TJC, SABIC ETP/Mutares); the `note` says so. Everything else is
- * long-standing. All entries stay review: 'draft' until an editor confirms them.
+ * long-standing. Approved by an editor (aziz) on 2026-12-11.
  */
 export interface TradeName {
   /** URL-safe id, also the anchor on /trade-names. */
@@ -26,7 +26,8 @@ export interface TradeName {
   review: ReviewState;
 }
 
-const d: ReviewState = 'draft';
+/** aziz approved the brand list on 2026-12-11. */
+const d: ReviewState = 'reviewed';
 const tn = (name: string, owner: string, polymers: string[], en: string, tr: string, extra: Partial<TradeName> = {}): TradeName => ({
   slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
   name, owner, polymers, kind: { en, tr }, review: d, ...extra,

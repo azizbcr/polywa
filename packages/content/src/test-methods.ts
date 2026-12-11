@@ -8,7 +8,7 @@ const d = 'draft' as const;
  */
 export const TEST_METHODS: TestMethodGuide[] = [
   {
-    slug: 'mfi-mfr', review: d, category: 'rheological',
+    slug: 'mfi-mfr', review: 'reviewed', category: 'rheological',
     instrument: { en: 'Melt flow indexer (extrusion plastometer)', tr: 'Eriyik akış indeksi cihazı (ekstrüzyon plastometresi)' },
     name: { en: 'Melt flow rate (MFI/MFR)', tr: 'Eriyik akış hızı (MFI/MFR)' },
     measures: { en: 'How easily a molten thermoplastic flows through a standard capillary under a fixed load and temperature.', tr: 'Eriyik bir termoplastiğin sabit yük ve sıcaklıkta standart bir kapilerden ne kadar kolay aktığı.' },
@@ -26,7 +26,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Test temperature', 'Immersion liquid', 'Sample conditioning'], tr: ['Test sıcaklığı', 'Daldırma sıvısı', 'Numune kondisyonlama'] },
   },
   {
-    slug: 'tensile', review: d, category: 'mechanical',
+    slug: 'tensile', review: 'reviewed', category: 'mechanical',
     instrument: { en: 'Universal testing machine with extensometer', tr: 'Ekstansometreli universal test cihazı (çekme cihazı)' },
     name: { en: 'Tensile test', tr: 'Çekme testi' },
     measures: { en: 'Stiffness (modulus), yield and break stress, and elongation of a specimen pulled at constant speed.', tr: 'Sabit hızla çekilen bir numunenin rijitliği (modül), akma ve kopma gerilmesi ve uzaması.' },
@@ -44,7 +44,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Span and specimen size', 'Test speed', 'Conditioning'], tr: ['Mesnet açıklığı ve numune boyutu', 'Test hızı', 'Kondisyonlama'] },
   },
   {
-    slug: 'izod', review: d, category: 'mechanical',
+    slug: 'izod', review: 'reviewed', category: 'mechanical',
     instrument: { en: 'Pendulum impact tester (Izod set-up) with notching cutter', tr: 'Sarkaçlı darbe test cihazı (Izod düzeni) ve çentik açma cihazı' },
     name: { en: 'Izod impact test', tr: 'Izod darbe testi' },
     measures: { en: 'Energy absorbed when a pendulum breaks a vertically clamped, usually notched, bar.', tr: 'Dikey olarak sıkıştırılmış, genellikle çentikli bir çubuğun sarkaçla kırılırken soğurduğu enerji.' },
@@ -53,7 +53,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Notched or unnotched, and notch type', 'Test temperature', 'Break type (complete, hinge, partial, no break)'], tr: ['Çentikli mi çentiksiz mi, çentik tipi', 'Test sıcaklığı', 'Kırılma tipi (tam, menteşe, kısmi, kırılmadı)'] },
   },
   {
-    slug: 'charpy', review: d, category: 'mechanical',
+    slug: 'charpy', review: 'reviewed', category: 'mechanical',
     instrument: { en: 'Pendulum impact tester (Charpy set-up) with notching cutter', tr: 'Sarkaçlı darbe test cihazı (Charpy düzeni) ve çentik açma cihazı' },
     name: { en: 'Charpy impact test', tr: 'Charpy darbe testi' },
     measures: { en: 'Energy absorbed when a pendulum breaks a bar supported at both ends.', tr: 'İki ucundan desteklenen bir çubuğun sarkaçla kırılırken soğurduğu enerji.' },
@@ -80,7 +80,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Reading time', 'Sample thickness', 'Temperature'], tr: ['Okuma süresi', 'Numune kalınlığı', 'Sıcaklık'] },
   },
   {
-    slug: 'dsc', review: d, category: 'thermal',
+    slug: 'dsc', review: 'reviewed', category: 'thermal',
     instrument: { en: 'Differential scanning calorimeter', tr: 'Diferansiyel taramalı kalorimetre' },
     name: { en: 'Differential scanning calorimetry (DSC)', tr: 'Diferansiyel taramalı kalorimetri (DSC)' },
     measures: { en: 'Heat flow into or out of a sample as it is heated or cooled: glass transition, melting, crystallisation and curing.', tr: 'Numune ısıtılırken veya soğutulurken numuneye giren veya çıkan ısı akışı: camsı geçiş, erime, kristalleşme ve kürlenme.' },
