@@ -59,7 +59,7 @@ void main() {
   });
 
   test('machine scenes paint a whole cycle with their spots', () {
-    for (final slug in const ['injection-molding', 'extrusion', 'twin-screw-compounding', 'blow-molding', 'thermoforming']) {
+    for (final slug in const ['injection-molding', 'extrusion', 'twin-screw-compounding', 'blow-molding', 'thermoforming', 'rotational-molding']) {
       final m = machineFor(slug, const ['a', 'b', 'c', 'd', 'e', 'f'])!;
       expect(m.stepStarts.length, m.windows.length);
       for (var t = 0.0; t < 1; t += 0.05) {
