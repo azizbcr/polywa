@@ -102,14 +102,21 @@ export function representative(v: Pick<ValueRecord, 'value_min' | 'value_max' | 
 /**
  * The one manufacturer grade whose datasheet values stand in for a polymer when it has no generic value.
  * We take the grade with the most (non-deprecated) values, ties broken by grade id, so a column never mixes
- * two grades. Returns null when the polymer has no grade values.
+ * two grades. Filled or reinforced grades (e.g. PA 66 GF30) never stand in for the base polymer: pass their ids
+ * in `filled`. Returns null when no eligible grade has values.
  */
-export function referenceGrade(values: ValueRecord[]): string | null {
+export function referenceGrade(values: ValueRecord[], filled: ReadonlySet<string> = new Set()): string | null {
   const counts = new Map<string, number>();
-  for (const v of values) if (!v.is_generic && v.grade_id && v.verification_status !== 'deprecated') counts.set(v.grade_id, (counts.get(v.grade_id) ?? 0) + 1);
+  for (const v of values)
+    if (!v.is_generic && v.grade_id && !filled.has(v.grade_id) && v.verification_status !== 'deprecated') counts.set(v.grade_id, (counts.get(v.grade_id) ?? 0) + 1);
   let best: string | null = null;
   for (const [id, n] of counts) if (best === null || n > counts.get(best)! || (n === counts.get(best)! && id < best)) best = id;
   return best;
+}
+
+/** Ids of grades that carry a filler or reinforcement (filler_summary set), which must not represent the base polymer. */
+export function filledGradeIds(grades: { id: string; filler_summary?: string | null }[]): Set<string> {
+  return new Set(grades.filter((g) => (g.filler_summary ?? '').trim() !== '').map((g) => g.id));
 }
 
 /**
@@ -143,8 +150,8 @@ export function rowStatus(def: PropertyDef, cells: Cell[]): RowStatus {
   return 'comparable';
 }
 
-export function buildComparison(defs: PropertyDef[], perPolymer: ValueRecord[][]): GroupBlock[] {
-  const grades = perPolymer.map(referenceGrade);
+export function buildComparison(defs: PropertyDef[], perPolymer: ValueRecord[][], filled: ReadonlySet<string>[] = []): GroupBlock[] {
+  const grades = perPolymer.map((vals, i) => referenceGrade(vals, filled[i]));
   const rows: Row[] = [...defs]
     .sort((a, b) => a.sortOrder - b.sortOrder)
     .map((def) => {

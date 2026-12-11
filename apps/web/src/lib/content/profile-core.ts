@@ -31,10 +31,10 @@ export interface ProfileRow {
   position: number;
 }
 
-/** The one verified number that stands for a polymer on a property: generic first, else the first grade. */
+/** The one verified number that stands for a polymer on a property: generic first, else the first unfilled grade. */
 function pickOne(items: EvidenceItem[], key: string): { item: EvidenceItem; value: number } | null {
   for (const it of items) {
-    if (it.key !== key || it.status !== 'verified') continue;
+    if (it.key !== key || it.status !== 'verified' || it.filled) continue;
     const v = representative(it);
     if (v !== null && Number.isFinite(v)) return { item: it, value: v };
   }
