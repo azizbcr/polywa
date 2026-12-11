@@ -1152,7 +1152,8 @@
     "inDefects": "Troubleshooting guides that use it",
     "inAdditives": "Additives it helps check",
     "sameCategory": "Other tests in this group",
-    "termHint": "Underlined terms open a short explanation."
+    "termHint": "Underlined terms open a short explanation.",
+    "watchHow": "Watch how it runs"
   },
   "recommend": {
     "title": "Material recommender",

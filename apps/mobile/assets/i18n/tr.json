@@ -1152,7 +1152,8 @@
     "inDefects": "Bu testin geçtiği hata rehberleri",
     "inAdditives": "Kontrolünde kullanıldığı katkılar",
     "sameCategory": "Aynı gruptaki diğer testler",
-    "termHint": "Altı çizili terimlere dokununca kısa açıklama açılır."
+    "termHint": "Altı çizili terimlere dokununca kısa açıklama açılır.",
+    "watchHow": "Nasıl yapıldığını izle"
   },
   "recommend": {
     "title": "Malzeme önerici",

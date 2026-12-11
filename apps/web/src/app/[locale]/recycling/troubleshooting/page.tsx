@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { RECYCLING_PROBLEMS, RECYCLING_QC, TEST_METHODS } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
 import { RuledLink } from '@/components/ui/RuledLink';
+import { PageHero } from '@/components/layout/PageHero';
 import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
 import { MarkList } from '@/components/additives/Lists';
@@ -27,16 +28,13 @@ export default async function RecyclingTroubleshootingPage({ params }: { params:
   return (
     <div className="space-y-10">
       <Link href="/recycling" className="text-sm text-primary hover:underline">← {t('title')}</Link>
-      <header className="max-w-3xl">
-        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('troubleshooting')}</h1>
-        <p className="mt-1 text-fg-muted">{t('troubleshootingLead')}</p>
-      </header>
+      <PageHero photo="recyclingBales" title={t('troubleshooting')} lead={t('troubleshootingLead')} />
       <DraftNote />
       <OpenHashDetails />
 
-      <section className="border-t-2 border-fg">
+      <section className="space-y-2">
         {RECYCLING_PROBLEMS.map((p) => (
-          <details key={p.slug} id={p.slug} className="group border-b border-border">
+          <details key={p.slug} id={p.slug} className="group scroll-mt-24 rounded-xl border border-border bg-surface px-4 open:border-primary/50">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 [&::-webkit-details-marker]:hidden">
               <span>
                 <span className="block font-display text-lg font-bold text-fg group-hover:text-primary">{pick(p.name, locale)}</span>
@@ -61,7 +59,7 @@ export default async function RecyclingTroubleshootingPage({ params }: { params:
         <p className="mb-3 mt-1 text-sm text-fg-muted">{t('qcLead')}</p>
         <RuledLink href="/recycling/qc-form" title={tq('cta')} body={tq('ctaBody')} className="mb-4" />
         <RuledLink href="/recycling/mfi-guide" title={tm('cta')} body={tm('ctaBody')} className="mb-4" />
-        <ul className="divide-y divide-border border-b border-border border-t-2 border-t-fg">
+        <ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface">
           {RECYCLING_QC.map((q) => (
             <li key={q.slug} className="flex items-start gap-3 px-4 py-3">
               <span aria-hidden className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded border-2 border-teal text-xs font-bold text-teal">✓</span>

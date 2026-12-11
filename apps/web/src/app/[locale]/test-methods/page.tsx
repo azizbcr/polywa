@@ -5,6 +5,9 @@ import { DraftNote } from '@/components/content/DraftNote';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
 import { PageHero } from '@/components/layout/PageHero';
+import { ANIMATED_TESTS } from '@/components/testing/TestAnimation';
+
+const ANIMATED = new Set<string>(ANIMATED_TESTS);
 
 const ORDER: TestCategory[] = ['mechanical', 'rheological', 'thermal', 'physical', 'analytical', 'optical'];
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
@@ -32,17 +35,25 @@ export default async function TestEquipmentPage({ params }: { params: Promise<{ 
       <DraftNote />
       {groups.map(({ c, items }) => (
         <section key={c} id={`cat-${c}`} aria-labelledby={`cat-${c}-h`} className="scroll-mt-24">
-          <h2 id={`cat-${c}-h`} className="flex items-baseline justify-between border-b border-fg/80 pb-2 font-display text-xl font-bold text-fg sm:text-2xl">
+          <h2 id={`cat-${c}-h`} className="flex items-baseline justify-between border-b border-border pb-2 font-display text-xl font-bold text-fg sm:text-2xl">
             {t(`categories.${c}`)}
             <span className="font-sans text-sm font-normal text-fg-muted tnum">{items.length}</span>
           </h2>
-          <ul>
+          <ul className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {items.map((m) => (
-              <li key={m.slug} className="border-b border-border">
-                <Link href={`/test-methods/${m.slug}`} className="group grid gap-x-8 gap-y-1 py-4 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_minmax(0,1fr)]">
+              <li key={m.slug}>
+                <Link href={`/test-methods/${m.slug}`} className="group flex h-full flex-col rounded-xl border border-border bg-surface p-4 transition-colors hover:border-primary/60">
                   <span className="font-display text-[17px] font-bold leading-snug text-fg group-hover:text-primary">{pick(m.name, locale)}</span>
-                  <span className="text-sm leading-snug text-fg">{pick(m.instrument, locale)}</span>
-                  <span className="text-sm leading-snug text-fg-muted">{pick(m.measures, locale)}</span>
+                  <span className="mt-1 text-xs leading-snug text-fg-muted">{pick(m.instrument, locale)}</span>
+                  <span className="mt-3 text-sm leading-snug text-fg">{pick(m.measures, locale)}</span>
+                  {ANIMATED.has(m.slug) && (
+                    <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-teal">
+                      <span aria-hidden className="grid size-6 place-items-center rounded-full bg-[linear-gradient(135deg,#3B82F6,#22D3EE)]">
+                        <svg viewBox="0 0 24 24" className="size-3 translate-x-px fill-[#06111F]"><path d="M7 4.5v15l12-7.5z" /></svg>
+                      </span>
+                      {t('watchHow')}
+                    </span>
+                  )}
                 </Link>
               </li>
             ))}
