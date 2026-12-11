@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/tokens.g.dart';
+import 'anim/scene.dart';
 
 /// Looping step-by-step card: segmented progress bar plus the current step's caption.
 /// Mobile counterpart of the web SVG animations (same captions). Tap to pause or resume.
 /// With reduced motion it shows all steps as a numbered list instead.
+/// With a [scene] it also draws the animation above the captions, timed by the scene's own step starts.
 class StepLoop extends StatefulWidget {
-  const StepLoop({super.key, required this.title, required this.steps, this.tag, this.margin = const EdgeInsets.symmetric(horizontal: Space.s4), this.stepDuration = const Duration(milliseconds: 2800)});
+  const StepLoop({super.key, required this.title, required this.steps, this.tag, this.margin = const EdgeInsets.symmetric(horizontal: Space.s4), this.stepDuration = const Duration(milliseconds: 2800), this.scene});
+  final Scene? scene;
   final String title;
   final List<String> steps;
   final String? tag;
@@ -18,7 +21,21 @@ class StepLoop extends StatefulWidget {
 }
 
 class _StepLoopState extends State<StepLoop> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: widget.stepDuration * widget.steps.length);
+  late final AnimationController _c = AnimationController(vsync: this, duration: widget.scene?.cycle ?? widget.stepDuration * widget.steps.length);
+
+  List<double> get _starts => widget.scene?.stepStarts ?? [for (var i = 0; i < widget.steps.length; i++) i / widget.steps.length];
+
+  /// Position in step units: 1.5 = half way through the second step.
+  double _pos(double v) {
+    final st = _starts;
+    for (var i = st.length - 1; i >= 0; i--) {
+      if (v >= st[i]) {
+        final end = i + 1 < st.length ? st[i + 1] : 1.0;
+        return i + (v - st[i]) / (end - st[i]);
+      }
+    }
+    return 0;
+  }
   bool _paused = false;
 
   @override
@@ -93,6 +110,15 @@ class _StepLoopState extends State<StepLoop> with SingleTickerProviderStateMixin
               ],
             ]),
             const SizedBox(height: Space.s3),
+            if (widget.scene case final sc?) ...[
+              AspectRatio(
+                aspectRatio: sc.viewBox.width / sc.viewBox.height,
+                child: reduced
+                    ? CustomPaint(painter: ScenePainter(sc, sc.stillT))
+                    : AnimatedBuilder(animation: _c, builder: (_, __) => CustomPaint(painter: ScenePainter(sc, _c.value))),
+              ),
+              const SizedBox(height: Space.s3),
+            ],
             if (reduced)
               for (var i = 0; i < n; i++)
                 Padding(
@@ -107,7 +133,7 @@ class _StepLoopState extends State<StepLoop> with SingleTickerProviderStateMixin
               AnimatedBuilder(
                 animation: _c,
                 builder: (context, _) {
-                  final t = _c.value * n;
+                  final t = _pos(_c.value);
                   final cur = t.floor().clamp(0, n - 1);
                   return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Row(children: [
