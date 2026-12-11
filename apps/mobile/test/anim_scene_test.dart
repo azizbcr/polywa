@@ -1,0 +1,34 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:polywa/features/common/anim/moulding_scene.dart';
+import 'package:polywa/features/common/anim/scene.dart';
+import 'package:polywa/features/common/anim/svg_path.dart';
+
+void main() {
+  test('svgPath parses relative and smooth commands', () {
+    final b = svgPath('M10 10h20v10q5 5 0 10t0 10H10z').getBounds();
+    expect(b.left, 10);
+    expect(b.right, 35); // getBounds includes control points
+    expect(b.bottom, 40);
+  });
+
+  test('kf interpolates and holds', () {
+    const s = [(0.0, 0.0), (10.0, 0.0), (20.0, 1.0)];
+    expect(kf(5, s), 0);
+    expect(kf(15, s), closeTo(.5, .01));
+    expect(kf(90, s), 1);
+  });
+
+  test('every moulding scene paints a whole cycle', () {
+    for (final v in MouldingScene.variants) {
+      final sc = MouldingScene(v, tag: 'Tag', pressure: 'Pressure');
+      for (var t = 0.0; t < 1; t += 0.05) {
+        final rec = ui.PictureRecorder();
+        ScenePainter(sc, t).paint(Canvas(rec), const Size(320, 150));
+        rec.endRecording();
+      }
+    }
+  });
+}

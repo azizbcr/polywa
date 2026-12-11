@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/i18n/strings.dart';
 import '../../core/theme/tokens.g.dart';
+import '../common/anim/moulding_scene.dart';
 import '../common/step_loop.dart';
 import '../common/ui.dart';
 
@@ -150,6 +151,7 @@ Widget? _anim(Strings s, String slug) {
       title: s('defectAnim.$slug.title'),
       tag: s('defectAnim.$slug.tag'),
       margin: EdgeInsets.zero,
+      scene: MouldingScene.variants.contains(slug) ? MouldingScene(slug, tag: s('defectAnim.$slug.tag'), pressure: s('defectAnim.common.pressure')) : null,
       steps: [s('defectAnim.common.close'), s('defectAnim.common.inject'), s('defectAnim.$slug.defect'), s('defectAnim.$slug.cool'), s('defectAnim.$slug.eject')],
     );
   }
