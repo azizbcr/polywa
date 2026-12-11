@@ -31,7 +31,8 @@ void main() {
         rec.endRecording();
       }
     }
-  })
+  });
+
   test('every extrusion scene paints a whole cycle', () {
     for (final v in ExtrusionScene.variants) {
       final sc = ExtrusionScene(v, tag: 'Tag', pressure: 'Pressure', cue: 'Cue');
