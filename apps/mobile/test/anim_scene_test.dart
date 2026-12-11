@@ -108,7 +108,7 @@ void main() {
       home: Scaffold(
         body: SingleChildScrollView(
           child: Column(children: [
-            EffectCompass(center: 'Polymer', effects: [('Stiffness', 'up', 'up'), ('Impact', 'mixed', 'depends'), ('Density', 'down', 'down'), ('Dimensional stability', 'little', 'little')]),
+            EffectCompass(center: 'Polymer', title: 'Glass fibre', effects: [('Stiffness', 'up', 'up'), ('Impact', 'mixed', 'depends'), ('Density', 'down', 'down'), ('Dimensional stability', 'little', 'little')]),
             RecycleLoop(center: 'rPET', stations: ['a', 'b', 'c', 'd', 'e'], note: 'note'),
           ]),
         ),
