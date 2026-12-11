@@ -1123,7 +1123,9 @@
       "defect": "Short shot",
       "extrusion": "Melt fracture",
       "recycling": "Recycling line",
-      "open": "Open"
+      "open": "Open",
+      "allDefects": "All {count} defects, animated",
+      "allTests": "All {count} lab tests, animated"
     }
   },
   "materials": {

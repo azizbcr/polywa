@@ -1123,7 +1123,9 @@
       "defect": "Eksik baskı",
       "extrusion": "Eriyik kırılması",
       "recycling": "Geri dönüşüm hattı",
-      "open": "Aç"
+      "open": "Aç",
+      "allDefects": "{count} hatanın hepsi animasyonlu",
+      "allTests": "{count} laboratuvar testinin hepsi animasyonlu"
     }
   },
   "materials": {
