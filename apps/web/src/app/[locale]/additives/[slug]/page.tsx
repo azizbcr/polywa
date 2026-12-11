@@ -114,7 +114,7 @@ export default async function AdditivePage({ params }: Params) {
         <ChipLinks label={t('calculators')} items={(a.relatedCalculators ?? []).map((k) => ({ href: `/calculators/${k}`, text: tcalc(`items.${k}.title` as 'items.density.title') }))} />
         <ChipLinks label={t('terms')} items={(a.relatedTerms ?? []).map((s) => ({ href: `/glossary/${s}`, text: pick(GLOSSARY.find((g) => g.slug === s)!.term, locale) }))} />
       </section>
-      <DraftNote />
+      <DraftNote review={a.review} />
     </article>
   );
 }

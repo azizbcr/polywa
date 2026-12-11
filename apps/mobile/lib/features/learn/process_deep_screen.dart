@@ -196,7 +196,7 @@ class ProcessDeepScreen extends StatelessWidget {
                 ),
               ),
             ],
-            DraftNote(s('content.draftNote')),
+            ReviewNote(label: s(c.isReviewed('processDeep', slug) ? 'content.reviewed' : 'content.inReview'), note: s(c.isReviewed('processDeep', slug) ? 'content.reviewedNote' : 'content.inReviewNote'), reviewed: c.isReviewed('processDeep', slug)),
             const SizedBox(height: Space.s12),
           ]),
         ]);

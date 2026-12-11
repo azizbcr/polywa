@@ -182,7 +182,6 @@ class HomeScreen extends StatelessWidget {
                   ),
                 );
               }),
-            DraftNote(s('home2.draftNote')),
             SectionTitle(s('home2.toolsTitle')),
             for (final (key, route) in tools) RuledRow(title: s('home2.tools.$key'), onTap: () => context.push(route)),
             SectionTitle(s('home2.termTitle')),

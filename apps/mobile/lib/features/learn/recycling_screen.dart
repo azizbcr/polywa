@@ -53,7 +53,7 @@ class RecyclingScreen extends StatelessWidget {
             );
         return ListView(padding: const EdgeInsets.only(bottom: Space.s8), children: [
           Padding(padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0), child: Text(s('recycling.subtitle'))),
-          DraftNote(s('content.draftNote')),
+          ReviewNote(label: s('content.inReview'), note: s('content.inReviewNote')),
           SectionTitle(s('recycling.routes')),
           for (final r in routes) tile(r),
           SectionTitle(s('recycling.chain')),
@@ -148,7 +148,7 @@ class RecycledPolymerScreen extends StatelessWidget {
           _sub(context, s('recycling.tests')),
           _testChips(context, c, r.relatedTests),
           const SizedBox(height: Space.s3),
-          Text(s('content.draftNote'), style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          Text(s('content.inReviewNote'), style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
         ]);
       }),
     );
@@ -167,7 +167,7 @@ class RecyclingTroubleshootingScreen extends StatelessWidget {
       body: ContentGate(builder: (context, c) {
         return ListView(padding: const EdgeInsets.only(bottom: Space.s8), children: [
           Padding(padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0), child: Text(s('recycling.troubleshootingLead'))),
-          DraftNote(s('content.draftNote')),
+          ReviewNote(label: s('content.inReview'), note: s('content.inReviewNote')),
           const SizedBox(height: Space.s2),
           for (final p in c.recyclingProblems)
             ExpansionTile(
@@ -246,7 +246,7 @@ class MfiGuideScreen extends StatelessWidget {
       body: ContentGate(builder: (context, c) {
         return ListView(padding: const EdgeInsets.only(bottom: Space.s8), children: [
           Padding(padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0), child: Text(s('mfiGuide.lead'))),
-          DraftNote(s('content.draftNote')),
+          ReviewNote(label: s('content.inReview'), note: s('content.inReviewNote')),
           Padding(
             padding: const EdgeInsets.fromLTRB(Space.s4, Space.s2, Space.s4, 0),
             child: Text(s('mfiGuide.noNumbers'), style: Theme.of(context).textTheme.bodySmall),

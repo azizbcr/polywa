@@ -228,7 +228,7 @@ class MarketScreen extends StatelessWidget {
               SliverList.list(
                 children: [
                   if (c.marketScenes[m.slug] case final scene?) MarketSceneSection(scene: scene, content: c, locale: locale, art: marketArtFor(m.slug)),
-                  DraftNote(s('content.draftNote')),
+                  ReviewNote(label: s('content.inReview'), note: s('content.inReviewNote')),
                   const SizedBox(height: Space.s2),
                   if (c.marketScenes.containsKey(m.slug))
                     Padding(

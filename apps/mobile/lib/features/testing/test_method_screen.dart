@@ -53,7 +53,7 @@ class TestMethodScreen extends StatelessWidget {
           h(s('testing.report')),
           Padding(padding: const EdgeInsets.symmetric(horizontal: Space.s4), child: Bullets(m.report.of(locale), color: BrandColors.teal)),
           const SizedBox(height: Space.s4),
-          DraftNote(s('content.draftNote')),
+          ReviewNote(label: s(c.isReviewed('testMethods', slug) ? 'content.reviewed' : 'content.inReview'), note: s(c.isReviewed('testMethods', slug) ? 'content.reviewedNote' : 'content.inReviewNote'), reviewed: c.isReviewed('testMethods', slug)),
         ]);
       }),
     );

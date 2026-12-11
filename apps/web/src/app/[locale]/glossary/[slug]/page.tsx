@@ -140,7 +140,7 @@ export default async function GlossaryTermPage({ params }: Params) {
         <ChipLinks label={t('usedInAdditives')} items={additives.map((a) => ({ href: `/additives/${a.slug}`, text: pick(a.name, locale) }))} />
         <ChipLinks label={t('usedInTests')} items={testAnim ? [{ href: `/test-methods/${testAnim}`, text: pick(TEST_METHODS.find((m) => m.slug === testAnim)!.name, locale) }] : []} />
       </section>
-      <DraftNote />
+      <DraftNote review={g.review} />
     </article>
   );
 }

@@ -705,7 +705,12 @@
     "calculatorsLink": "Related calculators",
     "search": "Search",
     "noResults": "Nothing matches “{q}”. Try a shorter word or the other language.",
-    "all": "All"
+    "all": "All",
+    "inReview": "Editor review in progress",
+    "inReviewNote": "Guidance text written from general engineering knowledge; it has no property values.",
+    "reviewed": "Reviewed by an editor",
+    "reviewedNote": "An editor checked this text against sources.",
+    "howWeWork": "How we work"
   },
   "glossary": {
     "title": "Glossary",
@@ -1371,7 +1376,8 @@
     "tools": "Tools",
     "principles": "An engineering reference for polymers in English and Turkish. Every property value names its source and test standard, values awaiting an editor are marked, and gaps stay empty rather than estimated.",
     "note": "Values are for orientation. Always confirm with the current datasheet of the grade you buy.",
-    "markets": "Applications"
+    "markets": "Applications",
+    "editorial": "How we work"
   },
   "markets": {
     "title": "Applications",
@@ -1703,5 +1709,39 @@
       "tag": "Uneven wall",
       "cue": "Haul-off"
     }
+  },
+  "editorial": {
+    "title": "How we work",
+    "lead": "Polywa separates two kinds of content: numbers that must come from a source, and explanations that help you use them. Here is how each one is handled.",
+    "valuesTitle": "Property values",
+    "values": [
+      "Every number comes from a named source: a manufacturer datasheet or product page, a standard or the literature. The source, the grade and the test conditions are shown next to it.",
+      "Values are copied as printed. The only change we make is an exact unit rescaling (for example kg/m³ to g/cm³), and the row says so.",
+      "Nothing is estimated or filled in. If a source does not give a value, the cell stays empty.",
+      "Grade values belong to that grade. A glass-fibre grade never stands in for the unfilled polymer."
+    ],
+    "statusTitle": "What the status labels mean",
+    "statuses": [
+      [
+        "In review",
+        "Entered from a source, waiting for an editor to open the source and check the row."
+      ],
+      [
+        "Verified",
+        "An editor checked the value against its source."
+      ],
+      [
+        "Disputed",
+        "Someone reported a problem; the value is being rechecked."
+      ]
+    ],
+    "textTitle": "Guides and explanations",
+    "text": [
+      "Process guides, defect guides, glossary terms and polymer overviews are qualitative: they explain how and why, without numbers or standard references.",
+      "Each page shows its editorial status. Pages marked \"Editor review in progress\" are written from general engineering knowledge and wait for an editor to check them against sources.",
+      "When an editor reviews a page, it is marked \"Reviewed by an editor\"."
+    ],
+    "useTitle": "Using the data",
+    "use": "Values are for orientation and early material selection. Before you design or buy, check the current datasheet of the exact grade you will use."
   }
 }

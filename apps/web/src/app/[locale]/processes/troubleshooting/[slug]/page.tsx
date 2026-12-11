@@ -150,7 +150,7 @@ export default async function DefectPage({ params }: Params) {
         </ul>
       </section>
 
-      <DraftNote />
+      <DraftNote review={d.review} />
     </article>
   );
 }
