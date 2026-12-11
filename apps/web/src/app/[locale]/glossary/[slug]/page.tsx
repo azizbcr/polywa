@@ -7,7 +7,8 @@ import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
 import { TermText } from '@/components/content/TermText';
 import { MouldingDefectAnimation, type MouldingDefect } from '@/components/defects/MouldingDefectAnimation';
-import { defectAnimLabels } from '@/components/defects/labels';
+import { defectAnimLabels, extrusionAnimLabels } from '@/components/defects/labels';
+import { ExtrusionDefectAnimation, type ExtrusionDefect } from '@/components/defects/ExtrusionDefectAnimation';
 import { TestAnimation, type AnimatedTest } from '@/components/testing/TestAnimation';
 import { testAnimLabels } from '@/components/testing/labels';
 import { MorphologyViz, type MorphKind } from '@/components/polymers/MorphologyViz';
@@ -19,11 +20,13 @@ type Params = { params: Promise<{ locale: string; slug: string }> };
 const getTerm = (slug: string) => GLOSSARY.find((g) => g.slug === slug);
 
 /** Terms that one of our animations or interactive pages shows directly. */
-const DEFECT_FOR: Record<string, MouldingDefect> = { 'short-shot': 'short-shot', flash: 'flash', 'sink-mark': 'sink-marks', warpage: 'warpage', 'weld-line': 'weld-lines', 'parting-line': 'flash', 'clamp-force': 'flash', 'projected-area': 'flash', 'holding-pressure': 'sink-marks', shrinkage: 'sink-marks' };
+const DEFECT_FOR: Record<string, MouldingDefect> = { 'short-shot': 'short-shot', flash: 'flash', 'sink-mark': 'sink-marks', warpage: 'warpage', 'weld-line': 'weld-lines', 'parting-line': 'flash', 'clamp-force': 'flash', 'projected-area': 'flash', 'holding-pressure': 'sink-marks', shrinkage: 'sink-marks', jetting: 'jetting-flow-marks', splay: 'splay', hygroscopic: 'splay', drying: 'splay', vent: 'burn-marks', regrind: 'brittle-parts', hydrolysis: 'brittle-parts', purging: 'black-specks-molding' };
+const XDEFECT_FOR: Record<string, ExtrusionDefect> = { 'melt-fracture': 'melt-fracture' };
 const TEST_FOR: Record<string, AnimatedTest> = {
   'melt-flow-rate': 'mfi-mfr', 'melt-volume-rate': 'mfi-mfr', 'tensile-strength': 'tensile', 'yield-stress': 'tensile', 'elongation-at-break': 'tensile', 'tensile-modulus': 'tensile',
   'glass-transition-temperature': 'dsc', 'melting-temperature': 'dsc', 'impact-strength': 'charpy', 'notch-sensitivity': 'charpy', toughness: 'charpy',
-  'flexural-modulus': 'flexural', 'hardness-shore': 'shore-a', density: 'density',
+  'flexural-modulus': 'flexural', 'hardness-shore': 'shore-a', density: 'density', 'specific-gravity': 'density',
+  viscosity: 'rheology', 'shear-thinning': 'rheology', 'thermal-degradation': 'tga', filler: 'ash-content', reinforcement: 'ash-content',
 };
 
 const MORPH_FOR: Record<string, MorphKind> = { amorphous: 'amorph', 'semi-crystalline': 'semi', crystallinity: 'semi', spherulite: 'semi', elastomer: 'elastomer', 'cross-linking': 'thermoset', thermoset: 'thermoset', vulcanization: 'elastomer', curing: 'thermoset' };
@@ -58,13 +61,15 @@ export default async function GlossaryTermPage({ params }: Params) {
   const defects = PROCESS_DEFECTS.filter((d) => d.relatedTerms.includes(slug));
 
   const defectAnim = DEFECT_FOR[slug];
+  const xAnim = XDEFECT_FOR[slug];
+  const xLabels = xAnim ? await extrusionAnimLabels(xAnim) : null;
   const testAnim = TEST_FOR[slug];
   const morph = MORPH_FOR[slug];
   const proc = PROCESS_FOR[slug] ? PROCESSES.find((p) => p.slug === PROCESS_FOR[slug]) : undefined;
   const dLabels = defectAnim ? await defectAnimLabels(defectAnim) : null;
   const tLabels = testAnim ? await testAnimLabels(testAnim) : null;
   const stretchy = morph === 'elastomer';
-  const hasAction = Boolean(defectAnim || testAnim || morph || proc);
+  const hasAction = Boolean(defectAnim || xAnim || testAnim || morph || proc);
   const termLabels = { open: tp('defect.termOpen'), close: tp('defect.termClose') };
   const photo = PHOTO_FOR[g.category] ?? 'molecule';
 
@@ -97,12 +102,17 @@ export default async function GlossaryTermPage({ params }: Params) {
                 <MouldingDefectAnimation variant={defectAnim} labels={dLabels} />
               </Link>
             )}
-            {!defectAnim && testAnim && tLabels && (
+            {xAnim && xLabels && (
+              <Link href={`/processes/troubleshooting/${xAnim}`} className="block">
+                <ExtrusionDefectAnimation variant={xAnim} labels={xLabels} />
+              </Link>
+            )}
+            {!defectAnim && !xAnim && testAnim && tLabels && (
               <Link href={`/test-methods/${testAnim}`} className="block">
                 <TestAnimation test={testAnim} labels={tLabels} />
               </Link>
             )}
-            {!defectAnim && !testAnim && morph && (
+            {!defectAnim && !xAnim && !testAnim && morph && (
               <MorphologyViz
                 kind={morph}
                 labels={{
