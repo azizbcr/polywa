@@ -59,14 +59,14 @@ void main() {
   });
 
   test('machine scenes paint a whole cycle with their spots', () {
-    for (final slug in const ['injection-molding']) {
+    for (final slug in const ['injection-molding', 'extrusion']) {
       final m = machineFor(slug, const ['a', 'b', 'c', 'd', 'e', 'f'])!;
       expect(m.stepStarts.length, m.windows.length);
       for (var t = 0.0; t < 1; t += 0.05) {
         final rec = ui.PictureRecorder();
         final c = Canvas(rec);
         m.paint(c, t);
-        m.paintSpots(c, m.spots.keys.toList(), m.spots.keys.first, t * 9);
+        m.paintSpots(c, m.spots.keys.toList(), m.spots.keys.first, t * m.cycle.inSeconds);
         rec.endRecording();
       }
     }
