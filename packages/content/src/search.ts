@@ -1,4 +1,5 @@
 import { POLYMER_INDEX } from './polymer-index';
+import { tradeNamesFor } from './trade-names';
 
 /**
  * Everyday and alternative names people type when looking for a polymer family (search aliases only,
@@ -45,10 +46,10 @@ export function foldSearch(s: string): string {
     .trim();
 }
 
-/** Text searched for one polymer: abbreviation, both language names and aliases, folded. */
+/** Text searched for one polymer: abbreviation, both language names, aliases and trade names ("Ultramid"), folded. */
 export function polymerSearchText(slug: string, extra: string[] = []): string {
   const p = POLYMER_INDEX.find((x) => x.slug === slug);
-  const parts = [...extra, ...(p ? [p.abbreviation, p.name.en, p.name.tr] : []), ...(POLYMER_ALIASES[slug] ?? [])];
+  const parts = [...extra, ...(p ? [p.abbreviation, p.name.en, p.name.tr] : []), ...(POLYMER_ALIASES[slug] ?? []), ...tradeNamesFor(slug).map((t) => t.name)];
   return parts.map(foldSearch).join(' | ');
 }
 

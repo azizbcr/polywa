@@ -65,6 +65,21 @@ class PolymerDetailScreen extends StatelessWidget {
                 ]),
               ),
           ],
+          if (c.tradeNamesFor(slug) case final brands when brands.isNotEmpty) ...[
+            SectionTitle(s('polymers.tradeNames')),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.s4),
+              child: Wrap(spacing: Space.s2, runSpacing: Space.s2, children: [
+                for (final b in brands)
+                  ActionChip(
+                    avatar: const Icon(Icons.sell_outlined, size: 18),
+                    label: Text(b.name),
+                    tooltip: b.owner,
+                    onPressed: () => context.push(Uri(path: '/trade-names', queryParameters: {'q': b.name}).toString()),
+                  ),
+              ]),
+            ),
+          ],
           ..._deepSections(context, c, locale),
           if (o != null || c.polymerProcessing[slug] != null) ...[
             const SizedBox(height: Space.s4),

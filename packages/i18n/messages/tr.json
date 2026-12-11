@@ -594,7 +594,8 @@
         "water_absorption_24h": "Su emme",
         "density": "Yoğunluk"
       }
-    }
+    },
+    "tradeNames": "Ticari adlar"
   },
   "auth": {
     "signIn": "Giriş yap",
@@ -1041,7 +1042,8 @@
       "glossary": "Sözlük",
       "additives": "Katkı maddeleri",
       "recycling": "Geri dönüşüm",
-      "markets": "Uygulama alanları"
+      "markets": "Uygulama alanları",
+      "tradeNames": "Ticari adlar"
     },
     "termTitle": "Günün terimi",
     "draftNote": "Taslak içerik, editör kontrolü bekliyor.",
@@ -1301,7 +1303,8 @@
       "additive": "Katkı maddeleri",
       "recycling": "Geri dönüşüm",
       "term": "Sözlük",
-      "defect": "Proses hataları"
+      "defect": "Proses hataları",
+      "tradeName": "Ticari adlar"
     }
   },
   "units": {
@@ -1743,5 +1746,22 @@
     ],
     "useTitle": "Verileri kullanırken",
     "use": "Değerler yön göstermek ve erken malzeme seçimi içindir. Tasarlamadan ya da satın almadan önce kullanacağın kalitenin güncel veri sayfasını mutlaka kontrol et."
+  },
+  "tradeNames": {
+    "title": "Ticari adlar",
+    "lead": "Ultramid, Makrolon, Delrin… Bir markanın hangi polimer olduğunu, kimin ürettiğini ve Polywa’da kaynaklı değeri olan kalitelerini bul.",
+    "search": "Ticari adlarda ara",
+    "placeholder": "Marka, üretici ya da polimer, örn. Ultramid, Covestro, PA66",
+    "filters": {
+      "all": "Tümü",
+      "resin": "Hammadde ve compound",
+      "shapes": "Yarı mamul (çubuk, levha)",
+      "withGrades": "Kaynaklı kalitesi olanlar"
+    },
+    "none": "Eşleşen ticari ad yok. Polimerin kısaltmasıyla dene.",
+    "sourcedGrades": "Polywa’da kaynaklı değeri olan kaliteler",
+    "count": "{count} marka",
+    "otherGrades": "Diğer kaynaklı kaliteler",
+    "disclaimer": "Ticari adlar sahiplerinin tescilli markalarıdır. Bir marka genellikle özellikleri çok farklı birçok kaliteyi kapsar: her zaman kullanacağın kalitenin veri sayfasına bak."
   }
 }

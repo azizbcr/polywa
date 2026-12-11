@@ -1,8 +1,8 @@
-import { ADDITIVES, PROCESS_DEFECTS, GLOSSARY, POLYMER_INDEX, PROCESSES, RECYCLED_POLYMERS, TEST_METHODS, foldSearch, getPolymerOverview, polymerSearchText } from '@polywa/content';
+import { ADDITIVES, PROCESS_DEFECTS, GLOSSARY, POLYMER_INDEX, PROCESSES, RECYCLED_POLYMERS, TEST_METHODS, TRADE_NAMES, foldSearch, getPolymerOverview, polymerSearchText } from '@polywa/content';
 import { CALCULATORS } from '@polywa/calc';
 import { pick } from '@/lib/content/locale';
 
-export type SearchKind = 'polymer' | 'test' | 'process' | 'defect' | 'additive' | 'recycling' | 'term' | 'calculator';
+export type SearchKind = 'polymer' | 'test' | 'process' | 'defect' | 'additive' | 'recycling' | 'term' | 'calculator' | 'tradeName';
 
 export interface SearchEntry {
   kind: SearchKind;
@@ -20,6 +20,13 @@ const both = (b: { en: string; tr: string }) => foldSearch(`${b.en} ${b.tr}`);
 /** Everything the app can open, in one list, for the global search page. Static content only (no DB call). */
 export function buildSearchIndex(locale: string, calcTitle: (key: string) => { title: string; description: string }): SearchEntry[] {
   return [
+    ...TRADE_NAMES.map((t) => ({
+      kind: 'tradeName' as const,
+      title: `${t.name} · ${t.owner}`,
+      subtitle: clip(pick(t.kind, locale)),
+      href: `/trade-names#${t.slug}`,
+      search: foldSearch(`${t.name} ${t.owner}`),
+    })),
     ...POLYMER_INDEX.map((p) => {
       const ov = getPolymerOverview(p.slug);
       return { kind: 'polymer' as const, title: `${p.abbreviation} · ${pick(p.name, locale)}`, subtitle: ov ? clip(pick(ov.summary, locale)) : '', href: `/polymers/${p.slug}`, search: polymerSearchText(p.slug) };

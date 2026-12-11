@@ -33,6 +33,7 @@ export function sitemapPaths(): PagePath[] {
     ...RECYCLED_POLYMERS.map((r) => `/recycling/${r.slug}` as const),
     '/glossary',
     '/editorial',
+    '/trade-names',
     ...GLOSSARY.map((g) => `/glossary/${g.slug}` as const),
   ];
 }

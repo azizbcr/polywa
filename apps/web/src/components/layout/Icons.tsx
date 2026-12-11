@@ -56,3 +56,7 @@ export const IconRecycle = ({ className }: P) => (
 export const IconMarkets = ({ className }: P) => (
   <svg {...base} className={className}><rect x="3" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5" /><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5" /><path d="M17.25 13.5v7.5M13.5 17.25H21" /></svg>
 );
+/** Tag: trade names / brands. */
+export const IconTag = ({ className }: P) => (
+  <svg {...base} className={className}><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z" /><circle cx="7.5" cy="7.5" r="1.5" /></svg>
+);

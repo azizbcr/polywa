@@ -115,3 +115,34 @@ export async function listPropertyDefinitions(locale: string): Promise<ContentRe
     }),
   };
 }
+
+export interface GradeListItem {
+  manufacturer: string;
+  tradeName: string | null;
+  gradeCode: string;
+  description: string | null;
+  filler: string | null;
+  polymerSlug: string;
+  polymerAbbreviation: string;
+}
+
+/** Every published manufacturer grade with sourced values in Polywa (for the trade-name library). */
+export async function listGrades(): Promise<ContentResult<GradeListItem[]>> {
+  if (!isSupabaseConfigured()) return { status: 'not_configured' };
+  let q = supabasePublic()
+    .from('polymer_grades')
+    .select('manufacturer, trade_name, grade_code, description, filler_summary, is_demo, polymers!inner(slug, abbreviation, is_demo)')
+    .order('manufacturer')
+    .order('grade_code');
+  if (!publicEnv.showDemo) q = q.eq('is_demo', false);
+  const { data, error } = await q;
+  if (error) return { status: 'error', message: error.message };
+  type Row = { manufacturer: string; trade_name: string | null; grade_code: string; description: string | null; filler_summary: string | null; polymers: { slug: string; abbreviation: string } };
+  return {
+    status: 'ok',
+    data: (data as unknown as Row[]).map((r) => ({
+      manufacturer: r.manufacturer, tradeName: r.trade_name, gradeCode: r.grade_code, description: r.description,
+      filler: r.filler_summary, polymerSlug: r.polymers.slug, polymerAbbreviation: r.polymers.abbreviation,
+    })),
+  };
+}

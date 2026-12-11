@@ -6,7 +6,7 @@ import { Notice } from '@/components/content/Notice';
 import { ProvenanceBadge } from '@/components/content/ProvenanceBadge';
 import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
-import { FAMILY_PHOTOS, POLYMER_INDEX, PROCESS_DEFECTS, additivesForPolymer, getMarket, getPolymerOverview, getPolymerProcessing, getProcess, photoUrl, polymerInProcesses, polymerInScenes, recyclingForPolymer } from '@polywa/content';
+import { FAMILY_PHOTOS, POLYMER_INDEX, PROCESS_DEFECTS, additivesForPolymer, getMarket, getPolymerOverview, getPolymerProcessing, getProcess, photoUrl, polymerInProcesses, polymerInScenes, recyclingForPolymer, tradeNamesFor } from '@polywa/content';
 import { TermText } from '@/components/content/TermText';
 import { MorphologyViz, type MorphKind } from '@/components/polymers/MorphologyViz';
 import { routing } from '@/i18n/routing';
@@ -51,6 +51,7 @@ export default async function PolymerPage({ params }: Params) {
   if (res.status === 'error') throw new Error(res.message);
   if (!res.data) notFound();
   const { polymer, translation, properties, grades } = res.data;
+  const brands = tradeNamesFor(slug);
   const tx = await getTranslations('polymersExtra');
   const tcmp = await getTranslations('compare');
   const tp = await getTranslations('processes');
@@ -382,6 +383,11 @@ export default async function PolymerPage({ params }: Params) {
 
       <section id="grades" aria-labelledby="grades-h" className="scroll-mt-24">
         <h2 id="grades-h" className={heading}>{t('grades')}</h2>
+        {brands.length > 0 && (
+          <div className="mt-4">
+            <ChipLinks label={t('tradeNames')} items={brands.map((b) => ({ href: `/trade-names#${b.slug}`, text: b.name, title: b.owner }))} />
+          </div>
+        )}
         {grades.length === 0 ? (
           <p className="mt-4 rounded-xl border border-border bg-surface p-5 text-sm text-fg-muted">{t('noGrades')}</p>
         ) : (

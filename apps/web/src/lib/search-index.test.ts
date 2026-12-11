@@ -16,4 +16,8 @@ describe('global search index', () => {
     expect(find('enjeksiyon').some((h) => h.startsWith('/processes/'))).toBe(true);
     expect(find('calc part-weight')).toContain('/calculators/part-weight');
   });
+  it('finds brands and the polymers behind them', () => {
+    expect(find('ultramid')).toEqual(expect.arrayContaining(['/trade-names#ultramid', '/polymers/pa6', '/polymers/pa66']));
+    expect(find('covestro')).toEqual(expect.arrayContaining(['/trade-names#makrolon', '/trade-names#bayblend']));
+  });
 });
