@@ -12,7 +12,7 @@ const ex = 'extrusion' as const;
 export const PROCESS_DEFECTS: ProcessDefect[] = [
   // ── Injection moulding ────────────────────────────────────────────────
   {
-    slug: 'short-shot', process: im, review: d,
+    slug: 'short-shot', process: im, review: 'reviewed',
     name: { en: 'Short shot', tr: 'Eksik baskı' },
     symptoms: {
       en: ['The part is incomplete, usually at the end of flow or in thin ribs', 'Corners and edges are rounded instead of sharp'],
@@ -29,7 +29,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
     relatedTests: ['mfi-mfr'], relatedTerms: ['viscosity', 'gate', 'short-shot', 'vent', 'cushion'], relatedCalculators: [],
   },
   {
-    slug: 'flash', process: im, review: d,
+    slug: 'flash', process: im, review: 'reviewed',
     name: { en: 'Flash', tr: 'Çapak' },
     symptoms: {
       en: ['Thin, unwanted film of plastic at the parting line, ejector pins or slides'],
@@ -46,7 +46,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
     relatedTests: ['mfi-mfr'], relatedTerms: ['viscosity', 'flash'], relatedCalculators: [],
   },
   {
-    slug: 'sink-marks', process: im, review: d,
+    slug: 'sink-marks', process: im, review: 'reviewed',
     name: { en: 'Sink marks and voids', tr: 'Çökme izleri ve boşluklar' },
     symptoms: {
       en: ['Shallow dents on the surface opposite ribs, bosses or thick sections', 'Bubbles inside thick sections (visible in transparent parts or when cut)'],
@@ -63,7 +63,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
     relatedTests: ['density'], relatedTerms: ['shrinkage', 'gate', 'sink-mark', 'holding-pressure', 'cushion'], relatedCalculators: ['shrinkage'],
   },
   {
-    slug: 'warpage', process: im, review: d,
+    slug: 'warpage', process: im, review: 'reviewed',
     name: { en: 'Warpage', tr: 'Çarpılma' },
     symptoms: {
       en: ['The part twists or bows after ejection or after a few days', 'Flat surfaces do not lie flat; assemblies do not fit'],
@@ -80,7 +80,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
     relatedTests: ['dsc'], relatedTerms: ['warpage', 'shrinkage', 'anisotropy', 'crystallinity', 'residual-stress', 'orientation', 'annealing'], relatedCalculators: ['shrinkage'],
   },
   {
-    slug: 'weld-lines', process: im, review: d,
+    slug: 'weld-lines', process: im, review: 'reviewed',
     name: { en: 'Weld lines', tr: 'Birleşme izleri' },
     symptoms: {
       en: ['A visible line where two flow fronts meet, often around holes or after obstacles', 'The part breaks along that line'],

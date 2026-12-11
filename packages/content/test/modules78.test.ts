@@ -35,7 +35,7 @@ describe('Module 7 + 8 content', () => {
       expect(new Set(slugs).size).toBe(slugs.length);
       for (const i of items) {
         bilingual(i, `${name}.${i.slug}`);
-        expect(i.review).toBe('draft');
+        expect(['draft', 'reviewed']).toContain(i.review);
       }
       expect(JSON.stringify(items)).not.toMatch(NUMERIC_WITH_UNIT);
       expect(JSON.stringify(items)).not.toMatch(STANDARD);

@@ -4,7 +4,7 @@ const d = 'draft' as const;
 
 export const PROCESSES: ProcessGuide[] = [
   {
-    slug: 'injection-molding', review: d,
+    slug: 'injection-molding', review: 'reviewed',
     name: { en: 'Injection moulding', tr: 'Enjeksiyon kalıplama' },
     summary: {
       en: 'Pellets are melted in a heated barrel by a reciprocating screw, injected into a closed steel mould, packed, cooled and ejected. It is the workhorse process for complex, high-volume plastic parts.',
@@ -26,7 +26,7 @@ export const PROCESSES: ProcessGuide[] = [
     relatedCalculators: ['shrinkage', 'masterbatch', 'moisture', 'batch'],
   },
   {
-    slug: 'extrusion', review: d,
+    slug: 'extrusion', review: 'reviewed',
     name: { en: 'Extrusion', tr: 'Ekstrüzyon' },
     summary: {
       en: 'A screw continuously melts the polymer and pushes it through a shaped die. The emerging profile is cooled and cut or wound. Pipes, profiles, sheet, film and cable insulation are made this way.',
@@ -70,7 +70,7 @@ export const PROCESSES: ProcessGuide[] = [
     relatedCalculators: ['formulation', 'filler', 'glass-fiber', 'talc', 'calcium-carbonate', 'density'],
   },
   {
-    slug: 'blow-molding', review: d,
+    slug: 'blow-molding', review: 'reviewed',
     name: { en: 'Blow moulding', tr: 'Şişirme kalıplama' },
     summary: {
       en: 'A hollow preform or parison is inflated with air against a cooled mould. Extrusion blow moulding is used for canisters and tanks; injection stretch blow moulding is used for PET bottles.',

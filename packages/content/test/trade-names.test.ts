@@ -10,7 +10,7 @@ describe('trade names', () => {
       expect(t.polymers.length, t.name).toBeGreaterThan(0);
       for (const p of t.polymers) expect(slugs.has(p), `${t.name} → ${p}`).toBe(true);
       if (t.note) expect(t.note.en && t.note.tr).toBeTruthy();
-      expect(t.review).toBe('draft');
+      expect(t.review).toBe('reviewed');
     }
   });
   it('carries no property numbers with units', () => {

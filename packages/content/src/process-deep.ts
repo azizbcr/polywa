@@ -52,7 +52,7 @@ const d = 'draft' as const;
 
 export const EXTRUSION_DEEP: ProcessDeepDive = {
   slug: 'extrusion',
-  review: d,
+  review: 'reviewed',
   lead: {
     en: 'Pellets go in at one end, a continuous pipe, profile, sheet or film comes out at the other. Everything in between is about one thing: a steady, evenly mixed melt at the die.',
     tr: 'Bir uçtan granül girer, diğer uçtan kesintisiz boru, profil, levha ya da film çıkar. Aradaki her şeyin amacı tek: kalıba sabit debili, homojen bir eriyik ulaştırmak.',
@@ -384,7 +384,7 @@ export const EXTRUSION_DEEP: ProcessDeepDive = {
 
 export const INJECTION_DEEP: ProcessDeepDive = {
   slug: 'injection-molding',
-  review: d,
+  review: 'reviewed',
   headings: {
     line: { en: 'Meet the machine', tr: 'Makineyi tanı' },
     lineHint: { en: 'The drawing is schematic; real machines differ in size, clamp type and layout.', tr: 'Çizim temsilidir; gerçek makinelerin boyutu, kapama tipi ve yerleşimi farklıdır.' },
@@ -1019,7 +1019,7 @@ export const COMPOUNDING_DEEP: ProcessDeepDive = {
 
 export const BLOW_DEEP: ProcessDeepDive = {
   slug: 'blow-molding',
-  review: d,
+  review: 'reviewed',
   headings: {
     line: { en: 'Meet the machine', tr: 'Makineyi tanı' },
     lineHint: { en: 'The drawing is schematic: a single-station extrusion blow moulder. Real machines often shuttle several moulds.', tr: 'Çizim temsilidir: tek istasyonlu bir ekstrüzyon şişirme makinesi. Gerçek makineler çoğu zaman birkaç kalıbı mekik gibi taşır.' },
