@@ -5,6 +5,11 @@ import '../../core/content/content.dart';
 import '../../core/i18n/strings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.g.dart';
+import '../common/anim/extrusion_scene.dart';
+import '../common/anim/moulding_scene.dart';
+import '../common/anim/scene.dart';
+import '../common/anim/scene_card.dart';
+import '../common/anim/test_scene.dart';
 import '../common/ui.dart';
 import '../learn/markets_screen.dart';
 
@@ -81,6 +86,50 @@ class HomeScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0),
               child: Text(s('home2.stats', {'polymers': c.polymers.length, 'tests': c.testMethods.length, 'defects': defects}),
                   style: theme.textTheme.bodySmall?.copyWith(color: muted)),
+            ),
+            SectionTitle(s('home2.watch.title')),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.s4, Space.s2, Space.s4, 0),
+              child: Text(s('home2.watch.lead'), style: theme.textTheme.bodyMedium?.copyWith(color: muted, height: 1.4)),
+            ),
+            SizedBox(
+              height: 196,
+              child: ListView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0),
+                children: [
+                  for (final (title, scene, route) in [
+                    (s('home2.watch.test'), TestScene('tensile', (k) => s('testAnim.tensile.$k')) as Scene, '/testing/tensile'),
+                    (s('home2.watch.defect'), MouldingScene('short-shot', tag: s('defectAnim.short-shot.tag'), pressure: s('defectAnim.common.pressure')), '/processes/troubleshooting'),
+                    (s('home2.watch.extrusion'), ExtrusionScene('melt-fracture', tag: s('extrusionAnim.melt-fracture.tag'), pressure: s('defectAnim.common.pressure'), cue: s('extrusionAnim.melt-fracture.cue')), '/processes/troubleshooting'),
+                  ]) ...[
+                    SceneCard(
+                      scene: scene,
+                      title: title,
+                      open: s('home2.watch.open'),
+                      width: 290,
+                      onTap: () => route.startsWith('/testing') ? context.go(route) : context.push(route),
+                    ),
+                    const SizedBox(width: 10),
+                  ],
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0),
+              child: Wrap(spacing: 8, runSpacing: 8, children: [
+                for (final (text, route, push) in [
+                  (s('home2.watch.allDefects', {'count': MouldingScene.variants.length + ExtrusionScene.variants.length}), '/processes/troubleshooting', true),
+                  (s('home2.watch.allTests', {'count': TestScene.tests.length}), '/testing', false),
+                ])
+                  ActionChip(
+                    label: Text(text),
+                    onPressed: () => push ? context.push(route) : context.go(route),
+                    shape: const StadiumBorder(),
+                    side: BorderSide(color: BrandColors.teal.withValues(alpha: 0.4)),
+                    backgroundColor: BrandColors.teal.withValues(alpha: 0.12),
+                  ),
+              ]),
             ),
             SectionTitle(s('markets.homeTitle')),
             Padding(
