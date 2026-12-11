@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -8,6 +9,7 @@ import '../../core/i18n/strings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.g.dart';
 import '../common/anim/machines.dart';
+import '../common/anim/market_scenes.dart';
 import '../common/ui.dart';
 
 const _stageTones = [Color(0xFF5B9BFF), Color(0xFFF0A030), Color(0xFFFF7A3C), Color(0xFF22D3EE), Color(0xFF93A3B5), Color(0xFF34D399)];
@@ -506,6 +508,47 @@ class _MachinePainter extends CustomPainter {
   bool shouldRepaint(_MachinePainter old) => old.t != t || old.active != active;
 }
 
+class _MarketPainter extends CustomPainter {
+  _MarketPainter(this.art, this.sec, this.xray, this.areaNames, this.keys, this.visible, this.active);
+  final MarketArt art;
+  final double sec;
+  final double xray;
+  final Map<String, String> areaNames;
+  final List<String> keys;
+  final Set<String> visible;
+  final String active;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final z = size.width / art.view.width;
+    canvas.save();
+    canvas.clipRect(Offset.zero & size);
+    canvas.scale(z);
+    canvas.translate(-art.view.left, -art.view.top);
+    art.paint(canvas, sec, xray, areaNames);
+    // numbered buttons, bigger than on the web so they stay tappable on a phone
+    final ds = (0.75 / z).clamp(1.0, 1.6);
+    final ping = (sec % 2.4) / 2.4;
+    final ring = .5 - .5 * math.cos(sec / 1.6 * 2 * math.pi);
+    for (final (i, k) in keys.indexed) {
+      final o = art.dots[k];
+      if (o == null || !visible.contains(k)) continue;
+      final on = k == active;
+      if (on) {
+        circle(canvas, o.dx, o.dy, 19 * ds * (1 + .15 * ring), Colors.transparent, stroke: const Color(0xFF22D3EE), strokeWidth: 2 * ds, opacity: 1 - .4 * ring);
+      } else if (ping < .7) {
+        circle(canvas, o.dx, o.dy, 14 * ds * (.7 + .9 * ping / .7), const Color(0xFF22D3EE), opacity: .35 * (1 - ping / .7));
+      }
+      circle(canvas, o.dx, o.dy, 11 * ds, on ? const Color(0xFF22D3EE) : const Color(0xFF0E131A), stroke: const Color(0xFF22D3EE), strokeWidth: 1.6 * ds);
+      label(canvas, '${i + 1}', o.dx, o.dy + 4 * ds, size: 11 * ds, weight: FontWeight.w700, color: on ? const Color(0xFF06111F) : const Color(0xFF22D3EE));
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_MarketPainter old) => old.sec != sec || old.xray != xray || old.active != active || old.visible.length != visible.length || old.art != art;
+}
+
 class _NumChip extends StatelessWidget {
   const _NumChip({required this.n, required this.label, required this.on, required this.onTap});
   final int n;
@@ -538,8 +581,9 @@ class _NumChip extends StatelessWidget {
 
 /// Sector scene as a list: area filter chips, numbered parts, why those polymers are used.
 class MarketSceneSection extends StatefulWidget {
-  const MarketSceneSection({super.key, required this.scene, required this.content, required this.locale});
+  const MarketSceneSection({super.key, required this.scene, required this.content, required this.locale, this.art});
   final MarketScene scene;
+  final MarketArt? art;
   final Content content;
   final String locale;
 
@@ -547,9 +591,98 @@ class MarketSceneSection extends StatefulWidget {
   State<MarketSceneSection> createState() => _MarketSceneSectionState();
 }
 
-class _MarketSceneSectionState extends State<MarketSceneSection> {
+class _MarketSceneSectionState extends State<MarketSceneSection> with SingleTickerProviderStateMixin {
   String _area = 'all';
   String? _key;
+  // Free-running clock for the drawing's loops (water flow, fan, rain...).
+  late final AnimationController _clock = AnimationController(vsync: this, duration: const Duration(seconds: 60));
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.art != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _select(widget.scene.parts.first.key);
+      });
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (widget.art == null) return;
+    if (MediaQuery.of(context).disableAnimations) {
+      _clock.stop();
+    } else if (!_clock.isAnimating) {
+      _clock.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _clock.dispose();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  final _scroll = ScrollController();
+  static const _drawH = 220.0;
+
+  /// Picks a part and scrolls the drawing so its button is in view.
+  void _select(String key) {
+    setState(() => _key = key);
+    final art = widget.art;
+    final o = art?.dots[key];
+    if (art == null || o == null || !_scroll.hasClients) return;
+    final z = _drawH / art.view.height;
+    final target = ((o.dx - art.view.left) * z - _scroll.position.viewportDimension / 2).clamp(0.0, _scroll.position.maxScrollExtent);
+    _scroll.animateTo(target, duration: const Duration(milliseconds: 400), curve: Curves.easeOutCubic);
+  }
+
+  Widget _drawing(MarketArt art, List<String> visibleKeys, String active, Map<String, String> areaNames) {
+    final scene = widget.scene;
+    final allKeys = [for (final p in scene.parts) p.key];
+    final xrayOn = art.xrayAreas.contains(_area);
+    final z = _drawH / art.view.height;
+    return SizedBox(
+      height: _drawH,
+      child: SingleChildScrollView(
+        controller: _scroll,
+        scrollDirection: Axis.horizontal,
+        child: GestureDetector(
+          onTapUp: (d) {
+            final pt = d.localPosition / z + art.view.topLeft;
+            String? best;
+            var bestD = 34.0;
+            for (final k in visibleKeys) {
+              final o = art.dots[k];
+              if (o == null) continue;
+              final dd = (o - pt).distance;
+              if (dd < bestD) {
+                bestD = dd;
+                best = k;
+              }
+            }
+            if (best != null) _select(best);
+          },
+          child: SizedBox(
+            width: art.view.width * z,
+            height: _drawH,
+            child: TweenAnimationBuilder<double>(
+              tween: Tween(end: xrayOn ? 1 : 0),
+              duration: const Duration(milliseconds: 500),
+              builder: (_, xray, __) => AnimatedBuilder(
+                animation: _clock,
+                builder: (_, __) => CustomPaint(
+                  painter: _MarketPainter(art, _clock.value * 60, xray, areaNames, allKeys, visibleKeys.toSet(), active),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -561,6 +694,8 @@ class _MarketSceneSectionState extends State<MarketSceneSection> {
     final part = visible.where((p) => p.key == _key).firstOrNull ?? visible.first;
     final num = scene.parts.indexOf(part) + 1;
     final areaName = scene.areas.where((a) => a.key == part.area).firstOrNull?.name.of(l) ?? '';
+    final areaNames = {for (final a in scene.areas) a.key: a.name.of(l)};
+    final art = widget.art;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(Space.s4, Space.s6, Space.s4, Space.s2),
@@ -573,6 +708,7 @@ class _MarketSceneSectionState extends State<MarketSceneSection> {
       Container(
         margin: const EdgeInsets.symmetric(horizontal: Space.s4),
         decoration: BoxDecoration(color: BrandColors.navy, borderRadius: BorderRadius.circular(Radii.lg), border: Border.all(color: Colors.white12)),
+        clipBehavior: Clip.antiAlias,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
@@ -584,21 +720,47 @@ class _MarketSceneSectionState extends State<MarketSceneSection> {
                   child: ChoiceChip(
                     label: Text(a.name.of(l)),
                     selected: _area == a.key,
-                    onSelected: (_) => setState(() {
-                      _area = a.key;
-                      _key = null;
-                    }),
+                    onSelected: (_) {
+                      setState(() {
+                        _area = a.key;
+                        _key = null;
+                      });
+                      final first = scene.parts.where((p) => a.key == 'all' || p.area == a.key).firstOrNull;
+                      if (first != null) _select(first.key);
+                    },
                   ),
                 ),
             ]),
           ),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(Space.s3, Space.s3, Space.s3, 0),
-            child: Wrap(spacing: 6, runSpacing: 6, children: [
-              for (final p in visible)
-                _NumChip(n: scene.parts.indexOf(p) + 1, label: p.name.of(l), on: p.key == part.key, onTap: () => setState(() => _key = p.key)),
-            ]),
-          ),
+          if (art != null)
+            Container(
+              margin: const EdgeInsets.only(top: Space.s3),
+              decoration: const BoxDecoration(
+                gradient: RadialGradient(colors: [Color(0xFF15243A), Color(0xFF0A0F16)], radius: 1.2, center: Alignment(0, -0.6)),
+                border: Border.symmetric(horizontal: BorderSide(color: Colors.white12)),
+              ),
+              child: _drawing(art, [for (final p in visible) p.key], part.key, areaNames),
+            ),
+          if (art != null)
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.fromLTRB(Space.s3, Space.s3, Space.s3, 0),
+              child: Row(children: [
+                for (final p in visible)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 6),
+                    child: _NumChip(n: scene.parts.indexOf(p) + 1, label: p.name.of(l), on: p.key == part.key, onTap: () => _select(p.key)),
+                  ),
+              ]),
+            )
+          else
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.s3, Space.s3, Space.s3, 0),
+              child: Wrap(spacing: 6, runSpacing: 6, children: [
+                for (final p in visible)
+                  _NumChip(n: scene.parts.indexOf(p) + 1, label: p.name.of(l), on: p.key == part.key, onTap: () => _select(p.key)),
+              ]),
+            ),
           AnimatedSwitcher(
             duration: const Duration(milliseconds: 250),
             child: Padding(
