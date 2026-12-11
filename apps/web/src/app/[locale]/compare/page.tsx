@@ -1,7 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { getPolymerDetail, listPolymers, listPropertyDefinitions } from '@/lib/content/polymers';
-import { buildComparison, onlyDifferences, MIN_RADAR_AXES, MIN_SELECTION, parseSelection, radarAxes, referenceGrade, type RowStatus } from '@/lib/compare/compare';
+import { buildComparison, onlyDifferences, MIN_RADAR_AXES, MIN_SELECTION, parseSelection, radarAxes, referenceGrade, filledGradeIds, type RowStatus } from '@/lib/compare/compare';
 import { Notice } from '@/components/content/Notice';
 import { ProvenanceBadge } from '@/components/content/ProvenanceBadge';
 import { CompareSelector } from '@/components/compare/CompareSelector';
@@ -83,11 +83,13 @@ export default async function ComparePage({ params, searchParams }: Props) {
 
       {enough && !failed && defs?.status === 'ok' && (() => {
         const values = details.map((d) => (d?.status === 'ok' && d.data ? d.data.properties : []));
-        const allBlocks = buildComparison(defs.data, values);
+        // Reinforced grades (GF30 etc.) never stand in for the base polymer.
+        const filled = details.map((d) => filledGradeIds(d?.status === 'ok' && d.data ? d.data.grades : []));
+        const allBlocks = buildComparison(defs.data, values, filled);
         const blocks = diffOnly ? onlyDifferences(allBlocks) : allBlocks;
         // Which manufacturer grade fills the gaps where a polymer has no generic value (one grade per column).
         const gradeLabels = details.map((d, i) => {
-          const id = referenceGrade(values[i] ?? []);
+          const id = referenceGrade(values[i] ?? [], filled[i]);
           const g = id && d?.status === 'ok' && d.data ? d.data.grades.find((x) => x.id === id) : null;
           return g ? `${g.grade_code} (${g.manufacturer})` : null;
         });

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildComparison, isSameEverywhere, onlyDifferences, parseSelection, pickValue, radarAxes, referenceGrade, representative, type PropertyDef, type ValueRecord } from './compare';
+import { buildComparison, isSameEverywhere, onlyDifferences, parseSelection, pickValue, radarAxes, referenceGrade, filledGradeIds, representative, type PropertyDef, type ValueRecord } from './compare';
 
 // Synthetic fixtures for logic tests only. These numbers are NOT material data.
 const def = (key: string, over: Partial<PropertyDef> = {}): PropertyDef => ({
@@ -42,6 +42,14 @@ describe('grade fallback', () => {
     const vs = [val('a', { is_generic: false, grade_id: 'g2' }), val('a', { is_generic: false, grade_id: 'g1' }), val('b', { is_generic: false, grade_id: 'g1' }), val('c')];
     expect(referenceGrade(vs)).toBe('g1');
     expect(referenceGrade([val('a')])).toBeNull();
+  });
+  it('never lets a filled grade (GF30 etc.) stand in for the base polymer', () => {
+    const vs = [val('a', { is_generic: false, grade_id: 'gf' }), val('b', { is_generic: false, grade_id: 'gf' }), val('a', { is_generic: false, grade_id: 'plain' })];
+    const filled = filledGradeIds([{ id: 'gf', filler_summary: '30 % glass fibre' }, { id: 'plain', filler_summary: null }, { id: 'x', filler_summary: '  ' }]);
+    expect([...filled]).toEqual(['gf']);
+    expect(referenceGrade(vs)).toBe('gf');
+    expect(referenceGrade(vs, filled)).toBe('plain');
+    expect(referenceGrade([vs[0]!, vs[1]!], filled)).toBeNull();
   });
   it('uses the reference grade only when there is no generic value, and never another grade', () => {
     const vs = [val('a', { id: 'gen' }), val('a', { is_generic: false, grade_id: 'g1', id: 'g1a' }), val('b', { is_generic: false, grade_id: 'g1', id: 'g1b' }), val('c', { is_generic: false, grade_id: 'g2', id: 'g2c' })];
