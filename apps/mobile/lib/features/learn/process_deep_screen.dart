@@ -96,10 +96,10 @@ class ProcessDeepScreen extends StatelessWidget {
 
             heading(h('line'), deep.lineLead?.of(locale) ?? s('processes.deep.lineLead')),
             if (machineFor(slug, [for (final z in deep.stages) z.name.of(locale)]) case final m?)
-              _PartExplorer(deep: deep, locale: locale, does: s('processes.deep.does'), watch: s('processes.deep.watch'), machine: m)
+              PartExplorer(parts: [for (final x in deep.parts) (key: x.key, name: x.name.of(locale), does: x.does.of(locale), watch: x.watch.of(locale))], does: s('processes.deep.does'), watch: s('processes.deep.watch'), machine: m)
             else ...[
               _CycleStrip(stages: [for (final z in deep.stages) z.name.of(locale)]),
-              _PartExplorer(deep: deep, locale: locale, does: s('processes.deep.does'), watch: s('processes.deep.watch')),
+              PartExplorer(parts: [for (final x in deep.parts) (key: x.key, name: x.name.of(locale), does: x.does.of(locale), watch: x.watch.of(locale))], does: s('processes.deep.does'), watch: s('processes.deep.watch')),
             ],
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Space.s4),
@@ -318,19 +318,22 @@ class _CycleStripState extends State<_CycleStrip> {
 }
 
 /// Numbered machine parts as chips; the picked one is explained below with its "watch out" note.
-class _PartExplorer extends StatefulWidget {
-  const _PartExplorer({required this.deep, required this.locale, required this.does, required this.watch, this.machine});
+/// A localized machine part / line station for [PartExplorer].
+typedef ExplorerPart = ({String key, String name, String does, String watch});
+
+/// Animated machine drawing with numbered parts, part chips and the picked part's "does" / "watch out" card.
+class PartExplorer extends StatefulWidget {
+  const PartExplorer({super.key, required this.parts, required this.does, required this.watch, this.machine});
   final MachineScene? machine;
-  final ProcessDeep deep;
-  final String locale;
+  final List<ExplorerPart> parts;
   final String does;
   final String watch;
 
   @override
-  State<_PartExplorer> createState() => _PartExplorerState();
+  State<PartExplorer> createState() => _PartExplorerState();
 }
 
-class _PartExplorerState extends State<_PartExplorer> with SingleTickerProviderStateMixin {
+class _PartExplorerState extends State<PartExplorer> with SingleTickerProviderStateMixin {
   int _i = 0;
   late final AnimationController _c = AnimationController(vsync: this, duration: widget.machine?.cycle ?? const Duration(seconds: 8));
   final _scroll = ScrollController();
@@ -368,7 +371,7 @@ class _PartExplorerState extends State<_PartExplorer> with SingleTickerProviderS
     setState(() => _i = k);
     final m = widget.machine;
     if (m == null || !_scroll.hasClients) return;
-    final spot = m.spots[widget.deep.parts[k].key];
+    final spot = m.spots[widget.parts[k].key];
     if (spot == null) return;
     final view = _scroll.position.viewportDimension;
     final target = (spot.box.center.dx * _zoom - view / 2).clamp(0.0, _scroll.position.maxScrollExtent);
@@ -380,7 +383,7 @@ class _PartExplorerState extends State<_PartExplorer> with SingleTickerProviderS
     final pt = local / _zoom;
     var best = -1;
     var bestD = 34.0;
-    for (final (k, part) in widget.deep.parts.indexed) {
+    for (final (k, part) in widget.parts.indexed) {
       final s = m.spots[part.key];
       if (s == null) continue;
       final d = (s.dot - pt).distance;
@@ -390,7 +393,7 @@ class _PartExplorerState extends State<_PartExplorer> with SingleTickerProviderS
       }
     }
     if (best < 0) {
-      for (final (k, part) in widget.deep.parts.indexed) {
+      for (final (k, part) in widget.parts.indexed) {
         if (m.spots[part.key]?.box.contains(pt) ?? false) best = k;
       }
     }
@@ -399,7 +402,7 @@ class _PartExplorerState extends State<_PartExplorer> with SingleTickerProviderS
 
   Widget _drawing() {
     final m = widget.machine!;
-    final keys = [for (final p in widget.deep.parts) p.key];
+    final keys = [for (final p in widget.parts) p.key];
     final w = m.viewBox.width * _zoom;
     return SizedBox(
       height: _drawH,
@@ -423,9 +426,8 @@ class _PartExplorerState extends State<_PartExplorer> with SingleTickerProviderS
 
   @override
   Widget build(BuildContext context) {
-    final parts = widget.deep.parts;
+    final parts = widget.parts;
     final p = parts[_i];
-    final l = widget.locale;
     return Container(
       margin: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s3),
       decoration: BoxDecoration(color: BrandColors.navy, borderRadius: BorderRadius.circular(Radii.lg), border: Border.all(color: Colors.white12)),
@@ -446,7 +448,7 @@ class _PartExplorerState extends State<_PartExplorer> with SingleTickerProviderS
             for (final (k, part) in parts.indexed)
               Padding(
                 padding: const EdgeInsets.only(right: 6),
-                child: _NumChip(n: k + 1, label: part.name.of(l), on: k == _i, onTap: () => _pick(k)),
+                child: _NumChip(n: k + 1, label: part.name, on: k == _i, onTap: () => _pick(k)),
               ),
           ]),
         ),
@@ -458,12 +460,12 @@ class _PartExplorerState extends State<_PartExplorer> with SingleTickerProviderS
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text.rich(TextSpan(children: [
                 TextSpan(text: '${_i + 1}  ', style: const TextStyle(color: BrandColors.teal, fontWeight: FontWeight.w700)),
-                TextSpan(text: p.name.of(l)),
+                TextSpan(text: p.name),
               ]), style: const TextStyle(fontFamily: AppFonts.display, fontSize: 19, fontWeight: FontWeight.w700, color: Colors.white)),
               const SizedBox(height: Space.s2),
               Text(widget.does, style: const TextStyle(color: BrandColors.teal, fontSize: 12, fontWeight: FontWeight.w700)),
               const SizedBox(height: 2),
-              Text(p.does.of(l), style: const TextStyle(color: Color(0xE6FFFFFF), height: 1.45)),
+              Text(p.does, style: const TextStyle(color: Color(0xE6FFFFFF), height: 1.45)),
               const SizedBox(height: Space.s3),
               Container(
                 width: double.infinity,
@@ -476,7 +478,7 @@ class _PartExplorerState extends State<_PartExplorer> with SingleTickerProviderS
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(widget.watch, style: const TextStyle(color: _amber, fontSize: 12, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 2),
-                  Text(p.watch.of(l), style: const TextStyle(color: Color(0xE6FFFFFF), height: 1.45)),
+                  Text(p.watch, style: const TextStyle(color: Color(0xE6FFFFFF), height: 1.45)),
                 ]),
               ),
             ]),

@@ -10,6 +10,7 @@ import 'package:polywa/features/common/anim/scene.dart';
 import 'package:polywa/features/common/anim/figures.dart';
 import 'package:polywa/features/common/anim/machines.dart';
 import 'package:polywa/features/common/anim/market_scenes.dart' show marketArtFor;
+import 'package:polywa/features/common/anim/recycling_line.dart';
 import 'package:polywa/features/common/anim/svg_path.dart';
 import 'package:polywa/features/common/anim/test_scene.dart';
 
@@ -69,8 +70,8 @@ void main() {
   });
 
   test('machine scenes paint a whole cycle with their spots', () {
-    for (final slug in const ['injection-molding', 'extrusion', 'twin-screw-compounding', 'blow-molding', 'thermoforming', 'rotational-molding', 'compression-molding', 'transfer-molding', 'composite-processing']) {
-      final m = machineFor(slug, const ['a', 'b', 'c', 'd', 'e', 'f'])!;
+    for (final slug in const ['injection-molding', 'extrusion', 'twin-screw-compounding', 'blow-molding', 'thermoforming', 'rotational-molding', 'compression-molding', 'transfer-molding', 'composite-processing', 'recycling']) {
+      final m = slug == 'recycling' ? const RecyclingLineScene() : machineFor(slug, const ['a', 'b', 'c', 'd', 'e', 'f'])!;
       expect(m.stepStarts.length, m.windows.length);
       for (var t = 0.0; t < 1; t += 0.05) {
         final rec = ui.PictureRecorder();
