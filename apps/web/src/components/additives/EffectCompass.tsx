@@ -7,7 +7,7 @@ const COLOR: Record<EffectTrend, string> = { up: '#5B9BFF', down: '#FF9A62', mix
  * Arrows point out when the area tends to rise, in when it tends to fall, both ways when it depends,
  * and a dot when it barely changes. Directions only, no magnitudes.
  */
-export function EffectCompass({ effects, names, trendNames, center }: { effects: AdditiveEffect[]; names: Record<string, string>; trendNames: Record<EffectTrend, string>; center: string }) {
+export function EffectCompass({ effects, names, trendNames, center, title, subtitle }: { effects: AdditiveEffect[]; names: Record<string, string>; trendNames: Record<EffectTrend, string>; center: string; title: string; subtitle?: string }) {
   const W = 520;
   const cx = W / 2;
   const cy = 190;
@@ -17,13 +17,16 @@ export function EffectCompass({ effects, names, trendNames, center }: { effects:
   return (
     <figure className="ec rounded-xl border border-white/10 bg-[radial-gradient(120%_90%_at_50%_45%,#132033_0%,#0A0F16_70%)] p-3">
       <style>{`.ec .ec-arrow{animation:ec-pulse 2.4s ease-in-out infinite}@keyframes ec-pulse{0%,100%{opacity:.75}50%{opacity:1}}@media (prefers-reduced-motion: reduce){.ec .ec-arrow{animation:none}}`}</style>
-      <svg viewBox={`0 0 ${W} 380`} className="block w-full" role="img" aria-label={effects.map((e) => `${names[e.area]}: ${trendNames[e.trend]}`).join(', ')}>
+      <svg viewBox={`0 -40 ${W} 420`} className="block w-full" role="img" aria-label={`${title}. ${effects.map((e) => `${names[e.area]}: ${trendNames[e.trend]}`).join(', ')}`}>
         <defs>
           <radialGradient id="ec-core">
             <stop offset="0" stopColor="#22D3EE" stopOpacity="0.35" />
             <stop offset="1" stopColor="#22D3EE" stopOpacity="0" />
           </radialGradient>
         </defs>
+        {/* the additive's name, so the figure still says what it shows when shared on its own */}
+        <text x="14" y="-12" fill="#E8EEF5" fontSize="20" fontWeight="700" fontFamily="var(--font-display, sans-serif)">{title}</text>
+        {subtitle && <text x="14" y="8" fill="#93A3B5" fontSize="12" fontFamily="var(--font-sans, sans-serif)">{subtitle}</text>}
         <circle cx={cx} cy={cy} r={r1 + 14} fill="none" stroke="#FFFFFF" strokeOpacity="0.06" />
         <circle cx={cx} cy={cy} r={r0 + 26} fill="url(#ec-core)" />
         <circle cx={cx} cy={cy} r={r0} fill="#0E1C2E" stroke="#22D3EE" strokeOpacity="0.5" />

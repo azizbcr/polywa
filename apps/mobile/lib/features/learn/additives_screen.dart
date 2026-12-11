@@ -118,6 +118,8 @@ class AdditiveDetailScreen extends StatelessWidget {
               const SizedBox(height: Space.s4),
               EffectCompass(
                 center: s('additives.basePolymer'),
+                title: a.name.of(locale),
+                subtitle: s('additives.compassTitle'),
                 effects: [for (final e in a.effects) (s('additives.areas.${e.area}'), e.trend, s('additives.trends.${e.trend}'))],
               ),
             ]),

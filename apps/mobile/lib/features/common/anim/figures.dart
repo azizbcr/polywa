@@ -90,7 +90,11 @@ const _trendColor = {'up': Color(0xFF5B9BFF), 'down': Color(0xFFFF9A62), 'mixed'
 /// One spoke per property area around the base polymer: arrows out when the area tends to rise, in when it
 /// tends to fall, both ways when it depends, a dot when it barely changes. Directions only.
 class EffectCompass extends StatelessWidget {
-  const EffectCompass({super.key, required this.effects, required this.center});
+  const EffectCompass({super.key, required this.effects, required this.center, required this.title, this.subtitle});
+
+  /// The additive's name, drawn inside the figure so a screenshot of it stands alone.
+  final String title;
+  final String? subtitle;
 
   /// (area name, trend key, trend name)
   final List<(String, String, String)> effects;
@@ -98,10 +102,12 @@ class EffectCompass extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => FigurePanel(
-        viewBox: const Rect.fromLTWH(0, 0, 520, 380),
+        viewBox: const Rect.fromLTWH(0, -40, 520, 420),
         period: 2.4 * 10,
         painter: (c, sec) {
           const cx = 260.0, cy = 190.0, r0 = 48.0, r1 = 104.0;
+          label(c, title, 14, -12, size: 24, weight: FontWeight.w700, color: hex(0xE8EEF5), family: 'SpaceGrotesk', align: TextAlign.left);
+          if (subtitle != null) label(c, subtitle!, 14, 10, size: 15, color: hex(0x93A3B5), align: TextAlign.left);
           sc(c, cx, cy, r1 + 14, stroke: Colors.white.withValues(alpha: .06));
           final core = Path()..addOval(Rect.fromCircle(center: const Offset(cx, cy), radius: r0 + 26));
           c.drawPath(core, Paint()..shader = RadialGradient(colors: [hex(0x22D3EE, .35), hex(0x22D3EE, 0)]).createShader(core.getBounds()));

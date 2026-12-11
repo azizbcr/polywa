@@ -70,8 +70,7 @@ export default async function AdditivePage({ params }: Params) {
             <p className="mt-4 text-sm text-[#93A3B5]"><span aria-hidden className="mr-1.5 underline decoration-teal decoration-dotted decoration-2 underline-offset-4">Aa</span>{tp('defect.termHint')}</p>
           </div>
           <div>
-            <p className="mb-2 text-sm font-semibold text-teal">{t('compassTitle')}</p>
-            <EffectCompass effects={a.effects} names={areaNames} trendNames={trendNames} center={t('basePolymer')} />
+            <EffectCompass effects={a.effects} names={areaNames} trendNames={trendNames} center={t('basePolymer')} title={pick(a.name, locale)} subtitle={t('compassTitle')} />
           </div>
         </div>
       </header>
