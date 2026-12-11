@@ -22,7 +22,7 @@ export default async function CalculatorsPage({ params }: { params: Promise<{ lo
       <div className="grid gap-x-12 gap-y-10 lg:grid-cols-2">
         {GROUPS.map((g) => (
           <section key={g} aria-labelledby={`g-${g}`}>
-            <h2 id={`g-${g}`} className="border-b border-fg/80 pb-2 font-display text-xl font-bold text-fg">{t(`groups.${g}`)}</h2>
+            <h2 id={`g-${g}`} className="border-b border-border pb-2 font-display text-xl font-bold text-fg">{t(`groups.${g}`)}</h2>
             <ul>
               {CALCULATORS.filter((c) => c.group === g).map((c) => (
                 <li key={c.key} className="border-b border-border">

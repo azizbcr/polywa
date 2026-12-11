@@ -41,7 +41,7 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
       key={href}
       href={href}
       aria-current={on ? 'page' : undefined}
-      className={`inline-block rounded-sm border px-3 py-1 text-sm ${on ? 'border-fg bg-fg text-bg' : 'border-border bg-surface text-fg hover:border-primary hover:text-primary'}`}
+      className={`inline-block rounded-full border px-3.5 py-1.5 text-sm ${on ? 'border-teal/60 bg-teal/15 font-semibold text-teal' : 'border-border bg-surface text-fg hover:border-primary hover:text-primary'}`}
     >
       {label}
     </Link>
@@ -60,9 +60,9 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
         <span className="text-sm text-fg-muted">{t('count', { count: items.length })}</span>
       </nav>
 
-      <section className="border-t-2 border-fg">
+      <section className="space-y-2">
         {items.map((x) => (
-          <details key={x.slug} id={x.slug} className="group scroll-mt-24 border-b border-border">
+          <details key={x.slug} id={x.slug} className="group scroll-mt-24 rounded-xl border border-border bg-surface px-4 open:border-primary/50">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 [&::-webkit-details-marker]:hidden">
               <span className="min-w-0">
                 <span className="block text-xs font-semibold text-fg-muted">{processName(x.process)}</span>
@@ -73,7 +73,7 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
             </summary>
             {x.slug in animLabels && <MouldingDefectAnimation variant={x.slug as MouldingDefect} labels={animLabels[x.slug]!} className="mb-5 max-w-xl" />}
             {x.slug in xLabels && <ExtrusionDefectAnimation variant={x.slug as ExtrusionDefect} labels={xLabels[x.slug]!} className="mb-5 max-w-xl" />}
-            <Link href={`/processes/troubleshooting/${x.slug}`} className="mb-4 inline-block rounded-sm border border-primary/50 px-3 py-1 text-sm font-semibold text-primary hover:bg-primary/10">{t('defect.openDetail')}</Link>
+            <Link href={`/processes/troubleshooting/${x.slug}`} className="mb-4 inline-block rounded-md border border-primary/50 px-3 py-1 text-sm font-semibold text-primary hover:bg-primary/10">{t('defect.openDetail')}</Link>
             <div className="grid gap-5 pb-5 text-sm md:grid-cols-3">
               <div><h3 className="mb-1.5 font-semibold text-fg">{t('symptoms')}</h3><MarkList items={pick(x.symptoms, locale)} mark="•" tone="text-primary" /></div>
               <div><h3 className="mb-1.5 font-semibold text-fg">{t('causes')}</h3><MarkList items={pick(x.causes, locale)} mark="?" tone="text-warning" /></div>

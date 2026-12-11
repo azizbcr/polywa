@@ -33,7 +33,7 @@ export function GlossaryBrowser({ entries, locale }: { entries: GlossaryEntry[];
   }, []);
 
   const chip = (active: boolean) =>
-    `rounded-sm border px-2.5 py-1 text-sm transition-colors ${active ? 'border-fg bg-fg text-bg' : 'border-border bg-surface text-fg hover:border-fg'}`;
+    `rounded-full border px-3 py-1 text-sm transition-colors ${active ? 'border-teal/60 bg-teal/15 font-semibold text-teal' : 'border-border bg-surface text-fg hover:border-primary hover:text-primary'}`;
 
   return (
     <div className="space-y-6">

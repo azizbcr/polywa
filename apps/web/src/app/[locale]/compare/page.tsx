@@ -127,7 +127,7 @@ export default async function ComparePage({ params, searchParams }: Props) {
             {!anyValue && <Notice tone="info">{t('noValuesAtAll')}</Notice>}
 
             <section className="space-y-3">
-              <h2 className="border-b border-fg/80 pb-2 font-display text-2xl font-bold text-fg">{t('chartTitle')}</h2>
+              <h2 className="border-b border-border pb-2 font-display text-2xl font-bold text-fg">{t('chartTitle')}</h2>
               {axes.length < MIN_RADAR_AXES ? (
                 <p className="border-b border-border pb-4 text-sm text-fg-muted">
                   {t('chartEmpty', { min: MIN_RADAR_AXES, count: axes.length })}
@@ -187,7 +187,7 @@ export default async function ComparePage({ params, searchParams }: Props) {
 
             {blocks.map((b) => (
               <details key={b.group} open={b.withData > 0} className="group">
-                <summary className="flex cursor-pointer items-baseline justify-between gap-3 border-b border-fg/80 py-2.5 [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer items-baseline justify-between gap-3 border-b border-border py-2.5 [&::-webkit-details-marker]:hidden">
                   <h2 className="flex items-center gap-2 font-display text-xl font-bold text-fg"><span aria-hidden className="text-fg-muted transition-transform group-open:rotate-90">›</span>{t(`groups.${b.group}`)}</h2>
                   <span className="text-sm text-fg-muted">{t('rowsWithData', { count: b.withData })}</span>
                 </summary>
