@@ -123,14 +123,18 @@ Path _partial(Path p, double f) {
   return out;
 }
 
-Path _dashed(Path p, List<double> dash) {
+Path _dashed(Path p, List<double> dash) => dashPath(p, dash);
+
+/// Dashes a path; a positive [offset] shifts the pattern forwards along it (like a negative SVG stroke-dashoffset).
+Path dashPath(Path p, List<double> dash, {double offset = 0}) {
   final out = Path();
+  final period = dash.fold<double>(0, (a, b) => a + b);
   for (final m in p.computeMetrics()) {
-    var d = 0.0;
+    var d = (offset % period) - period;
     var i = 0;
     while (d < m.length) {
       final len = dash[i % dash.length];
-      if (i.isEven) out.addPath(m.extractPath(d, math.min(d + len, m.length)), Offset.zero);
+      if (i.isEven && d + len > 0) out.addPath(m.extractPath(math.max(d, 0), math.min(d + len, m.length)), Offset.zero);
       d += len;
       i++;
     }
@@ -174,6 +178,15 @@ void rect(Canvas c, double x, double y, double w, double h, {Color? color, List<
   }
 }
 
+/// Small rounded label pill (the web's cue badges), [y] is its top.
+void pill(Canvas c, String text, double x, double y, double w, Color color, {double opacity = 1}) {
+  if (opacity <= 0.001) return;
+  final cx = x + w / 2;
+  final ww = math.max(w, textWidth(text, 12) + 20);
+  rect(c, cx - ww / 2, y, ww, 24, color: color, r: 12, opacity: opacity);
+  label(c, text, cx, y + 16, size: 12, color: const Color(0xFF0A0F16), weight: FontWeight.w700, family: 'SpaceGrotesk', opacity: opacity);
+}
+
 /// Text anchored like SVG text-anchor (start / middle / end) with [y] as the baseline.
 void label(Canvas c, String text, double x, double y, {double size = 11, Color color = const Color(0xFF93A3B5), FontWeight weight = FontWeight.w500, TextAlign align = TextAlign.center, String family = 'Inter', double opacity = 1}) {
   if (opacity <= 0.001 || text.isEmpty) return;
@@ -191,7 +204,7 @@ double textWidth(String text, double size, {FontWeight weight = FontWeight.w700,
 }
 
 /// Yellow lens: a magnified close-up with a pulsing ring and a tag pill, drawn by [content] inside the circle.
-void lens(Canvas c, {required double cx, required double cy, required double r, required double opacity, required double scale, required double ringT, required String tag, required void Function(Canvas) content, double tagY = 0}) {
+void lens(Canvas c, {required double cx, required double cy, required double r, required double opacity, required double scale, required double ringT, required String tag, required void Function(Canvas) content, double tagY = 0, Offset? tagAt, bool ring = true}) {
   if (opacity <= 0.001) return;
   c.saveLayer(null, Paint()..color = Color.fromRGBO(0, 0, 0, opacity));
   c.translate(cx, cy);
@@ -207,14 +220,15 @@ void lens(Canvas c, {required double cx, required double cy, required double r, 
     ..strokeWidth = 2.5
     ..color = amber);
   final rs = 1 + 0.25 * ringT;
-  c.drawCircle(Offset(cx, cy), r * rs, Paint()
+  if (ring) c.drawCircle(Offset(cx, cy), r * rs, Paint()
     ..style = PaintingStyle.stroke
     ..strokeWidth = 2
     ..color = amber.withValues(alpha: 0.8 * (1 - ringT)));
   final w = math.max(68.0, textWidth(tag, 13) + 24);
-  final ty = tagY == 0 ? cy + r + 10 : tagY;
-  rect(c, cx - w / 2, ty, w, 22, color: amber, r: 11);
-  label(c, tag, cx, ty + 15.5, size: 13, color: const Color(0xFF0A0F16), weight: FontWeight.w700, family: 'SpaceGrotesk');
+  final ty = tagAt != null ? tagAt.dy - 11 : (tagY == 0 ? cy + r + 10 : tagY);
+  final tx = tagAt?.dx ?? cx;
+  rect(c, tx - w / 2, ty, w, 22, color: amber, r: 11);
+  label(c, tag, tx, ty + 15.5, size: 13, color: const Color(0xFF0A0F16), weight: FontWeight.w700, family: 'SpaceGrotesk');
   c.restore();
 }
 

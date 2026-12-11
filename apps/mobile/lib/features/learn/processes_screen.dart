@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/i18n/strings.dart';
 import '../../core/theme/tokens.g.dart';
+import '../common/anim/extrusion_scene.dart';
 import '../common/anim/moulding_scene.dart';
 import '../common/step_loop.dart';
 import '../common/ui.dart';
@@ -160,6 +161,7 @@ Widget? _anim(Strings s, String slug) {
       title: s('extrusionAnim.$slug.title'),
       tag: s('extrusionAnim.$slug.tag'),
       margin: EdgeInsets.zero,
+      scene: ExtrusionScene.variants.contains(slug) ? ExtrusionScene(slug, tag: s('extrusionAnim.$slug.tag'), pressure: s('defectAnim.common.pressure'), cue: s('extrusionAnim.$slug.cue')) : null,
       steps: [s('extrusionAnim.common.melt'), s('extrusionAnim.$slug.cause'), s('extrusionAnim.$slug.result')],
     );
   }

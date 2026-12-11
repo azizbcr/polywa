@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:polywa/features/common/anim/extrusion_scene.dart';
 import 'package:polywa/features/common/anim/moulding_scene.dart';
 import 'package:polywa/features/common/anim/scene.dart';
 import 'package:polywa/features/common/anim/svg_path.dart';
@@ -27,6 +28,17 @@ void main() {
       for (var t = 0.0; t < 1; t += 0.05) {
         final rec = ui.PictureRecorder();
         ScenePainter(sc, t).paint(Canvas(rec), const Size(320, 150));
+        rec.endRecording();
+      }
+    }
+  });
+
+  test('every extrusion scene paints a whole cycle', () {
+    for (final v in ExtrusionScene.variants) {
+      final sc = ExtrusionScene(v, tag: 'Tag', pressure: 'Pressure', cue: 'Cue');
+      for (var t = 0.0; t < 1; t += 0.05) {
+        final rec = ui.PictureRecorder();
+        ScenePainter(sc, t).paint(Canvas(rec), const Size(320, 130));
         rec.endRecording();
       }
     }
