@@ -148,5 +148,5 @@ const CSS = `
 @keyframes hs-cable{to{stroke-dashoffset:-8}}
 .sx .hs-ray{animation:hs-ray 3s ease-in-out infinite}
 @keyframes hs-ray{0%,100%{opacity:.5}50%{opacity:1}}
-@media (prefers-reduced-motion: reduce){.sx [class^="hs-"]{animation:none}}
+html.calm-motion{.sx [class^="hs-"]{animation:none}}
 `;

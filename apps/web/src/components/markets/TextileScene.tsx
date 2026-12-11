@@ -146,5 +146,5 @@ const CSS = `
 @keyframes tx-sway{from{transform:skewX(-2deg)}to{transform:skewX(2deg)}}
 .sx .tx-airbag{transform-box:fill-box;transform-origin:70% 60%;animation:tx-airbag 5s ease-out infinite}
 @keyframes tx-airbag{0%,40%{transform:scale(0);opacity:0}44%{opacity:1;transform:scale(1.08)}48%,80%{transform:scale(1);opacity:1}92%,100%{transform:scale(.2);opacity:0}}
-@media (prefers-reduced-motion: reduce){.sx .tx-drop,.sx .tx-vapour,.sx [class*='tx-curtain'],.sx .tx-airbag{animation:none}}
+html.calm-motion{.sx .tx-drop,.sx .tx-vapour,.sx [class*='tx-curtain'],.sx .tx-airbag{animation:none}}
 `;

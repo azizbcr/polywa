@@ -25,7 +25,7 @@ const CSS = `
 .cx .cx-beam{animation:cx-beam 3s ease-in-out infinite}
 @keyframes cx-beam{0%,100%{opacity:.5}50%{opacity:.95}}
 .sx.sx-xray .cx-shine{opacity:0}
-@media (prefers-reduced-motion: reduce){.cx *{animation:none!important}}
+html.calm-motion{.cx *{animation:none!important}}
 `;
 
 /** Side view of a car; interior and under-the-hood views turn the body into an x-ray. */

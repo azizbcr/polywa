@@ -205,5 +205,5 @@ const CSS = `
 @keyframes im-drop{0%{transform:translateY(-12px);opacity:0}25%{opacity:1}100%{transform:translateY(20px);opacity:0}}
 .im .im-belt{animation:im-belt .9s linear infinite}
 @keyframes im-belt{to{stroke-dashoffset:-10}}
-@media (prefers-reduced-motion: reduce){.im *{animation:none!important}.im .im-s3{opacity:1}}
+html.calm-motion{.im *{animation:none!important}.im .im-s3{opacity:1}}
 `;

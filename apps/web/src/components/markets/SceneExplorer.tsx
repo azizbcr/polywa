@@ -173,5 +173,5 @@ const CSS = `
 .sx .sx-dot:focus-visible circle:last-of-type{stroke-width:3}
 .sx .sx-card{animation:sx-card .3s ease-out}
 @keyframes sx-card{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.sx *{animation:none!important;transition:none!important}}
+html.calm-motion{.sx *{animation:none!important;transition:none!important}}
 `;

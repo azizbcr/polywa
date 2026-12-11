@@ -187,5 +187,5 @@ const CSS = `
 @keyframes rm-curve{0%,14%{stroke-dashoffset:100}58%{stroke-dashoffset:42}86%,96%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
 .rm .rm-peak{animation:rm-peak ${T} linear infinite}
 @keyframes rm-peak{0%,52%{opacity:0}56%,96%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion: reduce){.rm *{animation:none!important}.rm .rm-skin{opacity:1}}
+html.calm-motion{.rm *{animation:none!important}.rm .rm-skin{opacity:1}}
 `;

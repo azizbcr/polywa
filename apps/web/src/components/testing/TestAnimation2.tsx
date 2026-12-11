@@ -235,7 +235,7 @@ ${T.map((c) => `.ta .${c}`).join(',')}{animation-duration:8s;animation-iteration
 @keyframes tb-cru-b{0%,50%{opacity:0;transform:translate(235px,-12px)}52%,64%{opacity:1;transform:translate(235px,-12px)}76%,96%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(0,0)}}
 .ta .tb-after{opacity:0;animation-name:tb-after}
 @keyframes tb-after{0%,76%{opacity:0}80%,96%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion: reduce){
+html.calm-motion{
 .ta .tb-curve{stroke-dashoffset:0}
 .ta .tb-l1,.ta .tb-l2,.ta .tb-bar2,.ta .tb-dent,.ta .tb-diff,.ta .tb-after,.ta .tb-cru-b,.ta .tb-wet,.ta .tb-read2{opacity:1}
 .ta .tb-bar0,.ta .tb-bar1,.ta .tb-cru-a,.ta .tb-air,.ta .tb-read1{opacity:0}

@@ -198,5 +198,5 @@ const CSS = `
 @keyframes el-saw{to{transform:rotate(360deg)}}
 .el .el-saw-arm{animation:el-cut 3.2s ease-in-out infinite}
 @keyframes el-cut{0%,60%,100%{transform:translateY(-14px)}72%,82%{transform:translateY(12px)}}
-@media (prefers-reduced-motion: reduce){.el *{animation:none!important}}
+html.calm-motion{.el *{animation:none!important}}
 `;

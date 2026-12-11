@@ -478,7 +478,7 @@ ${CYCLE.map((c) => `.fa .${c}`).join(',')}{animation-duration:${D};animation-ite
 /* Weld line: the line in the lens draws itself as the fronts meet. */
 .fa .fa-weld{stroke-dasharray:100 100;animation-name:fa-weld}
 @keyframes fa-weld{0%,80%{stroke-dashoffset:100}88%,100%{stroke-dashoffset:0}}
-@media (prefers-reduced-motion: reduce){
+html.calm-motion{
 .fa *{animation:none!important}
 .fa .fa-moving{transform:translateX(120px)}
 .fa .fa-part{transform:translate(86px,6px)}

@@ -67,5 +67,5 @@ const CSS = `
 @keyframes rlp-heat{0%{fill:#22D3EE}33%{fill:#A3E635}66%{fill:#FBBF24}100%{fill:#FB923C}}
 .rlp .rlp-trail{animation:rlp-trail 3s linear infinite}
 @keyframes rlp-trail{to{stroke-dashoffset:-36}}
-@media (prefers-reduced-motion: reduce){.rlp *{animation:none!important}}
+html.calm-motion{.rlp *{animation:none!important}}
 `;

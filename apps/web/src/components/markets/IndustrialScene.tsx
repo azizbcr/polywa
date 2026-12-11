@@ -191,5 +191,5 @@ const CSS = `
 @keyframes in-flow{to{stroke-dashoffset:-12}}
 .sx .in-level{animation:in-level 7s ease-in-out infinite alternate}
 @keyframes in-level{from{transform:translateY(0)}to{transform:translateY(24px)}}
-@media (prefers-reduced-motion: reduce){.sx [class*='in-']{animation:none!important}}
+html.calm-motion{.sx [class*='in-']{animation:none!important}}
 `;

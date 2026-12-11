@@ -226,7 +226,7 @@ const CSS = `
 @keyframes pm-heater{from{fill:#B4461A}to{fill:#FFB020}}
 .pm .pm-preheat{animation:pm-preheat 2s ease-in-out infinite alternate}
 @keyframes pm-preheat{from{opacity:.05}to{opacity:.22}}
-@media (prefers-reduced-motion: reduce){.pm *{animation:none!important}}
+html.calm-motion{.pm *{animation:none!important}}
 `;
 const COMPRESSION_CSS = `
 .pm .pm-platen{animation:pm-platen ${T} linear infinite}

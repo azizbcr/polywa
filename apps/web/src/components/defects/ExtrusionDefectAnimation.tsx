@@ -308,7 +308,7 @@ ${ANIM.map((c) => `.xa .${c}`).join(',')}{animation-duration:8s;animation-iterat
 @keyframes xa-dim{0%,32%{transform:none}44%{transform:scaleY(1.7)}58%{transform:scaleY(.5)}70%{transform:scaleY(1.6)}82%,94%{transform:scaleY(.55)}100%{transform:none}}
 .xa.v-dimensions-off .xa-belt{animation-name:xa-belt-v;animation-duration:8s;animation-timing-function:linear}
 @keyframes xa-belt-v{0%,32%{stroke-dashoffset:0}100%{stroke-dashoffset:-140}}
-@media (prefers-reduced-motion: reduce){
+html.calm-motion{
 .xa *{animation:none!important}
 .xa .xa-cap{opacity:0}.xa .xa-cap2,.xa .xa-lens,.xa .xa-rough,.xa .xa-bubbles,.xa .xa-deposit,.xa .xa-cue{opacity:1}
 .xa .xa-lines{stroke-dashoffset:0}

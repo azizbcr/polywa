@@ -128,5 +128,5 @@ const CSS = `
 @keyframes el2-glow{0%,100%{opacity:.85}50%{opacity:1}}
 .sx .el2-led{animation:el2-led 1.6s ease-in-out infinite}
 @keyframes el2-led{0%,100%{opacity:.4}50%{opacity:1}}
-@media (prefers-reduced-motion: reduce){.sx [class^="el2-"]{animation:none}}
+html.calm-motion{.sx [class^="el2-"]{animation:none}}
 `;

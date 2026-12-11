@@ -121,5 +121,5 @@ const CSS = `
 .mx .mx-dot:focus-visible circle:last-of-type{stroke-width:3}
 .mx .mx-card{animation:mx-card .3s ease-out}
 @keyframes mx-card{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: reduce){.mx *{animation:none!important}}
+html.calm-motion{.mx *{animation:none!important}}
 `;
