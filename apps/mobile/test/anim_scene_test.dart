@@ -6,6 +6,7 @@ import 'package:polywa/features/common/anim/extrusion_scene.dart';
 import 'package:polywa/features/common/anim/moulding_scene.dart';
 import 'package:polywa/features/common/anim/scene.dart';
 import 'package:polywa/features/common/anim/svg_path.dart';
+import 'package:polywa/features/common/anim/test_scene.dart';
 
 void main() {
   test('svgPath parses relative and smooth commands', () {
@@ -39,6 +40,18 @@ void main() {
       for (var t = 0.0; t < 1; t += 0.05) {
         final rec = ui.PictureRecorder();
         ScenePainter(sc, t).paint(Canvas(rec), const Size(320, 130));
+        rec.endRecording();
+      }
+    }
+  });
+
+  test('every test scene paints a whole cycle', () {
+    for (final v in TestScene.tests) {
+      final sc = TestScene(v, (k) => k);
+      expect(sc.stepStarts.length, 4);
+      for (var t = 0.0; t < 1; t += 0.05) {
+        final rec = ui.PictureRecorder();
+        ScenePainter(sc, t).paint(Canvas(rec), const Size(320, 150));
         rec.endRecording();
       }
     }

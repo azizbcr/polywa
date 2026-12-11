@@ -188,8 +188,16 @@ void pill(Canvas c, String text, double x, double y, double w, Color color, {dou
 }
 
 /// Text anchored like SVG text-anchor (start / middle / end) with [y] as the baseline.
-void label(Canvas c, String text, double x, double y, {double size = 11, Color color = const Color(0xFF93A3B5), FontWeight weight = FontWeight.w500, TextAlign align = TextAlign.center, String family = 'Inter', double opacity = 1}) {
+void label(Canvas c, String text, double x, double y, {double size = 11, Color color = const Color(0xFF93A3B5), FontWeight weight = FontWeight.w500, TextAlign align = TextAlign.center, String family = 'Inter', double opacity = 1, double rotate = 0}) {
   if (opacity <= 0.001 || text.isEmpty) return;
+  if (rotate != 0) {
+    c.save();
+    c.translate(x, y);
+    c.rotate(rotate * math.pi / 180);
+    label(c, text, 0, 0, size: size, color: color, weight: weight, align: align, family: family, opacity: opacity);
+    c.restore();
+    return;
+  }
   final tp = TextPainter(
     text: TextSpan(text: text, style: TextStyle(fontSize: size, color: _a(color, opacity), fontWeight: weight, fontFamily: family)),
     textDirection: TextDirection.ltr,
@@ -241,3 +249,24 @@ const cold = [Color(0xFF5B9BFF), Color(0xFF22D3EE)];
 const edge = Color(0xFF6B7C92);
 const amber = Color(0xFFFBBF24);
 const ink = Color(0xFF070B10);
+
+/// Rotates about ([ox], [oy]) and runs [draw]; used for CSS transforms with a transform-origin.
+void around(Canvas c, double ox, double oy, void Function() draw, {double rotateDeg = 0, double sx = 1, double sy = 1, double dx = 0, double dy = 0}) {
+  c.save();
+  c.translate(ox + dx, oy + dy);
+  if (rotateDeg != 0) c.rotate(rotateDeg * math.pi / 180);
+  if (sx != 1 || sy != 1) c.scale(sx, sy);
+  c.translate(-ox, -oy);
+  draw();
+  c.restore();
+}
+
+/// Draws an arc of a circle centred on the origin, angles in degrees clockwise from +x (screen coordinates).
+void arcDeg(Canvas c, double r, double startDeg, double sweepDeg, Color col, double width, {double drawn = 1, StrokeCap cap = StrokeCap.butt, double opacity = 1}) {
+  if (drawn <= 0 || opacity <= 0) return;
+  c.drawArc(Rect.fromCircle(center: Offset.zero, radius: r), startDeg * math.pi / 180, sweepDeg * drawn * math.pi / 180, false, Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = width
+    ..strokeCap = cap
+    ..color = col.withValues(alpha: col.a * opacity));
+}
