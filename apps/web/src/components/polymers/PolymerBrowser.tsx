@@ -32,7 +32,7 @@ export function PolymerBrowser({ items, categories }: { items: BrowserItem[]; ca
     return items.filter((p) => (!cat || p.categorySlug === cat) && (!morph || p.morphology === morph) && matchesSearch(q, p.search));
   }, [items, q, cat, morph]);
   const chip = (active: boolean) =>
-    `shrink-0 rounded-sm border px-3 py-1.5 text-sm font-medium transition-colors ${active ? 'border-fg bg-fg text-bg' : 'border-border bg-surface text-fg hover:border-fg/50'}`;
+    `shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${active ? 'border-teal/60 bg-teal/15 text-teal' : 'border-border bg-surface text-fg hover:border-primary hover:text-primary'}`;
 
   // With no filter the list reads like a catalogue: one ruled section per category.
   const grouped = !cat && !morph && !q.trim();
