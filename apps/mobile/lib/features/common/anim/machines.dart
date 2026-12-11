@@ -1,3 +1,4 @@
+import 'compounding_line.dart';
 import 'extrusion_line.dart';
 import 'injection_machine.dart';
 import 'machine.dart';
@@ -8,5 +9,6 @@ export 'machine.dart';
 MachineScene? machineFor(String slug, List<String> stages) => switch (slug) {
       'injection-molding' => InjectionMachineScene(stages),
       'extrusion' => ExtrusionLineScene(stages),
+      'twin-screw-compounding' => CompoundingLineScene(stages),
       _ => null,
     };
