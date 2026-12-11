@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 import '../../core/content/content.dart';
 import '../../core/i18n/strings.dart';
 import '../../core/theme/tokens.g.dart';
+import '../common/anim/recycling_line.dart';
 import '../common/anim/figures.dart';
+import 'process_deep_screen.dart' show PartExplorer;
 import '../common/ui.dart';
 
 Widget _sub(BuildContext context, String t) => Padding(
@@ -55,13 +57,18 @@ class RecyclingScreen extends StatelessWidget {
           SectionTitle(s('recycling.routes')),
           for (final r in routes) tile(r),
           SectionTitle(s('recycling.chain')),
-          for (var i = 0; i < steps.length; i++)
-            tile(steps[i],
-                leading: CircleAvatar(
-                  radius: 14,
-                  backgroundColor: theme.colorScheme.primary.withValues(alpha: 0.12),
-                  child: Text('${i + 1}', style: TextStyle(color: theme.colorScheme.primary, fontWeight: FontWeight.w800, fontSize: 13)),
-                )),
+          PartExplorer(
+            machine: const RecyclingLineScene(),
+            does: s('recycling.lineDoes'),
+            watch: s('recycling.watchOut'),
+            parts: [
+              for (final t in steps) (key: t.slug, name: t.name.of(locale), does: [t.summary.of(locale), for (final p in t.points.of(locale)) '• $p'].join('\n'), watch: t.watchOut.of(locale).map((w) => '$w.').join(' ')),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, 0),
+            child: Text(s('recycling.lineHint'), style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          ),
           SectionTitle(s('recycling.polymers')),
           for (final r in c.recycledPolymers)
             RuledRow(
