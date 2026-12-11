@@ -41,8 +41,8 @@ export function PolymerBrowser({ items, categories }: { items: BrowserItem[]; ca
     : [{ key: 'all', title: null as string | null, items: shown }];
 
   const row = (p: BrowserItem) => (
-    <li key={p.slug} className="border-b border-border">
-      <Link href={`/polymers/${p.slug}`} className="group flex gap-4 py-4">
+    <li key={p.slug}>
+      <Link href={`/polymers/${p.slug}`} className="group flex h-full gap-4 rounded-xl border border-border bg-surface p-3.5 transition-colors hover:border-primary/60">
         <Plaque abbreviation={p.abbreviation} structureClass={p.structureClass} size="sm" className="mt-0.5" />
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-baseline gap-x-2">
@@ -87,18 +87,18 @@ export function PolymerBrowser({ items, categories }: { items: BrowserItem[]; ca
       </div>
       <p className="text-sm text-fg-muted lg:hidden">{t('count', { count: shown.length })}</p>
       {shown.length === 0 ? (
-        <p className="border-y border-border py-10 text-center text-fg-muted">{t('empty')}</p>
+        <p className="rounded-xl border border-border bg-surface py-10 text-center text-fg-muted">{t('empty')}</p>
       ) : (
         <div className="space-y-10">
           {sections.map((g) => (
             <section key={g.key} aria-label={g.title ?? undefined}>
               {g.title && (
-                <h2 className="flex items-baseline justify-between border-b border-fg/80 pb-2 font-display text-xl font-bold text-fg">
+                <h2 className="flex items-baseline justify-between border-b border-border pb-2 font-display text-xl font-bold text-fg">
                   {g.title}
                   <span className="font-sans text-sm font-normal text-fg-muted tnum">{g.items.length}</span>
                 </h2>
               )}
-              <ul className="grid lg:grid-cols-2 lg:gap-x-12">{g.items.map(row)}</ul>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{g.items.map(row)}</ul>
             </section>
           ))}
         </div>
