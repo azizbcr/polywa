@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/i18n/strings.dart';
 import '../../core/theme/tokens.g.dart';
+import '../common/step_loop.dart';
 import '../common/ui.dart';
 
 class TestMethodScreen extends StatelessWidget {
@@ -39,6 +40,10 @@ class TestMethodScreen extends StatelessWidget {
               ),
             ]),
           ),
+          if (s('testAnim.$slug.s0') != 'testAnim.$slug.s0') ...[
+            h(s('testing2.howItRuns')),
+            StepLoop(title: s('testAnim.$slug.title'), steps: [for (var i = 0; i < 4; i++) s('testAnim.$slug.s$i')]),
+          ],
           h(s('testing.measures')),
           Padding(padding: const EdgeInsets.symmetric(horizontal: Space.s4), child: Text(m.measures.of(locale))),
           h(s('testing.principle')),

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/i18n/strings.dart';
 import '../../core/theme/tokens.g.dart';
+import '../common/step_loop.dart';
 import '../common/ui.dart';
 
 class ProcessesScreen extends StatelessWidget {
@@ -120,6 +121,7 @@ class _ProcessTroubleshootingScreenState extends State<ProcessTroubleshootingScr
               childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               expandedCrossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                if (_anim(s, d.slug) case final a?) Padding(padding: const EdgeInsets.only(top: 4, bottom: 4), child: a),
                 sub(s('processes.symptoms')),
                 Bullets(d.symptoms.of(locale)),
                 sub(s('processes.causes')),
@@ -138,4 +140,26 @@ class _ProcessTroubleshootingScreenState extends State<ProcessTroubleshootingScr
       }),
     );
   }
+}
+
+/// Step captions of a defect's animation (same text as the web SVG), or null if it has none.
+Widget? _anim(Strings s, String slug) {
+  bool has(String k) => s(k) != k;
+  if (has('defectAnim.$slug.defect')) {
+    return StepLoop(
+      title: s('defectAnim.$slug.title'),
+      tag: s('defectAnim.$slug.tag'),
+      margin: EdgeInsets.zero,
+      steps: [s('defectAnim.common.close'), s('defectAnim.common.inject'), s('defectAnim.$slug.defect'), s('defectAnim.$slug.cool'), s('defectAnim.$slug.eject')],
+    );
+  }
+  if (has('extrusionAnim.$slug.cause')) {
+    return StepLoop(
+      title: s('extrusionAnim.$slug.title'),
+      tag: s('extrusionAnim.$slug.tag'),
+      margin: EdgeInsets.zero,
+      steps: [s('extrusionAnim.common.melt'), s('extrusionAnim.$slug.cause'), s('extrusionAnim.$slug.result')],
+    );
+  }
+  return null;
 }
