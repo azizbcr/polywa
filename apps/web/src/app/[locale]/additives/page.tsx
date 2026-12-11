@@ -51,7 +51,7 @@ export default async function AdditivesPage({ params }: { params: Promise<{ loca
         <table className="w-full min-w-[46rem] border-collapse text-sm">
           <caption className="sr-only">{t('matrixCaption')}</caption>
           <thead>
-            <tr className="border-b-2 border-fg text-left align-bottom">
+            <tr className="border-b border-border text-left align-bottom">
               <th scope="col" className="sticky left-0 z-10 bg-bg py-2 pr-4 font-display text-base font-semibold text-fg">{t('additive')}</th>
               {AREAS.map((area) => (
                 <th key={area} scope="col" className="w-[4.5rem] px-1 py-2 text-center text-xs font-medium leading-tight text-fg-muted">{t(`areas.${area}` as 'areas.heat')}</th>
