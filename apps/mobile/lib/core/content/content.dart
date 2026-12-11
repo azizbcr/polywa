@@ -345,6 +345,25 @@ class MarketScene {
 }
 
 /// Everything from packages/content, shipped as assets/content/content.json (kept in sync by a CI test).
+/// A brand engineers type for a polymer ("Ultramid" → PA6, PA66, PPA). Same data as TRADE_NAMES in packages/content.
+class TradeName {
+  TradeName.fromJson(Map<String, dynamic> j)
+      : slug = j['slug'] as String,
+        name = j['name'] as String,
+        owner = j['owner'] as String,
+        polymers = List<String>.from(j['polymers'] as List),
+        kind = Bi.from(j['kind']),
+        note = j['note'] == null ? null : Bi.from(j['note']),
+        stockShapes = j['stockShapes'] == true;
+  final String slug;
+  final String name;
+  final String owner;
+  final List<String> polymers;
+  final Bi kind;
+  final Bi? note;
+  final bool stockShapes;
+}
+
 class Content {
   Content.fromJson(Map<String, dynamic> j)
       : polymers = [
@@ -393,6 +412,7 @@ class Content {
         processDeep = {for (final d in j['processDeep'] as List) d['slug'] as String: ProcessDeep.fromJson(d as Map<String, dynamic>)},
         marketScenes = {for (final e in (j['marketScenes'] as Map<String, dynamic>).entries) e.key: MarketScene.fromJson(e.value as Map<String, dynamic>)},
         polymerProcessing = {for (final p in j['polymerProcessing'] as List) p['slug'] as String: PolymerProcessing.fromJson(p as Map<String, dynamic>)},
+        tradeNames = [for (final t in (j['tradeNames'] as List? ?? const [])) TradeName.fromJson(t as Map<String, dynamic>)],
         reviewed = {
           for (final kind in const ['overviews', 'testMethods', 'glossary', 'processes', 'additives', 'recyclingTopics', 'recycledPolymers', 'defects', 'processDeep', 'polymerProcessing'])
             for (final item in (j[kind] as List? ?? const []))
@@ -423,6 +443,7 @@ class Content {
   final Map<String, ProcessDeep> processDeep;
   final Map<String, MarketScene> marketScenes;
   final Map<String, PolymerProcessing> polymerProcessing;
+  final List<TradeName> tradeNames;
   /// `list:slug` keys of every item an editor has reviewed (review: 'reviewed' in packages/content).
   final Set<String> reviewed;
   bool isReviewed(String kind, String slug) => reviewed.contains('$kind:$slug');
@@ -443,8 +464,10 @@ class Content {
   /// Text searched for one polymer: abbreviation, both names and aliases, folded (same as polymerSearchText()).
   String polymerSearchText(String slug) {
     final p = polymer(slug);
-    return [if (p != null) ...[p.abbreviation, p.name.en, p.name.tr], ...?aliases[slug]].map(foldSearch).join(' | ');
+    return [if (p != null) ...[p.abbreviation, p.name.en, p.name.tr], ...?aliases[slug], for (final t in tradeNamesFor(slug)) t.name].map(foldSearch).join(' | ');
   }
+
+  List<TradeName> tradeNamesFor(String polymer) => tradeNames.where((t) => t.polymers.contains(polymer)).toList();
 
   TestMethod? testMethod(String slug) => testMethods.where((m) => m.slug == slug).firstOrNull;
   List<Additive> additivesFor(String polymer) => additives.where((a) => a.typicalPolymers.contains(polymer)).toList();

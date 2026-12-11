@@ -95,7 +95,8 @@ describe('polymer search', () => {
     expect(find('naylon')).toEqual(['pa6', 'pa66']);
     expect(find('Nylon')).toEqual(['pa6', 'pa66']);
     expect(find('pleksi')).toEqual(['pmma']);
-    expect(find('teflon')).toEqual(['ptfe']);
+    // Teflon is also a trade name for FEP and PFA (trade-names.ts).
+    expect(find('teflon')).toEqual(['ptfe', 'fep', 'pfa']);
     // Blends with PC also match, but plain PC comes first.
     expect(find('polycarbonate')[0]).toBe('pc');
     expect(find('polikarbonat')[0]).toBe('pc');

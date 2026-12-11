@@ -14,9 +14,15 @@ void main() {
     expect(find('naylon'), ['pa6', 'pa66']);
     expect(find('Nylon'), ['pa6', 'pa66']);
     expect(find('pleksi'), ['pmma']);
-    expect(find('teflon'), ['ptfe']);
+    expect(find('teflon'), ['ptfe', 'fep', 'pfa']); // Teflon is also a trade name for FEP and PFA
     expect(find('polycarbonate').first, 'pc'); // PC blends match too
     expect(find('polikarbonat').first, 'pc');
+  });
+
+  test('finds polymers and brands by trade name', () {
+    expect(matchesSearch('ultramid', c.polymerSearchText('pa66')), isTrue);
+    expect(c.tradeNamesFor('pc').map((t) => t.name), contains('Makrolon'));
+    expect(c.tradeNames.length, greaterThan(50));
   });
 
   test('ignores Turkish letters, case and spaces', () {

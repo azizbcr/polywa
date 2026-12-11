@@ -48,6 +48,7 @@ class HomeScreen extends StatelessWidget {
         ];
         final tools = [
           ('markets', '/markets'),
+          ('tradeNames', '/trade-names'),
           ('calculators', '/calculate'),
           ('additives', '/additives'),
           ('recycling', '/recycling'),

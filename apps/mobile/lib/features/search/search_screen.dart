@@ -21,6 +21,9 @@ String _both(Bi b) => foldSearch('${b.en} ${b.tr}');
 
 /// Same index as the web's buildSearchIndex(): static content only, mobile routes.
 List<SearchEntry> buildSearchIndex(Content c, String locale, String Function(String key) calcTitle, String Function(String key) calcDescription) => [
+      for (final t in c.tradeNames)
+        SearchEntry('tradeName', '${t.name} · ${t.owner}', _clip(t.kind.of(locale)),
+            Uri(path: '/trade-names', queryParameters: {'q': t.name}).toString(), foldSearch('${t.name} ${t.owner}')),
       for (final p in c.polymers)
         SearchEntry('polymer', '${p.abbreviation} · ${p.name.of(locale)}', _clip(c.overviews[p.slug]?.summary.of(locale) ?? ''), '/materials/${p.slug}', c.polymerSearchText(p.slug)),
       for (final key in calculatorGroups.values.expand((k) => k))
@@ -34,7 +37,7 @@ List<SearchEntry> buildSearchIndex(Content c, String locale, String Function(Str
         SearchEntry('term', g.term.of(locale), _clip(g.definition.of(locale)), Uri(path: '/glossary', queryParameters: {'q': g.term.of(locale)}).toString(), _both(g.term)),
     ];
 
-const _kindOrder = ['polymer', 'calculator', 'test', 'process', 'defect', 'additive', 'recycling', 'term'];
+const _kindOrder = ['polymer', 'tradeName', 'calculator', 'test', 'process', 'defect', 'additive', 'recycling', 'term'];
 const _maxPerKind = 8;
 
 /// Results grouped by kind; titles that start with the query come first within each kind.

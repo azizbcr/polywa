@@ -594,7 +594,8 @@
         "water_absorption_24h": "Water uptake",
         "density": "Density"
       }
-    }
+    },
+    "tradeNames": "Trade names"
   },
   "auth": {
     "signIn": "Sign in",
@@ -1041,7 +1042,8 @@
       "glossary": "Dictionary",
       "additives": "Additives",
       "recycling": "Recycling",
-      "markets": "Applications"
+      "markets": "Applications",
+      "tradeNames": "Trade names"
     },
     "termTitle": "Term of the day",
     "draftNote": "Draft content, pending editorial review.",
@@ -1301,7 +1303,8 @@
       "additive": "Additives",
       "recycling": "Recycling",
       "term": "Glossary",
-      "defect": "Process defects"
+      "defect": "Process defects",
+      "tradeName": "Trade names"
     }
   },
   "units": {
@@ -1743,5 +1746,22 @@
     ],
     "useTitle": "Using the data",
     "use": "Values are for orientation and early material selection. Before you design or buy, check the current datasheet of the exact grade you will use."
+  },
+  "tradeNames": {
+    "title": "Trade names",
+    "lead": "Ultramid, Makrolon, Delrin… Find which polymer a brand is, who makes it, and the grades with sourced values in Polywa.",
+    "search": "Search trade names",
+    "placeholder": "Brand, maker or polymer, e.g. Ultramid, Covestro, PA66",
+    "filters": {
+      "all": "All",
+      "resin": "Resins and compounds",
+      "shapes": "Stock shapes",
+      "withGrades": "With sourced grades"
+    },
+    "none": "No trade name matches. Try the polymer abbreviation instead.",
+    "sourcedGrades": "Grades with sourced values in Polywa",
+    "count": "{count} brands",
+    "otherGrades": "Other sourced grades",
+    "disclaimer": "Trade names are trademarks of their owners. A brand usually covers many grades with very different properties: always use the datasheet of the exact grade."
   }
 }

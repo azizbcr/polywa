@@ -14,6 +14,8 @@ export { PROCESS_DEFECTS, getDefect } from './defects';
 export { MFI_SHIFTS, MFI_TESTING_RULES } from './mfi-guide';
 export { MARKETS, getMarket, polymersForMarket } from './markets';
 export type { Market } from './markets';
+export { TRADE_NAMES, tradeNamesFor } from './trade-names';
+export type { TradeName } from './trade-names';
 
 import { GLOSSARY } from './glossary';
 import { PROCESSES } from './processes';
