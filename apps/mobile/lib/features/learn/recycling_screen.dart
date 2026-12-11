@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/content/content.dart';
 import '../../core/i18n/strings.dart';
 import '../../core/theme/tokens.g.dart';
+import '../common/anim/figures.dart';
 import '../common/ui.dart';
 
 Widget _sub(BuildContext context, String t) => Padding(
@@ -126,6 +127,12 @@ class RecycledPolymerScreen extends StatelessWidget {
           Text(r.name.of(locale), style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: Space.s2),
           Text(r.summary.of(locale), style: theme.textTheme.bodyLarge),
+          const SizedBox(height: Space.s4),
+          RecycleLoop(
+            center: 'r${r.slug.substring(1).toUpperCase()}',
+            stations: [for (var i = 0; i < 5; i++) s('recycling.loop.s$i')],
+            note: s('recycling.loopNote'),
+          ),
           for (final (key, list, color) in blocks) ...[_sub(context, s('recycling.$key')), Bullets(list.of(locale), color: color)],
           _sub(context, s('recycling.appliesTo')),
           Wrap(spacing: Space.s2, runSpacing: Space.s2, children: [
