@@ -44,7 +44,7 @@ export default async function ProcessPage({ params }: Params) {
         <h1 className="font-display text-[2.2rem] font-bold leading-tight text-fg sm:text-5xl">{pick(p.name, locale)}</h1>
         <p className="mt-3 text-lg text-fg-muted">{pick(p.summary, locale)}</p>
       </header>
-      <DraftNote />
+      <DraftNote review={p.review} />
 
       <section className="max-w-3xl">
         <h2 className="mb-3 font-display text-xl font-semibold text-fg">{t('steps')}</h2>

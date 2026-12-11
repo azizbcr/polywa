@@ -392,7 +392,12 @@ class Content {
         markets = [for (final m in j['markets'] as List) Market.fromJson(m as Map<String, dynamic>)],
         processDeep = {for (final d in j['processDeep'] as List) d['slug'] as String: ProcessDeep.fromJson(d as Map<String, dynamic>)},
         marketScenes = {for (final e in (j['marketScenes'] as Map<String, dynamic>).entries) e.key: MarketScene.fromJson(e.value as Map<String, dynamic>)},
-        polymerProcessing = {for (final p in j['polymerProcessing'] as List) p['slug'] as String: PolymerProcessing.fromJson(p as Map<String, dynamic>)};
+        polymerProcessing = {for (final p in j['polymerProcessing'] as List) p['slug'] as String: PolymerProcessing.fromJson(p as Map<String, dynamic>)},
+        reviewed = {
+          for (final kind in const ['overviews', 'testMethods', 'glossary', 'processes', 'additives', 'recyclingTopics', 'recycledPolymers', 'defects', 'processDeep', 'polymerProcessing'])
+            for (final item in (j[kind] as List? ?? const []))
+              if ((item as Map)['review'] == 'reviewed') '$kind:${item['slug']}',
+        };
 
   final List<PolymerEntry> polymers;
   final Map<String, Bi> categories;
@@ -418,6 +423,9 @@ class Content {
   final Map<String, ProcessDeep> processDeep;
   final Map<String, MarketScene> marketScenes;
   final Map<String, PolymerProcessing> polymerProcessing;
+  /// `list:slug` keys of every item an editor has reviewed (review: 'reviewed' in packages/content).
+  final Set<String> reviewed;
+  bool isReviewed(String kind, String slug) => reviewed.contains('$kind:$slug');
 
   /// Scene parts commonly made of this polymer, grouped by market slug (same as polymerInScenes()).
   Map<String, List<({String key, Bi name})>> scenesFor(String slug) => {

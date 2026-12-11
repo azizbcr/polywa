@@ -3,7 +3,6 @@ import { RECYCLING_PROBLEMS, RECYCLING_QC, TEST_METHODS } from '@polywa/content'
 import { Link } from '@/i18n/navigation';
 import { RuledLink } from '@/components/ui/RuledLink';
 import { PageHero } from '@/components/layout/PageHero';
-import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
 import { MarkList } from '@/components/additives/Lists';
 import { OpenHashDetails } from '@/components/content/OpenHashDetails';
@@ -29,7 +28,6 @@ export default async function RecyclingTroubleshootingPage({ params }: { params:
     <div className="space-y-10">
       <Link href="/recycling" className="text-sm text-primary hover:underline">← {t('title')}</Link>
       <PageHero photo="recyclingBales" title={t('troubleshooting')} lead={t('troubleshootingLead')} />
-      <DraftNote />
       <OpenHashDetails />
 
       <section className="space-y-2">

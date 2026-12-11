@@ -296,7 +296,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section aria-labelledby="tips-h">
         <div className="flex items-baseline justify-between gap-4">
           <h2 id="tips-h" className="font-display text-2xl font-bold text-fg sm:text-3xl">{t('insightsTitle')}</h2>
-          <p className="hidden text-xs text-fg-muted sm:block">{t('draftNote')}</p>
         </div>
         <ul className="-mx-4 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-4 lg:overflow-visible lg:px-0">
           {tips.map((tip, i) => (
@@ -320,7 +319,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-xs text-fg-muted sm:hidden">{t('draftNote')}</p>
       </section>
 
       <div className="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-16">

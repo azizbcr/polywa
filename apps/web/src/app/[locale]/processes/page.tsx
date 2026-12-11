@@ -1,7 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { PROCESSES, PROCESS_DEFECTS, getProcessDeepDive } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
-import { DraftNote } from '@/components/content/DraftNote';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
 import { PageHero } from '@/components/layout/PageHero';
@@ -26,7 +25,6 @@ export default async function ProcessesPage({ params }: { params: Promise<{ loca
     <div className="space-y-10">
       <div className="space-y-6">
         <PageHero photo="moldingLine" title={t('title')} lead={t('subtitle')} />
-        <DraftNote />
       </div>
 
       <section aria-labelledby="pi-pick" className="space-y-4">

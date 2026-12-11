@@ -1,7 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { GLOSSARY, PROCESSES, PROCESS_DEFECTS, TEST_METHODS, type DefectProcess } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
-import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
 import { MarkList } from '@/components/additives/Lists';
 import { OpenHashDetails } from '@/components/content/OpenHashDetails';
@@ -51,7 +50,6 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
     <div className="space-y-8">
       <Link href="/processes" className="text-sm text-primary hover:underline">← {t('title')}</Link>
       <PageHero photo="productionLine" title={t('troubleshooting')} lead={t('troubleshootingLead')} />
-      <DraftNote />
       <OpenHashDetails />
 
       <nav className="flex flex-wrap items-center gap-2" aria-label={t('troubleshooting')}>

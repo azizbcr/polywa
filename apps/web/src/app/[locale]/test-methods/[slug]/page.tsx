@@ -102,7 +102,7 @@ export default async function TestMethodPage({ params }: Params) {
         </section>
       )}
 
-      <DraftNote />
+      <DraftNote review={m.review} />
       <p className="max-w-3xl text-sm text-fg-muted">{t('standardsNote')}</p>
     </article>
   );

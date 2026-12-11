@@ -158,7 +158,7 @@ export default async function PolymerPage({ params }: Params) {
       {overview && (
         <section id="overview" aria-labelledby="overview-h" className="scroll-mt-24 space-y-5">
           <h2 id="overview-h" className={heading}>{tx('overview')}</h2>
-          {overview.review === 'draft' && <DraftNote />}
+          <DraftNote review={overview.review} />
           <div className="grid gap-4 md:grid-cols-3">
             {([['strengths', overview.strengths, 'border-t-[#34D399]'], ['limitations', overview.limitations, 'border-t-[#F0A030]'], ['applications', overview.applications, 'border-t-[#5B9BFF]']] as const).map(([key, list, tone]) => (
               <div key={key} className={`rounded-xl border border-border border-t-4 ${tone} bg-surface p-5`}>
@@ -242,7 +242,7 @@ export default async function PolymerPage({ params }: Params) {
       {processing && (
         <section id="processing" className="scroll-mt-24 space-y-5">
           <h2 className={heading}>{t('deep.processing')}</h2>
-          {processing.review === 'draft' && <DraftNote />}
+          <DraftNote review={processing.review} />
           <div className="grid gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
             <div className={`rounded-xl border-2 ${dryTone[processing.drying]} bg-surface p-5`}>
               <p className="text-xs font-semibold">{t('deep.drying')}</p>

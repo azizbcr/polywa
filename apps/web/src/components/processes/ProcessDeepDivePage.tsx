@@ -237,7 +237,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
         <ChipLinks label={td('polymers')} items={guide.typicalPolymers.map((s) => ({ href: `/polymers/${s}`, text: name(s).abbreviation, title: name(s).name }))} />
         <ChipLinks label={tc('calculatorsLink')} items={(guide.relatedCalculators ?? []).map((k) => ({ href: `/calculators/${k}`, text: tcalc(`items.${k}.title` as 'items.density.title') }))} />
       </div>
-      <DraftNote />
+      <DraftNote review={guide.review} />
     </article>
   );
 }

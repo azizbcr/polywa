@@ -68,7 +68,7 @@ class ProcessesScreen extends StatelessWidget {
                   Bullets(p.watchOut.of(locale), color: theme.colorScheme.error),
                 ],
               ),
-          DraftNote(s('content.draftNote')),
+          ReviewNote(label: s('content.inReview'), note: s('content.inReviewNote')),
           const SizedBox(height: 32),
         ]);
       }),
@@ -104,7 +104,7 @@ class _ProcessTroubleshootingScreenState extends State<ProcessTroubleshootingScr
         final items = _process == null ? c.defects : c.defects.where((d) => d.process == _process).toList();
         return ListView(padding: const EdgeInsets.only(bottom: Space.s8), children: [
           Padding(padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0), child: Text(s('processes.troubleshootingLead'))),
-          DraftNote(s('content.draftNote')),
+          ReviewNote(label: s('content.inReview'), note: s('content.inReviewNote')),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Space.s4, vertical: Space.s2),
             child: Wrap(spacing: Space.s2, runSpacing: Space.s2, children: [

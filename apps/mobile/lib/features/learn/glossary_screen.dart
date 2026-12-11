@@ -58,7 +58,7 @@ class _GlossaryScreenState extends State<GlossaryScreen> {
                 ],
               ],
             ),
-          DraftNote(s('content.draftNote')),
+          ReviewNote(label: s('content.inReview'), note: s('content.inReviewNote')),
           const SizedBox(height: 32),
         ]);
       }),

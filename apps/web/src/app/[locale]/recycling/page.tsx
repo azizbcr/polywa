@@ -1,7 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { RECYCLING_TOPICS, RECYCLED_POLYMERS } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
-import { DraftNote } from '@/components/content/DraftNote';
 import { MarkList } from '@/components/additives/Lists';
 import { RuledLink } from '@/components/ui/RuledLink';
 import { pick } from '@/lib/content/locale';
@@ -27,7 +26,6 @@ export default async function RecyclingPage({ params }: { params: Promise<{ loca
   return (
     <div className="space-y-10">
       <PageHero photo="recyclingBales" title={t('title')} lead={t('subtitle')} />
-      <DraftNote />
 
       <section aria-labelledby="routes-h">
         <h2 id="routes-h" className="border-b border-border pb-2 font-display text-xl font-bold text-fg">{t('routes')}</h2>

@@ -1,7 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ADDITIVES, ADDITIVE_GROUPS, type EffectArea } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
-import { DraftNote } from '@/components/content/DraftNote';
 import { TrendMark } from '@/components/additives/Trend';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
@@ -26,7 +25,6 @@ export default async function AdditivesPage({ params }: { params: Promise<{ loca
   return (
     <div className="space-y-6">
       <PageHero photo="masterbatch" title={t('title')} lead={t('subtitle')} />
-      <DraftNote />
       <p className="max-w-3xl border-l-2 border-warning pl-4 text-sm text-fg">{t('caveat')}</p>
 
       <nav aria-label={t('title')} className="flex flex-wrap gap-x-5 gap-y-1 border-y border-border py-3 text-sm">

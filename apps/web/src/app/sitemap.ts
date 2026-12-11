@@ -32,6 +32,7 @@ export function sitemapPaths(): PagePath[] {
     '/recycling/mfi-guide',
     ...RECYCLED_POLYMERS.map((r) => `/recycling/${r.slug}` as const),
     '/glossary',
+    '/editorial',
     ...GLOSSARY.map((g) => `/glossary/${g.slug}` as const),
   ];
 }

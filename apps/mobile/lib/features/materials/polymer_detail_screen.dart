@@ -68,7 +68,7 @@ class PolymerDetailScreen extends StatelessWidget {
           ..._deepSections(context, c, locale),
           if (o != null || c.polymerProcessing[slug] != null) ...[
             const SizedBox(height: Space.s4),
-            DraftNote(s('content.draftNote')),
+            ReviewNote(label: s(c.isReviewed('overviews', slug) ? 'content.reviewed' : 'content.inReview'), note: s(c.isReviewed('overviews', slug) ? 'content.reviewedNote' : 'content.inReviewNote'), reviewed: c.isReviewed('overviews', slug)),
           ],
         ]);
       }),

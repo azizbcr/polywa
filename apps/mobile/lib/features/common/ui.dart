@@ -224,6 +224,42 @@ class Bullets extends StatelessWidget {
 }
 
 /// "Draft content" note shown under editorial content.
+/// Editorial status of starter text: a quiet pill ("editor review in progress" / "reviewed by an editor")
+/// plus one line. Not a warning: the text is guidance without property values.
+class ReviewNote extends StatelessWidget {
+  const ReviewNote({required this.label, required this.note, this.reviewed = false, super.key});
+  final String label;
+  final String note;
+  final bool reviewed;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    final ok = dark ? DarkColors.success : LightColors.success;
+    final muted = theme.colorScheme.onSurfaceVariant;
+    final dot = reviewed ? ok : theme.colorScheme.secondary;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0),
+      child: Wrap(spacing: Space.s2, runSpacing: Space.s1, crossAxisAlignment: WrapCrossAlignment.center, children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: reviewed ? ok.withValues(alpha: 0.45) : theme.colorScheme.outlineVariant),
+          ),
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            Container(width: 6, height: 6, decoration: BoxDecoration(color: dot, shape: BoxShape.circle)),
+            const SizedBox(width: 6),
+            Text(label, style: theme.textTheme.labelSmall?.copyWith(color: reviewed ? ok : muted, fontWeight: FontWeight.w600)),
+          ]),
+        ),
+        Text(note, style: theme.textTheme.bodySmall?.copyWith(color: muted)),
+      ]),
+    );
+  }
+}
+
 class DraftNote extends StatelessWidget {
   const DraftNote(this.text, {super.key});
   final String text;

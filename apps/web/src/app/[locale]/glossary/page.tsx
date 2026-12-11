@@ -1,7 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { GLOSSARY, foldSearch } from '@polywa/content';
 import { GlossaryBrowser, type GlossaryEntry } from '@/components/glossary/GlossaryBrowser';
-import { DraftNote } from '@/components/content/DraftNote';
 import { asLocale, other } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
 import { PageHero } from '@/components/layout/PageHero';
@@ -35,7 +34,6 @@ export default async function GlossaryPage({ params }: { params: Promise<{ local
   return (
     <div className="space-y-6">
       <PageHero photo="molecule" title={t('title')} lead={t('subtitle')} />
-      <DraftNote />
       <GlossaryBrowser entries={entries} locale={l} />
     </div>
   );

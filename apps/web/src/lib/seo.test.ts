@@ -27,7 +27,7 @@ describe('seo', () => {
     const paths = sitemapPaths();
     expect(new Set(paths).size).toBe(paths.length);
     expect(paths).toContain('/polymers/abs');
-    expect(paths.some((p) => /admin|auth|edit/.test(p))).toBe(false);
+    expect(paths.some((p) => /admin|auth|\/edit(\/|$)/.test(p))).toBe(false);
     const entries = sitemap();
     expect(entries.length).toBe(paths.length * 2);
     expect(entries.every((e) => /^https?:\/\/[^/]+\/(en|tr)(\/|$)/.test(e.url))).toBe(true);

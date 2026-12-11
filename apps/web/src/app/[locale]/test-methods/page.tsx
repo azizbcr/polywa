@@ -1,7 +1,6 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { TEST_METHODS, type TestCategory } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
-import { DraftNote } from '@/components/content/DraftNote';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
 import { PageHero } from '@/components/layout/PageHero';
@@ -32,7 +31,6 @@ export default async function TestEquipmentPage({ params }: { params: Promise<{ 
           </a>
         ))}
       </nav>
-      <DraftNote />
       {groups.map(({ c, items }) => (
         <section key={c} id={`cat-${c}`} aria-labelledby={`cat-${c}-h`} className="scroll-mt-24">
           <h2 id={`cat-${c}-h`} className="flex items-baseline justify-between border-b border-border pb-2 font-display text-xl font-bold text-fg sm:text-2xl">

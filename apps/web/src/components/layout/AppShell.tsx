@@ -99,6 +99,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
               </span>
             </p>
             <p className="mt-3 text-sm leading-relaxed text-fg-muted">{tf('principles')}</p>
+            <Link href="/editorial" className="mt-2 inline-block text-sm text-primary hover:underline">{tf('editorial')} →</Link>
           </div>
           {footerCols.map((col) => (
             <nav key={col.title} aria-label={col.title}>

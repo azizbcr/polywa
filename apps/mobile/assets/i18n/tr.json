@@ -705,7 +705,12 @@
     "calculatorsLink": "İlgili hesaplayıcılar",
     "search": "Ara",
     "noResults": "“{q}” ile eşleşen bir şey yok. Daha kısa bir kelime ya da diğer dili deneyin.",
-    "all": "Tümü"
+    "all": "Tümü",
+    "inReview": "Editör incelemesi sürüyor",
+    "inReviewNote": "Genel mühendislik bilgisiyle yazılmış rehber metin; özellik değeri içermez.",
+    "reviewed": "Editör incelemesinden geçti",
+    "reviewedNote": "Bu metin bir editör tarafından kaynaklara göre kontrol edildi.",
+    "howWeWork": "Nasıl çalışıyoruz"
   },
   "glossary": {
     "title": "Sözlük",
@@ -1371,7 +1376,8 @@
     "tools": "Araçlar",
     "principles": "Türkçe ve İngilizce polimer mühendisliği başvuru kaynağı. Her özellik değeri kaynağını ve test standardını gösterir, editör onayı bekleyen değerler işaretlidir, eksik veriler tahminle doldurulmaz.",
     "note": "Değerler yön göstermek içindir. Satın aldığınız kalitenin güncel veri sayfasıyla mutlaka doğrulayın.",
-    "markets": "Uygulama alanları"
+    "markets": "Uygulama alanları",
+    "editorial": "Nasıl çalışıyoruz"
   },
   "markets": {
     "title": "Uygulama alanları",
@@ -1703,5 +1709,39 @@
       "tag": "Düzensiz et",
       "cue": "Çekici"
     }
+  },
+  "editorial": {
+    "title": "Nasıl çalışıyoruz",
+    "lead": "Polywa iki tür içeriği ayrı tutar: bir kaynaktan gelmesi gereken sayılar ve onları kullanmana yardım eden açıklamalar. Her biri şöyle ele alınır.",
+    "valuesTitle": "Özellik değerleri",
+    "values": [
+      "Her sayı adı belli bir kaynaktan gelir: üretici veri sayfası veya ürün sayfası, standart ya da literatür. Kaynak, kalite ve test koşulları değerin yanında gösterilir.",
+      "Değerler basıldığı gibi aktarılır. Yaptığımız tek değişiklik birimin tam olarak çevrilmesidir (örneğin kg/m³ yerine g/cm³) ve satırda bu belirtilir.",
+      "Hiçbir değer tahminle doldurulmaz. Kaynak bir değer vermiyorsa hücre boş kalır.",
+      "Kalite değerleri o kaliteye aittir. Cam elyaflı bir kalite, takviyesiz polimerin yerine asla kullanılmaz."
+    ],
+    "statusTitle": "Durum etiketleri ne anlama gelir",
+    "statuses": [
+      [
+        "İncelemede",
+        "Kaynaktan girildi, bir editörün kaynağı açıp satırı kontrol etmesi bekleniyor."
+      ],
+      [
+        "Doğrulandı",
+        "Bir editör değeri kaynağıyla karşılaştırdı."
+      ],
+      [
+        "İtirazlı",
+        "Bir sorun bildirildi; değer yeniden kontrol ediliyor."
+      ]
+    ],
+    "textTitle": "Rehberler ve açıklamalar",
+    "text": [
+      "Proses rehberleri, hata rehberleri, sözlük terimleri ve polimer özetleri niteliksel içeriktir: sayı ya da standart numarası vermeden nasıl ve nedenini anlatır.",
+      "Her sayfa editoryal durumunu gösterir. \"Editör incelemesi sürüyor\" yazan sayfalar genel mühendislik bilgisiyle yazılmıştır ve bir editörün kaynaklara göre kontrol etmesini bekler.",
+      "Bir editör sayfayı incelediğinde sayfa \"Editör incelemesinden geçti\" olarak işaretlenir."
+    ],
+    "useTitle": "Verileri kullanırken",
+    "use": "Değerler yön göstermek ve erken malzeme seçimi içindir. Tasarlamadan ya da satın almadan önce kullanacağın kalitenin güncel veri sayfasını mutlaka kontrol et."
   }
 }
