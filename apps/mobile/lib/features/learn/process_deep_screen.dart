@@ -7,6 +7,7 @@ import '../../core/content/content.dart';
 import '../../core/i18n/strings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.g.dart';
+import '../common/anim/machines.dart';
 import '../common/ui.dart';
 
 const _stageTones = [Color(0xFF5B9BFF), Color(0xFFF0A030), Color(0xFFFF7A3C), Color(0xFF22D3EE), Color(0xFF93A3B5), Color(0xFF34D399)];
@@ -92,8 +93,12 @@ class ProcessDeepScreen extends StatelessWidget {
             ),
 
             heading(h('line'), deep.lineLead?.of(locale) ?? s('processes.deep.lineLead')),
-            _CycleStrip(stages: [for (final z in deep.stages) z.name.of(locale)]),
-            _PartExplorer(deep: deep, locale: locale, does: s('processes.deep.does'), watch: s('processes.deep.watch')),
+            if (machineFor(slug, [for (final z in deep.stages) z.name.of(locale)]) case final m?)
+              _PartExplorer(deep: deep, locale: locale, does: s('processes.deep.does'), watch: s('processes.deep.watch'), machine: m)
+            else ...[
+              _CycleStrip(stages: [for (final z in deep.stages) z.name.of(locale)]),
+              _PartExplorer(deep: deep, locale: locale, does: s('processes.deep.does'), watch: s('processes.deep.watch')),
+            ],
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Space.s4),
               child: Text(h('lineHint'), style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
@@ -312,7 +317,8 @@ class _CycleStripState extends State<_CycleStrip> {
 
 /// Numbered machine parts as chips; the picked one is explained below with its "watch out" note.
 class _PartExplorer extends StatefulWidget {
-  const _PartExplorer({required this.deep, required this.locale, required this.does, required this.watch});
+  const _PartExplorer({required this.deep, required this.locale, required this.does, required this.watch, this.machine});
+  final MachineScene? machine;
   final ProcessDeep deep;
   final String locale;
   final String does;
@@ -322,8 +328,96 @@ class _PartExplorer extends StatefulWidget {
   State<_PartExplorer> createState() => _PartExplorerState();
 }
 
-class _PartExplorerState extends State<_PartExplorer> {
+class _PartExplorerState extends State<_PartExplorer> with SingleTickerProviderStateMixin {
   int _i = 0;
+  late final AnimationController _c = AnimationController(vsync: this, duration: widget.machine?.cycle ?? const Duration(seconds: 8));
+  final _scroll = ScrollController();
+  static const _drawH = 176.0;
+
+  double get _zoom => widget.machine == null ? 1 : _drawH / widget.machine!.viewBox.height;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.machine != null) WidgetsBinding.instance.addPostFrameCallback((_) => _pick(_i));
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (widget.machine == null) return;
+    if (MediaQuery.of(context).disableAnimations) {
+      _c.value = .5;
+      _c.stop();
+    } else if (!_c.isAnimating) {
+      _c.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  void _pick(int k) {
+    if (!mounted) return;
+    setState(() => _i = k);
+    final m = widget.machine;
+    if (m == null || !_scroll.hasClients) return;
+    final spot = m.spots[widget.deep.parts[k].key];
+    if (spot == null) return;
+    final view = _scroll.position.viewportDimension;
+    final target = (spot.box.center.dx * _zoom - view / 2).clamp(0.0, _scroll.position.maxScrollExtent);
+    _scroll.animateTo(target, duration: const Duration(milliseconds: 400), curve: Curves.easeOutCubic);
+  }
+
+  void _tapAt(Offset local) {
+    final m = widget.machine!;
+    final pt = local / _zoom;
+    var best = -1;
+    var bestD = 34.0;
+    for (final (k, part) in widget.deep.parts.indexed) {
+      final s = m.spots[part.key];
+      if (s == null) continue;
+      final d = (s.dot - pt).distance;
+      if (d < bestD) {
+        bestD = d;
+        best = k;
+      }
+    }
+    if (best < 0) {
+      for (final (k, part) in widget.deep.parts.indexed) {
+        if (m.spots[part.key]?.box.contains(pt) ?? false) best = k;
+      }
+    }
+    if (best >= 0) _pick(best);
+  }
+
+  Widget _drawing() {
+    final m = widget.machine!;
+    final keys = [for (final p in widget.deep.parts) p.key];
+    final w = m.viewBox.width * _zoom;
+    return SizedBox(
+      height: _drawH,
+      child: SingleChildScrollView(
+        controller: _scroll,
+        scrollDirection: Axis.horizontal,
+        child: GestureDetector(
+          onTapUp: (d) => _tapAt(d.localPosition),
+          child: SizedBox(
+            width: w,
+            height: _drawH,
+            child: AnimatedBuilder(
+              animation: _c,
+              builder: (_, __) => CustomPaint(painter: _MachinePainter(m, _c.value, keys, keys[_i])),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -333,7 +427,16 @@ class _PartExplorerState extends State<_PartExplorer> {
     return Container(
       margin: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s3),
       decoration: BoxDecoration(color: BrandColors.navy, borderRadius: BorderRadius.circular(Radii.lg), border: Border.all(color: Colors.white12)),
+      clipBehavior: Clip.antiAlias,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        if (widget.machine != null)
+          DecoratedBox(
+            decoration: const BoxDecoration(
+              gradient: RadialGradient(colors: [Color(0xFF142235), Color(0xFF0A0F16)], radius: 1.3, center: Alignment(0, -0.4)),
+              border: Border(bottom: BorderSide(color: Colors.white12)),
+            ),
+            child: Padding(padding: const EdgeInsets.symmetric(vertical: Space.s2), child: _drawing()),
+          ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.fromLTRB(Space.s3, Space.s3, Space.s3, 0),
@@ -341,7 +444,7 @@ class _PartExplorerState extends State<_PartExplorer> {
             for (final (k, part) in parts.indexed)
               Padding(
                 padding: const EdgeInsets.only(right: 6),
-                child: _NumChip(n: k + 1, label: part.name.of(l), on: k == _i, onTap: () => setState(() => _i = k)),
+                child: _NumChip(n: k + 1, label: part.name.of(l), on: k == _i, onTap: () => _pick(k)),
               ),
           ]),
         ),
@@ -380,6 +483,27 @@ class _PartExplorerState extends State<_PartExplorer> {
       ]),
     );
   }
+}
+
+class _MachinePainter extends CustomPainter {
+  _MachinePainter(this.m, this.t, this.keys, this.active);
+  final MachineScene m;
+  final double t;
+  final List<String> keys;
+  final String active;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final z = size.height / m.viewBox.height;
+    canvas.save();
+    canvas.scale(z);
+    m.paint(canvas, t);
+    m.paintSpots(canvas, keys, active, t * m.cycle.inMilliseconds / 1000, dotScale: 1.45);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_MachinePainter old) => old.t != t || old.active != active;
 }
 
 class _NumChip extends StatelessWidget {
