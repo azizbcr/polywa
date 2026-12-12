@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/i18n/strings.dart';
 import '../../core/theme/tokens.g.dart';
 import '../common/anim/anim_widgets.dart';
 import '../common/ui.dart';
+import 'standards_widgets.dart';
 
 class TestMethodScreen extends StatelessWidget {
   const TestMethodScreen({super.key, required this.slug});
@@ -52,7 +54,34 @@ class TestMethodScreen extends StatelessWidget {
           Padding(padding: const EdgeInsets.symmetric(horizontal: Space.s4), child: Bullets(m.useItFor.of(locale))),
           h(s('testing.report')),
           Padding(padding: const EdgeInsets.symmetric(horizontal: Space.s4), child: Bullets(m.report.of(locale), color: BrandColors.teal)),
+          if (c.testStandards[slug] case final std?) ...[
+            h(s('testing.standards')),
+            if (std.noStandardNote != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s3),
+                child: Text(std.noStandardNote!.of(locale), style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+              ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.s4),
+              child: Column(children: [for (final st in std.standards) StandardCard(st, locale: locale)]),
+            ),
+            h(s('testing.specimen')),
+            Padding(padding: const EdgeInsets.symmetric(horizontal: Space.s4), child: Bullets(std.specimen.of(locale))),
+            NoteBox(title: s('testing.conditioning'), lines: std.conditioning.of(locale), color: BrandColors.teal),
+            NoteBox(title: s('testing.pitfalls'), lines: std.pitfalls.of(locale), color: const Color(0xFFF59E0B), mark: '!'),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.s2, Space.s3, Space.s4, 0),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton(onPressed: () => context.go('/testing/specimen-preparation'), child: Text('${s('testing.prepGuide')} →')),
+              ),
+            ),
+          ],
           const SizedBox(height: Space.s4),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s3),
+            child: Text(s('testing.standardsNote'), style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          ),
           ReviewNote(label: s(c.isReviewed('testMethods', slug) ? 'content.reviewed' : 'content.inReview'), note: s(c.isReviewed('testMethods', slug) ? 'content.reviewedNote' : 'content.inReviewNote'), reviewed: c.isReviewed('testMethods', slug)),
         ]);
       }),

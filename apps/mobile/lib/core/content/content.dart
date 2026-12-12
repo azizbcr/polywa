@@ -50,6 +50,56 @@ class Tip {
   final String? linkSlug;
 }
 
+class StandardRef {
+  StandardRef.fromJson(Map<String, dynamic> j)
+      : body = j['body'] as String,
+        code = j['code'] as String,
+        title = j['title'] as String,
+        covers = Bi.from(j['covers']),
+        url = j['url'] as String;
+  final String body;
+  final String code;
+  final String title;
+  final Bi covers;
+  final String url;
+}
+
+class TestStandards {
+  TestStandards.fromJson(Map<String, dynamic> j)
+      : slug = j['slug'] as String,
+        standards = [for (final s in j['standards'] as List) StandardRef.fromJson(s as Map<String, dynamic>)],
+        noStandardNote = j['noStandardNote'] == null ? null : Bi.from(j['noStandardNote']),
+        specimen = BiList.from(j['specimen']),
+        conditioning = BiList.from(j['conditioning']),
+        pitfalls = BiList.from(j['pitfalls']);
+  final String slug;
+  final List<StandardRef> standards;
+  final Bi? noStandardNote;
+  final BiList specimen;
+  final BiList conditioning;
+  final BiList pitfalls;
+}
+
+class PrepStep {
+  PrepStep.fromJson(Map<String, dynamic> j)
+      : key = j['key'] as String,
+        title = Bi.from(j['title']),
+        body = BiList.from(j['body']),
+        standards = [for (final s in j['standards'] as List) StandardRef.fromJson(s as Map<String, dynamic>)];
+  final String key;
+  final Bi title;
+  final BiList body;
+  final List<StandardRef> standards;
+}
+
+class SpecimenMapRow {
+  SpecimenMapRow.fromJson(Map<String, dynamic> j)
+      : specimen = Bi.from(j['specimen']),
+        tests = List<String>.from(j['tests'] as List);
+  final Bi specimen;
+  final List<String> tests;
+}
+
 class TestMethod {
   TestMethod(this.slug, this.category, this.name, this.instrument, this.measures, this.principle, this.useItFor, this.report);
   final String slug;
@@ -413,6 +463,9 @@ class Content {
         marketScenes = {for (final e in (j['marketScenes'] as Map<String, dynamic>).entries) e.key: MarketScene.fromJson(e.value as Map<String, dynamic>)},
         polymerProcessing = {for (final p in j['polymerProcessing'] as List) p['slug'] as String: PolymerProcessing.fromJson(p as Map<String, dynamic>)},
         tradeNames = [for (final t in (j['tradeNames'] as List? ?? const [])) TradeName.fromJson(t as Map<String, dynamic>)],
+        testStandards = {for (final t in (j['testStandards'] as List? ?? const [])) t['slug'] as String: TestStandards.fromJson(t as Map<String, dynamic>)},
+        specimenPrep = [for (final p in (j['specimenPrep'] as List? ?? const [])) PrepStep.fromJson(p as Map<String, dynamic>)],
+        specimenMap = [for (final r in (j['specimenMap'] as List? ?? const [])) SpecimenMapRow.fromJson(r as Map<String, dynamic>)],
         reviewed = {
           for (final kind in const ['overviews', 'testMethods', 'glossary', 'processes', 'additives', 'recyclingTopics', 'recycledPolymers', 'defects', 'processDeep', 'polymerProcessing'])
             for (final item in (j[kind] as List? ?? const []))
@@ -424,6 +477,9 @@ class Content {
   final Map<String, Overview> overviews;
   final List<Tip> tips;
   final List<TestMethod> testMethods;
+  final Map<String, TestStandards> testStandards;
+  final List<PrepStep> specimenPrep;
+  final List<SpecimenMapRow> specimenMap;
   final List<Term> glossary;
   final List<Process> processes;
   final List<Need> needs;

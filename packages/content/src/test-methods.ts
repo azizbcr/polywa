@@ -3,8 +3,8 @@ import type { TestMethodGuide } from './types';
 const d = 'draft' as const;
 
 /**
- * Qualitative guides. Standard numbers (ISO/ASTM) are deliberately NOT listed here:
- * they are added in the database by an editor with a verified source.
+ * Qualitative guides (no numbers). Verified ISO/ASTM standards, specimen preparation and
+ * conditioning for each test live in test-standards.ts, keyed by the same slug.
  */
 export const TEST_METHODS: TestMethodGuide[] = [
   {
@@ -141,5 +141,68 @@ export const TEST_METHODS: TestMethodGuide[] = [
     principle: { en: 'Capillary rheometers push melt through a die at several speeds (processing shear rates). Rotational rheometers shear the melt between plates at low rates or in oscillation.', tr: 'Kapiler reometreler eriyiği farklı hızlarda bir kalıptan iter (işleme kayma hızları). Dönel reometreler eriyiği plakalar arasında düşük hızlarda veya salınımlı olarak keser.' },
     useItFor: { en: ['Simulation input for mould-filling software', 'Comparing grades beyond a single MFR point', 'Studying molecular weight distribution and branching'], tr: ['Kalıp dolum yazılımları için girdi', 'Grade’leri tek bir MFR noktasının ötesinde karşılaştırmak', 'Molekül ağırlığı dağılımı ve dallanmayı incelemek'] },
     report: { en: ['Temperatures', 'Shear rate range', 'Corrections applied (Bagley, Rabinowitsch)'], tr: ['Sıcaklıklar', 'Kayma hızı aralığı', 'Uygulanan düzeltmeler (Bagley, Rabinowitsch)'] },
+  },
+  {
+    slug: 'hdt', review: d, category: 'thermal',
+    instrument: { en: 'HDT/Vicat tester: heated oil bath or chamber with loading frames and deflection gauges', tr: 'HDT/Vicat cihazı: yükleme çerçeveli ve sehim ölçerli ısıtmalı yağ banyosu veya kabin' },
+    name: { en: 'Heat deflection temperature (HDT)', tr: 'Isıl eğilme sıcaklığı (HDT)' },
+    measures: { en: 'The temperature at which a loaded bar bends by a set amount as it is heated.', tr: 'Yüklü bir çubuğun ısıtılırken belirli bir miktar eğildiği sıcaklık.' },
+    principle: { en: 'A bar is loaded in three-point bending to a fixed stress and heated at a constant rate in oil or air. The temperature at which its deflection reaches the standard value is the HDT.', tr: 'Bir çubuk sabit bir gerilmeye kadar üç nokta eğmede yüklenir ve yağ veya havada sabit hızla ısıtılır. Sehimin standart değere ulaştığı sıcaklık HDT’dir.' },
+    useItFor: { en: ['Comparing the short-term heat resistance of grades under load', 'Seeing the effect of glass fibre, fillers or annealing', 'Screening materials for hot environments such as under-bonnet parts'], tr: ['Grade’lerin yük altındaki kısa süreli ısı dayanımını karşılaştırmak', 'Cam elyaf, dolgu veya tavlamanın etkisini görmek', 'Motor bölmesi gibi sıcak ortamlar için malzeme taramak'] },
+    report: { en: ['Method (stress level)', 'Flatwise or edgewise bar', 'Annealed or as moulded', 'Heating medium'], tr: ['Yöntem (gerilme seviyesi)', 'Çubuk yüzeyden mi kenardan mı', 'Tavlanmış mı kalıptan çıktığı gibi mi', 'Isıtma ortamı'] },
+  },
+  {
+    slug: 'vicat', review: d, category: 'thermal',
+    instrument: { en: 'HDT/Vicat tester with flat-ended needle indenters', tr: 'Düz uçlu iğne batıcılı HDT/Vicat cihazı' },
+    name: { en: 'Vicat softening temperature (VST)', tr: 'Vicat yumuşama sıcaklığı (VST)' },
+    measures: { en: 'The temperature at which a flat-ended needle sinks a set depth into a heated thermoplastic.', tr: 'Düz uçlu bir iğnenin ısıtılan bir termoplastiğe belirli bir derinlik battığı sıcaklık.' },
+    principle: { en: 'A needle with a small flat tip rests on the specimen under a fixed force while the bath heats at a constant rate. When the needle has penetrated the standard depth, the temperature is recorded.', tr: 'Küçük düz uçlu bir iğne sabit bir kuvvetle numunenin üzerinde durur, banyo sabit hızla ısınır. İğne standart derinliğe battığında sıcaklık kaydedilir.' },
+    useItFor: { en: ['Comparing softening of amorphous thermoplastics such as PS, ABS, PC and PVC', 'Checking incoming material and recycled blends'], tr: ['PS, ABS, PC ve PVC gibi amorf termoplastiklerin yumuşamasını karşılaştırmak', 'Giriş malzemesi ve geri dönüşüm karışımlarını kontrol etmek'] },
+    report: { en: ['Method code (force and heating rate)', 'Specimen thickness', 'Heating medium'], tr: ['Yöntem kodu (kuvvet ve ısıtma hızı)', 'Numune kalınlığı', 'Isıtma ortamı'] },
+  },
+  {
+    slug: 'water-absorption', review: d, category: 'physical',
+    instrument: { en: 'Analytical balance, drying oven and water bath or humidity chamber', tr: 'Hassas terazi, kurutma fırını ve su banyosu veya nem kabini' },
+    name: { en: 'Water absorption', tr: 'Su emme' },
+    measures: { en: 'How much water a plastic takes up when immersed or kept in humid air.', tr: 'Bir plastiğin suya daldırıldığında veya nemli havada tutulduğunda ne kadar su aldığı.' },
+    principle: { en: 'Dried specimens are weighed, immersed in water or kept in a humid atmosphere for a set time or until saturated, and weighed again.', tr: 'Kurutulmuş numuneler tartılır, belirli bir süre veya doygunluğa kadar suya daldırılır ya da nemli ortamda tutulur ve yeniden tartılır.' },
+    useItFor: { en: ['Predicting dimensional change and property loss of polyamides and other hygroscopic polymers', 'Comparing grades for wet or humid service'], tr: ['Poliamid ve diğer higroskopik polimerlerde boyut değişimini ve özellik kaybını öngörmek', 'Islak veya nemli ortam için grade’leri karşılaştırmak'] },
+    report: { en: ['Immersion or humid air', 'Time or saturation', 'Specimen size', 'Water temperature'], tr: ['Daldırma mı nemli hava mı', 'Süre mi doygunluk mu', 'Numune boyutu', 'Su sıcaklığı'] },
+  },
+  {
+    slug: 'moisture-content', review: d, category: 'physical',
+    instrument: { en: 'Karl Fischer titrator with oven, or moisture analyser (loss on heating)', tr: 'Fırınlı Karl Fischer titratörü veya nem analiz cihazı (ısıtmada kütle kaybı)' },
+    name: { en: 'Moisture content of granules', tr: 'Granül nem içeriği' },
+    measures: { en: 'How much water is in the granules just before processing.', tr: 'İşlemeden hemen önce granülde ne kadar su olduğu.' },
+    principle: { en: 'Karl Fischer methods heat the sample and titrate the water released, so they respond to water only. Loss-on-heating analysers weigh the sample while it is heated and count every volatile.', tr: 'Karl Fischer yöntemleri numuneyi ısıtır ve açığa çıkan suyu titre eder; bu yüzden yalnızca suya tepki verir. Isıtmada kütle kaybı cihazları numuneyi ısıtırken tartar ve tüm uçucuları sayar.' },
+    useItFor: { en: ['Checking that PA, PET, PBT or PC are dry enough before moulding', 'Finding the cause of splay, bubbles and brittle parts', 'Verifying dryer performance'], tr: ['PA, PET, PBT veya PC’nin kalıplamadan önce yeterince kuru olduğunu kontrol etmek', 'Gümüş çizgi, kabarcık ve gevrek parçaların nedenini bulmak', 'Kurutucu performansını doğrulamak'] },
+    report: { en: ['Method (Karl Fischer or loss on heating)', 'Oven temperature', 'Where and when the sample was taken'], tr: ['Yöntem (Karl Fischer veya ısıtmada kütle kaybı)', 'Fırın sıcaklığı', 'Numunenin nereden ve ne zaman alındığı'] },
+  },
+  {
+    slug: 'flammability-ul94', review: d, category: 'flammability',
+    instrument: { en: 'Flame chamber with calibrated burner, timer and specimen holders', tr: 'Kalibre brülörlü, zamanlayıcılı ve numune tutuculu alev kabini' },
+    name: { en: 'Flammability (UL 94)', tr: 'Yanabilirlik (UL 94)' },
+    measures: { en: 'How a plastic burns and self-extinguishes after a small flame is applied, expressed as a class such as HB or V-0.', tr: 'Küçük bir alev uygulandıktan sonra plastiğin nasıl yandığı ve kendiliğinden söndüğü; HB veya V-0 gibi bir sınıfla ifade edilir.' },
+    principle: { en: 'Bars are held horizontally or vertically and a standard flame is applied. Burning rate, burning time after the flame is removed and flaming drips that ignite cotton below decide the class.', tr: 'Çubuklar yatay veya dikey tutulur ve standart bir alev uygulanır. Yanma hızı, alev çekildikten sonraki yanma süresi ve alttaki pamuğu tutuşturan alevli damlalar sınıfı belirler.' },
+    useItFor: { en: ['Selecting materials for electrical and electronic housings', 'Checking flame-retardant compounds', 'Supplier approval for E&E parts'], tr: ['Elektrik ve elektronik gövdeler için malzeme seçmek', 'Alev geciktiricili kompaundları kontrol etmek', 'E&E parçalar için tedarikçi onayı'] },
+    report: { en: ['Class and the thickness it applies to', 'Colour', 'Conditioning sets'], tr: ['Sınıf ve geçerli olduğu kalınlık', 'Renk', 'Kondisyonlama setleri'] },
+  },
+  {
+    slug: 'dma', review: d, category: 'thermal',
+    instrument: { en: 'Dynamic mechanical analyser with bending, tension and shear clamps', tr: 'Eğme, çekme ve kayma bağlantılı dinamik mekanik analiz cihazı' },
+    name: { en: 'Dynamic mechanical analysis (DMA)', tr: 'Dinamik mekanik analiz (DMA)' },
+    measures: { en: 'Stiffness and damping of a solid as temperature or frequency changes: storage modulus, loss modulus and tan δ.', tr: 'Sıcaklık veya frekans değiştikçe bir katının rijitliği ve sönümü: depolama modülü, kayıp modülü ve tan δ.' },
+    principle: { en: 'A small oscillating force deforms the specimen while it is heated. The elastic and viscous parts of the response are separated to show how stiffness drops through transitions.', tr: 'Numune ısıtılırken küçük salınımlı bir kuvvet onu deforme eder. Tepkinin elastik ve viskoz kısımları ayrılarak rijitliğin geçişler boyunca nasıl düştüğü gösterilir.' },
+    useItFor: { en: ['Finding the glass transition precisely, also in filled and reinforced materials', 'Stiffness across the service temperature range', 'Degree of cure and blend compatibility'], tr: ['Camsı geçişi dolgulu ve takviyeli malzemelerde de hassas biçimde bulmak', 'Kullanım sıcaklığı aralığı boyunca rijitlik', 'Kür derecesi ve karışım uyumluluğu'] },
+    report: { en: ['Clamp type and mode', 'Frequency and heating rate', 'Which signal defines Tg'], tr: ['Bağlantı tipi ve modu', 'Frekans ve ısıtma hızı', 'Tg’yi hangi sinyalin tanımladığı'] },
+  },
+  {
+    slug: 'puncture-impact', review: d, category: 'mechanical',
+    instrument: { en: 'Instrumented falling-weight (drop tower) impact tester', tr: 'Enstrümanlı düşen ağırlık (düşme kulesi) darbe cihazı' },
+    name: { en: 'Puncture impact (falling weight)', tr: 'Delme darbe (düşen ağırlık)' },
+    measures: { en: 'Force and energy needed to puncture a plate with a falling striker, and whether it fails in a ductile or brittle way.', tr: 'Düşen bir vurucuyla bir plakayı delmek için gereken kuvvet ve enerji; kırılmanın sünek mi gevrek mi olduğu.' },
+    principle: { en: 'A weighted striker with a rounded tip falls onto a clamped plate. A load cell records force against displacement through the whole puncture.', tr: 'Yuvarlak uçlu ağırlıklı bir vurucu sıkıştırılmış bir plakanın üzerine düşer. Bir yük hücresi delme boyunca kuvveti yer değiştirmeye karşı kaydeder.' },
+    useItFor: { en: ['Impact behaviour closer to real parts than notched bars', 'Low-temperature toughness of bumpers, housings and containers', 'Ranking impact-modified grades'], tr: ['Çentikli çubuklara göre gerçek parçalara daha yakın darbe davranışı', 'Tampon, gövde ve kapların düşük sıcaklık tokluğu', 'Darbe modifiyeli grade’leri sıralamak'] },
+    report: { en: ['Plate thickness and clamping', 'Striker size and speed', 'Test temperature', 'Failure mode'], tr: ['Plaka kalınlığı ve sıkıştırma', 'Vurucu boyutu ve hızı', 'Test sıcaklığı', 'Kırılma türü'] },
   },
 ];

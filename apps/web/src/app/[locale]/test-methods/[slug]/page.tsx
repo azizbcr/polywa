@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ADDITIVES, PROCESS_DEFECTS, TEST_METHODS, getTestMethod, photoUrl } from '@polywa/content';
+import { ADDITIVES, PROCESS_DEFECTS, TEST_METHODS, getTestMethod, getTestStandards, photoUrl } from '@polywa/content';
+import { StandardsList } from '@/components/testing/StandardsList';
 import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { DraftNote } from '@/components/content/DraftNote';
@@ -36,6 +37,7 @@ export default async function TestMethodPage({ params }: Params) {
   const animLabels = anim ? await testAnimLabels(anim) : null;
   const defects = PROCESS_DEFECTS.filter((d) => d.relatedTests.includes(slug));
   const additives = ADDITIVES.filter((a) => a.relatedTests?.includes(slug));
+  const std = getTestStandards(slug);
   const siblings = TEST_METHODS.filter((x) => x.category === m.category && x.slug !== slug);
   const seen = new Set<string>();
   const termLabels = { open: tp('defect.termOpen'), close: tp('defect.termClose') };
@@ -93,6 +95,45 @@ export default async function TestMethodPage({ params }: Params) {
           ))}
         </ul>
       </section>
+
+      {std && (
+        <>
+          <section id="standards" className="grid scroll-mt-24 gap-6 lg:grid-cols-[14rem_1fr]">
+            <h2 className={heading}>{t('standards')}</h2>
+            <div className="space-y-3">
+              {std.standards.length > 0 && <StandardsList items={std.standards} locale={locale} />}
+              {std.noStandardNote && <p className="max-w-[68ch] rounded-lg border border-dashed border-border p-4 text-[15px] leading-relaxed text-fg-muted">{pick(std.noStandardNote, locale)}</p>}
+            </div>
+          </section>
+
+          <section id="specimen" className="grid scroll-mt-24 gap-6 lg:grid-cols-[14rem_1fr]">
+            <h2 className={heading}>{t('specimen')}</h2>
+            <div className="space-y-6">
+              <ol className="space-y-3">
+                {pick(std.specimen, locale).map((x, i) => (
+                  <li key={x} className="flex items-start gap-3 text-[16px] leading-relaxed text-fg">
+                    <span aria-hidden className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary tnum">{i + 1}</span>
+                    <span>{tt(x, `s${i}`)}</span>
+                  </li>
+                ))}
+              </ol>
+              <div className="rounded-lg border border-border bg-surface p-4">
+                <h3 className="text-sm font-semibold text-fg">{t('conditioning')}</h3>
+                <ul className="mt-2 space-y-1.5 text-[15px] leading-relaxed text-fg">
+                  {pick(std.conditioning, locale).map((x) => <li key={x} className="pl-4 [text-indent:-1rem] before:mr-2 before:text-teal before:content-['•']">{x}</li>)}
+                </ul>
+              </div>
+              <div className="rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/5 p-4">
+                <h3 className="text-sm font-semibold text-fg">{t('pitfalls')}</h3>
+                <ul className="mt-2 space-y-1.5 text-[15px] leading-relaxed text-fg">
+                  {pick(std.pitfalls, locale).map((x) => <li key={x} className="pl-4 [text-indent:-1rem] before:mr-2 before:text-[#F59E0B] before:content-['!']">{x}</li>)}
+                </ul>
+              </div>
+              <Link href="/test-methods/specimen-preparation" className="inline-block text-sm font-medium text-teal hover:underline">{t('prepGuide')} →</Link>
+            </div>
+          </section>
+        </>
+      )}
 
       {(defects.length > 0 || additives.length > 0 || siblings.length > 0) && (
         <section className="space-y-5 rounded-xl border border-border bg-surface p-5 sm:p-6">
