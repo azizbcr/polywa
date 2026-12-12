@@ -46,7 +46,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   const footerCols = [
-    { title: tf('reference'), links: [TABS[1], TABS[2], ...MORE.filter((m) => ['markets', 'tradeNames', 'processes', 'additives', 'recycling', 'glossary'].includes(m.key))] },
+    { title: tf('reference'), links: [TABS[1], TABS[2], ...MORE.filter((m) => ['quality', 'markets', 'tradeNames', 'processes', 'additives', 'recycling', 'glossary'].includes(m.key))] },
     { title: tf('tools'), links: [TABS[3], TABS[4], ...MORE.filter((m) => ['calculators', 'formulations'].includes(m.key))] },
   ];
   const label = (key: string) => (TABS.some((x) => x.key === key) ? tt(key as 'home') : th(`tools.${key}` as 'tools.calculators'));

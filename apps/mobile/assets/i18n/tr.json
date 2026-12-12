@@ -726,7 +726,8 @@
       "testing": "Test",
       "additives": "Katkılar",
       "processing": "İşleme",
-      "recycling": "Geri dönüşüm"
+      "recycling": "Geri dönüşüm",
+      "quality": "Kalite"
     },
     "usedInDefects": "Sorun giderme rehberinde",
     "usedInAdditives": "İlgili katkılar",
@@ -1050,7 +1051,8 @@
       "additives": "Katkı maddeleri",
       "recycling": "Geri dönüşüm",
       "markets": "Uygulama alanları",
-      "tradeNames": "Ticari adlar"
+      "tradeNames": "Ticari adlar",
+      "quality": "Kalite"
     },
     "termTitle": "Günün terimi",
     "draftNote": "Taslak içerik, editör kontrolü bekliyor.",
@@ -1312,7 +1314,8 @@
       "recycling": "Geri dönüşüm",
       "term": "Sözlük",
       "defect": "Proses hataları",
-      "tradeName": "Ticari adlar"
+      "tradeName": "Ticari adlar",
+      "quality": "Kalite"
     }
   },
   "units": {
@@ -1781,5 +1784,125 @@
     "mapTests": "Testler",
     "standardsUsed": "Bu adımın standartları",
     "back": "Test cihazları"
+  },
+  "quality": {
+    "title": "Kalite yönetimi",
+    "navTitle": "Kalite",
+    "lead": "ISO 9001, IATF 16949, otomotiv temel araçları ve 8D, balık kılçığı, 5 Neden ile problem çözme; plastik tesislerindeki tedarikçi kalite ve kalite mühendisleri için anlatıldı. Her terim bir dokunuş uzağınızda.",
+    "heroBadge": "ISO 9001:2026 güncel baskı",
+    "jump": "Bu sayfada",
+    "mapTitle": "Hepsi nasıl birbirine bağlanıyor?",
+    "mapLead": "Bir plastik parçanın kalite döngüsü: müşterinin teknik resminden şikâyete ve geri. Açmak için bir adıma dokunun.",
+    "map": {
+      "customer": "Müşteri gereklilikleri",
+      "apqp": "APQP planı",
+      "fmea": "FMEA",
+      "cp": "Kontrol planı",
+      "msa": "MSA",
+      "spc": "SPC ve Cpk",
+      "ppap": "PPAP onayı",
+      "series": "Seri üretim",
+      "complaint": "Şikâyet",
+      "eightD": "8D",
+      "loopBack": "Dersler FMEA’ya geri döner"
+    },
+    "standardsTitle": "Yönetim sistemi standartları",
+    "standardsLead": "Hangi standart, kimin ihtiyacı var ve belgelendirilir mi? Baskılar yayıncıların kataloglarından kontrol edildi.",
+    "col": {
+      "code": "Standart",
+      "what": "Nedir",
+      "who": "Plastikte kimin ihtiyacı var",
+      "cert": "Belgelendirme",
+      "edition": "Durum"
+    },
+    "certYes": "Belgelendirilir",
+    "certNo": "Belgelendirilmez",
+    "certLab": "Akreditasyon",
+    "coreTitle": "Temel araçlar (core tools)",
+    "coreLead": "Her SQA’nın okuyup sorgulaması beklenen otomotiv araç seti.",
+    "problemTitle": "Problem çözme",
+    "problemLead": "Şikâyetten doğrulanmış kök nedene ve kalıcı çözüme.",
+    "preventionTitle": "Önleme ve denetimler",
+    "preventionLead": "Hataları kaynağında durdurun ve kontrollerin yerinde kaldığını doğrulayın.",
+    "groups": {
+      "core-tools": "Temel araçlar",
+      "problem-solving": "Problem çözme",
+      "prevention": "Önleme ve denetimler"
+    },
+    "families": {
+      "quality": "Kalite",
+      "automotive": "Otomotiv",
+      "environment-safety": "Çevre ve İSG",
+      "sector": "Sektörel",
+      "audit-lab": "Denetim ve laboratuvar"
+    },
+    "abbrTitle": "Bir bakışta kısaltmalar",
+    "abbrLead": "Her müşteri e-postasında ve denetim raporunda göreceğiniz harfler.",
+    "abbrCol": {
+      "abbr": "Kısaltma",
+      "expansion": "Açılımı",
+      "meaning": "Anlamı"
+    },
+    "glossaryTitle": "Kalite sözlüğü",
+    "glossaryLead": "{count} kalite teriminin kısa tanımları. Sitede geçtikleri her yerde de altı çizili.",
+    "openGlossary": "Tam sözlüğü aç",
+    "sourcesTitle": "Kaynaklar",
+    "sourcesLead": "Standart adları, baskıları ve yayıncıları {date} tarihinde kontrol edildi. Özetler kendi ifademizdir; standart metni alıntılanmaz.",
+    "casesTitle": "Örnek vakalar",
+    "casesLead": "Plastik tesisinden senaryolar, adım adım çözüldü. Vakalar kurgusaldır ve eğitim amaçlıdır.",
+    "what": "Nedir",
+    "whenToUse": "Ne zaman kullanılır",
+    "steps": "Adım adım",
+    "outputs": "Sonunda elinizde ne olur",
+    "example": "Plastik tesisinden örnek",
+    "exampleNote": "Temsili senaryo",
+    "pitfalls": "Sık yapılan hatalar",
+    "sqaTips": "SQA ipuçları",
+    "terms": "Bu sayfadaki terimler",
+    "sources": "Kaynaklar",
+    "back": "Kalite",
+    "whoNeedsIt": "Kimin ihtiyacı var",
+    "keyIdeas": "Ana fikirler",
+    "auditorAsks": "Denetçi neyi görmek ister",
+    "relatedTools": "İlgili araçlar",
+    "standard": "Standart",
+    "checked": "{date} tarihinde kontrol edildi",
+    "termHint": "Altı çizili kelimeler kısa bir tanım açar.",
+    "cpk": {
+      "title": "Yeterlilik simülatörü",
+      "lead": "Proses ortalamasını ve dağılımını değiştirin, Cp ve Cpk’nın tepkisini izleyin. Sınırlar keyfi birimdedir.",
+      "mean": "Proses ortalaması",
+      "sigma": "Dağılım (σ)",
+      "lsl": "LSL",
+      "usl": "USL",
+      "target": "Hedef",
+      "outside": "Sınır dışında beklenen",
+      "verdictGood": "Rahatça yeterli",
+      "verdictMid": "Sınırda: müşteri gereksinimini kontrol edin",
+      "verdictBad": "Yeterli değil: ara önlem ve iyileştirme gerekli",
+      "centre": "Ortala",
+      "note": "Kararlı bir proses, normal dağılmış veri ve yeterli bir ölçüm aleti varsayılır."
+    },
+    "chart": {
+      "title": "Kontrol kartı iş başında",
+      "lead": "Parça ağırlığı, her baskı bir nokta. Sinyali yakalayın.",
+      "ucl": "UCL",
+      "lcl": "LCL",
+      "cl": "Merkez çizgi",
+      "signal": "Sinyal: kontrol sınırı dışında nokta",
+      "run": "Sinyal: tek tarafta nokta dizisi",
+      "common": "Genel neden varyasyonu: dokunmayın",
+      "replay": "Tekrar oynat",
+      "caption": "Temsili veri."
+    },
+    "pdca": {
+      "plan": "Planla",
+      "do": "Uygula",
+      "check": "Kontrol et",
+      "act": "Önlem al",
+      "wedge": "Standart",
+      "caption": "Standart, çarkın geri yuvarlanmasını engelleyen takozdur."
+    },
+    "interactive": "İnteraktif"
   }
 }

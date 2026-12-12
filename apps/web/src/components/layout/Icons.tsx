@@ -60,3 +60,7 @@ export const IconMarkets = ({ className }: P) => (
 export const IconTag = ({ className }: P) => (
   <svg {...base} className={className}><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z" /><circle cx="7.5" cy="7.5" r="1.5" /></svg>
 );
+/** Shield with a check: quality management. */
+export const IconQuality = ({ className }: P) => (
+  <svg {...base} className={className}><path d="M12 3 5 6v5.5c0 4.4 3 8 7 9.5 4-1.5 7-5.1 7-9.5V6z" /><path d="m8.8 12 2.2 2.2 4.4-4.6" /></svg>
+);

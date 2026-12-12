@@ -1,4 +1,5 @@
 import type { GlossaryTerm } from './types';
+import { QUALITY_GLOSSARY } from './quality-glossary';
 
 const d = 'draft' as const;
 
@@ -832,4 +833,5 @@ export const GLOSSARY: GlossaryTerm[] = [
     aliases: { en: ['ejector'], tr: ['itici'] },
     related: ['flash', 'injection-molding'],
   },
+  ...QUALITY_GLOSSARY,
 ];

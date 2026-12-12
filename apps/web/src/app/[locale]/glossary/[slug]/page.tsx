@@ -31,7 +31,7 @@ const TEST_FOR: Record<string, AnimatedTest> = {
 
 const MORPH_FOR: Record<string, MorphKind> = { amorphous: 'amorph', 'semi-crystalline': 'semi', crystallinity: 'semi', spherulite: 'semi', elastomer: 'elastomer', 'cross-linking': 'thermoset', thermoset: 'thermoset', vulcanization: 'elastomer', curing: 'thermoset' };
 const PROCESS_FOR: Record<string, string> = { 'injection-molding': 'injection-molding', gate: 'injection-molding', 'hot-runner': 'injection-molding', cushion: 'injection-molding', 'back-pressure': 'injection-molding', 'switch-over': 'injection-molding', 'ejector-pin': 'injection-molding', extruder: 'extrusion', 'screw-l-d': 'extrusion', 'die-swell': 'extrusion', 'draw-down': 'extrusion', compounding: 'twin-screw-compounding', masterbatch: 'twin-screw-compounding' };
-const PHOTO_FOR: Record<string, PhotoKey> = { polymer_science: 'molecule', thermal: 'testLab', rheology: 'granules', additives: 'masterbatch', processing: 'moldingLine', recycling: 'recyclingBales', testing: 'testLab' };
+const PHOTO_FOR: Record<string, PhotoKey> = { polymer_science: 'molecule', thermal: 'testLab', rheology: 'granules', additives: 'masterbatch', processing: 'moldingLine', recycling: 'recyclingBales', testing: 'testLab', quality: 'productionLine' };
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => GLOSSARY.map((g) => ({ locale, slug: g.slug })));

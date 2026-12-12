@@ -14,7 +14,7 @@ export type Bi<T> = Record<Locale, T>;
 
 export interface GlossaryTerm {
   slug: string;
-  category: 'polymer_science' | 'testing' | 'additives' | 'processing' | 'recycling' | 'thermal' | 'rheology';
+  category: 'polymer_science' | 'testing' | 'additives' | 'processing' | 'recycling' | 'thermal' | 'rheology' | 'quality';
   term: Bi<string>;
   definition: Bi<string>;
   related?: string[];
