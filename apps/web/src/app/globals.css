@@ -32,7 +32,25 @@
   --radius-lg: 4px;
   --radius-xl: 6px;
   --radius-2xl: 8px;
+  /* One calm, symmetric ease-in-out for every Tailwind transition (hover, open, colour changes). */
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
 }
+
+@layer base {
+  /* Interactive elements give colour feedback on hover/focus even where no transition class was set. */
+  a, button, summary, select, input, textarea {
+    transition-property: color, background-color, border-color, text-decoration-color, box-shadow;
+    transition-duration: 200ms;
+    transition-timing-function: cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  /* Filled buttons and links settle by 1 px when pressed: a small tactile cue. */
+  .bg-primary:is(a, button):active, .bg-ink:is(a, button):active { transform: translateY(1px); }
+}
+
+/* The More menu drops in (opacity + 4 px) so the eye can follow where it came from. */
+details[open] > .menu-pop { animation: menu-pop 180ms cubic-bezier(0.45, 0, 0.55, 1); }
+@keyframes menu-pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 
 html { color-scheme: light; }
 html.dark { color-scheme: dark; }

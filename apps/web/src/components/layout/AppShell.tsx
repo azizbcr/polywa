@@ -30,7 +30,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
         </summary>
       }
     >
-      <div className="absolute right-0 z-40 mt-2 w-64 overflow-hidden rounded-lg border border-border bg-surface py-1.5 text-fg shadow-lg shadow-black/10">
+      <div className="menu-pop absolute right-0 z-40 mt-2 w-64 overflow-hidden rounded-lg border border-border bg-surface py-1.5 text-fg shadow-lg shadow-black/10">
         <p className="px-4 pb-1 pt-2 text-xs font-semibold text-fg-muted">{tt('moreTitle')}</p>
         {MORE.map(({ key, href, Icon }) => (
           <Link key={key} href={href} className="flex min-h-11 items-center gap-3 px-4 py-2.5 text-sm transition-colors duration-150 ease-in-out hover:bg-surface-muted focus-visible:bg-surface-muted">
@@ -138,7 +138,10 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
               <span>polywa<span className="text-orange">.</span></span>
             </p>
             <p className="mt-5 text-[15px] leading-relaxed text-white/70">{tf('principles')}</p>
-            <Link href="/editorial" className="mt-4 inline-block font-semibold text-[#F7782A] hover:underline">{tf('editorial')}</Link>
+            <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+              <Link href="/editorial" className="inline-block py-1.5 font-semibold text-[#F7782A] hover:underline">{tf('editorial')}</Link>
+              <Link href="/editorial#faq" className="inline-block py-1.5 font-semibold text-[#F7782A] hover:underline">{tf('faq')}</Link>
+            </p>
           </div>
           {footerCols.map((col) => (
             <nav key={col.title} aria-label={col.title}>

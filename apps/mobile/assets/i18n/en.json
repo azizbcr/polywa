@@ -1407,7 +1407,8 @@
     "principles": "An engineering reference for polymers in English and Turkish. Every property value names its source and test standard, values awaiting an editor are marked, and gaps stay empty rather than estimated.",
     "note": "Values are for orientation. Always confirm with the current datasheet of the grade you buy.",
     "markets": "Applications",
-    "editorial": "How we work"
+    "editorial": "How we work",
+    "faq": "FAQ"
   },
   "markets": {
     "title": "Applications",
@@ -1772,7 +1773,38 @@
       "When an editor reviews a page, it is marked \"Reviewed by an editor\"."
     ],
     "useTitle": "Using the data",
-    "use": "Values are for orientation and early material selection. Before you design or buy, check the current datasheet of the exact grade you will use."
+    "use": "Values are for orientation and early material selection. Before you design or buy, check the current datasheet of the exact grade you will use.",
+    "faqTitle": "Frequently asked questions",
+    "faq": [
+      [
+        "What is Polywa?",
+        "A Turkish and English reference for polymer engineers and production teams: material properties, test methods, comparison, a material recommender, process and defect guides, additives, recycling and quality tools in one place."
+      ],
+      [
+        "Where do the property values come from?",
+        "Every value comes from a named source: a manufacturer datasheet, a standard or the literature. The source, grade name and test conditions are shown right next to the value."
+      ],
+      [
+        "Why are some cells empty?",
+        "No value is ever filled in by estimate. If the source does not give a value, the cell stays empty; the gap honestly shows that the data is missing."
+      ],
+      [
+        "Can I design a part directly from these values?",
+        "No. Values are for orientation and early material selection. Before you design or buy, check the current datasheet of the exact grade with your supplier."
+      ],
+      [
+        "What does \"Editor review in progress\" mean?",
+        "The page was written from general engineering knowledge and is waiting for an editor to check it against sources. Checked pages are marked \"Reviewed by an editor\"."
+      ],
+      [
+        "How does the material recommender decide?",
+        "You pick your needs (for example high flow and impact strength); the recommender matches polymers to those needs and shows the reason for each suggestion. The result is a starting list; the final call comes from the datasheet and trials."
+      ],
+      [
+        "Are the case studies in the Quality section real?",
+        "No. The cases are representative scenarios written to show how the tools are used, and every page labels them as such. They do not describe a real company or product."
+      ]
+    ]
   },
   "tradeNames": {
     "title": "Trade names",
