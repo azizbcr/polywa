@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMeta(locale, '/quality', { title: t('title'), description: t('lead') });
 }
 
-const GROUP_ACCENT = { 'core-tools': '#5B9BFF', 'problem-solving': '#FBBF24', prevention: '#34D399' } as const;
+const GROUP_ACCENT = { 'core-tools': '#8FB3D1', 'problem-solving': '#FBBF24', prevention: '#34D399' } as const;
 
 export default async function QualityPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

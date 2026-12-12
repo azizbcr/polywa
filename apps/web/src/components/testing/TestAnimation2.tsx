@@ -33,7 +33,7 @@ export function Flexural({ L }: { L: Record<string, string> }) {
       </g>
       <path className="tb-arrow" d="M205 18v-10M199 12l6 7 6-7" stroke="#FBBF24" strokeWidth="2" fill="none" />
       <Chart2 x={392} y={30} w={232} h={230} xLabel={L.deflection} yLabel={L.force} />
-      <path className="tb-curve" d="M416 230L470 120Q500 84 540 76L596 72" fill="none" stroke="#22D3EE" strokeWidth="3" strokeLinejoin="round" pathLength="100" />
+      <path className="tb-curve" d="M416 230L470 120Q500 84 540 76L596 72" fill="none" stroke="#F7782A" strokeWidth="3" strokeLinejoin="round" pathLength="100" />
       <g className="tb-l1"><path d="M436 196l-14-6" stroke="#FBBF24" /><text x="444" y="206" {...tag}>{L.modulus}</text></g>
       <g className="tb-l2"><circle cx="560" cy="74" r="4" fill="#FBBF24" /><text x="556" y="62" textAnchor="end" {...tag}>{L.strength}</text></g>
     </g>
@@ -79,28 +79,28 @@ export function Density({ L }: { L: Record<string, string> }) {
     <g>
       <rect x="60" y="230" width="280" height="36" rx="6" {...steel} />
       <rect x="84" y="240" width="110" height="18" rx="3" fill="#0A0F16" />
-      <rect className="tb-read1" x="88" y="245" width="70" height="8" rx="2" fill="#22D3EE" />
+      <rect className="tb-read1" x="88" y="245" width="70" height="8" rx="2" fill="#F7782A" />
       <rect className="tb-read2" x="88" y="245" width="52" height="8" rx="2" fill="#FBBF24" />
       <path d="M200 230V86M150 86h100" stroke="#8FA3BA" strokeWidth="4" strokeLinecap="round" />
       {/* Upper pan: in air. */}
       <path d="M220 86v24M210 110h20" stroke="#B8C4D3" strokeWidth="2" />
-      <g className="tb-air"><rect x="212" y="98" width="16" height="12" rx="2" fill="#5B9BFF" /></g>
+      <g className="tb-air"><rect x="212" y="98" width="16" height="12" rx="2" fill="#8FB3D1" /></g>
       {/* Hanger into the beaker. */}
       <path d="M170 86v86" stroke="#B8C4D3" strokeWidth="1.5" />
-      <g className="tb-wet"><rect x="162" y="172" width="16" height="12" rx="2" fill="#5B9BFF" /></g>
+      <g className="tb-wet"><rect x="162" y="172" width="16" height="12" rx="2" fill="#8FB3D1" /></g>
       <path d="M120 150v74h100v-74" fill="none" stroke="#C9D3DF" strokeWidth="2" />
       <rect x="122" y="160" width="96" height="62" fill="#1E4E8C" opacity="0.55" />
       <path d="M122 160h96" stroke="#93C5FD" strokeOpacity="0.7" />
-      <g className="tb-buoy"><path d="M170 210v-16M164 200l6-7 6 7" stroke="#22D3EE" strokeWidth="2" fill="none" /></g>
+      <g className="tb-buoy"><path d="M170 210v-16M164 200l6-7 6 7" stroke="#F7782A" strokeWidth="2" fill="none" /></g>
       <text x="236" y="104" {...white}>{L.air}</text>
       <text x="230" y="196" {...white}>{L.liquid}</text>
       <g transform="translate(400 60)">
         <rect width="220" height="170" rx="10" fill="#0A0F16" stroke="#263244" />
         <text x="16" y="30" {...label}>{L.air}</text>
-        <rect x="16" y="40" width="160" height="14" rx="3" fill="#22D3EE" className="tb-bar-a" />
+        <rect x="16" y="40" width="160" height="14" rx="3" fill="#F7782A" className="tb-bar-a" />
         <text x="16" y="78" {...label}>{L.liquid}</text>
         <rect x="16" y="88" width="118" height="14" rx="3" fill="#FBBF24" className="tb-bar-b" />
-        <path className="tb-diff" d="M134 95h42" stroke="#22D3EE" strokeWidth="2" strokeDasharray="4 3" />
+        <path className="tb-diff" d="M134 95h42" stroke="#F7782A" strokeWidth="2" strokeDasharray="4 3" />
         <text className="tb-diff" x="16" y="132" {...tag}>{L.buoyancy}</text>
         <text className="tb-diff" x="16" y="152" {...label} fontSize="11">{L.ratio}</text>
       </g>
@@ -119,7 +119,7 @@ export function Tga({ L }: { L: Record<string, string> }) {
       <rect x="70" y="110" width="180" height="140" rx="14" {...steel} />
       <rect className="ta-oven" x="86" y="126" width="148" height="108" rx="10" fill="#0E1C2E" />
       <path d="M140 160h40l-4 10h-32z" fill="#B8C4D3" />
-      <rect className="tb-mass" x="146" y="150" width="28" height="10" rx="2" fill="#5B9BFF" />
+      <rect className="tb-mass" x="146" y="150" width="28" height="10" rx="2" fill="#8FB3D1" />
       <rect x="148" y="156" width="24" height="4" rx="1" fill="#93A3B5" />
       {[0, 1].map((i) => <path key={i} className={`ta-wave ta-wave${i}`} d={`M${120 + i * 80} 228c-5-7 5-12 0-19s5-12 0-19`} fill="none" stroke="#FF8A2A" strokeWidth="2" />)}
       <path className="tb-gas" d="M76 200h-30M50 194l-6 6 6 6" stroke="#93C5FD" strokeWidth="2" fill="none" />
@@ -128,7 +128,7 @@ export function Tga({ L }: { L: Record<string, string> }) {
       </g>
       <text x="4" y="204" {...label} fontSize="10">{L.gas}</text>
       <Chart2 x={340} y={30} w={284} h={230} xLabel={L.temperature} yLabel={L.mass} />
-      <path className="tb-curve" d="M368 60H470C500 60 504 190 540 190H608" fill="none" stroke="#22D3EE" strokeWidth="3" strokeLinejoin="round" pathLength="100" />
+      <path className="tb-curve" d="M368 60H470C500 60 504 190 540 190H608" fill="none" stroke="#F7782A" strokeWidth="3" strokeLinejoin="round" pathLength="100" />
       <g className="tb-l1"><path d="M508 120h22" stroke="#FBBF24" /><text x="534" y="124" {...tag}>{L.decomp}</text></g>
       <g className="tb-l2"><path d="M560 190v-18" stroke="#FBBF24" /><text x="566" y="168" {...tag}>{L.residue}</text></g>
     </g>
@@ -140,7 +140,7 @@ export function Ash({ L }: { L: Record<string, string> }) {
   const crucible = (filled: 'sample' | 'ash') => (
     <g>
       <path d="M-22 -18h44l-6 30h-32z" fill="#E8EEF5" stroke="#C9D3DF" />
-      {filled === 'sample' ? <path d="M-17 -10h34l-2 12h-30z" fill="#5B9BFF" /> : <path d="M-10 4h20l-1 6h-18z" fill="#93A3B5" />}
+      {filled === 'sample' ? <path d="M-17 -10h34l-2 12h-30z" fill="#8FB3D1" /> : <path d="M-10 4h20l-1 6h-18z" fill="#93A3B5" />}
     </g>
   );
   return (
@@ -148,7 +148,7 @@ export function Ash({ L }: { L: Record<string, string> }) {
       {/* Balance on the left. */}
       <rect x="30" y="222" width="150" height="40" rx="6" {...steel} />
       <rect x="44" y="232" width="80" height="18" rx="3" fill="#0A0F16" />
-      <rect className="tb-read1" x="48" y="237" width="70" height="8" rx="2" fill="#22D3EE" />
+      <rect className="tb-read1" x="48" y="237" width="70" height="8" rx="2" fill="#F7782A" />
       <rect className="tb-read2" x="48" y="237" width="16" height="8" rx="2" fill="#94A3B8" />
       <path d="M60 222h90" stroke="#B8C4D3" strokeWidth="4" />
       {/* Muffle furnace on the right. */}
@@ -163,7 +163,7 @@ export function Ash({ L }: { L: Record<string, string> }) {
       <g transform="translate(470 60)">
         <rect width="150" height="160" rx="10" fill="#0A0F16" stroke="#263244" />
         <text x="14" y="28" {...label}>{L.before}</text>
-        <rect x="14" y="38" width="120" height="14" rx="3" fill="#22D3EE" />
+        <rect x="14" y="38" width="120" height="14" rx="3" fill="#F7782A" />
         <text x="14" y="78" {...label}>{L.after}</text>
         <rect className="tb-after" x="14" y="88" width="26" height="14" rx="3" fill="#94A3B8" />
         <text className="tb-after" x="14" y="130" {...tag}>{L.ashRatio}</text>

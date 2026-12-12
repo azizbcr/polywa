@@ -100,7 +100,7 @@ export function ThermoformLine({ parts, labels }: { parts: MachinePart[]; labels
               <path key={x} d={`${cup(x)}Z`} transform="translate(0 4)" fill="#0A0F16" />
             ))}
             {[418, 459, 505, 546].map((x) => (
-              <circle key={x} className="tf-cool" cx={x} cy={SHEET_Y + 56} r="4" fill="#1C3A52" stroke="#3B82F6" />
+              <circle key={x} className="tf-cool" cx={x} cy={SHEET_Y + 56} r="4" fill="#1C3A52" stroke="#5B87AD" />
             ))}
             {CUPS.map((x) => (
               <path key={`v${x}`} className="tf-vac" d={`M${x} ${SHEET_Y + 66}v10`} stroke="#7DD3FC" strokeWidth="1.5" strokeDasharray="2 3" />

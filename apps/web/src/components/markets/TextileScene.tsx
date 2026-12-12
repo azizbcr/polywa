@@ -48,9 +48,9 @@ export function TextileScene({ parts, labels }: { parts: ScenePart[]; labels: Sc
           {/* runner: head, shirt, leggings, shoes */}
           <circle cx="118" cy="62" r="20" fill="#C9A27E" />
           <path d="M100 52Q118 34 136 52" fill="#1F2937" />
-          <path d="M84 92Q118 80 152 92L160 176H76Z" fill="#22D3EE" />
-          <path d="M84 92L60 146L72 152L92 112M152 92L176 146L164 152L144 112" fill="#22D3EE" />
-          <path d="M98 120H138" stroke="#0E7490" strokeWidth="3" />
+          <path d="M84 92Q118 80 152 92L160 176H76Z" fill="#F7782A" />
+          <path d="M84 92L60 146L72 152L92 112M152 92L176 146L164 152L144 112" fill="#F7782A" />
+          <path d="M98 120H138" stroke="#A63A06" strokeWidth="3" />
           <path d="M78 176H158L156 228L144 318H124L118 222L112 318H92L80 228Z" fill="#1E1B4B" />
           <path d="M84 196L94 318M152 196L140 318" stroke="#A78BFA" strokeWidth="3" />
           <path d="M84 318H124V332H80ZM118 318H158L162 332H118Z" fill="#F8FAFC" />

@@ -161,7 +161,7 @@ export default async function PolymerPage({ params }: Params) {
           <h2 id="overview-h" className={heading}>{tx('overview')}</h2>
           <DraftNote review={overview.review} />
           <div className="grid gap-4 md:grid-cols-3">
-            {([['strengths', overview.strengths, 'border-t-[#34D399]'], ['limitations', overview.limitations, 'border-t-[#F0A030]'], ['applications', overview.applications, 'border-t-[#5B9BFF]']] as const).map(([key, list, tone]) => (
+            {([['strengths', overview.strengths, 'border-t-[#34D399]'], ['limitations', overview.limitations, 'border-t-[#F0A030]'], ['applications', overview.applications, 'border-t-[#8FB3D1]']] as const).map(([key, list, tone]) => (
               <div key={key} className={`rounded-xl border border-border border-t-4 ${tone} bg-surface p-5`}>
                 <h3 className="font-display text-lg font-bold text-fg">{tx(key)}</h3>
                 <ul className="mt-3 space-y-2 text-[15px] leading-snug text-fg">

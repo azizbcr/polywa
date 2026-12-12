@@ -11,14 +11,14 @@ function apply(mode: Mode) {
 
 export function ThemeToggle() {
   const t = useTranslations('common');
-  const [mode, setMode] = useState<Mode>('dark');
+  const [mode, setMode] = useState<Mode>('light');
   useEffect(() => {
-    const saved = (localStorage.getItem('polywa-theme') as Mode | null) ?? 'dark';
+    const saved = (localStorage.getItem('polywa-theme-v2') as Mode | null) ?? 'light';
     setMode(saved);
   }, []);
   const change = (m: Mode) => {
     setMode(m);
-    localStorage.setItem('polywa-theme', m);
+    localStorage.setItem('polywa-theme-v2', m);
     apply(m);
   };
   return (

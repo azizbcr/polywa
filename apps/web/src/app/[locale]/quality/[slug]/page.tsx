@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: Params) {
   return x ? pageMeta(locale, `/quality/${slug}`, { title: pick(x.name, locale), description: pick(x.tagline, locale) }) : {};
 }
 
-const ACCENT = { 'core-tools': '#5B9BFF', 'problem-solving': '#FBBF24', prevention: '#34D399' } as const;
+const ACCENT = { 'core-tools': '#8FB3D1', 'problem-solving': '#FBBF24', prevention: '#34D399' } as const;
 
 export default async function QualityTopicPage({ params }: Params) {
   const { locale, slug } = await params;
@@ -201,7 +201,7 @@ export default async function QualityTopicPage({ params }: Params) {
   }
 
   function StandardBody({ std: s }: { std: QmsStandard }) {
-    const accent = s.family === 'automotive' ? '#5B9BFF' : s.family === 'environment-safety' ? '#34D399' : s.family === 'audit-lab' ? '#A78BFA' : '#22D3EE';
+    const accent = s.family === 'automotive' ? '#8FB3D1' : s.family === 'environment-safety' ? '#34D399' : s.family === 'audit-lab' ? '#A78BFA' : '#F7782A';
     const cert = s.certifiable ? t('certYes') : s.slug === 'iso-iec-17025' ? t('certLab') : t('certNo');
     const src = getQualitySource(s.source);
     const side = (

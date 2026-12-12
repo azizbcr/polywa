@@ -94,7 +94,7 @@ export function InjectionMachine({ parts, labels }: { parts: MachinePart[]; labe
                 <path d={closed} fill="none" stroke="#7C8DA3" strokeWidth="8" strokeLinejoin="round" strokeLinecap="round">
                   <animate attributeName="d" dur={`${CYCLE}s`} repeatCount="indefinite" keyTimes="0;0.1;0.7;0.8;1" values={`${open};${closed};${closed};${open};${open}`} />
                 </path>
-                <circle cx="170" cy={y} r="5.5" fill="#0E131A" stroke="#C9D3DF" strokeWidth="2">
+                <circle cx="170" cy={y} r="5.5" fill="#16191D" stroke="#C9D3DF" strokeWidth="2">
                   <animate attributeName="cx" dur={`${CYCLE}s`} repeatCount="indefinite" keyTimes="0;0.1;0.7;0.8;1" values="135;170;170;135;135" />
                   <animate attributeName="cy" dur={`${CYCLE}s`} repeatCount="indefinite" keyTimes="0;0.1;0.7;0.8;1" values={`${k};${y};${y};${k};${k}`} />
                 </circle>
@@ -117,7 +117,7 @@ export function InjectionMachine({ parts, labels }: { parts: MachinePart[]; labe
               ))}
             </g>
             {[[250, 100], [250, 200], [282, 150]].map(([x, y]) => (
-              <circle key={`${x}-${y}`} className="im-cool" cx={x} cy={y} r="4.5" fill="#1C3A52" stroke="#3B82F6" strokeWidth="1" />
+              <circle key={`${x}-${y}`} className="im-cool" cx={x} cy={y} r="4.5" fill="#1C3A52" stroke="#5B87AD" strokeWidth="1" />
             ))}
           </g>
 
@@ -125,7 +125,7 @@ export function InjectionMachine({ parts, labels }: { parts: MachinePart[]; labe
           <path d="M290 90H352V210H290V188H308V112H290Z" fill="url(#im-steel)" stroke="#6B7C92" />
           <rect x="352" y="70" width="18" height="160" rx="3" fill="url(#im-steel-v)" stroke="#6B7C92" />
           {[[330, 100], [330, 200], [338, 126], [338, 174]].map(([x, y]) => (
-            <circle key={`${x}-${y}`} className="im-cool" cx={x} cy={y} r="4.5" fill="#1C3A52" stroke="#3B82F6" strokeWidth="1" />
+            <circle key={`${x}-${y}`} className="im-cool" cx={x} cy={y} r="4.5" fill="#1C3A52" stroke="#5B87AD" strokeWidth="1" />
           ))}
           {/* sprue */}
           <rect x="308" y="147" width="62" height="6" fill="#0A0F16" />

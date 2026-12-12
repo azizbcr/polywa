@@ -50,7 +50,7 @@ export default async function ProcessesPage({ params }: { params: Promise<{ loca
                         <span className="sr-only">{t('index.stages')}: </span>
                         <span aria-hidden className="flex items-center gap-1">
                           {stages.map((_, i) => (
-                            <span key={i} className="h-1 flex-1 rounded-full bg-[linear-gradient(90deg,#3B82F6,#22D3EE)]" style={{ opacity: 0.35 + (0.65 * (i + 1)) / stages.length }} />
+                            <span key={i} className="h-1 flex-1 rounded-full bg-[linear-gradient(90deg,#5B87AD,#F7782A)]" style={{ opacity: 0.35 + (0.65 * (i + 1)) / stages.length }} />
                           ))}
                         </span>
                         <span className="mt-1.5 flex justify-between gap-3 text-xs text-fg-muted">
@@ -75,7 +75,7 @@ export default async function ProcessesPage({ params }: { params: Promise<{ loca
         </ul>
       </section>
 
-      <section aria-labelledby="pi-trouble" className="overflow-hidden rounded-2xl border border-white/10 bg-[#0E131A] text-white">
+      <section aria-labelledby="pi-trouble" className="overflow-hidden rounded-2xl border border-white/10 bg-[#16191D] text-white">
         <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-10">
           <div>
             <h2 id="pi-trouble" className="font-display text-2xl font-bold">{t('troubleshootingCta')}</h2>

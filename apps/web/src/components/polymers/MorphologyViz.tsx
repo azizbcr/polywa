@@ -72,7 +72,7 @@ function lamella(cx: number, cy: number, a: number, stems = 7, h = 46, gap = 7) 
   return { d, transform: `translate(${cx} ${cy}) rotate(${a})` };
 }
 
-const COLORS = ['#5B9BFF', '#22D3EE', '#F0A030', '#A78BFA', '#34D399', '#F472B6'];
+const COLORS = ['#8FB3D1', '#F7782A', '#F0A030', '#A78BFA', '#34D399', '#F472B6'];
 const LAMELLAE: [number, number, number][] = [[120, 90, -12], [250, 160, 18], [400, 84, 6], [500, 180, -20], [170, 200, 34]];
 const COILS: [number, number, number][] = [[90, 80, 1], [200, 70, 2], [320, 110, 3], [450, 70, 4], [530, 130, 5], [130, 180, 6], [260, 200, 7], [380, 190, 8], [500, 210, 9], [300, 50, 10]];
 const CHAINS = COILS.slice(0, 8).map(([x, y, s]) => walk(x, y, 40, s * 13));
@@ -118,8 +118,8 @@ export function MorphologyViz({ kind, labels }: { kind: MorphKind; labels: Morph
                 const l = lamella(x, y, a);
                 return (
                   <g key={i} transform={l.transform}>
-                    <rect x="-27" y="-28" width="54" height="56" rx="6" fill="#22D3EE" fillOpacity="0.07" />
-                    <path d={l.d} fill="none" stroke="#22D3EE" strokeWidth="2.2" strokeLinejoin="round" />
+                    <rect x="-27" y="-28" width="54" height="56" rx="6" fill="#F7782A" fillOpacity="0.07" />
+                    <path d={l.d} fill="none" stroke="#F7782A" strokeWidth="2.2" strokeLinejoin="round" />
                   </g>
                 );
               })}
@@ -153,7 +153,7 @@ export function MorphologyViz({ kind, labels }: { kind: MorphKind; labels: Morph
               return <path key={i} d={`M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}`} fill="none" stroke={COLORS[i % COLORS.length]} strokeWidth="2" />;
             })}
             {NODES.map(([x, y], i) => (
-              <circle key={i} cx={x} cy={y} r="5" fill="#F0A030" stroke="#0E131A" strokeWidth="1.5" />
+              <circle key={i} cx={x} cy={y} r="5" fill="#F0A030" stroke="#16191D" strokeWidth="1.5" />
             ))}
           </g>
         )}
@@ -176,7 +176,7 @@ export function MorphologyViz({ kind, labels }: { kind: MorphKind; labels: Morph
           </g>
         )}
       </svg>
-      <figcaption className="border-t border-white/10 bg-[#0E131A]/80 p-4 sm:p-5">
+      <figcaption className="border-t border-white/10 bg-[#16191D]/80 p-4 sm:p-5">
         <p key={String(on)} className="mv-cap max-w-[70ch] text-[15px] leading-relaxed text-white/85">
           {on ? labels.captionB : labels.captionA}
         </p>

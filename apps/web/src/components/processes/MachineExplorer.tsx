@@ -36,7 +36,7 @@ export function MachineExplorer({
       <svg viewBox={viewBox} role="img" aria-label={`${labels.title}: ${parts.map((p) => p.name).join(', ')}`} className="block w-full">
         {art}
         {hl && (
-          <rect key={active} className="mx-hl" x={hl.box[0]} y={hl.box[1]} width={hl.box[2]} height={hl.box[3]} rx="8" fill="#22D3EE" fillOpacity="0.06" stroke="#22D3EE" strokeWidth="2" strokeDasharray="6 4" />
+          <rect key={active} className="mx-hl" x={hl.box[0]} y={hl.box[1]} width={hl.box[2]} height={hl.box[3]} rx="8" fill="#F7782A" fillOpacity="0.06" stroke="#F7782A" strokeWidth="2" strokeDasharray="6 4" />
         )}
         {parts.map((p, i) => {
           const s = spots[p.key];
@@ -58,9 +58,9 @@ export function MachineExplorer({
               }}
               className="mx-dot cursor-pointer outline-none"
             >
-              {!on && <circle cx={s.dot[0]} cy={s.dot[1]} r="15" className="mx-ping" fill="#22D3EE" opacity="0" />}
-              <circle cx={s.dot[0]} cy={s.dot[1]} r="11" fill={on ? '#22D3EE' : '#0E131A'} stroke="#22D3EE" strokeWidth="1.6" />
-              <text x={s.dot[0]} y={s.dot[1] + 4} fontSize="11" fontWeight="700" textAnchor="middle" fill={on ? '#06111F' : '#22D3EE'} fontFamily="var(--font-mono), monospace">
+              {!on && <circle cx={s.dot[0]} cy={s.dot[1]} r="15" className="mx-ping" fill="#F7782A" opacity="0" />}
+              <circle cx={s.dot[0]} cy={s.dot[1]} r="11" fill={on ? '#F7782A' : '#16191D'} stroke="#F7782A" strokeWidth="1.6" />
+              <text x={s.dot[0]} y={s.dot[1] + 4} fontSize="11" fontWeight="700" textAnchor="middle" fill={on ? '#06111F' : '#F7782A'} fontFamily="var(--font-mono), monospace">
                 {i + 1}
               </text>
             </g>
@@ -68,7 +68,7 @@ export function MachineExplorer({
         })}
       </svg>
 
-      <figcaption className="border-t border-white/10 bg-[#0E131A]/80 p-4 sm:p-5">
+      <figcaption className="border-t border-white/10 bg-[#16191D]/80 p-4 sm:p-5">
         <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-3" role="tablist" aria-label={labels.title}>
           {parts.map((p, i) => (
             <button

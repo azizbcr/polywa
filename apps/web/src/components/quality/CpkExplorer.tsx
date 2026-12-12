@@ -79,8 +79,8 @@ export function CpkExplorer({ labels, locale }: { labels: CpkLabels; locale: str
         ))}
         <line x1={sx(mean)} x2={sx(mean)} y1={sy(peak)} y2={BASE} stroke="#E8EEF5" strokeWidth="1.5" />
         <text x={sx(mean)} y={BASE + 18} textAnchor="middle" fill="#E8EEF5" fontSize="16">μ</text>
-        <line x1={sx(mean - 3 * sigma)} x2={sx(mean + 3 * sigma)} y1={BASE + 26} y2={BASE + 26} stroke="#22D3EE" strokeWidth="2" />
-        <text x={sx(mean + 3 * sigma) + 6} y={BASE + 30} fill="#22D3EE" fontSize="15">±3σ</text>
+        <line x1={sx(mean - 3 * sigma)} x2={sx(mean + 3 * sigma)} y1={BASE + 26} y2={BASE + 26} stroke="#F7782A" strokeWidth="2" />
+        <text x={sx(mean + 3 * sigma) + 6} y={BASE + 30} fill="#F7782A" fontSize="15">±3σ</text>
       </svg>
 
       <div className="mt-4 grid gap-4 sm:grid-cols-3">
@@ -103,13 +103,13 @@ export function CpkExplorer({ labels, locale }: { labels: CpkLabels; locale: str
       <div className="mt-4 grid gap-4 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
         <label htmlFor={`${id}-m`} className="block text-sm text-[#C9D3DF]">
           {labels.mean}
-          <input id={`${id}-m`} type="range" min={2} max={10} step={0.1} value={mean} onChange={(e) => setMean(Number(e.target.value))} className="mt-2 block w-full accent-[#22D3EE]" />
+          <input id={`${id}-m`} type="range" min={2} max={10} step={0.1} value={mean} onChange={(e) => setMean(Number(e.target.value))} className="mt-2 block w-full accent-[#F7782A]" />
         </label>
         <label htmlFor={`${id}-s`} className="block text-sm text-[#C9D3DF]">
           {labels.sigma}
-          <input id={`${id}-s`} type="range" min={0.5} max={2.6} step={0.05} value={sigma} onChange={(e) => setSigma(Number(e.target.value))} className="mt-2 block w-full accent-[#22D3EE]" />
+          <input id={`${id}-s`} type="range" min={0.5} max={2.6} step={0.05} value={sigma} onChange={(e) => setSigma(Number(e.target.value))} className="mt-2 block w-full accent-[#F7782A]" />
         </label>
-        <button type="button" onClick={() => setMean(TARGET)} className="rounded-lg border border-[#22D3EE]/50 px-4 py-2 text-sm font-semibold text-[#22D3EE] hover:bg-[#22D3EE]/10">
+        <button type="button" onClick={() => setMean(TARGET)} className="rounded-lg border border-[#F7782A]/50 px-4 py-2 text-sm font-semibold text-[#F7782A] hover:bg-[#F7782A]/10">
           {labels.centre}
         </button>
       </div>

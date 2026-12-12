@@ -55,13 +55,13 @@ export function ControlChart({ labels }: { labels: ControlChartLabels }) {
         <button
           type="button"
           onClick={() => { setShown(0); setRun((r) => r + 1); }}
-          className="rounded-lg border border-[#22D3EE]/50 px-3 py-1.5 text-sm font-semibold text-[#22D3EE] hover:bg-[#22D3EE]/10"
+          className="rounded-lg border border-[#F7782A]/50 px-3 py-1.5 text-sm font-semibold text-[#F7782A] hover:bg-[#F7782A]/10"
         >
           ↻ {labels.replay}
         </button>
       </figcaption>
       <svg viewBox="0 0 640 250" className="mt-4 block w-full" role="img" aria-label={`${labels.title}. ${labels.signal}. ${labels.run}.`}>
-        <rect x={W0} y={sy(LIMIT)} width={W1 - W0} height={sy(-LIMIT) - sy(LIMIT)} fill="#22D3EE" fillOpacity="0.05" />
+        <rect x={W0} y={sy(LIMIT)} width={W1 - W0} height={sy(-LIMIT) - sy(LIMIT)} fill="#F7782A" fillOpacity="0.05" />
         {[
           { v: LIMIT, t: labels.ucl, c: '#F87171', dash: '6 5' },
           { v: 0, t: labels.cl, c: '#93A3B5', dash: undefined },
@@ -75,7 +75,7 @@ export function ControlChart({ labels }: { labels: ControlChartLabels }) {
         {runDone && (
           <rect x={sx(RUN[0]) - 8} y={sy(0)} width={sx(RUN[1]) - sx(RUN[0]) + 16} height={sy(-1.6) - sy(0)} rx="8" fill="#FBBF24" fillOpacity="0.12" stroke="#FBBF24" strokeDasharray="4 3" />
         )}
-        <path d={path} fill="none" stroke="#5B9BFF" strokeWidth="2" />
+        <path d={path} fill="none" stroke="#8FB3D1" strokeWidth="2" />
         {vis.map((v, i) => {
           const isOut = i === OUT;
           const inRun = i >= RUN[0] && i <= RUN[1] && runDone;

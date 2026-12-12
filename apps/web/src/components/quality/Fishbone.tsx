@@ -41,9 +41,9 @@ export function Fishbone({ data, labels }: { data: FishboneView; labels: Fishbon
         className="fb-bone cursor-pointer outline-none"
         style={{ animationDelay: `${0.3 + idx * 0.15}s` }}
       >
-        <line x1={x - 70} y1={yEnd} x2={x + 40} y2={SPINE_Y} stroke={on ? '#22D3EE' : '#93A3B5'} strokeWidth={on ? 4 : 2.5} className="fb-draw" pathLength={1} />
-        <rect x={x - 150} y={up ? yEnd - 34 : yEnd + 2} width="160" height="32" rx="16" fill={on ? '#22D3EE' : '#151C26'} stroke={on ? '#22D3EE' : '#263244'} />
-        <text x={x - 70} y={up ? yEnd - 13 : yEnd + 23} textAnchor="middle" fontSize="15" fontWeight="700" fill={on ? '#0E131A' : '#E8EEF5'}>{b.label}</text>
+        <line x1={x - 70} y1={yEnd} x2={x + 40} y2={SPINE_Y} stroke={on ? '#F7782A' : '#93A3B5'} strokeWidth={on ? 4 : 2.5} className="fb-draw" pathLength={1} />
+        <rect x={x - 150} y={up ? yEnd - 34 : yEnd + 2} width="160" height="32" rx="16" fill={on ? '#F7782A' : '#1F2328'} stroke={on ? '#F7782A' : '#263244'} />
+        <text x={x - 70} y={up ? yEnd - 13 : yEnd + 23} textAnchor="middle" fontSize="15" fontWeight="700" fill={on ? '#16191D' : '#E8EEF5'}>{b.label}</text>
         {counts.map((n, k) =>
           Array.from({ length: n }).map((_, j) => {
             const s = (['root', 'contributor', 'ruled-out'] as const)[k];
@@ -82,7 +82,7 @@ export function Fishbone({ data, labels }: { data: FishboneView; labels: Fishbon
       </div>
 
       <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:p-4">
-        <p className="mb-2 text-sm font-semibold text-[#22D3EE]">{bone.label}</p>
+        <p className="mb-2 text-sm font-semibold text-[#F7782A]">{bone.label}</p>
         <ul className="space-y-2">
           {bone.causes.map((c, i) => {
             const isOpen = open === i;
@@ -92,7 +92,7 @@ export function Fishbone({ data, labels }: { data: FishboneView; labels: Fishbon
                   type="button"
                   aria-expanded={isOpen}
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="flex w-full items-start gap-3 rounded-lg border border-white/10 bg-[#0E131A] px-3 py-2.5 text-left hover:border-white/30"
+                  className="flex w-full items-start gap-3 rounded-lg border border-white/10 bg-[#16191D] px-3 py-2.5 text-left hover:border-white/30"
                 >
                   <span className="mt-1.5 inline-block size-2.5 shrink-0 rounded-full" style={{ background: STATUS[c.status] }} />
                   <span className="min-w-0 flex-1">
@@ -124,6 +124,6 @@ const CSS = `
 @keyframes fb-draw{to{stroke-dashoffset:0}}
 .fb-head{transform-box:fill-box;transform-origin:left center;animation:fb-head 2.4s ease-in-out infinite}
 @keyframes fb-head{0%,100%{fill-opacity:.12}50%{fill-opacity:.26}}
-.fb-bone:focus-visible rect{stroke:#22D3EE;stroke-width:3}
+.fb-bone:focus-visible rect{stroke:#F7782A;stroke-width:3}
 .fb-ev{animation:fb-in .3s ease-out}
 `;

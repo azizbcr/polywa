@@ -97,12 +97,12 @@ export function SceneExplorer({
               className="sx-dot cursor-pointer outline-none"
             >
               {on ? (
-                <circle cx={pos[0]} cy={pos[1]} r="19" className="sx-ring" fill="none" stroke="#22D3EE" strokeWidth="2" />
+                <circle cx={pos[0]} cy={pos[1]} r="19" className="sx-ring" fill="none" stroke="#F7782A" strokeWidth="2" />
               ) : (
-                <circle cx={pos[0]} cy={pos[1]} r="14" className="sx-ping" fill="#22D3EE" opacity="0" />
+                <circle cx={pos[0]} cy={pos[1]} r="14" className="sx-ping" fill="#F7782A" opacity="0" />
               )}
-              <circle cx={pos[0]} cy={pos[1]} r="11" fill={on ? '#22D3EE' : '#0E131A'} stroke="#22D3EE" strokeWidth="1.6" />
-              <text x={pos[0]} y={pos[1] + 4} fontSize="11" fontWeight="700" textAnchor="middle" fill={on ? '#06111F' : '#22D3EE'} fontFamily="var(--font-mono), monospace">
+              <circle cx={pos[0]} cy={pos[1]} r="11" fill={on ? '#F7782A' : '#16191D'} stroke="#F7782A" strokeWidth="1.6" />
+              <text x={pos[0]} y={pos[1] + 4} fontSize="11" fontWeight="700" textAnchor="middle" fill={on ? '#06111F' : '#F7782A'} fontFamily="var(--font-mono), monospace">
                 {n}
               </text>
             </g>
@@ -110,7 +110,7 @@ export function SceneExplorer({
         })}
       </svg>
 
-      <figcaption className="border-t border-white/10 bg-[#0E131A]/80 p-4 sm:p-5">
+      <figcaption className="border-t border-white/10 bg-[#16191D]/80 p-4 sm:p-5">
         <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-3" role="tablist" aria-label={labels.title}>
           {visible.map((p) => (
             <button

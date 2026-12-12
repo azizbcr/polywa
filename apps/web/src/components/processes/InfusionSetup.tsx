@@ -18,7 +18,7 @@ const SPOTS: Record<string, MachineSpot> = {
 const WINDOWS: [number, number][] = [[0, 20], [20, 34], [34, 64], [64, 84], [84, 100]];
 const CYCLE = 12;
 const WET = '#F0A030';
-const CURED = '#5B9BFF';
+const CURED = '#8FB3D1';
 const LAYERS = [199, 189, 179, 169];
 const MESH = `M218 162${Array.from({ length: 47 }, () => 'l6 -4l6 4').join('')}`;
 
@@ -88,7 +88,7 @@ export function InfusionSetup({ parts, labels }: { parts: MachinePart[]; labels:
             <path className="vi-mesh" d={MESH} fill="none" stroke="#86EFAC" strokeOpacity="0.8" strokeWidth="1.2" />
             {[[232, 'in'], [768, 'out']].map(([x, k]) => (
               <g key={k as string}>
-                <circle cx={x as number} cy="150" r="7" fill="#0E131A" stroke="#C9D3DF" strokeWidth="1.5" />
+                <circle cx={x as number} cy="150" r="7" fill="#16191D" stroke="#C9D3DF" strokeWidth="1.5" />
                 <path d={`M${(x as number) - 4} 150a4 4 0 1 1 8 0a2.5 2.5 0 1 1 -5 0`} fill="none" stroke="#C9D3DF" />
               </g>
             ))}
@@ -110,7 +110,7 @@ export function InfusionSetup({ parts, labels }: { parts: MachinePart[]; labels:
           <path d="M88 200V120Q88 104 104 104H210Q232 104 232 126V143" fill="none" stroke="#3A4859" strokeWidth="6" strokeLinecap="round" />
           <path className="vi-feed" d="M88 200V120Q88 104 104 104H210Q232 104 232 126V143" fill="none" stroke={WET} strokeWidth="3" strokeDasharray="6 6" />
           <g className="vi-clamp" style={{ transformOrigin: '160px 104px' }}>
-            <rect x="152" y="94" width="16" height="20" rx="3" fill="#22D3EE" />
+            <rect x="152" y="94" width="16" height="20" rx="3" fill="#F7782A" />
           </g>
 
           {/* vacuum line, resin trap and pump */}
@@ -118,12 +118,12 @@ export function InfusionSetup({ parts, labels }: { parts: MachinePart[]; labels:
           <path className="vi-air" d="M768 143V126Q768 110 784 110H858" fill="none" stroke="#7DD3FC" strokeWidth="2.5" strokeDasharray="2 8" strokeLinecap="round" />
           <rect x="858" y="98" width="52" height="78" rx="8" fill="#1A2330" stroke="#6B7C92" strokeWidth="1.5" />
           <rect className="vi-trap" x="862" y="156" width="44" height="16" rx="4" fill={WET} fillOpacity="0.8" />
-          <circle cx="884" cy="88" r="12" fill="#0E131A" stroke="#6B7C92" />
-          <path className="vi-needle" style={{ transformOrigin: '884px 88px' }} d="M884 88L876 94" stroke="#22D3EE" strokeWidth="2" strokeLinecap="round" />
+          <circle cx="884" cy="88" r="12" fill="#16191D" stroke="#6B7C92" />
+          <path className="vi-needle" style={{ transformOrigin: '884px 88px' }} d="M884 88L876 94" stroke="#F7782A" strokeWidth="2" strokeLinecap="round" />
           <path d="M910 136H946V206" fill="none" stroke="#3A4859" strokeWidth="6" strokeLinecap="round" />
           <path className="vi-air" d="M910 136H946V206" fill="none" stroke="#7DD3FC" strokeWidth="2.5" strokeDasharray="2 8" strokeLinecap="round" />
           <rect x="908" y="206" width="76" height="46" rx="6" fill="url(#vi-steel)" stroke="#6B7C92" />
-          <circle cx="946" cy="229" r="14" fill="#0E131A" stroke="#8DA0B6" />
+          <circle cx="946" cy="229" r="14" fill="#16191D" stroke="#8DA0B6" />
           <g className="vi-fan" style={{ transformOrigin: '946px 229px' }}>
             <path d="M946 217V241M934 229H958" stroke="#8DA0B6" strokeWidth="2.5" />
           </g>

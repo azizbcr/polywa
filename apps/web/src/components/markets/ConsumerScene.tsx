@@ -64,7 +64,7 @@ export function ConsumerScene({ parts, labels }: { parts: ScenePart[]; labels: S
           <path d="M70 182L56 172" stroke="#E8EEF5" strokeWidth="7" strokeLinecap="round" />
           <rect x="74" y="186" width="6" height="28" rx="2" fill="#7DD3FC" fillOpacity="0.6" />
           <rect x="62" y="222" width="60" height="6" rx="2" fill="#334155" />
-          <circle cx="104" cy="216" r="2.5" fill="#22D3EE" className="cs-led" />
+          <circle cx="104" cy="216" r="2.5" fill="#F7782A" className="cs-led" />
           {[0, 1, 2].map((k) => (
             <path key={k} className="cs-steam" style={{ animationDelay: `${k * 0.6}s` }} d={`M${54 + k * 5} 164q-6 -10 0 -20q6 -10 0 -20`} fill="none" stroke="#E8EEF5" strokeOpacity="0.5" strokeWidth="2" />
           ))}
@@ -77,13 +77,13 @@ export function ConsumerScene({ parts, labels }: { parts: ScenePart[]; labels: S
             <path d="M166 192H192M179 186V198" stroke="#E8EEF5" strokeWidth="2.5" strokeLinecap="round" />
           </g>
           <rect x="154" y="198" width="50" height="28" rx="5" fill="#1E293B" stroke="#64748B" />
-          <circle cx="179" cy="212" r="5" fill="#0E131A" stroke="#22D3EE" />
+          <circle cx="179" cy="212" r="5" fill="#16191D" stroke="#F7782A" />
 
           {/* storage boxes */}
           {[0, 1].map((i) => (
             <g key={i}>
               <rect x={232} y={202 - i * 26} width="72" height="22" rx="4" fill="#E8EEF5" fillOpacity="0.18" stroke="#CBD5E1" />
-              <rect x={230} y={198 - i * 26} width="76" height="6" rx="3" fill={i ? '#22D3EE' : '#34D399'} />
+              <rect x={230} y={198 - i * 26} width="76" height="6" rx="3" fill={i ? '#F7782A' : '#34D399'} />
             </g>
           ))}
           <rect x="242" y="212" width="20" height="10" rx="2" fill="#F59E0B" fillOpacity="0.7" />
@@ -140,17 +140,17 @@ export function ConsumerScene({ parts, labels }: { parts: ScenePart[]; labels: S
           <path d="M744 148V156M982 148V156M744 254V262M982 254V262" stroke="#5B4030" strokeWidth="4" />
 
           {/* bike helmet */}
-          <path d="M752 140Q752 88 800 86Q848 88 848 140Z" fill="#22D3EE" />
-          <path d="M760 136Q760 100 800 98Q840 100 840 136" fill="none" stroke="#0E131A" strokeWidth="3" />
+          <path d="M752 140Q752 88 800 86Q848 88 848 140Z" fill="#F7782A" />
+          <path d="M760 136Q760 100 800 98Q840 100 840 136" fill="none" stroke="#16191D" strokeWidth="3" />
           {[0, 1, 2].map((i) => (
-            <path key={i} d={`M${774 + i * 20} 96L${780 + i * 18} 126`} stroke="#0E131A" strokeWidth="5" strokeLinecap="round" />
+            <path key={i} d={`M${774 + i * 20} 96L${780 + i * 18} 126`} stroke="#16191D" strokeWidth="5" strokeLinecap="round" />
           ))}
           <path d="M752 140H848" stroke="#E8EEF5" strokeWidth="4" />
 
           {/* toy bricks */}
           {[
             [872, 116, '#EF4444'],
-            [912, 116, '#3B82F6'],
+            [912, 116, '#5B87AD'],
             [890, 92, '#FACC15'],
           ].map(([x, y, c]) => (
             <g key={`${x}-${y}`}>
@@ -163,7 +163,7 @@ export function ConsumerScene({ parts, labels }: { parts: ScenePart[]; labels: S
 
           {/* toothbrush cup */}
           <path d="M916 246L912 206H952L948 246Z" fill="#E8EEF5" fillOpacity="0.22" stroke="#CBD5E1" />
-          <path d="M924 208L918 166" stroke="#22D3EE" strokeWidth="5" strokeLinecap="round" />
+          <path d="M924 208L918 166" stroke="#F7782A" strokeWidth="5" strokeLinecap="round" />
           <path d="M916 172L912 160" stroke="#E8EEF5" strokeWidth="6" strokeLinecap="round" strokeDasharray="1.5 1.5" />
           <path d="M940 208L946 170" stroke="#A78BFA" strokeWidth="5" strokeLinecap="round" />
           <path d="M948 176L950 164" stroke="#E8EEF5" strokeWidth="6" strokeLinecap="round" strokeDasharray="1.5 1.5" />
@@ -173,7 +173,7 @@ export function ConsumerScene({ parts, labels }: { parts: ScenePart[]; labels: S
             <g key={i} transform={`translate(${i * 70} 0)`}>
               <path d="M784 330Q786 304 810 300L826 308Q846 316 858 320Q864 326 862 334H784Z" fill="#F8FAFC" />
               <path d="M784 334H862V342H786Z" fill="#334155" />
-              <path d="M784 326H862" stroke="#22D3EE" strokeWidth="6" />
+              <path d="M784 326H862" stroke="#F7782A" strokeWidth="6" />
               <path d="M810 304L818 316M816 302L824 312" stroke="#94A3B8" strokeWidth="2" />
             </g>
           ))}
