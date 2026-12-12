@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { GLOSSARY, PROCESSES, PROCESS_DEFECTS, TEST_METHODS, photoUrl } from '@polywa/content';
+import { GLOSSARY, PROCESSES, PROCESS_DEFECTS, TEST_METHODS } from '@polywa/content';
 import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { DraftNote } from '@/components/content/DraftNote';
@@ -11,6 +11,7 @@ import { defectAnimLabels, extrusionAnimLabels } from '@/components/defects/labe
 import { EXTRUSION_ANIMATED, ExtrusionDefectAnimation, type ExtrusionDefect } from '@/components/defects/ExtrusionDefectAnimation';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
+import { heroImg } from '@/lib/photo';
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
@@ -60,7 +61,7 @@ export default async function DefectPage({ params }: Params) {
   return (
     <article className="space-y-12">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img src={photoUrl(photo, 2000)} alt="" className="absolute inset-0 size-full object-cover opacity-25" />
+        <img {...heroImg(photo)} alt="" className="absolute inset-0 size-full object-cover opacity-25" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(22_25_29/0.97)_35%,rgb(22_25_29/0.75))]" />
         <div className={`relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:px-8 lg:py-14 ${hasAnim ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center' : ''}`}>
           <div>

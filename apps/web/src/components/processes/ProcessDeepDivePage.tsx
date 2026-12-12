@@ -14,6 +14,7 @@ import { PressMachine } from '@/components/processes/PressMachine';
 import { InfusionSetup } from '@/components/processes/InfusionSetup';
 import { pick } from '@/lib/content/locale';
 import { polymerNames } from '@/lib/content/polymer-names';
+import { heroImg } from '@/lib/photo';
 
 const PRODUCT_PHOTOS: Partial<Record<string, PhotoKey>> = { pipe: 'pipes', cable: 'cables' };
 const ZONE_TONES = ['border-t-[#8FB3D1]', 'border-t-[#F0A030]', 'border-t-[#FF7A3C]', 'border-t-[#F7782A]', 'border-t-[#93A3B5]', 'border-t-[#34D399]'];
@@ -52,7 +53,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
   return (
     <article className="space-y-16">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img src={photoUrl(HERO_PHOTOS[guide.slug] ?? 'productionLine', 2000)} alt="" className="absolute inset-0 size-full object-cover opacity-35" />
+        <img {...heroImg(HERO_PHOTOS[guide.slug] ?? 'productionLine')} alt="" className="absolute inset-0 size-full object-cover opacity-35" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(95deg,rgb(22_25_29/0.97)_30%,rgb(22_25_29/0.6))]" />
         <div className="relative mx-auto max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
           <Link href="/processes" className="text-sm text-teal hover:underline">← {t('title')}</Link>

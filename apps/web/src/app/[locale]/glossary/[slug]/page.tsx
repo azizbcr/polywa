@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ADDITIVES, GLOSSARY, PROCESSES, PROCESS_DEFECTS, TEST_METHODS, photoUrl, type PhotoKey } from '@polywa/content';
+import { ADDITIVES, GLOSSARY, PROCESSES, PROCESS_DEFECTS, TEST_METHODS, type PhotoKey } from '@polywa/content';
 import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { DraftNote } from '@/components/content/DraftNote';
@@ -14,6 +14,7 @@ import { testAnimLabels } from '@/components/testing/labels';
 import { MorphologyViz, type MorphKind } from '@/components/polymers/MorphologyViz';
 import { asLocale, other, pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
+import { heroImg } from '@/lib/photo';
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
@@ -76,7 +77,7 @@ export default async function GlossaryTermPage({ params }: Params) {
   return (
     <article className="space-y-10">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img src={photoUrl(photo, 2000)} alt="" className="absolute inset-0 size-full object-cover opacity-20" />
+        <img {...heroImg(photo)} alt="" className="absolute inset-0 size-full object-cover opacity-20" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(22_25_29/0.97)_40%,rgb(22_25_29/0.8))]" />
         <div className="relative mx-auto max-w-6xl px-4 py-10 lg:px-8 lg:py-14">
           <Link href="/glossary" className="inline-block text-sm text-teal hover:underline">← {t('title')}</Link>

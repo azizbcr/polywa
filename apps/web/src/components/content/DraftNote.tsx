@@ -19,7 +19,7 @@ export async function DraftNote({ review = 'draft' }: { review?: ReviewState }) 
         {reviewed ? t('reviewed') : t('inReview')}
       </span>
       <span>{reviewed ? t('reviewedNote') : t('inReviewNote')}</span>
-      <Link href="/editorial" className="text-primary hover:underline">{t('howWeWork')}</Link>
+      <Link href="/editorial" className="text-primary underline underline-offset-2">{t('howWeWork')}</Link>
     </p>
   );
 }

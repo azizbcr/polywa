@@ -24,7 +24,7 @@ export function ThemeToggle() {
   return (
     <label className="flex items-center gap-2 text-sm text-fg-muted">
       <span className="sr-only">{t('theme')}</span>
-      <select value={mode} onChange={(e) => change(e.target.value as Mode)} className="rounded-sm border border-border bg-surface px-2 py-1 text-fg">
+      <select value={mode} onChange={(e) => change(e.target.value as Mode)} className="min-h-11 rounded-sm border border-border bg-surface px-2 py-1 text-fg">
         <option value="system">{t('themeSystem')}</option>
         <option value="light">{t('themeLight')}</option>
         <option value="dark">{t('themeDark')}</option>

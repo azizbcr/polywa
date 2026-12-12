@@ -71,7 +71,7 @@ export function SceneExplorer({
         ))}
       </div>
 
-      <svg viewBox={viewBox} role="img" aria-label={`${labels.title}: ${visible.map((p) => p.name).join(', ')}`} className="block w-full">
+      <svg viewBox={viewBox} role="group" aria-label={`${labels.title}: ${visible.map((p) => p.name).join(', ')}`} className="block w-full">
 
         {art}
         {/* numbered buttons */}

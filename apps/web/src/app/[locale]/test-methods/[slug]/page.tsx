@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { ADDITIVES, PROCESS_DEFECTS, TEST_METHODS, getTestMethod, getTestStandards, photoUrl } from '@polywa/content';
+import { ADDITIVES, PROCESS_DEFECTS, TEST_METHODS, getTestMethod, getTestStandards } from '@polywa/content';
 import { StandardsList } from '@/components/testing/StandardsList';
 import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
@@ -12,6 +12,7 @@ import { IconTesting } from '@/components/layout/Icons';
 import { ANIMATED_TESTS, TestAnimation, type AnimatedTest } from '@/components/testing/TestAnimation';
 import { testAnimLabels } from '@/components/testing/labels';
 import { pageMeta } from '@/lib/seo';
+import { heroImg } from '@/lib/photo';
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
@@ -47,7 +48,7 @@ export default async function TestMethodPage({ params }: Params) {
   return (
     <article className="space-y-12">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img src={photoUrl('testLab', 2000)} alt="" className="absolute inset-0 size-full object-cover opacity-25" />
+        <img {...heroImg('testLab')} alt="" className="absolute inset-0 size-full object-cover opacity-25" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(22_25_29/0.97)_35%,rgb(22_25_29/0.75))]" />
         <div className={`relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:px-8 lg:py-14 ${anim ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center' : ''}`}>
           <div>

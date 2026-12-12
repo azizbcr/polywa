@@ -3,7 +3,7 @@ import 'package:flutter/painting.dart';
 
 abstract final class BrandColors {
   static const navy = Color(0xFF16191D);
-  static const blue = Color(0xFFCC4B08);
+  static const blue = Color(0xFFB94207);
   static const teal = Color(0xFFF26B1D);
   static const light = Color(0xFFF3F4F6);
   static const dark = Color(0xFF1F2328);
@@ -16,13 +16,13 @@ abstract final class LightColors {
   static const border = Color(0xFFD6DADF);
   static const text = Color(0xFF16191D);
   static const textMuted = Color(0xFF4E5661);
-  static const primary = Color(0xFFCC4B08);
+  static const primary = Color(0xFFB94207);
   static const primaryText = Color(0xFFFFFFFF);
   static const accent = Color(0xFFA63A06);
   static const success = Color(0xFF047857);
   static const warning = Color(0xFF92400E);
   static const danger = Color(0xFFB91C1C);
-  static const focus = Color(0xFFCC4B08);
+  static const focus = Color(0xFFB94207);
 }
 
 abstract final class DarkColors {
@@ -42,7 +42,7 @@ abstract final class DarkColors {
 }
 
 abstract final class ChartColors {
-  static const series = <Color>[Color(0xFFCC4B08), Color(0xFF2F5D7C), Color(0xFFE0A100), Color(0xFF8A939D), Color(0xFF7A4E9C)];
+  static const series = <Color>[Color(0xFFB94207), Color(0xFF2F5D7C), Color(0xFFE0A100), Color(0xFF8A939D), Color(0xFF7A4E9C)];
 }
 
 abstract final class Space {

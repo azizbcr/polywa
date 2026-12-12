@@ -92,7 +92,7 @@ export default async function ProcessesPage({ params }: { params: Promise<{ loca
                 ) : null;
               })}
             </ul>
-            <Link href="/processes/troubleshooting" className="mt-5 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-[#06111F] hover:opacity-90">
+            <Link href="/processes/troubleshooting" className="mt-5 inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary hover:bg-accent">
               {t('index.troubleOpen')}
             </Link>
           </div>

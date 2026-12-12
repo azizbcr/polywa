@@ -6,7 +6,7 @@ import { Notice } from '@/components/content/Notice';
 import { ProvenanceBadge } from '@/components/content/ProvenanceBadge';
 import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
-import { FAMILY_PHOTOS, POLYMER_INDEX, PROCESS_DEFECTS, additivesForPolymer, getMarket, getPolymerOverview, getPolymerProcessing, getProcess, photoUrl, polymerInProcesses, polymerInScenes, recyclingForPolymer, tradeNamesFor } from '@polywa/content';
+import { FAMILY_PHOTOS, POLYMER_INDEX, PROCESS_DEFECTS, additivesForPolymer, getMarket, getPolymerOverview, getPolymerProcessing, getProcess, polymerInProcesses, polymerInScenes, recyclingForPolymer, tradeNamesFor } from '@polywa/content';
 import { TermText } from '@/components/content/TermText';
 import { MorphologyViz, type MorphKind } from '@/components/polymers/MorphologyViz';
 import { routing } from '@/i18n/routing';
@@ -19,6 +19,7 @@ import { UnitToggle } from '@/components/units/UnitToggle';
 import { RadarChart } from '@/components/compare/RadarChart';
 import { getPolymerProfile } from '@/lib/content/profile';
 import { profileAxes } from '@/lib/content/profile-core';
+import { heroImg } from '@/lib/photo';
 
 export const revalidate = 3600;
 
@@ -119,7 +120,7 @@ export default async function PolymerPage({ params }: Params) {
   return (
     <article className="space-y-16">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img src={photoUrl(FAMILY_PHOTOS[entry?.category ?? ''] ?? 'granules', 2000)} alt="" className="absolute inset-0 size-full object-cover opacity-30" />
+        <img {...heroImg(FAMILY_PHOTOS[entry?.category ?? ''] ?? 'granules')} alt="" className="absolute inset-0 size-full object-cover opacity-30" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(95deg,rgb(22_25_29/0.97)_35%,rgb(22_25_29/0.62))]" />
         <div className="relative mx-auto max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
           <nav aria-label="breadcrumb" className="text-sm">

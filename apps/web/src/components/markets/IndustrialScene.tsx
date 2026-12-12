@@ -87,7 +87,7 @@ export function IndustrialScene({ parts, labels }: { parts: ScenePart[]; labels:
           ))}
           {[0, 1, 2].map((k) => (
             <g key={k} className="in-crate" style={{ animationDelay: `${-k * 2.4}s` }}>
-              <rect x="40" y="194" width="44" height="30" rx="3" fill="#CC4B08" />
+              <rect x="40" y="194" width="44" height="30" rx="3" fill="#B94207" />
               <path d="M44 204H80M44 214H80" stroke="#1D4ED8" strokeWidth="3" />
             </g>
           ))}
@@ -114,7 +114,7 @@ export function IndustrialScene({ parts, labels }: { parts: ScenePart[]; labels:
           ))}
           {[[552, 296], [608, 296], [580, 266]].map(([x, y]) => (
             <g key={`${x}-${y}`}>
-              <rect x={x} y={y} width="52" height="30" rx="3" fill="#CC4B08" />
+              <rect x={x} y={y} width="52" height="30" rx="3" fill="#B94207" />
               <path d={`M${x + 4} ${y + 10}H${x + 48}M${x + 4} ${y + 20}H${x + 48}`} stroke="#1D4ED8" strokeWidth="3" />
             </g>
           ))}
@@ -157,7 +157,7 @@ export function IndustrialScene({ parts, labels }: { parts: ScenePart[]; labels:
               <path key={a} d="M868 296q6 -8 3 -15" fill="none" stroke="#A3E635" strokeWidth="3" strokeLinecap="round" transform={`rotate(${a} 868 296)`} />
             ))}
           </g>
-          <rect x="894" y="282" width="70" height="30" rx="5" fill="#CC4B08" />
+          <rect x="894" y="282" width="70" height="30" rx="5" fill="#B94207" />
           {[904, 916, 928, 940, 952].map((x) => (
             <path key={x} d={`M${x} 286V308`} stroke="#1D4ED8" strokeWidth="3" />
           ))}

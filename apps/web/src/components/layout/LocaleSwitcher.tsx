@@ -21,7 +21,7 @@ export function LocaleSwitcher() {
           // @ts-expect-error -- pathname and params always match the current route
           router.replace({ pathname, params, query: Object.fromEntries(new URLSearchParams(window.location.search)) }, { locale: e.target.value })
         }
-        className="rounded-sm border border-border bg-surface px-2 py-1 text-fg"
+        className="min-h-11 rounded-sm border border-border bg-surface px-2 py-1 text-fg"
       >
         {routing.locales.map((l) => (
           <option key={l} value={l}>
@@ -50,7 +50,7 @@ export function LocaleToggle() {
         // @ts-expect-error -- pathname and params always match the current route
         router.replace({ pathname, params, query: Object.fromEntries(new URLSearchParams(window.location.search)) }, { locale: other })
       }
-      className="rounded-sm px-2 py-1.5 text-sm font-semibold text-white/75 hover:bg-white/10 hover:text-white"
+      className="flex min-h-11 min-w-11 items-center justify-center rounded-sm px-2 text-sm font-semibold text-white transition-colors duration-200 ease-in-out hover:bg-black/15"
     >
       {other.toUpperCase()}
     </button>
