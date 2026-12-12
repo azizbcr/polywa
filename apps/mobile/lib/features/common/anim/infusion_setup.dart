@@ -8,7 +8,7 @@ import 'svg_path.dart';
 
 const _steel = [Color(0xFF6A7B91), Color(0xFF2A3545)];
 const _wet = Color(0xFFF0A030);
-const _cured = Color(0xFF5B9BFF);
+const _cured = Color(0xFF8FB3D1);
 const _layers = [199.0, 189.0, 179.0, 169.0];
 const _feed = 'M88 200V120Q88 104 104 104H210Q232 104 232 126V143';
 const _vac1 = 'M768 143V126Q768 110 784 110H858';
@@ -136,7 +136,7 @@ class InfusionSetupScene extends MachineScene {
       strokePath(c, 'M218 162${List.filled(47, 'l6 -4l6 4').join()}', const Color(0xFF86EFAC), 1.2, opacity: .8 * mesh * co);
       c.restore();
       for (final x in const [232.0, 768.0]) {
-        circle(c, x, 150, 7, const Color(0xFF0E131A), stroke: const Color(0xFFC9D3DF), strokeWidth: 1.5, opacity: co);
+        circle(c, x, 150, 7, const Color(0xFF16191D), stroke: const Color(0xFFC9D3DF), strokeWidth: 1.5, opacity: co);
         final ic = Paint()
           ..style = PaintingStyle.stroke
           ..color = const Color(0xFFC9D3DF).withValues(alpha: co);
@@ -164,7 +164,7 @@ class InfusionSetupScene extends MachineScene {
     c.restore();
     strokePath(c, _feed, const Color(0xFF3A4859), 6, cap: StrokeCap.round);
     _flow(c, _feed, _wet, 3, const [6, 6], kf(p, const [(35, 0), (62, 240)], linear: true), kf(p, const [(34, 0), (35, 1), (62, 1), (64, 0)], linear: true));
-    around(c, 160, 104, () => rect(c, 152, 94, 16, 20, r: 3, color: const Color(0xFF22D3EE)), rotateDeg: kf(p, const [(33, 0), (35, 90), (62, 90), (64, 0)], linear: true));
+    around(c, 160, 104, () => rect(c, 152, 94, 16, 20, r: 3, color: const Color(0xFFF7782A)), rotateDeg: kf(p, const [(33, 0), (35, 90), (62, 90), (64, 0)], linear: true));
 
     // Vacuum line, resin trap, gauge and pump.
     final air = kf(p, const [(22, 0), (24, 1), (84, 1), (86, 0)], linear: true);
@@ -174,12 +174,12 @@ class InfusionSetupScene extends MachineScene {
     rect(c, 858, 98, 52, 78, r: 8, color: const Color(0xFF1A2330), stroke: edge);
     final trap = kf(p, const [(60, 0), (64, .5), (96, .5), (100, 0)], linear: true);
     if (trap > 0) rect(c, 862, 172 - 16 * trap, 44, 16 * trap, r: 4, color: _wet, opacity: .8);
-    circle(c, 884, 88, 12, const Color(0xFF0E131A), stroke: edge);
-    around(c, 884, 88, () => strokePath(c, 'M884 88L876 94', const Color(0xFF22D3EE), 2, cap: StrokeCap.round), rotateDeg: kf(p, const [(22, 0), (30, 200), (84, 200), (90, 0)]));
+    circle(c, 884, 88, 12, const Color(0xFF16191D), stroke: edge);
+    around(c, 884, 88, () => strokePath(c, 'M884 88L876 94', const Color(0xFFF7782A), 2, cap: StrokeCap.round), rotateDeg: kf(p, const [(22, 0), (30, 200), (84, 200), (90, 0)]));
     strokePath(c, _vac2, const Color(0xFF3A4859), 6, cap: StrokeCap.round);
     _flow(c, _vac2, const Color(0xFF7DD3FC), 2.5, const [2, 8], airOff, air);
     rect(c, 908, 206, 76, 46, r: 6, grad: _steel, stroke: edge);
-    circle(c, 946, 229, 14, const Color(0xFF0E131A), stroke: const Color(0xFF8DA0B6));
+    circle(c, 946, 229, 14, const Color(0xFF16191D), stroke: const Color(0xFF8DA0B6));
     around(c, 946, 229, () => strokePath(c, 'M946 217V241M934 229H958', const Color(0xFF8DA0B6), 2.5), rotateDeg: 360 * ((sec % .5) / .5));
   }
 }

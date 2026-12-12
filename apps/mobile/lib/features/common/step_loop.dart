@@ -93,7 +93,7 @@ class _StepLoopState extends State<StepLoop> with SingleTickerProviderStateMixin
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Expanded(
-                child: Text(widget.title, style: const TextStyle(fontFamily: 'SpaceGrotesk', color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700)),
+                child: Text(widget.title, style: const TextStyle(fontFamily: 'BarlowCondensed', color: Colors.white, fontSize: 16, fontWeight: FontWeight.w700)),
               ),
               if (widget.tag != null)
                 Container(

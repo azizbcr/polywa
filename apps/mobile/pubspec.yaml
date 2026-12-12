@@ -31,22 +31,20 @@ flutter:
     - assets/img/
     - assets/img/markets/
   fonts:
-    # Static, Latin-subset instances of the variable Google Fonts (OFL, licences in assets/fonts/).
-    - family: SpaceGrotesk
+    # Static, Latin-subset Barlow / Barlow Condensed from Google Fonts (OFL, licence in assets/fonts/).
+    - family: BarlowCondensed
       fonts:
-        - asset: assets/fonts/SpaceGrotesk-500.ttf
-          weight: 500
-        - asset: assets/fonts/SpaceGrotesk-600.ttf
+        - asset: assets/fonts/BarlowCondensed-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/SpaceGrotesk-700.ttf
+        - asset: assets/fonts/BarlowCondensed-Bold.ttf
           weight: 700
-    - family: Inter
+    - family: Barlow
       fonts:
-        - asset: assets/fonts/Inter-400.ttf
+        - asset: assets/fonts/Barlow-Regular.ttf
           weight: 400
-        - asset: assets/fonts/Inter-500.ttf
+        - asset: assets/fonts/Barlow-Medium.ttf
           weight: 500
-        - asset: assets/fonts/Inter-600.ttf
+        - asset: assets/fonts/Barlow-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/Inter-700.ttf
+        - asset: assets/fonts/Barlow-Bold.ttf
           weight: 700

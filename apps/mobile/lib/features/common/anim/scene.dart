@@ -184,11 +184,11 @@ void pill(Canvas c, String text, double x, double y, double w, Color color, {dou
   final cx = x + w / 2;
   final ww = math.max(w, textWidth(text, 12) + 20);
   rect(c, cx - ww / 2, y, ww, 24, color: color, r: 12, opacity: opacity);
-  label(c, text, cx, y + 16, size: 12, color: const Color(0xFF0A0F16), weight: FontWeight.w700, family: 'SpaceGrotesk', opacity: opacity);
+  label(c, text, cx, y + 16, size: 12, color: const Color(0xFF0A0F16), weight: FontWeight.w700, family: 'BarlowCondensed', opacity: opacity);
 }
 
 /// Text anchored like SVG text-anchor (start / middle / end) with [y] as the baseline.
-void label(Canvas c, String text, double x, double y, {double size = 11, Color color = const Color(0xFF93A3B5), FontWeight weight = FontWeight.w500, TextAlign align = TextAlign.center, String family = 'Inter', double opacity = 1, double rotate = 0}) {
+void label(Canvas c, String text, double x, double y, {double size = 11, Color color = const Color(0xFF93A3B5), FontWeight weight = FontWeight.w500, TextAlign align = TextAlign.center, String family = 'Barlow', double opacity = 1, double rotate = 0}) {
   if (opacity <= 0.001 || text.isEmpty) return;
   if (rotate != 0) {
     c.save();
@@ -206,7 +206,7 @@ void label(Canvas c, String text, double x, double y, {double size = 11, Color c
   tp.paint(c, Offset(x + dx, y - tp.computeDistanceToActualBaseline(TextBaseline.alphabetic)));
 }
 
-double textWidth(String text, double size, {FontWeight weight = FontWeight.w700, String family = 'SpaceGrotesk'}) {
+double textWidth(String text, double size, {FontWeight weight = FontWeight.w700, String family = 'BarlowCondensed'}) {
   final tp = TextPainter(text: TextSpan(text: text, style: TextStyle(fontSize: size, fontWeight: weight, fontFamily: family)), textDirection: TextDirection.ltr)..layout();
   return tp.width;
 }
@@ -236,7 +236,7 @@ void lens(Canvas c, {required double cx, required double cy, required double r, 
   final ty = tagAt != null ? tagAt.dy - 11 : (tagY == 0 ? cy + r + 10 : tagY);
   final tx = tagAt?.dx ?? cx;
   rect(c, tx - w / 2, ty, w, 22, color: amber, r: 11);
-  label(c, tag, tx, ty + 15.5, size: 13, color: const Color(0xFF0A0F16), weight: FontWeight.w700, family: 'SpaceGrotesk');
+  label(c, tag, tx, ty + 15.5, size: 13, color: const Color(0xFF0A0F16), weight: FontWeight.w700, family: 'BarlowCondensed');
   c.restore();
 }
 
@@ -245,7 +245,7 @@ void lens(Canvas c, {required double cx, required double cy, required double r, 
 const steel = [Color(0xFF56677D), Color(0xFF3A4859), Color(0xFF263241)];
 const steelH = [Color(0xFF2B3747), Color(0xFF4A5A6E), Color(0xFF2B3747)];
 const hot = [Color(0xFFFF6A1A), Color(0xFFFFB020), Color(0xFFFFE27A)];
-const cold = [Color(0xFF5B9BFF), Color(0xFF22D3EE)];
+const cold = [Color(0xFF8FB3D1), Color(0xFFF7782A)];
 const edge = Color(0xFF6B7C92);
 const amber = Color(0xFFFBBF24);
 const ink = Color(0xFF070B10);

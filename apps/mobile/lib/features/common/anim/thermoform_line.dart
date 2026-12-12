@@ -124,7 +124,7 @@ class ThermoformLineScene extends MachineScene {
     }
     c.restore();
     for (final x in const [418.0, 459.0, 505.0, 546.0]) {
-      circle(c, x, _sy + 56, 4, cool, stroke: const Color(0xFF3B82F6));
+      circle(c, x, _sy + 56, 4, cool, stroke: const Color(0xFF5B87AD));
     }
     for (final x in _cups) {
       c.drawPath(dashPath(Path()

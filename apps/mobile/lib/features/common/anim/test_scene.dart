@@ -108,7 +108,7 @@ class TestScene extends Scene {
     c.translate(450, 170);
     rect(c, 0, 62, 120, 44, grad: steel, r: 6, stroke: edge);
     rect(c, 14, 74, 70, 20, r: 3, color: const Color(0xFF0A0F16));
-    around(c, 18, 84, () => rect(c, 18, 80, 62, 8, r: 2, color: const Color(0xFF22D3EE)), sx: kf(p, const [(48, .05), (90, 1), (97, 1), (100, .05)]));
+    around(c, 18, 84, () => rect(c, 18, 80, 62, 8, r: 2, color: const Color(0xFFF7782A)), sx: kf(p, const [(48, .05), (90, 1), (97, 1), (100, .05)]));
     strokePath(c, 'M10 58h100', const Color(0xFFB8C4D3), 4, cap: StrokeCap.round);
     const w = [(26.0, 50.0, 48.0), (48.0, 50.0, 58.0), (70.0, 50.0, 68.0), (38.0, 43.0, 78.0)];
     for (final (x, y, s) in w) {
@@ -151,7 +151,7 @@ class TestScene extends Scene {
       c.restore();
     }
     chart(c, 392, 30, 232, 230, L('strain'), L('stress'));
-    strokePath(c, 'M416 230L452 108Q460 92 470 104Q480 118 498 120L586 112L590 230', const Color(0xFF22D3EE), 3, join: StrokeJoin.round, drawn: kf(p, const [(12, 0), (72, .87), (74, 1), (96, 1), (100, 0)], linear: true));
+    strokePath(c, 'M416 230L452 108Q460 92 470 104Q480 118 498 120L586 112L590 230', const Color(0xFFF7782A), 3, join: StrokeJoin.round, drawn: kf(p, const [(12, 0), (72, .87), (74, 1), (96, 1), (100, 0)], linear: true));
     final l1 = fade(p, 22, 26, 96, 100), l2 = fade(p, 32, 36, 96, 100), l3 = fade(p, 72, 76, 96, 100);
     strokePath(c, 'M430 196l-14-6', amber, 1, opacity: l1);
     tagText(c, L('modulus'), 438, 206, opacity: l1);
@@ -179,7 +179,7 @@ class TestScene extends Scene {
       strokePath(c, 'M${x - 22} 160h44l-4 24h-36z', const Color(0xFFE8EEF5), 1);
       if (full) {
         final m = kf(p, const [(62, 0), (76, 1), (96, 1), (100, 0)]);
-        around(c, x, 175, () => rect(c, x - 14, 170, 28, 10, r: 2, color: Color.lerp(const Color(0xFF22D3EE), const Color(0xFFFFB020), m)!), sy: 1 - .3 * m);
+        around(c, x, 175, () => rect(c, x - 14, 170, 28, 10, r: 2, color: Color.lerp(const Color(0xFFF7782A), const Color(0xFFFFB020), m)!), sy: 1 - .3 * m);
       }
       label(c, name, x, 148, size: 12, color: const Color(0xFFE8EEF5));
     }
@@ -187,7 +187,7 @@ class TestScene extends Scene {
     around(c, 42, 43, () => rect(c, 42, 40, 276, 6, r: 3, grad: taHot, horizontal: true), sx: kf(p, const [(14, .04), (92, 1), (96, 1), (100, .04)], linear: true));
     label(c, L('temperature'), 40, 30, size: 12, align: TextAlign.left);
     chart(c, 360, 30, 264, 230, L('temperature'), L('heatFlow'));
-    strokePath(c, 'M388 110H446C456 110 458 134 470 134H520C532 134 538 136 544 160Q552 214 560 160C564 140 570 136 580 136H612', const Color(0xFF22D3EE), 3, join: StrokeJoin.round, drawn: kf(p, const [(14, 0), (92, 1), (96, 1), (100, 0)], linear: true));
+    strokePath(c, 'M388 110H446C456 110 458 134 470 134H520C532 134 538 136 544 160Q552 214 560 160C564 140 570 136 580 136H612', const Color(0xFFF7782A), 3, join: StrokeJoin.round, drawn: kf(p, const [(14, 0), (92, 1), (96, 1), (100, 0)], linear: true));
     final l1 = fade(p, 40, 44, 96, 100), l2 = fade(p, 66, 70, 96, 100);
     strokePath(c, 'M458 122h-16', amber, 1, opacity: l1);
     tagText(c, L('tg'), 438, 126, align: TextAlign.right, opacity: l1);
@@ -265,7 +265,7 @@ void coldRect(Canvas c, double x, double y, double w, double h, {double opacity 
       ..shader = LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [for (final k in cold) k.withValues(alpha: opacity.clamp(0.0, 1.0))]).createShader(Rect.fromLTWH(x, y, w, h)));
 
 void tagText(Canvas c, String s, double x, double y, {TextAlign align = TextAlign.left, double opacity = 1, Color color = amber}) =>
-    label(c, s, x, y, size: 12, color: color, weight: FontWeight.w700, family: 'SpaceGrotesk', align: align, opacity: opacity);
+    label(c, s, x, y, size: 12, color: color, weight: FontWeight.w700, family: 'BarlowCondensed', align: align, opacity: opacity);
 
 void sparks(Canvas c, String d, double o) {
   if (o <= 0) return;

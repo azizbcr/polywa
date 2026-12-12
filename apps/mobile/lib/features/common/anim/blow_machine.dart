@@ -99,7 +99,7 @@ class BlowMachineScene extends MachineScene {
       fillPath(c, _bottle, color: const Color(0xFF0A0F16));
       c.restore();
       for (final (x, y) in chans) {
-        circle(c, x, y, 5, coolCol, stroke: const Color(0xFF3B82F6));
+        circle(c, x, y, 5, coolCol, stroke: const Color(0xFF5B87AD));
       }
       c.restore();
     }
@@ -145,7 +145,7 @@ class BlowMachineScene extends MachineScene {
     // Leak tester with gauge and tick.
     st(782, 136, 76, 12, r: 3);
     strokePath(c, 'M790 148V268M850 148V268', const Color(0xFF3A4859), 3);
-    circle(c, 820, 118, 9, const Color(0xFF0E131A), stroke: edge);
+    circle(c, 820, 118, 9, const Color(0xFF16191D), stroke: edge);
     around(c, 820, 118, () => strokePath(c, 'M820 118L826 112', const Color(0xFFF0A030), 2, cap: StrokeCap.round), rotateDeg: kf(p, const [(91, 0), (94, 80), (97, 80), (100, 0)], linear: true));
     final ok = kf(p, const [(94, 0), (96, 1), (99, 1), (100, 0)], linear: true);
     circle(c, 880, 160, 12, const Color(0xFF34D399), opacity: .15 * ok);

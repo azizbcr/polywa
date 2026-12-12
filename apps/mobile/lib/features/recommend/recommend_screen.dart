@@ -8,8 +8,10 @@ import '../common/ui.dart';
 
 /// Material recommender: free text -> needs -> qualitative candidate groups (no numeric ranking).
 class RecommendScreen extends StatefulWidget {
-  const RecommendScreen({super.key, this.initialQuery = ''});
+  const RecommendScreen({super.key, this.initialQuery = '', this.initialNeeds = const []});
   final String initialQuery;
+  /// Needs ticked on the home page's quick form (?need=impact,heat).
+  final List<String> initialNeeds;
 
   @override
   State<RecommendScreen> createState() => _RecommendScreenState();
@@ -51,7 +53,12 @@ class _RecommendScreenState extends State<RecommendScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(s('recommend.title'))),
       body: ContentGate(builder: (context, c) {
-        if (_needs == null) _parse(c, widget.initialQuery);
+        if (_needs == null) {
+          _parse(c, widget.initialQuery);
+          final set = {...widget.initialNeeds, ..._needs!};
+          _needs = [for (final n in c.needs) if (set.contains(n.key)) n.key];
+          _nice = _nice!.where((k) => !set.contains(k)).toList();
+        }
         final needs = _needs!;
         final nice = _nice!;
         final parsed = c.parseQuery(_ctrl.text);

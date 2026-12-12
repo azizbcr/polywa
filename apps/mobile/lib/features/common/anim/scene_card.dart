@@ -66,7 +66,7 @@ class _SceneCardState extends State<SceneCard> with SingleTickerProviderStateMix
                 padding: const EdgeInsets.fromLTRB(14, 8, 14, 12),
                 child: Row(children: [
                   Expanded(
-                    child: Text(widget.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontFamily: 'SpaceGrotesk', color: Colors.white, fontSize: 15, fontWeight: FontWeight.w700)),
+                    child: Text(widget.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontFamily: 'BarlowCondensed', color: Colors.white, fontSize: 15, fontWeight: FontWeight.w700)),
                   ),
                   Text('${widget.open} ›', style: const TextStyle(color: BrandColors.teal, fontSize: 13, fontWeight: FontWeight.w600)),
                 ]),

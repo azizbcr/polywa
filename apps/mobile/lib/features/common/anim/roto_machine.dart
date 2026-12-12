@@ -103,7 +103,7 @@ class RotoMachineScene extends MachineScene {
     // Cooling chamber (back) with fans and mist.
     rect(c, 630, 76, 220, 180, r: 8, grad: const [Color(0xFF13263A), Color(0xFF0F1E2E)], stroke: const Color(0xFF2F5577));
     for (final x in const [652.0, 828.0]) {
-      circle(c, x, 110, 18, const Color(0xFF0E131A), stroke: const Color(0xFF4C7BA6));
+      circle(c, x, 110, 18, const Color(0xFF16191D), stroke: const Color(0xFF4C7BA6));
       for (final a in const [0.0, 120.0, 240.0]) {
         around(c, x, 110, () => fillPath(c, 'M$x 110q12 -4 14 -14q-10 2 -14 14Z', color: const Color(0xFF7DD3FC), opacity: .8), rotateDeg: a + 360 * loop(.6));
       }
@@ -132,9 +132,9 @@ class RotoMachineScene extends MachineScene {
     c.translate(225 + tx, 166);
     rect(c, -24, -114, 48, 12, r: 3, grad: _steel, stroke: edge);
     strokePath(c, 'M0 -102V0', const Color(0xFF5A6B81), 5);
-    rect(c, -9, -84, 18, 14, r: 3, color: const Color(0xFF0E131A), stroke: const Color(0xFF22D3EE));
-    strokePath(c, 'M0 -84V-94', const Color(0xFF22D3EE), 1.5);
-    strokePath(c, 'M6 -96q5 4 0 9M10 -99q9 7 0 15', const Color(0xFF22D3EE), 1.5, opacity: kf(p, const [(14, 0), (16, 1), (84, 1), (86, 0)], linear: true));
+    rect(c, -9, -84, 18, 14, r: 3, color: const Color(0xFF16191D), stroke: const Color(0xFFF7782A));
+    strokePath(c, 'M0 -84V-94', const Color(0xFFF7782A), 1.5);
+    strokePath(c, 'M6 -96q5 4 0 9M10 -99q9 7 0 15', const Color(0xFFF7782A), 1.5, opacity: kf(p, const [(14, 0), (16, 1), (84, 1), (86, 0)], linear: true));
     final po = kf(p, const [(3, 0), (9, .9), (20, .9), (34, .6), (44, 0)], linear: true);
     if (po > 0) {
       c.drawOval(Rect.fromCenter(center: const Offset(0, 10), width: 60 * kf(p, const [(3, .3), (9, 1), (20, 1), (34, .5), (44, .1)], linear: true), height: 10), Paint()..color = const Color(0xFFE8EEF5).withValues(alpha: po));
@@ -156,7 +156,7 @@ class RotoMachineScene extends MachineScene {
       final cool = kf(p, const [(58, 0), (80, 1)], linear: true);
       final sy = kf(p, const [(88, 0), (97, -46)], linear: true);
       final rr = RRect.fromRectAndRadius(Rect.fromLTWH(-54, -34 + sy, 108, 68), const Radius.circular(14));
-      c.drawRRect(rr, Paint()..color = const Color(0xFF5B9BFF).withValues(alpha: .15 * cool * so));
+      c.drawRRect(rr, Paint()..color = const Color(0xFF8FB3D1).withValues(alpha: .15 * cool * so));
       c.drawRRect(rr, Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 5
@@ -176,11 +176,11 @@ class RotoMachineScene extends MachineScene {
       ..color = const Color(0xFF38BDF8).withValues(alpha: .5));
 
     // Internal air temperature, drawn in step.
-    rect(c, 876, 62, 112, 96, r: 6, color: const Color(0xFF0E131A), stroke: const Color(0xFF263244));
+    rect(c, 876, 62, 112, 96, r: 6, color: const Color(0xFF16191D), stroke: const Color(0xFF263244));
     strokePath(c, 'M886 72V148H980', const Color(0xFF3A4859), 1);
     const curve = 'M886 140L906 122L914 118L922 106L934 90L944 82L952 92L962 116L980 134';
     strokePath(c, curve, const Color(0xFF263244), 2.5);
-    strokePath(c, curve, const Color(0xFF22D3EE), 2.5, drawn: kf(p, const [(14, 0), (58, .58), (86, 1), (96, 1), (100, 0)], linear: true));
+    strokePath(c, curve, const Color(0xFFF7782A), 2.5, drawn: kf(p, const [(14, 0), (58, .58), (86, 1), (96, 1), (100, 0)], linear: true));
     circle(c, 944, 82, 3, const Color(0xFFF0A030), opacity: fade(p, 52, 56, 96, 100));
   }
 }
