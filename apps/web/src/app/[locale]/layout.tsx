@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { routing } from '@/i18n/routing';
 import { publicEnv } from '@/lib/env';
 import { AppShell } from '@/components/layout/AppShell';
+import { JsonLd } from '@/components/seo/JsonLd';
 import '../globals.css';
 
 // Barlow for reading (industrial grotesque, full Turkish coverage); Barlow Condensed heavy for headings
@@ -27,6 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: t('description'),
     // Canonical and hreflang are set per page (lib/seo.ts); a layout-level value would point every page to the home page.
     openGraph: { siteName: 'Polywa', type: 'website', locale: locale === 'tr' ? 'tr_TR' : 'en_US' },
+    twitter: { card: 'summary_large_image' },
   };
 }
 
@@ -37,10 +39,24 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'meta' });
+  const site = publicEnv.siteUrl.replace(/\/$/, '');
+  // Site-level structured data: what the site is and how to search it. No ratings, reviews or claims.
+  const siteLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Polywa',
+    url: `${site}/${locale}`,
+    inLanguage: locale,
+    description: t('description'),
+    publisher: { '@type': 'Organization', name: 'Polywa', url: site },
+    potentialAction: { '@type': 'SearchAction', target: `${site}/${locale}/search?q={search_term_string}`, 'query-input': 'required name=search_term_string' },
+  };
   return (
     <html lang={locale} className={`${sans.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <JsonLd data={siteLd} />
       </head>
       <body className="min-h-screen font-sans antialiased">
         <NextIntlClientProvider>

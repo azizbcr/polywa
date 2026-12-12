@@ -26,6 +26,8 @@ export function pageMeta(locale: string, path: PagePath, m: { title?: string; de
       ...(m.title ? { title: m.title } : {}),
       ...(description ? { description } : {}),
     },
+    // Without this, X/Twitter cards would fall back to the site-wide title and description from the layout.
+    twitter: { card: 'summary_large_image', ...(m.title ? { title: m.title } : {}), ...(description ? { description } : {}) },
     ...(m.noindex ? { robots: { index: false, follow: false } } : {}),
   };
 }
