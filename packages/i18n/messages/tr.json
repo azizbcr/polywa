@@ -1981,5 +1981,54 @@
       "play": "Oynat",
       "pause": "Duraklat"
     }
+  },
+  "shell": {
+    "info1": "Kaynaklı değerler",
+    "info1Sub": "Her değer standardıyla",
+    "info2": "Türkçe ve İngilizce",
+    "info2Sub": "Mühendisler için başvuru",
+    "cta": "Malzeme öner",
+    "footerCta": "Hangi plastik işinize uyar?",
+    "footerCtaSub": "Koşullarınızı seçin, önerici adayları gerekçeleriyle sıralasın.",
+    "rights": "Polywa. Polimer mühendisliği başvuru kaynağı."
+  },
+  "home3": {
+    "heroCtaFix": "Hatayı çöz",
+    "servicesTitle": "Plastikle çalışanlar için üç başvuru alanı",
+    "services": {
+      "testing": {
+        "title": "Test cihazları",
+        "body": "Çekme, darbe, MFI, HDT ve diğer testler: standart, numune ve koşullandırma adım adım."
+      },
+      "processes": {
+        "title": "Üretim yöntemleri",
+        "body": "Enjeksiyon, ekstrüzyon, şişirme ve diğerleri: makine, çevrim ve tipik hatalar."
+      },
+      "quality": {
+        "title": "Kalite",
+        "body": "Kalite yönetimi standartları, temel araçlar ve problem çözme yöntemleri örnek vakalarla."
+      }
+    },
+    "open": "İncele",
+    "stepsTitle": "Dört adımda doğru malzeme",
+    "stepsLead": "İşler genelde bu sırayla gelir: aday bul, yan yana tart, kısa liste çıkar, üretimde çıkan hatayı çöz.",
+    "fixPoints": {
+      "symptom": "Parçada gördüğün belirtiyle başla",
+      "cause": "Olası nedenleri sıklık sırasıyla gör",
+      "action": "Makinede ilk deneyeceğin ayarı öğren"
+    },
+    "fixBadge": "hata animasyonlu",
+    "statsTitle": "Polywa’nın içinde neler var?",
+    "statsLead": "Hepsi Türkçe ve İngilizce. Sayılar her yeni içerikle güncellenir.",
+    "quickTitle": "Hızlı malzeme önerisi",
+    "quickLead": "Parçanızın ihtiyaçlarını işaretleyin, önerici uygun polimer ailelerini gerekçeleriyle listelesin. Sayı uydurmaz: kaynaklı değer varsa yanında gösterir.",
+    "quickPoints": {
+      "needs": "{count} ihtiyaç ölçütü",
+      "reasons": "Her aday için güçlü ve zayıf yön",
+      "values": "Kaynaklı değerler yanında"
+    },
+    "quickFormTitle": "Parçanız neye ihtiyaç duyuyor?",
+    "quickTextLabel": "Ya da kendi cümlenizle yazın",
+    "quickSubmit": "Adayları göster"
   }
 }

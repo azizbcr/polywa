@@ -35,13 +35,14 @@ const GROUP_LIMIT = 8;
 const ORDER = RECOMMENDER_NEEDS.map((n) => n.key);
 const sortNeeds = (keys: string[]) => ORDER.filter((k) => keys.includes(k));
 
-export function Recommender({ polymers, evidence = {}, initialQuery }: { polymers: RecPolymer[]; evidence?: Record<string, EvidenceItem[]>; initialQuery: string }) {
+export function Recommender({ polymers, evidence = {}, initialQuery, initialNeeds = [] }: { polymers: RecPolymer[]; evidence?: Record<string, EvidenceItem[]>; initialQuery: string; initialNeeds?: string[] }) {
   const t = useTranslations('recommend');
   const tp = useTranslations('polymers');
   const locale = useLocale();
   const [text, setText] = useState(initialQuery);
-  const [needs, setNeeds] = useState<string[]>(() => parseQuery(initialQuery).needs);
-  const [nice, setNice] = useState<string[]>(() => parseQuery(initialQuery).nice);
+  // Needs from the text plus any ticked on the home page's quick form (?need=...).
+  const [needs, setNeeds] = useState<string[]>(() => sortNeeds([...new Set([...initialNeeds, ...parseQuery(initialQuery).needs])]));
+  const [nice, setNice] = useState<string[]>(() => parseQuery(initialQuery).nice.filter((k) => !initialNeeds.includes(k)));
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const parsed = useMemo(() => parseQuery(text), [text]);
   const bySlug = useMemo(() => new Map(polymers.map((p) => [p.slug, p])), [polymers]);

@@ -61,7 +61,7 @@ export default async function TestEquipmentPage({ params }: { params: Promise<{ 
                   )}
                   {ANIMATED.has(m.slug) && (
                     <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-teal">
-                      <span aria-hidden className="grid size-6 place-items-center rounded-full bg-[linear-gradient(135deg,#3B82F6,#22D3EE)]">
+                      <span aria-hidden className="grid size-6 place-items-center rounded-full bg-[linear-gradient(135deg,#5B87AD,#F7782A)]">
                         <svg viewBox="0 0 24 24" className="size-3 translate-x-px fill-[#06111F]"><path d="M7 4.5v15l12-7.5z" /></svg>
                       </span>
                       {t('watchHow')}

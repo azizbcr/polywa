@@ -24,7 +24,7 @@ export function PhaseCaption({ prefix, stages, x, y }: { prefix: string; stages:
       {stages.map((s, i) => (
         <g key={`d${s}`}>
           <rect x={x + i * 19} y={y + 12} width="15" height="4" rx="2" fill="#263244" />
-          <rect className={`${prefix}-s${i}`} opacity="0" x={x + i * 19} y={y + 12} width="15" height="4" rx="2" fill="#22D3EE" />
+          <rect className={`${prefix}-s${i}`} opacity="0" x={x + i * 19} y={y + 12} width="15" height="4" rx="2" fill="#F7782A" />
         </g>
       ))}
     </g>

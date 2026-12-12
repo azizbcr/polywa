@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMeta(locale, '/quality', { title: t('title'), description: t('lead') });
 }
 
-const GROUP_ACCENT = { 'core-tools': '#5B9BFF', 'problem-solving': '#FBBF24', prevention: '#34D399' } as const;
+const GROUP_ACCENT = { 'core-tools': '#8FB3D1', 'problem-solving': '#FBBF24', prevention: '#34D399' } as const;
 
 export default async function QualityPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -36,7 +36,7 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
     <div className="space-y-14">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
         <img src={photoUrl('productionLine', 2000)} alt="" className="absolute inset-0 size-full object-cover opacity-20" />
-        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(14_19_26/0.97)_40%,rgb(14_19_26/0.7))]" />
+        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(22_25_29/0.97)_40%,rgb(22_25_29/0.7))]" />
         <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:px-8 lg:py-14">
           <div>
             <p className="w-fit rounded-full border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{t('heroBadge')}</p>

@@ -32,8 +32,8 @@ export function ElectricalScene({ parts, labels }: { parts: ScenePart[]; labels:
           <defs>
             <linearGradient id="el2-screen" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="#1D4ED8" />
-              <stop offset="0.6" stopColor="#0E7490" />
-              <stop offset="1" stopColor="#0E131A" />
+              <stop offset="0.6" stopColor="#A63A06" />
+              <stop offset="1" stopColor="#16191D" />
             </linearGradient>
             <linearGradient id="el2-alu" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" stopColor="#64748B" />
@@ -46,7 +46,7 @@ export function ElectricalScene({ parts, labels }: { parts: ScenePart[]; labels:
 
           {/* desk and wall */}
           <rect x="0" y="330" width="840" height="12" fill="#3A2A22" />
-          <rect x="840" y="0" width="160" height="380" fill="#151C26" />
+          <rect x="840" y="0" width="160" height="380" fill="#1F2328" />
           <path d="M840 0V380" stroke="#263244" />
 
           {/* laptop screen */}
@@ -66,8 +66,8 @@ export function ElectricalScene({ parts, labels }: { parts: ScenePart[]; labels:
           <rect x="248" y="308" width="84" height="10" rx="2" fill="#475569" />
 
           {/* cut-away lens showing the board */}
-          <path d="M520 290L560 266" stroke="#22D3EE" strokeDasharray="3 3" />
-          <circle cx="600" cy="232" r="98" fill="#0A0F16" stroke="#22D3EE" strokeWidth="2" />
+          <path d="M520 290L560 266" stroke="#F7782A" strokeDasharray="3 3" />
+          <circle cx="600" cy="232" r="98" fill="#0A0F16" stroke="#F7782A" strokeWidth="2" />
           <g clipPath="url(#el2-lens)">
             <rect x="500" y="132" width="200" height="200" fill="#14532D" />
             {Array.from({ length: 10 }, (_, i) => (
@@ -95,9 +95,9 @@ export function ElectricalScene({ parts, labels }: { parts: ScenePart[]; labels:
           <rect x="730" y="298" width="66" height="32" rx="6" fill="#E8EEF5" />
           <circle cx="784" cy="306" r="2.5" className="el2-led" fill="#22C55E" />
           <path d="M520 316Q560 350 640 340T730 316" fill="none" stroke="#E8EEF5" strokeWidth="4" />
-          <path className="el2-current" d="M520 316Q560 350 640 340T730 316" fill="none" stroke="#22D3EE" strokeWidth="2" strokeDasharray="4 14" />
+          <path className="el2-current" d="M520 316Q560 350 640 340T730 316" fill="none" stroke="#F7782A" strokeWidth="2" strokeDasharray="4 14" />
           <path d="M796 312Q840 312 870 260H900" fill="none" stroke="#E8EEF5" strokeWidth="4" />
-          <path className="el2-current" d="M900 260H870Q840 312 796 312" fill="none" stroke="#22D3EE" strokeWidth="2" strokeDasharray="4 14" />
+          <path className="el2-current" d="M900 260H870Q840 312 796 312" fill="none" stroke="#F7782A" strokeWidth="2" strokeDasharray="4 14" />
 
           {/* socket */}
           <rect x="888" y="214" width="72" height="72" rx="10" fill="#E8EEF5" stroke="#94A3B8" />

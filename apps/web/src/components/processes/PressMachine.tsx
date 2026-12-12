@@ -30,7 +30,7 @@ const WINDOWS: Record<'compression' | 'transfer', [number, number][]> = {
 };
 const CYCLE = 9;
 const HOT = '#F0A030';
-const CURED = '#5B9BFF';
+const CURED = '#8FB3D1';
 
 /**
  * A downstroke hydraulic press with heated platens, in two set-ups. Compression: a weighed charge drops into the
@@ -85,7 +85,7 @@ export function PressMachine({ parts, labels, mode }: { parts: MachinePart[]; la
               {[0, 1, 2].map((i) => (
                 <rect key={i} x={84 + (i % 2) * 4} y={206 - i * 20} width="60" height="18" rx="3" fill={HOT} stroke="#7C4A10" opacity={1 - i * 0.2} />
               ))}
-              <rect x="150" y="238" width="22" height="4" rx="1" fill="#22D3EE" />
+              <rect x="150" y="238" width="22" height="4" rx="1" fill="#F7782A" />
             </g>
           )}
 
@@ -126,7 +126,7 @@ export function PressMachine({ parts, labels, mode }: { parts: MachinePart[]; la
             <rect key={x} x={x} y="42" width="28" height="30" rx="3" fill="url(#pm-steel)" stroke="#8DA0B6" />
           ))}
           {/* pressure gauge */}
-          <circle cx="702" cy="56" r="17" fill="#0E131A" stroke="#6B7C92" />
+          <circle cx="702" cy="56" r="17" fill="#16191D" stroke="#6B7C92" />
           <path d="M690 64A15 15 0 1 1 714 64" fill="none" stroke="#263244" strokeWidth="3" />
           <path className="pm-needle" style={{ transformOrigin: '702px 56px' }} d="M702 56L691 64" stroke="#F0A030" strokeWidth="2.5" strokeLinecap="round" />
           <path d="M670 34H700V39" fill="none" stroke="#3A4859" strokeWidth="3" />

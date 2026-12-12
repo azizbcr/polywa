@@ -52,8 +52,8 @@ export function ExtrusionLine({ parts, labels }: { parts: MachinePart[]; labels:
               <stop offset="1" stopColor="#6E8FB2" />
             </linearGradient>
             <linearGradient id="el-water" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="#22D3EE" stopOpacity="0.05" />
-              <stop offset="1" stopColor="#22D3EE" stopOpacity="0.22" />
+              <stop offset="0" stopColor="#F7782A" stopOpacity="0.05" />
+              <stop offset="1" stopColor="#F7782A" stopOpacity="0.22" />
             </linearGradient>
             <clipPath id="el-bore">
               <rect x="92" y="132" width="424" height="46" />
@@ -109,7 +109,7 @@ export function ExtrusionLine({ parts, labels }: { parts: MachinePart[]; labels:
         </g>
         {/* zone brackets */}
         <g fontSize="11" fill="#93A3B5" textAnchor="middle" fontFamily="var(--font-text), system-ui, sans-serif">
-          <path d="M94 200V205H238V200" stroke="#5B9BFF" fill="none" />
+          <path d="M94 200V205H238V200" stroke="#8FB3D1" fill="none" />
           <text x="166" y="222">{labels.zones[0]}</text>
           <path d="M242 200V205H378V200" stroke="#F0A030" fill="none" />
           <text x="310" y="222">{labels.zones[1]}</text>
@@ -149,7 +149,7 @@ export function ExtrusionLine({ parts, labels }: { parts: MachinePart[]; labels:
             <path d={`M${x - 4} 124v5`} stroke="#7DD3FC" strokeWidth="1.2" strokeLinecap="round" />
           </g>
         ))}
-        <path d="M736 190H840" stroke="#22D3EE" strokeOpacity="0.35" strokeWidth="1.2" className="el-wave" />
+        <path d="M736 190H840" stroke="#F7782A" strokeOpacity="0.35" strokeWidth="1.2" className="el-wave" />
 
         {/* haul-off belts */}
         {[118, 170].map((y) => (

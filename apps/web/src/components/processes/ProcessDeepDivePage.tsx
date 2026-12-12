@@ -16,7 +16,7 @@ import { pick } from '@/lib/content/locale';
 import { polymerNames } from '@/lib/content/polymer-names';
 
 const PRODUCT_PHOTOS: Partial<Record<string, PhotoKey>> = { pipe: 'pipes', cable: 'cables' };
-const ZONE_TONES = ['border-t-[#5B9BFF]', 'border-t-[#F0A030]', 'border-t-[#FF7A3C]', 'border-t-[#22D3EE]', 'border-t-[#93A3B5]', 'border-t-[#34D399]'];
+const ZONE_TONES = ['border-t-[#8FB3D1]', 'border-t-[#F0A030]', 'border-t-[#FF7A3C]', 'border-t-[#F7782A]', 'border-t-[#93A3B5]', 'border-t-[#34D399]'];
 const HERO_PHOTOS: Partial<Record<string, PhotoKey>> = { 'injection-molding': 'moldingLine', 'twin-screw-compounding': 'masterbatch', 'blow-molding': 'bottles', thermoforming: 'containers', 'composite-processing': 'hexagons' };
 
 /** Long-form process page: interactive line, screw zones, settings, products, start-up, comparison, defects. */
@@ -53,7 +53,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
     <article className="space-y-16">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
         <img src={photoUrl(HERO_PHOTOS[guide.slug] ?? 'productionLine', 2000)} alt="" className="absolute inset-0 size-full object-cover opacity-35" />
-        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(95deg,rgb(14_19_26/0.97)_30%,rgb(14_19_26/0.6))]" />
+        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(95deg,rgb(22_25_29/0.97)_30%,rgb(22_25_29/0.6))]" />
         <div className="relative mx-auto max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
           <Link href="/processes" className="text-sm text-teal hover:underline">← {t('title')}</Link>
           <h1 className="mt-4 font-display text-[2.6rem] font-bold leading-[1.02] sm:text-7xl">{pick(guide.name, locale)}</h1>

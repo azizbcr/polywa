@@ -2,7 +2,7 @@ import { Link } from '@/i18n/navigation';
 
 type Node = { key: string; href: string; label: string; tone: 'blue' | 'cyan' | 'amber' | 'red' | 'green' };
 
-const TONE = { blue: '#5B9BFF', cyan: '#22D3EE', amber: '#FBBF24', red: '#F87171', green: '#34D399' };
+const TONE = { blue: '#8FB3D1', cyan: '#F7782A', amber: '#FBBF24', red: '#F87171', green: '#34D399' };
 
 /**
  * The quality loop of a part as a clickable flow: requirements → APQP → FMEA → control plan → MSA →
@@ -44,25 +44,25 @@ export function QualityMap({ labels, locale }: { labels: Record<string, string>;
       <svg viewBox="0 0 1000 300" className="hidden w-full md:block" role="img" aria-label={nodes.map((n) => n.label).join(' → ')}>
         <defs>
           <marker id="qm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-            <path d="M0,0 L10,5 L0,10 z" fill="#22D3EE" />
+            <path d="M0,0 L10,5 L0,10 z" fill="#F7782A" />
           </marker>
           <marker id="qm-arrow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill="#FBBF24" />
           </marker>
         </defs>
         {nodes.slice(0, -1).map((n, i) => (
-          <path key={n.key} d={conn(i, i + 1)} fill="none" stroke="#22D3EE" strokeOpacity="0.7" strokeWidth="2" strokeDasharray="6 6" className="qm-flow" markerEnd="url(#qm-arrow)" />
+          <path key={n.key} d={conn(i, i + 1)} fill="none" stroke="#F7782A" strokeOpacity="0.7" strokeWidth="2" strokeDasharray="6 6" className="qm-flow" markerEnd="url(#qm-arrow)" />
         ))}
         <path d={back} fill="none" stroke="#FBBF24" strokeWidth="2" strokeDasharray="6 6" className="qm-flow" markerEnd="url(#qm-arrow-a)" />
         <text x={(pos(9).x + pos(2).x) / 2 + W / 2} y={150} textAnchor="middle" fill="#FBBF24" fontSize="13" fontWeight="600">{labels.loopBack}</text>
-        <circle r="5" fill="#22D3EE">
+        <circle r="5" fill="#F7782A">
           <animateMotion dur="9s" repeatCount="indefinite" path={nodes.slice(0, -1).map((_, i) => conn(i, i + 1)).join(' ').replace(/ M/g, ' L')} />
         </circle>
         {nodes.map((n, i) => {
           const p = pos(i);
           return (
             <a key={n.key} href={`/${locale}${n.href}`} className="qm-node">
-              <rect x={p.x} y={p.y} width={W} height={H} rx="12" fill="#0E131A" stroke={TONE[n.tone]} strokeWidth="1.5" />
+              <rect x={p.x} y={p.y} width={W} height={H} rx="12" fill="#16191D" stroke={TONE[n.tone]} strokeWidth="1.5" />
               <text x={p.x + 14} y={p.y + 22} fill={TONE[n.tone]} fontSize="11" fontWeight="700">{String(i + 1).padStart(2, '0')}</text>
               <text x={p.x + 14} y={p.y + 45} fill="#E8EEF5" fontSize="14.5" fontWeight="600">{n.label}</text>
             </a>
@@ -73,9 +73,9 @@ export function QualityMap({ labels, locale }: { labels: Record<string, string>;
       <ol className="space-y-2 md:hidden">
         {nodes.map((n, i) => (
           <li key={n.key} className="relative pl-9">
-            {i < nodes.length - 1 && <span aria-hidden className="absolute left-[13px] top-8 h-[calc(100%-0.5rem)] w-px border-l-2 border-dashed border-[#22D3EE]/40" />}
+            {i < nodes.length - 1 && <span aria-hidden className="absolute left-[13px] top-8 h-[calc(100%-0.5rem)] w-px border-l-2 border-dashed border-[#F7782A]/40" />}
             <span aria-hidden className="absolute left-0 top-1.5 grid size-7 place-items-center rounded-full border text-[11px] font-bold" style={{ borderColor: TONE[n.tone], color: TONE[n.tone] }}>{i + 1}</span>
-            <Link href={n.href} className="block rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-[15px] font-semibold hover:border-[#22D3EE]/60">{n.label}</Link>
+            <Link href={n.href} className="block rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-[15px] font-semibold hover:border-[#F7782A]/60">{n.label}</Link>
           </li>
         ))}
         <li className="pl-9 text-sm font-semibold text-[#FBBF24]">↺ {labels.loopBack}</li>

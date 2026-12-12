@@ -48,7 +48,7 @@ export default async function TestMethodPage({ params }: Params) {
     <article className="space-y-12">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
         <img src={photoUrl('testLab', 2000)} alt="" className="absolute inset-0 size-full object-cover opacity-25" />
-        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(14_19_26/0.97)_35%,rgb(14_19_26/0.75))]" />
+        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(22_25_29/0.97)_35%,rgb(22_25_29/0.75))]" />
         <div className={`relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:px-8 lg:py-14 ${anim ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center' : ''}`}>
           <div>
             <Link href="/test-methods" className="inline-block text-sm text-teal hover:underline">← {t2('title')}</Link>

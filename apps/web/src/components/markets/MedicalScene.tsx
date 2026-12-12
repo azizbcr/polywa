@@ -51,7 +51,7 @@ export function MedicalScene({ parts, labels }: { parts: ScenePart[]; labels: Sc
           <path d="M168 158Q170 200 200 214H226" fill="none" stroke="#E0F2FE" strokeOpacity="0.8" strokeWidth="3" />
           <rect x="226" y="190" width="90" height="62" rx="8" fill="#CBD5E1" stroke="#94A3B8" />
           <rect x="236" y="200" width="44" height="22" rx="3" fill="#0F172A" />
-          <text x="258" y="215" fontSize="10" textAnchor="middle" fill="#22D3EE" fontFamily="var(--font-mono), monospace">ml/h</text>
+          <text x="258" y="215" fontSize="10" textAnchor="middle" fill="#F7782A" fontFamily="var(--font-mono), monospace">ml/h</text>
           <circle className="md-led" cx="298" cy="210" r="4" fill="#22C55E" />
           <path d="M316 236Q330 280 290 300H262" fill="none" stroke="#E0F2FE" strokeOpacity="0.8" strokeWidth="3" />
           <path className="md-flow" d="M168 158Q170 200 200 214H226M316 236Q330 280 290 300H262" fill="none" stroke="#7DD3FC" strokeWidth="1.5" strokeDasharray="2 8" />
@@ -84,7 +84,7 @@ export function MedicalScene({ parts, labels }: { parts: ScenePart[]; labels: Sc
           {[0, 1, 2, 3, 4].map((i) => (
             <g key={i}>
               <rect x={412 + i * 18} y="128" width="10" height="52" rx="5" fill="#E0F2FE" fillOpacity="0.45" stroke="#BAE6FD" />
-              <rect x={412 + i * 18} y="122" width="10" height="8" rx="2" fill={['#EF4444', '#A78BFA', '#22C55E', '#F59E0B', '#3B82F6'][i]} />
+              <rect x={412 + i * 18} y="122" width="10" height="8" rx="2" fill={['#EF4444', '#A78BFA', '#22C55E', '#F59E0B', '#5B87AD'][i]} />
               <rect x={413 + i * 18} y={150 + (i % 3) * 6} width="8" height={28 - (i % 3) * 6} rx="4" fill="#F87171" fillOpacity="0.5" />
             </g>
           ))}
@@ -108,7 +108,7 @@ export function MedicalScene({ parts, labels }: { parts: ScenePart[]; labels: Sc
           {[0, 1, 2].map((i) => (
             <path key={i} d={`M${728 + i * 13} 262V288`} stroke="#A08A5A" />
           ))}
-          <circle cx="744" cy="275" r="5" fill="#0E131A" fillOpacity="0.5" />
+          <circle cx="744" cy="275" r="5" fill="#16191D" fillOpacity="0.5" />
           <path d="M862 300Q850 270 870 254Q890 244 906 258L900 268Q888 260 878 268Q868 280 876 300Z" fill="#94A3B8" />
           <path d="M878 268Q888 260 900 268Q904 280 896 290Q886 296 878 290Q872 280 878 268Z" fill="#F8FAFC" stroke="#CBD5E1" />
           <circle cx="890" cy="252" r="12" fill="#CBD5E1" stroke="#64748B" />

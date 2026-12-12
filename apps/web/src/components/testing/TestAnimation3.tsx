@@ -11,7 +11,7 @@ export function Ftir({ L }: { L: Record<string, string> }) {
   return (
     <g>
       <rect x="40" y="226" width="290" height="40" rx="6" {...steel} />
-      <path d="M120 226l20-30h90l20 30z" fill="#1E3A5F" stroke="#5B9BFF" strokeOpacity="0.6" />
+      <path d="M120 226l20-30h90l20 30z" fill="#1E3A5F" stroke="#8FB3D1" strokeOpacity="0.6" />
       <text x="185" y="252" textAnchor="middle" {...label} fontSize="11">{L.crystal}</text>
       <g className="tc-press">
         <rect x="170" y="70" width="30" height="116" fill="#8FA3BA" />
@@ -26,7 +26,7 @@ export function Ftir({ L }: { L: Record<string, string> }) {
       <rect x="306" y="204" width="22" height="20" rx="3" fill="#0E151F" stroke="#93A3B5" />
       <text x="330" y="198" textAnchor="end" {...label} fontSize="11">{L.detector}</text>
       <Chart2 x={392} y={30} w={232} h={230} xLabel={L.wavenumber} yLabel={L.transmittance} />
-      <path className="tb-curve" d="M418 64H440L446 120L452 66H478L482 96L486 66H508L512 150L516 70L522 66H540L544 108L548 66H566L570 90L574 66H612" fill="none" stroke="#22D3EE" strokeWidth="2.5" strokeLinejoin="round" pathLength="100" />
+      <path className="tb-curve" d="M418 64H440L446 120L452 66H478L482 96L486 66H508L512 150L516 70L522 66H540L544 108L548 66H566L570 90L574 66H612" fill="none" stroke="#F7782A" strokeWidth="2.5" strokeLinejoin="round" pathLength="100" />
       <g className="tb-l1"><path d="M512 160v14" stroke="#FBBF24" /><text x="512" y="190" textAnchor="middle" {...tag}>{L.peaks}</text></g>
       <g className="tb-l2">
         <rect x="414" y="200" width="196" height="26" rx="13" fill="#FBBF24" />
@@ -57,7 +57,7 @@ export function Rheo({ L }: { L: Record<string, string> }) {
       <path d="M226 74l4 6-7 2" fill="none" stroke="#FBBF24" strokeWidth="2" />
       <text x="240" y="70" {...tag}>{L.torque}</text>
       <Chart2 x={392} y={30} w={232} h={230} xLabel={L.rate} yLabel={L.viscosity} />
-      <path className="tb-curve" d="M420 80H486C530 80 548 140 604 214" fill="none" stroke="#22D3EE" strokeWidth="3" strokeLinejoin="round" pathLength="100" />
+      <path className="tb-curve" d="M420 80H486C530 80 548 140 604 214" fill="none" stroke="#F7782A" strokeWidth="3" strokeLinejoin="round" pathLength="100" />
       <g className="tb-l1"><text x="424" y="70" {...tag}>{L.plateau}</text></g>
       <g className="tb-l2"><path d="M552 174l26-8" stroke="#FBBF24" /><text x="548" y="184" textAnchor="end" {...tag}>{L.thinning}</text></g>
     </g>
@@ -65,7 +65,7 @@ export function Rheo({ L }: { L: Record<string, string> }) {
 }
 
 /* ── Colour: the spectrophotometer lights the plaque, reads each colour band, compares with the standard. ── */
-const BANDS = ['#7C3AED', '#3B82F6', '#06B6D4', '#22C55E', '#EAB308', '#F97316', '#EF4444'];
+const BANDS = ['#7C3AED', '#5B87AD', '#06B6D4', '#22C55E', '#EAB308', '#F97316', '#EF4444'];
 export function Colour({ L }: { L: Record<string, string> }) {
   return (
     <g>
@@ -91,7 +91,7 @@ export function Colour({ L }: { L: Record<string, string> }) {
         <path d="M116 130V218M60 174H172" stroke="#4B5B70" />
         <circle cx="108" cy="166" r="6" fill="none" stroke="#E8EEF5" strokeWidth="2" />
         <text x="96" y="160" textAnchor="end" {...label} fontSize="11">{L.standard}</text>
-        <g className="tb-l1"><circle cx="128" cy="184" r="6" fill="#22D3EE" /><text x="140" y="198" {...label} fontSize="11">{L.batch}</text></g>
+        <g className="tb-l1"><circle cx="128" cy="184" r="6" fill="#F7782A" /><text x="140" y="198" {...label} fontSize="11">{L.batch}</text></g>
         <g className="tb-l2"><path d="M112 170L124 180" stroke="#FBBF24" strokeWidth="2" /><text x="136" y="168" {...tag}>{L.deltaE}</text></g>
       </g>
     </g>

@@ -120,7 +120,7 @@ export default async function PolymerPage({ params }: Params) {
     <article className="space-y-16">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
         <img src={photoUrl(FAMILY_PHOTOS[entry?.category ?? ''] ?? 'granules', 2000)} alt="" className="absolute inset-0 size-full object-cover opacity-30" />
-        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(95deg,rgb(14_19_26/0.97)_35%,rgb(14_19_26/0.62))]" />
+        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(95deg,rgb(22_25_29/0.97)_35%,rgb(22_25_29/0.62))]" />
         <div className="relative mx-auto max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
           <nav aria-label="breadcrumb" className="text-sm">
             <Link href="/polymers" className="text-teal hover:underline">← {t('title')}</Link>
@@ -161,7 +161,7 @@ export default async function PolymerPage({ params }: Params) {
           <h2 id="overview-h" className={heading}>{tx('overview')}</h2>
           <DraftNote review={overview.review} />
           <div className="grid gap-4 md:grid-cols-3">
-            {([['strengths', overview.strengths, 'border-t-[#34D399]'], ['limitations', overview.limitations, 'border-t-[#F0A030]'], ['applications', overview.applications, 'border-t-[#5B9BFF]']] as const).map(([key, list, tone]) => (
+            {([['strengths', overview.strengths, 'border-t-[#34D399]'], ['limitations', overview.limitations, 'border-t-[#F0A030]'], ['applications', overview.applications, 'border-t-[#8FB3D1]']] as const).map(([key, list, tone]) => (
               <div key={key} className={`rounded-xl border border-border border-t-4 ${tone} bg-surface p-5`}>
                 <h3 className="font-display text-lg font-bold text-fg">{tx(key)}</h3>
                 <ul className="mt-3 space-y-2 text-[15px] leading-snug text-fg">

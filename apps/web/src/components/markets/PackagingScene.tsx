@@ -68,8 +68,8 @@ export function PackagingScene({ parts, labels }: { parts: ScenePart[]; labels: 
           {/* water bottle + cap */}
           <path d="M84 164H104V176Q120 186 120 204V318Q120 330 108 330H80Q68 330 68 318V204Q68 186 84 176Z" fill="url(#pk-pet)" stroke="#7DD3FC" strokeOpacity="0.8" />
           <path d="M70 236H118M70 280H118" stroke="#7DD3FC" strokeOpacity="0.4" />
-          <rect x="70" y="244" width="48" height="26" fill="#3B82F6" fillOpacity="0.5" />
-          <rect x="82" y="154" width="24" height="12" rx="2" fill="#3B82F6" />
+          <rect x="70" y="244" width="48" height="26" fill="#5B87AD" fillOpacity="0.5" />
+          <rect x="82" y="154" width="24" height="12" rx="2" fill="#5B87AD" />
           {[0, 1, 2].map((k) => (
             <circle key={k} className="pk-bubble" style={{ animationDelay: `${k * 0.6}s` }} cx={84 + k * 8} cy="318" r="2" fill="none" stroke="#E0F2FE" />
           ))}
@@ -77,8 +77,8 @@ export function PackagingScene({ parts, labels }: { parts: ScenePart[]; labels: 
           {/* milk jug */}
           <path d="M140 210H168V198H180V210H196Q206 210 206 222V318Q206 330 194 330H140Q128 330 128 318V222Q128 210 140 210Z" fill="url(#pk-white)" />
           <path d="M188 224Q200 230 196 252Q192 262 184 260" fill="none" stroke="#93A3B5" strokeWidth="4" />
-          <rect x="166" y="190" width="16" height="10" rx="2" fill="#22D3EE" />
-          <rect x="136" y="266" width="58" height="22" rx="3" fill="#3B82F6" fillOpacity="0.55" />
+          <rect x="166" y="190" width="16" height="10" rx="2" fill="#F7782A" />
+          <rect x="136" y="266" width="58" height="22" rx="3" fill="#5B87AD" fillOpacity="0.55" />
 
           {/* yoghurt cups */}
           {[0, 1].map((i) => (
@@ -101,11 +101,11 @@ export function PackagingScene({ parts, labels }: { parts: ScenePart[]; labels: 
 
           {/* bathroom shelf */}
           <rect x="462" y="300" width="226" height="10" rx="3" fill="#3A4859" />
-          <path d="M486 196H512V184H520V196Q534 200 534 214V300H472V214Q472 200 486 196Z" fill="#22D3EE" fillOpacity="0.75" />
+          <path d="M486 196H512V184H520V196Q534 200 534 214V300H472V214Q472 200 486 196Z" fill="#F7782A" fillOpacity="0.75" />
           <rect x="484" y="178" width="32" height="8" rx="2" fill="#E8EEF5" />
-          <rect x="480" y="232" width="46" height="28" rx="3" fill="#0E131A" fillOpacity="0.35" />
+          <rect x="480" y="232" width="46" height="28" rx="3" fill="#16191D" fillOpacity="0.35" />
           <path d="M548 286L620 270L624 286L552 298Z" fill="#E8EEF5" />
-          <rect x="540" y="284" width="14" height="14" rx="2" transform="rotate(-12 547 291)" fill="#3B82F6" />
+          <rect x="540" y="284" width="14" height="14" rx="2" transform="rotate(-12 547 291)" fill="#5B87AD" />
           <rect x="632" y="226" width="44" height="66" rx="4" fill="#C9D3DF" stroke="#93A3B5" />
           {[0, 1, 2, 3].map((r) =>
             [0, 1].map((c) => <ellipse key={`${r}-${c}`} cx={646 + c * 16} cy={240 + r * 14} rx="6" ry="4.5" fill="#E8EEF5" stroke="#7DD3FC" strokeOpacity="0.6" />),
@@ -127,8 +127,8 @@ export function PackagingScene({ parts, labels }: { parts: ScenePart[]; labels: 
           </g>
           {[0, 1].map((r) => (
             <g key={r}>
-              <rect x="880" y={254 + r * 44} width="80" height="42" rx="3" fill="#22D3EE" fillOpacity="0.55" stroke="#0E7490" />
-              <path d={`M888 ${262 + r * 44}H952M888 ${274 + r * 44}H952M888 ${286 + r * 44}H952`} stroke="#0E7490" strokeOpacity="0.6" />
+              <rect x="880" y={254 + r * 44} width="80" height="42" rx="3" fill="#F7782A" fillOpacity="0.55" stroke="#A63A06" />
+              <path d={`M888 ${262 + r * 44}H952M888 ${274 + r * 44}H952M888 ${286 + r * 44}H952`} stroke="#A63A06" strokeOpacity="0.6" />
             </g>
           ))}
           <path d="M736 260H860V342H736Z" fill="#B08560" stroke="#7A5A3A" />

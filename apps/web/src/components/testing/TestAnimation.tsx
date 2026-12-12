@@ -52,8 +52,8 @@ export function TestAnimation({ test, labels, className = '' }: { test: Animated
             <stop offset="1" stopColor="#FFB020" />
           </linearGradient>
           <linearGradient id="ta-cold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#5B9BFF" />
-            <stop offset="1" stopColor="#22D3EE" />
+            <stop offset="0" stopColor="#8FB3D1" />
+            <stop offset="1" stopColor="#F7782A" />
           </linearGradient>
           <filter id="ta-glow" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="3" result="b" />
@@ -82,11 +82,11 @@ export function TestAnimation({ test, labels, className = '' }: { test: Animated
       <figcaption className="relative grid min-h-12 border-t border-white/10 px-4 py-2.5 text-sm leading-snug text-white/85">
         {labels.steps.map((s, i) => (
           <span key={s} className={`ta-cap ta-cap${i} col-start-1 row-start-1 flex items-center gap-2.5`}>
-            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#3B82F6,#22D3EE)] text-[11px] font-bold text-[#06111F]">{i + 1}</span>
+            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#5B87AD,#F7782A)] text-[11px] font-bold text-[#06111F]">{i + 1}</span>
             {s}
           </span>
         ))}
-        <span aria-hidden className="ta-progress absolute bottom-0 left-0 h-0.5 w-full origin-left bg-[linear-gradient(90deg,#3B82F6,#22D3EE)]" />
+        <span aria-hidden className="ta-progress absolute bottom-0 left-0 h-0.5 w-full origin-left bg-[linear-gradient(90deg,#5B87AD,#F7782A)]" />
       </figcaption>
     </figure>
   );
@@ -134,7 +134,7 @@ function Mfi({ L }: { L: Record<string, string> }) {
       <g transform="translate(450 170)">
         <rect x="0" y="62" width="120" height="44" rx="6" fill="url(#ta-steel)" stroke="#6B7C92" />
         <rect x="14" y="74" width="70" height="20" rx="3" fill="#0A0F16" />
-        <rect className="ta-readout" x="18" y="80" width="62" height="8" rx="2" fill="#22D3EE" />
+        <rect className="ta-readout" x="18" y="80" width="62" height="8" rx="2" fill="#F7782A" />
         <path d="M10 58h100" stroke="#B8C4D3" strokeWidth="4" strokeLinecap="round" />
         {[[26, 50], [48, 50], [70, 50], [38, 43]].map(([x, y], i) => <rect key={i} className={`ta-weighed ta-w${i}`} x={x} y={y} width="18" height="6" rx="2" fill="#FFB020" />)}
         <text x="60" y="-6" textAnchor="middle" {...tag}>{L.weigh}</text>
@@ -170,7 +170,7 @@ function Tensile({ L }: { L: Record<string, string> }) {
       </g>
       {/* Stress-strain chart. */}
       <Chart x={392} y={30} w={232} h={230} xLabel={L.strain} yLabel={L.stress} />
-      <path className="ta-curve" d="M416 230L452 108Q460 92 470 104Q480 118 498 120L586 112L590 230" fill="none" stroke="#22D3EE" strokeWidth="3" strokeLinejoin="round" pathLength="100" />
+      <path className="ta-curve" d="M416 230L452 108Q460 92 470 104Q480 118 498 120L586 112L590 230" fill="none" stroke="#F7782A" strokeWidth="3" strokeLinejoin="round" pathLength="100" />
       <g className="ta-l1">
         <path d="M430 196l-14-6" stroke="#FBBF24" />
         <text x="438" y="206" {...tag}>{L.modulus}</text>
@@ -207,7 +207,7 @@ function Dsc({ L }: { L: Record<string, string> }) {
       <rect className="ta-temp" x="42" y="40" width="276" height="6" rx="3" fill="url(#ta-hot)" />
       <text x="40" y="30" {...label}>{L.temperature}</text>
       <Chart x={360} y={30} w={264} h={230} xLabel={L.temperature} yLabel={L.heatFlow} />
-      <path className="ta-curve" d="M388 110H446C456 110 458 134 470 134H520C532 134 538 136 544 160Q552 214 560 160C564 140 570 136 580 136H612" fill="none" stroke="#22D3EE" strokeWidth="3" strokeLinejoin="round" pathLength="100" />
+      <path className="ta-curve" d="M388 110H446C456 110 458 134 470 134H520C532 134 538 136 544 160Q552 214 560 160C564 140 570 136 580 136H612" fill="none" stroke="#F7782A" strokeWidth="3" strokeLinejoin="round" pathLength="100" />
       <g className="ta-l1">
         <path d="M458 122h-16" stroke="#FBBF24" />
         <text x="438" y="126" textAnchor="end" {...tag}>{L.tg}</text>
@@ -349,7 +349,7 @@ ${CYCLE.map((c) => `.ta .${c}`).join(',')}{animation-duration:8s;animation-itera
 .ta .ta-wave1{animation-delay:.45s}.ta .ta-wave2{animation-delay:.9s}
 @keyframes ta-wave{0%{opacity:0;transform:translateY(8px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-16px)}}
 .ta .ta-sample{animation-name:ta-sample}
-@keyframes ta-sample{0%,62%{fill:#22D3EE;transform:scaleY(1)}76%,96%{fill:#FFB020;transform:scaleY(.7)}100%{fill:#22D3EE;transform:scaleY(1)}}
+@keyframes ta-sample{0%,62%{fill:#F7782A;transform:scaleY(1)}76%,96%{fill:#FFB020;transform:scaleY(.7)}100%{fill:#F7782A;transform:scaleY(1)}}
 .ta.t-dsc .ta-curve{animation-name:ta-curve-d}
 @keyframes ta-curve-d{0%,14%{stroke-dashoffset:100}92%,96%{stroke-dashoffset:0}100%{stroke-dashoffset:100}}
 .ta.t-dsc .ta-l1{animation-name:ta-l1d}.ta.t-dsc .ta-l2{animation-name:ta-l2d}
