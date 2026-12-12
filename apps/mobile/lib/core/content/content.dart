@@ -3,6 +3,10 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'quality.dart';
+
+export 'quality.dart';
+
 /// Bilingual text from the shared content package ({"en": ..., "tr": ...}).
 class Bi {
   const Bi(this.en, this.tr);
@@ -113,8 +117,9 @@ class TestMethod {
 }
 
 class Term {
-  Term(this.slug, this.term, this.definition);
+  Term(this.slug, this.term, this.definition, [this.category]);
   final String slug;
+  final String? category;
   final Bi term;
   final Bi definition;
 }
@@ -435,7 +440,7 @@ class Content {
             TestMethod(m['slug'] as String, m['category'] as String, Bi.from(m['name']), Bi.from(m['instrument']), Bi.from(m['measures']), Bi.from(m['principle']),
                 BiList.from(m['useItFor']), BiList.from(m['report'])),
         ],
-        glossary = [for (final g in j['glossary'] as List) Term(g['slug'] as String, Bi.from(g['term']), Bi.from(g['definition']))],
+        glossary = [for (final g in j['glossary'] as List) Term(g['slug'] as String, Bi.from(g['term']), Bi.from(g['definition']), g['category'] as String?)],
         processes = [
           for (final p in j['processes'] as List)
             Process(p['slug'] as String, Bi.from(p['name']), Bi.from(p['summary']), BiList.from(p['steps']), BiList.from(p['watchOut']), BiList.from(p['goodFor'])),
@@ -466,6 +471,7 @@ class Content {
         testStandards = {for (final t in (j['testStandards'] as List? ?? const [])) t['slug'] as String: TestStandards.fromJson(t as Map<String, dynamic>)},
         specimenPrep = [for (final p in (j['specimenPrep'] as List? ?? const [])) PrepStep.fromJson(p as Map<String, dynamic>)],
         specimenMap = [for (final r in (j['specimenMap'] as List? ?? const [])) SpecimenMapRow.fromJson(r as Map<String, dynamic>)],
+        quality = j['quality'] == null ? null : Quality.fromJson(j['quality'] as Map<String, dynamic>),
         reviewed = {
           for (final kind in const ['overviews', 'testMethods', 'glossary', 'processes', 'additives', 'recyclingTopics', 'recycledPolymers', 'defects', 'processDeep', 'polymerProcessing'])
             for (final item in (j[kind] as List? ?? const []))
@@ -500,6 +506,7 @@ class Content {
   final Map<String, MarketScene> marketScenes;
   final Map<String, PolymerProcessing> polymerProcessing;
   final List<TradeName> tradeNames;
+  final Quality? quality;
   /// `list:slug` keys of every item an editor has reviewed (review: 'reviewed' in packages/content).
   final Set<String> reviewed;
   bool isReviewed(String kind, String slug) => reviewed.contains('$kind:$slug');

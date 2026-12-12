@@ -47,6 +47,7 @@ class HomeScreen extends StatelessWidget {
           ('fix', '/processes/troubleshooting', defects > 3 ? defects - 3 : 0, Icons.build_outlined, true),
         ];
         final tools = [
+          ('quality', '/quality'),
           ('markets', '/markets'),
           ('tradeNames', '/trade-names'),
           ('calculators', '/calculate'),
