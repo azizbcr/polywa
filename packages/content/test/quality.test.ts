@@ -12,7 +12,7 @@ function checkBilingual(obj: unknown, path: string) {
       expect(Array.isArray(tr), path).toBe(true);
       expect((tr as unknown[]).length, `${path} length`).toBe(en.length);
       en.forEach((row, i) => {
-        if (Array.isArray(row)) expect((tr as unknown[][])[i].length, `${path}[${i}] cells`).toBe(row.length);
+        if (Array.isArray(row)) expect((tr as unknown[][])[i]?.length, `${path}[${i}] cells`).toBe(row.length);
       });
     } else {
       expect(typeof en === 'string' && en.trim().length > 0, `${path}.en`).toBe(true);
