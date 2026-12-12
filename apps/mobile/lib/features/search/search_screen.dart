@@ -33,11 +33,15 @@ List<SearchEntry> buildSearchIndex(Content c, String locale, String Function(Str
       for (final d in c.defects) SearchEntry('defect', d.name.of(locale), _clip(d.symptoms.of(locale).first), '/processes/troubleshooting', _both(d.name)),
       for (final a in c.additives) SearchEntry('additive', a.name.of(locale), _clip(a.summary.of(locale)), '/additives/${a.slug}', _both(a.name)),
       for (final r in c.recycledPolymers) SearchEntry('recycling', r.name.of(locale), _clip(r.summary.of(locale)), '/recycling/${r.slug}', _both(r.name)),
+      for (final st in c.quality?.standards ?? const <QStandard>[])
+        SearchEntry('quality', '${st.code} · ${st.name.of(locale)}', _clip(st.tagline.of(locale)), '/quality/${st.slug}', foldSearch('${st.code} ${st.name.en} ${st.name.tr}')),
+      for (final t in c.quality?.tools ?? const <QTool>[])
+        SearchEntry('quality', '${t.abbr} · ${t.name.of(locale)}', _clip(t.tagline.of(locale)), '/quality/${t.slug}', foldSearch('${t.abbr} ${t.name.en} ${t.name.tr}')),
       for (final g in c.glossary)
         SearchEntry('term', g.term.of(locale), _clip(g.definition.of(locale)), Uri(path: '/glossary', queryParameters: {'q': g.term.of(locale)}).toString(), _both(g.term)),
     ];
 
-const _kindOrder = ['polymer', 'tradeName', 'calculator', 'test', 'process', 'defect', 'additive', 'recycling', 'term'];
+const _kindOrder = ['polymer', 'tradeName', 'calculator', 'test', 'process', 'defect', 'additive', 'recycling', 'quality', 'term'];
 const _maxPerKind = 8;
 
 /// Results grouped by kind; titles that start with the query come first within each kind.

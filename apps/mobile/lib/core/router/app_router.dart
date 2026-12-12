@@ -16,6 +16,7 @@ import '../../features/learn/qc_form_screen.dart';
 import '../../features/learn/recycling_screen.dart';
 import '../../features/materials/materials_screen.dart';
 import '../../features/materials/polymer_detail_screen.dart';
+import '../../features/quality/quality_screens.dart';
 import '../../features/recommend/recommend_screen.dart';
 import '../../features/search/search_screen.dart';
 import '../../features/settings/settings_screen.dart';
@@ -102,6 +103,14 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/markets',
         builder: (_, __) => const MarketsScreen(),
         routes: [GoRoute(path: ':slug', builder: (_, state) => MarketScreen(slug: state.pathParameters['slug']!))],
+      ),
+      GoRoute(
+        path: '/quality',
+        builder: (_, __) => const QualityScreen(),
+        routes: [
+          GoRoute(path: 'cases/:slug', builder: (_, state) => QualityCaseScreen(slug: state.pathParameters['slug']!)),
+          GoRoute(path: ':slug', builder: (_, state) => QualityDetailScreen(slug: state.pathParameters['slug']!)),
+        ],
       ),
       GoRoute(path: '/trade-names', builder: (_, state) => TradeNamesScreen(initialQuery: state.uri.queryParameters['q'] ?? '')),
       GoRoute(path: '/glossary', builder: (_, state) => GlossaryScreen(initialQuery: state.uri.queryParameters['q'] ?? '')),
