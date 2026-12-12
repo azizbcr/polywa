@@ -1903,6 +1903,67 @@
       "wedge": "Standard",
       "caption": "The standard is the wedge that stops the wheel rolling back."
     },
-    "interactive": "Interactive"
+    "interactive": "Interactive",
+    "case": {
+      "fictional": "Fictional teaching case",
+      "fictionalNote": "Parts, counts and ratings are invented to show how the tools work together. They are not data about a real product, material or supplier.",
+      "complaint": "The complaint",
+      "isIsNot": "Describe the problem",
+      "pareto": "Where is the pain?",
+      "fishbone": "Collect and test causes",
+      "whys": "Ask why",
+      "eightD": "The 8D, step by step",
+      "results": "Results",
+      "lessons": "Lessons learned",
+      "toolsUsed": "Tools used in this case",
+      "open": "Open the case",
+      "onTool": "See it in a worked case",
+      "part": "Part",
+      "process": "Process",
+      "drill": "Drill down",
+      "back": "Back to all categories",
+      "cumulative": "Cumulative",
+      "count": "Count",
+      "cats": {
+        "man": "Man",
+        "machine": "Machine / mould",
+        "method": "Method",
+        "material": "Material",
+        "measurement": "Measurement",
+        "environment": "Environment"
+      },
+      "status": {
+        "root": "Verified root cause",
+        "contributor": "Contributing",
+        "ruled-out": "Ruled out"
+      },
+      "evidence": "Evidence",
+      "pickBone": "Tap a bone to see its causes.",
+      "problem": "Problem",
+      "kinds": {
+        "occurrence": "Why did it happen?",
+        "escape": "Why was it not caught?",
+        "systemic": "Why did the system allow it?"
+      },
+      "askWhy": "Why?",
+      "showAll": "Show all",
+      "reset": "Start again",
+      "action": "Action on the root cause",
+      "steps": {
+        "D0": "Prepare",
+        "D1": "Team",
+        "D2": "Describe",
+        "D3": "Contain",
+        "D4": "Root cause",
+        "D5": "Choose actions",
+        "D6": "Implement & validate",
+        "D7": "Prevent recurrence",
+        "D8": "Close"
+      },
+      "prev": "Previous",
+      "next": "Next",
+      "play": "Play",
+      "pause": "Pause"
+    }
   }
 }

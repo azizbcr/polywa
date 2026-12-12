@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { GLOSSARY, QMS_STANDARDS, QUALITY_ABBREVIATIONS, QUALITY_CHECKED_ON, QUALITY_SOURCES, QUALITY_TOOLS, QUALITY_TOOL_GROUPS, getQualitySource, photoUrl } from '@polywa/content';
+import { GLOSSARY, QMS_STANDARDS, QUALITY_ABBREVIATIONS, QUALITY_CHECKED_ON, QUALITY_SOURCES, QUALITY_TOOLS, QUALITY_TOOL_GROUPS, QUALITY_CASES, getQualitySource, getQualityTool, photoUrl } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
@@ -26,6 +26,7 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
     ['map', t('mapTitle')],
     ['standards', t('standardsTitle')],
     ...QUALITY_TOOL_GROUPS.map((g) => [g, t(`groups.${g}`)]),
+    ['cases', t('casesTitle')],
     ['abbr', t('abbrTitle')],
     ['dictionary', t('glossaryTitle')],
     ['sources', t('sourcesTitle')],
@@ -142,6 +143,30 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
           </section>
         );
       })}
+
+      <section id="cases" className="scroll-mt-24 space-y-4">
+        <div>
+          <h2 className={h2}>{t('casesTitle')}</h2>
+          <p className="mt-1 max-w-3xl text-fg-muted">{t('casesLead')}</p>
+        </div>
+        <ul className="grid gap-4 md:grid-cols-2">
+          {QUALITY_CASES.map((c, i) => (
+            <li key={c.slug}>
+              <Link href={`/quality/cases/${c.slug}`} className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-navy p-5 text-white transition hover:-translate-y-0.5 hover:border-teal/60 sm:p-6">
+                <span aria-hidden className="absolute -right-6 -top-6 font-display text-[7rem] font-bold leading-none text-white/[0.04]">{String(i + 1).padStart(2, '0')}</span>
+                <span className="w-fit rounded-full border border-warning/50 bg-warning/10 px-2.5 py-0.5 text-[11px] font-semibold text-warning">{t('case.fictional')}</span>
+                <span className="mt-3 font-display text-xl font-bold leading-snug group-hover:text-teal">{pick(c.title, locale)}</span>
+                <span className="mt-2 text-sm leading-relaxed text-[#C9D3DF]">{pick(c.summary, locale)}</span>
+                <span className="mt-auto flex flex-wrap gap-1.5 pt-4">
+                  {c.tools.slice(0, 6).map((s) => (
+                    <span key={s} className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] font-semibold text-[#93A3B5]">{getQualityTool(s)!.abbr}</span>
+                  ))}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section id="abbr" className="scroll-mt-24 space-y-4">
         <div>

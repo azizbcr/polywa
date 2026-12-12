@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { GLOSSARY, QMS_STANDARDS, QUALITY_CHECKED_ON, QUALITY_TOOLS, getQmsStandard, getQualitySource, getQualityTool, photoUrl, type QualityTool, type QmsStandard } from '@polywa/content';
+import { GLOSSARY, QMS_STANDARDS, QUALITY_CHECKED_ON, QUALITY_TOOLS, getQualityCase, getQmsStandard, getQualitySource, getQualityTool, photoUrl, type QualityTool, type QmsStandard } from '@polywa/content';
 import { TermText } from '@/components/content/TermText';
 import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
@@ -146,7 +146,7 @@ export default async function QualityTopicPage({ params }: Params) {
           </ol>
         ))}
 
-        {x.widget && x.widget !== 'pdca' && <QualityWidgetView widget={x.widget} locale={locale} />}
+        {x.widget && x.widget !== 'pdca' && <QualityWidgetView widget={x.widget} locale={locale} caseSlug={x.cases?.[0]} />}
 
         {row(t('outputs'), (
           <ul className="flex flex-wrap gap-2">
@@ -169,6 +169,23 @@ export default async function QualityTopicPage({ params }: Params) {
 
         {row(t('pitfalls'), bullets(pick(x.pitfalls, locale), 'p', '!', 'text-warning'))}
         {row(t('sqaTips'), bullets(pick(x.sqaTips, locale), 'q', '★', 'text-accent'))}
+
+        {(x.cases ?? []).length > 0 && row(t('case.onTool'), (
+          <ul className="grid gap-3 sm:grid-cols-2">
+            {(x.cases ?? []).map((cs) => {
+              const c = getQualityCase(cs)!;
+              return (
+                <li key={cs}>
+                  <Link href={`/quality/cases/${cs}`} className="group block h-full rounded-xl border border-border bg-surface p-4 transition hover:-translate-y-0.5 hover:border-primary/60">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-warning">{t('case.fictional')}</span>
+                    <span className="mt-1 block font-semibold text-fg group-hover:text-primary">{pick(c.title, locale)}</span>
+                    <span className="mt-1 block text-sm text-fg-muted">{pick(c.part, locale)}</span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        ))}
 
         <section className="space-y-5 rounded-xl border border-border bg-surface p-5 sm:p-6">
           <ChipLinks label={t('terms')} items={termItems(x.relatedTerms)} />
