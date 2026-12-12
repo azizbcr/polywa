@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { GLOSSARY, QUALITY_CASES, getQualityCase, getQualityTool, photoUrl } from '@polywa/content';
+import { GLOSSARY, QUALITY_CASES, getQualityCase, getQualityTool } from '@polywa/content';
 import { TermText } from '@/components/content/TermText';
 import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
@@ -10,6 +10,7 @@ import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
 import { QualityTableView } from '@/components/quality/QualityTableView';
 import { CaseEightD, CaseFishbone, CasePareto, CaseWhys } from '@/components/quality/QualityWidgetView';
+import { heroImg } from '@/lib/photo';
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
@@ -53,7 +54,7 @@ export default async function QualityCasePage({ params }: Params) {
   return (
     <article className="space-y-12">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img src={photoUrl(slug === 'pipe-wall-cpk' ? 'pipes' : 'moldingLine', 2000)} alt="" className="absolute inset-0 size-full object-cover opacity-20" />
+        <img {...heroImg(slug === 'pipe-wall-cpk' ? 'pipes' : 'moldingLine')} alt="" className="absolute inset-0 size-full object-cover opacity-20" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(22_25_29/0.97)_40%,rgb(22_25_29/0.75))]" />
         <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-center lg:px-8 lg:py-14">
           <div>

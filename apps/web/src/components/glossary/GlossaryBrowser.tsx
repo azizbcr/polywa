@@ -82,7 +82,7 @@ export function GlossaryBrowser({ entries, locale }: { entries: GlossaryEntry[];
                         {e.related.map((r, i) => (
                           <span key={r.slug}>
                             {i > 0 && ', '}
-                            <a href={`#${r.slug}`} onClick={() => { setQ(''); setCat(null); }} className="text-primary hover:underline">{r.term}</a>
+                            <a href={`#${r.slug}`} onClick={() => { setQ(''); setCat(null); }} className="text-primary underline decoration-1 underline-offset-2 hover:decoration-2">{r.term}</a>
                           </span>
                         ))}
                       </dd>

@@ -102,7 +102,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <h1 className="mt-4 max-w-[20ch] text-balance font-display text-[2.9rem] font-bold leading-[1.02] sm:text-6xl lg:text-[5.2rem]">{t('heroTitle')}</h1>
           <p className="mt-6 max-w-[56ch] text-[17px] leading-relaxed text-white/85 lg:text-lg">{t('heroLead')}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Link href="/polymers" className={`${btn} bg-primary text-on-primary hover:bg-[#B43F05]`}>{t('heroCta')}</Link>
+            <Link href="/polymers" className={`${btn} bg-primary text-on-primary hover:bg-[#9A3605]`}>{t('heroCta')}</Link>
             <Link href="/processes/troubleshooting" className={`${btn} bg-white text-ink hover:bg-white/85`}>{h('heroCtaFix')}</Link>
           </div>
           <form action={`/${locale}/search`} method="get" role="search" className="mt-8 flex w-full max-w-lg items-center gap-2 rounded-sm bg-white p-1.5 pl-4 text-fg shadow-lg">
@@ -154,7 +154,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className={`${inner} grid grid-cols-[minmax(0,1fr)] gap-10 py-14 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-20`}>
           <div>
             <h2 id="trust-h" className="font-display text-4xl font-bold leading-tight lg:text-5xl">{t('trustTitle')}</h2>
-            <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-white/90">{t('trustLead')}</p>
+            <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-white">{t('trustLead')}</p>
             <ul className="mt-8 space-y-5">
               {(['sourced', 'noGuess', 'shopfloor'] as const).map((k) => (
                 <li key={k} className="flex gap-4">
@@ -163,7 +163,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   </span>
                   <div>
                     <p className="font-display text-xl font-bold">{t(`trust.${k}.title`)}</p>
-                    <p className="mt-1 text-[15px] leading-relaxed text-white/90">{t(`trust.${k}.body`)}</p>
+                    <p className="mt-1 text-[15px] leading-relaxed text-white">{t(`trust.${k}.body`)}</p>
                   </div>
                 </li>
               ))}
@@ -201,7 +201,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </li>
             ))}
           </ul>
-          <Link href="/processes/troubleshooting" className={`${btn} mt-8 bg-primary text-on-primary hover:bg-[#B43F05]`}>{t('featureFix.cta')}</Link>
+          <Link href="/processes/troubleshooting" className={`${btn} mt-8 bg-primary text-on-primary hover:bg-[#9A3605]`}>{t('featureFix.cta')}</Link>
         </div>
       </section>
 
@@ -256,7 +256,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
         <div className="bg-primary p-8 text-white sm:p-12">
           <h2 id="st-h" className="font-display text-3xl font-bold leading-tight lg:text-4xl">{h('statsTitle')}</h2>
-          <p className="mt-2 text-white/90">{h('statsLead')}</p>
+          <p className="mt-2 text-white">{h('statsLead')}</p>
           <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-7">
             {stats.map(({ key, value }, i) => (
               <div key={key} className={i === stats.length - 1 ? 'col-span-2' : ''}>
@@ -312,7 +312,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <div className={`${inner} grid grid-cols-[minmax(0,1fr)] gap-10 py-14 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16 lg:py-20`}>
           <div>
             <h2 id="qr-h" className="font-display text-4xl font-bold leading-tight lg:text-5xl">{h('quickTitle')}</h2>
-            <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-white/90">{h('quickLead')}</p>
+            <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-white">{h('quickLead')}</p>
             <ul className="mt-7 space-y-3">
               {(['needs', 'reasons', 'values'] as const).map((k) => (
                 <li key={k} className="flex items-center gap-3 font-display text-xl font-semibold">
@@ -445,7 +445,7 @@ function SampleValueRow({ labels }: { labels: { caption: string; property: strin
           <span className="rounded-md bg-surface-muted px-2.5 py-1.5 font-mono text-[12.5px] text-fg">DIN EN ISO 527-2 · 50 mm/min</span>
         </div>
         <div className="mt-3 flex items-center gap-3 text-sm">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-success/15 px-2.5 py-0.5 font-medium text-success">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-0.5 font-semibold text-[#03664A] dark:text-success">
             <span aria-hidden className="size-1.5 rounded-full bg-success" />
             {labels.verified}
           </span>

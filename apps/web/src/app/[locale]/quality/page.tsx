@@ -1,11 +1,12 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { GLOSSARY, QMS_STANDARDS, QUALITY_ABBREVIATIONS, QUALITY_CHECKED_ON, QUALITY_SOURCES, QUALITY_TOOLS, QUALITY_TOOL_GROUPS, QUALITY_CASES, getQualitySource, getQualityTool, photoUrl } from '@polywa/content';
+import { GLOSSARY, QMS_STANDARDS, QUALITY_ABBREVIATIONS, QUALITY_CHECKED_ON, QUALITY_SOURCES, QUALITY_TOOLS, QUALITY_TOOL_GROUPS, QUALITY_CASES, getQualitySource, getQualityTool } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
 import { PdcaWheel } from '@/components/quality/PdcaWheel';
 import { QualityMap } from '@/components/quality/QualityMap';
 import { READY_WIDGETS } from '@/components/quality/QualityWidgetView';
+import { heroImg } from '@/lib/photo';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -14,6 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 const GROUP_ACCENT = { 'core-tools': '#8FB3D1', 'problem-solving': '#FBBF24', prevention: '#34D399' } as const;
+/** Text versions of the group hues: darker on light surfaces so the abbreviations stay AA readable. */
+const GROUP_TEXT = { 'core-tools': 'text-[#2F5D7C] dark:text-[#8FB3D1]', 'problem-solving': 'text-[#8A5A00] dark:text-[#FBBF24]', prevention: 'text-[#047857] dark:text-[#34D399]' } as const;
 
 export default async function QualityPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -35,7 +38,7 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
   return (
     <div className="space-y-14">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img src={photoUrl('productionLine', 2000)} alt="" className="absolute inset-0 size-full object-cover opacity-20" />
+        <img {...heroImg('productionLine')} alt="" className="absolute inset-0 size-full object-cover opacity-20" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(22_25_29/0.97)_40%,rgb(22_25_29/0.7))]" />
         <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:px-8 lg:py-14">
           <div>
@@ -132,7 +135,7 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
                 <li key={x.slug}>
                   <Link href={`/quality/${x.slug}`} className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface p-5 transition hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-lg hover:shadow-black/20">
                     <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100" style={{ background: GROUP_ACCENT[g] }} />
-                    <span className="font-display text-[1.7rem] font-bold leading-none" style={{ color: GROUP_ACCENT[g] }}>{x.abbr}</span>
+                    <span className={`font-display text-[1.7rem] font-bold leading-none ${GROUP_TEXT[g]}`}>{x.abbr}</span>
                     <span className="mt-3 font-semibold text-fg">{pick(x.name, locale)}</span>
                     <span className="mt-1.5 text-sm leading-relaxed text-fg-muted">{pick(x.tagline, locale)}</span>
                     {x.widget && READY_WIDGETS.includes(x.widget) && <span className="mt-auto pt-3 text-xs font-semibold text-teal">● {t('interactive')}</span>}
@@ -154,7 +157,7 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
             <li key={c.slug}>
               <Link href={`/quality/cases/${c.slug}`} className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-navy p-5 text-white transition hover:-translate-y-0.5 hover:border-teal/60 sm:p-6">
                 <span aria-hidden className="absolute -right-6 -top-6 font-display text-[7rem] font-bold leading-none text-white/[0.04]">{String(i + 1).padStart(2, '0')}</span>
-                <span className="w-fit rounded-full border border-warning/50 bg-warning/10 px-2.5 py-0.5 text-[11px] font-semibold text-warning">{t('case.fictional')}</span>
+                <span className="w-fit rounded-full border border-[#FBBF24]/50 bg-[#FBBF24]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#FBBF24]">{t('case.fictional')}</span>
                 <span className="mt-3 font-display text-xl font-bold leading-snug group-hover:text-teal">{pick(c.title, locale)}</span>
                 <span className="mt-2 text-sm leading-relaxed text-[#C9D3DF]">{pick(c.summary, locale)}</span>
                 <span className="mt-auto flex flex-wrap gap-1.5 pt-4">

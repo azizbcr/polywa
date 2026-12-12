@@ -24,16 +24,16 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
   const moreMenu = (tone: 'light' | 'dark') => (
     <MoreMenu
       summary={
-        <summary className={`flex cursor-pointer list-none items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-[15px] font-semibold [&::-webkit-details-marker]:hidden ${tone === 'light' ? 'text-white/90 hover:bg-black/10 hover:text-white' : 'text-fg-muted hover:bg-surface-muted hover:text-fg'}`}>
+        <summary className={`flex cursor-pointer list-none items-center gap-1.5 min-h-11 min-w-11 justify-center rounded-sm px-2.5 text-[15px] font-semibold transition-colors duration-200 ease-in-out [&::-webkit-details-marker]:hidden ${tone === 'light' ? 'text-white hover:bg-black/15 hover:text-white' : 'text-fg-muted hover:bg-surface-muted hover:text-fg'}`}>
           <IconMore className="size-5" />
-          <span className="hidden lg:inline">{tt('more')}</span>
+          <span className="sr-only lg:not-sr-only">{tt('more')}</span>
         </summary>
       }
     >
       <div className="absolute right-0 z-40 mt-2 w-64 overflow-hidden rounded-lg border border-border bg-surface py-1.5 text-fg shadow-lg shadow-black/10">
         <p className="px-4 pb-1 pt-2 text-xs font-semibold text-fg-muted">{tt('moreTitle')}</p>
         {MORE.map(({ key, href, Icon }) => (
-          <Link key={key} href={href} className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-surface-muted">
+          <Link key={key} href={href} className="flex min-h-11 items-center gap-3 px-4 py-2.5 text-sm transition-colors duration-150 ease-in-out hover:bg-surface-muted focus-visible:bg-surface-muted">
             <Icon className="size-[18px] text-fg-muted" />
             {th(`tools.${key}`)}
           </Link>
@@ -59,7 +59,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
         {t('skipToContent')}
       </a>
       {/* White corporate bar: logo, two plain promises, the main call to action. Scrolls away. */}
-      <div className="print:hidden border-b border-border bg-surface">
+      <header className="print:hidden border-b border-border bg-surface">
         <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 lg:h-[88px] lg:px-8">
           <Link href="/" className="flex items-center gap-2.5 text-ink dark:text-white" aria-label="Polywa">
             <span className="flex size-9 items-center justify-center rounded-sm bg-ink text-white lg:size-11">
@@ -82,26 +82,26 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             ))}
           </div>
           <div className="ml-auto flex items-center gap-2 lg:ml-6">
-            <Link href="/search" aria-label={t('search')} title={`${t('search')} (Ctrl+K)`} className="rounded-sm p-2 text-fg-muted hover:bg-surface-muted hover:text-fg md:hidden">
+            <Link href="/search" aria-label={t('search')} title={`${t('search')} (Ctrl+K)`} className="flex size-11 items-center justify-center rounded-sm text-fg-muted transition-colors duration-200 ease-in-out hover:bg-surface-muted hover:text-fg md:hidden">
               <IconSearch className="size-5" />
             </Link>
-            <Link href="/recommend" className="hidden items-center rounded-sm bg-ink px-5 py-3 font-display text-[17px] font-semibold text-white hover:bg-primary sm:inline-flex dark:bg-primary dark:text-on-primary">
+            <Link href="/recommend" className="hidden items-center rounded-sm bg-ink px-5 py-3 font-display text-[17px] font-semibold text-white transition-colors duration-200 ease-in-out hover:bg-primary sm:inline-flex dark:bg-primary dark:text-on-primary">
               {ts('cta')}
             </Link>
             <span className="md:hidden">{moreMenu('dark')}</span>
           </div>
         </div>
-      </div>
+      </header>
       {/* Orange menu strip: the section tabs. Sticks to the top while scrolling (desktop and tablet). */}
-      <header className="print:hidden sticky top-0 z-30 hidden bg-primary text-white shadow-[0_2px_0_rgba(0,0,0,0.08)] md:block">
+      <nav aria-label={tt('mainNav')} className="print:hidden sticky top-0 z-30 hidden bg-primary text-white shadow-[0_2px_0_rgba(0,0,0,0.08)] md:block">
         <div className="mx-auto flex h-14 max-w-6xl items-stretch px-4 lg:px-8">
-          <nav aria-label={tt('mainNav')} className="-ml-3 flex h-full items-stretch">
+          <div className="-ml-3 flex h-full items-stretch">
             {TABS.map(({ key, href }) => (
               <TopTab key={key} href={href} label={tt(key)} />
             ))}
-          </nav>
+          </div>
           <div className="ml-auto flex items-center gap-1">
-            <Link href="/search" aria-label={t('search')} title={`${t('search')} (Ctrl+K)`} className="rounded-sm p-2 text-white/90 hover:bg-black/10 hover:text-white">
+            <Link href="/search" aria-label={t('search')} title={`${t('search')} (Ctrl+K)`} className="flex size-11 items-center justify-center rounded-sm text-white transition-colors duration-200 ease-in-out hover:bg-black/15">
               <IconSearch className="size-5" />
             </Link>
             <span className="hidden lg:block">
@@ -113,7 +113,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             {moreMenu('light')}
           </div>
         </div>
-      </header>
+      </nav>
 
       <main id="main" className="print:max-w-none print:p-0 mx-auto w-full max-w-6xl flex-1 px-4 pb-28 pt-5 md:pb-14 lg:px-8 lg:pt-10">
         {children}
@@ -126,9 +126,9 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             <IconRecommend className="hidden size-11 shrink-0 sm:block" />
             <div className="flex-1">
               <p className="font-display text-2xl font-bold leading-tight lg:text-[28px]">{ts('footerCta')}</p>
-              <p className="mt-1 text-[15px] text-white/90">{ts('footerCtaSub')}</p>
+              <p className="mt-1 text-[15px] text-white">{ts('footerCtaSub')}</p>
             </div>
-            <Link href="/recommend" className="inline-flex self-start rounded-sm bg-ink px-6 py-3 font-display text-[17px] font-semibold text-white hover:bg-black sm:self-auto">{ts('cta')}</Link>
+            <Link href="/recommend" className="inline-flex self-start rounded-sm bg-ink px-6 py-3 font-display text-[17px] font-semibold text-white transition-colors duration-200 ease-in-out hover:bg-black sm:self-auto">{ts('cta')}</Link>
           </div>
         </div>
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.5fr_1fr_1fr] lg:px-8 lg:py-16">
@@ -144,10 +144,10 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             <nav key={col.title} aria-label={col.title}>
               <p className="font-display text-xl font-bold">{col.title}</p>
               <span aria-hidden className="mt-2 block h-[3px] w-10 bg-orange" />
-              <ul className="mt-5 space-y-2.5 text-[15px]">
+              <ul className="mt-5 space-y-1 text-[15px]">
                 {col.links.map((l) => (
                   <li key={l.key}>
-                    <Link href={l.href} className="text-white/70 hover:text-white">
+                    <Link href={l.href} className="inline-block py-1.5 text-white/75 transition-colors duration-150 ease-in-out hover:text-white">
                       {label(l.key)}
                     </Link>
                   </li>

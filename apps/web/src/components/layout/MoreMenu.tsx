@@ -2,7 +2,7 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from '@/i18n/navigation';
 
-/** <details> dropdown that closes itself on navigation and on outside click. */
+/** <details> dropdown that closes itself on navigation, outside click and Escape. */
 export function MoreMenu({ summary, children }: { summary: React.ReactNode; children: React.ReactNode }) {
   const ref = useRef<HTMLDetailsElement>(null);
   const pathname = usePathname();
@@ -13,8 +13,19 @@ export function MoreMenu({ summary, children }: { summary: React.ReactNode; chil
     const close = (e: MouseEvent) => {
       if (ref.current?.open && !ref.current.contains(e.target as Node)) ref.current.open = false;
     };
+    // Escape closes the menu and returns focus to its button (keyboard users).
+    const esc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && ref.current?.open) {
+        ref.current.open = false;
+        ref.current.querySelector('summary')?.focus();
+      }
+    };
     document.addEventListener('click', close);
-    return () => document.removeEventListener('click', close);
+    document.addEventListener('keydown', esc);
+    return () => {
+      document.removeEventListener('click', close);
+      document.removeEventListener('keydown', esc);
+    };
   }, []);
   return (
     <details ref={ref} className="group relative">

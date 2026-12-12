@@ -41,7 +41,7 @@ export function QualityMap({ labels, locale }: { labels: Record<string, string>;
   return (
     <div className="overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(130%_100%_at_50%_0%,#142235_0%,#0A0F16_75%)] p-4 text-white sm:p-6">
       <style>{CSS}</style>
-      <svg viewBox="0 0 1000 300" className="hidden w-full md:block" role="img" aria-label={nodes.map((n) => n.label).join(' → ')}>
+      <svg viewBox="0 0 1000 300" className="hidden w-full md:block" role="group" aria-label={nodes.map((n) => n.label).join(' → ')}>
         <defs>
           <marker id="qm-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill="#F7782A" />

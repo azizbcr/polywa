@@ -33,7 +33,7 @@ export function MachineExplorer({
   return (
     <figure className={`mx overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(130%_100%_at_50%_30%,#142235_0%,#0A0F16_75%)] ${className}`}>
       <style>{CSS}</style>
-      <svg viewBox={viewBox} role="img" aria-label={`${labels.title}: ${parts.map((p) => p.name).join(', ')}`} className="block w-full">
+      <svg viewBox={viewBox} role="group" aria-label={`${labels.title}: ${parts.map((p) => p.name).join(', ')}`} className="block w-full">
         {art}
         {hl && (
           <rect key={active} className="mx-hl" x={hl.box[0]} y={hl.box[1]} width={hl.box[2]} height={hl.box[3]} rx="8" fill="#F7782A" fillOpacity="0.06" stroke="#F7782A" strokeWidth="2" strokeDasharray="6 4" />
