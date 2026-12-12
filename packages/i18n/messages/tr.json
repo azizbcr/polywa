@@ -1965,5 +1965,15 @@
       "play": "Oynat",
       "pause": "Duraklat"
     }
+  },
+  "shell": {
+    "info1": "Kaynaklı değerler",
+    "info1Sub": "Her değer standardıyla",
+    "info2": "Türkçe ve İngilizce",
+    "info2Sub": "Mühendisler için başvuru",
+    "cta": "Malzeme öner",
+    "footerCta": "Hangi plastik işinize uyar?",
+    "footerCtaSub": "Koşullarınızı seçin, önerici adayları gerekçeleriyle sıralasın.",
+    "rights": "Polywa. Polimer mühendisliği başvuru kaynağı."
   }
 }
