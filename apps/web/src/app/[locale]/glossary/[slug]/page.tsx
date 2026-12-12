@@ -15,6 +15,8 @@ import { MorphologyViz, type MorphKind } from '@/components/polymers/MorphologyV
 import { asLocale, other, pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
 import { heroImg } from '@/lib/photo';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { publicEnv } from '@/lib/env';
 
 type Params = { params: Promise<{ locale: string; slug: string }> };
 
@@ -74,8 +76,20 @@ export default async function GlossaryTermPage({ params }: Params) {
   const termLabels = { open: tp('defect.termOpen'), close: tp('defect.termClose') };
   const photo = PHOTO_FOR[g.category] ?? 'molecule';
 
+  const site = publicEnv.siteUrl.replace(/\/$/, '');
+  const termLd = {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTerm',
+    name: pick(g.term, locale),
+    description: pick(g.definition, locale),
+    url: `${site}/${locale}/glossary/${slug}`,
+    inLanguage: locale,
+    inDefinedTermSet: { '@type': 'DefinedTermSet', name: t('title'), url: `${site}/${locale}/glossary` },
+  };
+
   return (
     <article className="space-y-10">
+      <JsonLd data={termLd} />
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
         <img {...heroImg(photo)} alt="" className="absolute inset-0 size-full object-cover opacity-20" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(22_25_29/0.97)_40%,rgb(22_25_29/0.8))]" />

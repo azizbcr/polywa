@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { CALCULATORS } from '@polywa/calc';
-import { ADDITIVES, MARKETS, POLYMER_INDEX, PROCESSES, RECYCLED_POLYMERS, TEST_METHODS, GLOSSARY, PROCESS_DEFECTS } from '@polywa/content';
+import { ADDITIVES, MARKETS, POLYMER_INDEX, PROCESSES, RECYCLED_POLYMERS, TEST_METHODS, GLOSSARY, PROCESS_DEFECTS, QMS_STANDARDS, QUALITY_CASES, QUALITY_TOOLS } from '@polywa/content';
 import { routing } from '@/i18n/routing';
 import { publicEnv } from '@/lib/env';
 import type { PagePath } from '@/lib/seo';
@@ -32,6 +32,10 @@ export function sitemapPaths(): PagePath[] {
     '/recycling/qc-form',
     '/recycling/mfi-guide',
     ...RECYCLED_POLYMERS.map((r) => `/recycling/${r.slug}` as const),
+    '/quality',
+    ...QUALITY_TOOLS.map((q) => `/quality/${q.slug}` as const),
+    ...QMS_STANDARDS.map((q) => `/quality/${q.slug}` as const),
+    ...QUALITY_CASES.map((c) => `/quality/cases/${c.slug}` as const),
     '/glossary',
     '/editorial',
     '/trade-names',
