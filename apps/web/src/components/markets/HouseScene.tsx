@@ -61,7 +61,7 @@ export function HouseScene({ parts, labels }: { parts: ScenePart[]; labels: Scen
           <rect x="756" y="318" width="14" height="44" fill="url(#hs-xps)" />
 
           {/* walls with insulation layer */}
-          <rect x="196" y="150" width="560" height="180" fill="#151C26" stroke="#3A4859" />
+          <rect x="196" y="150" width="560" height="180" fill="#1F2328" stroke="#3A4859" />
           <rect x="196" y="150" width="12" height="180" fill="url(#hs-ins)" />
           <rect x="744" y="150" width="12" height="180" fill="url(#hs-ins)" />
           <rect x="208" y="150" width="8" height="180" fill="#4B5563" />
@@ -70,7 +70,7 @@ export function HouseScene({ parts, labels }: { parts: ScenePart[]; labels: Scen
           {/* pitched roof with insulation and skylight */}
           <path d="M172 154L476 40L780 154Z" fill="#5B3A2E" stroke="#3A2A22" />
           <path d="M214 150L476 56L738 150Z" fill="url(#hs-ins)" />
-          <path d="M240 150L476 66L712 150Z" fill="#151C26" />
+          <path d="M240 150L476 66L712 150Z" fill="#1F2328" />
           <path d="M520 72L588 96L582 108L516 84Z" fill="url(#hs-sky)" stroke="#7DD3FC" strokeOpacity="0.7" />
           <path className="hs-ray" d="M550 92L520 150M566 98L548 150" stroke="#FDE68A" strokeOpacity="0.3" strokeWidth="6" />
 
@@ -104,7 +104,7 @@ export function HouseScene({ parts, labels }: { parts: ScenePart[]; labels: Scen
           {/* hot and cold pipes, bathroom */}
           <rect x="640" y="198" width="44" height="28" rx="4" fill="#E8EEF5" />
           <path className="hs-flow-hot" d="M690 326V210H660" fill="none" stroke="#EF4444" strokeWidth="3" strokeDasharray="6 6" />
-          <path className="hs-flow-cold" d="M700 326V214H670" fill="none" stroke="#3B82F6" strokeWidth="3" strokeDasharray="6 6" />
+          <path className="hs-flow-cold" d="M700 326V214H670" fill="none" stroke="#5B87AD" strokeWidth="3" strokeDasharray="6 6" />
 
           {/* drain to sewer */}
           <path d="M664 226V376H990" fill="none" stroke="#F97316" strokeOpacity="0.9" strokeWidth="9" strokeLinejoin="round" />
@@ -120,7 +120,7 @@ export function HouseScene({ parts, labels }: { parts: ScenePart[]; labels: Scen
           <rect x="514" y="194" width="12" height="12" rx="2" fill="#E8EEF5" />
 
           {/* garage with flat roof membrane */}
-          <rect x="770" y="214" width="200" height="116" fill="#151C26" stroke="#3A4859" />
+          <rect x="770" y="214" width="200" height="116" fill="#1F2328" stroke="#3A4859" />
           <rect x="770" y="206" width="208" height="8" fill="#9CA3AF" />
           <rect x="770" y="200" width="208" height="6" fill="#111827" />
           <rect x="800" y="250" width="140" height="80" fill="#22344B" stroke="#3A4859" />

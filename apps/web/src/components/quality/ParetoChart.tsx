@@ -39,7 +39,7 @@ export function ParetoChart({ title, items, drill, labels, locale }: { title: st
       <figcaption className="flex flex-wrap items-center justify-between gap-3">
         <span className="font-display text-lg font-bold">{caption}</span>
         {drill && (
-          <button type="button" onClick={() => setLevel(level === 0 ? 1 : 0)} className="rounded-lg border border-[#22D3EE]/50 px-3 py-1.5 text-sm font-semibold text-[#22D3EE] hover:bg-[#22D3EE]/10">
+          <button type="button" onClick={() => setLevel(level === 0 ? 1 : 0)} className="rounded-lg border border-[#F7782A]/50 px-3 py-1.5 text-sm font-semibold text-[#F7782A] hover:bg-[#F7782A]/10">
             {level === 0 ? `${labels.drill}: ${drill.title} →` : `← ${labels.back}`}
           </button>
         )}
@@ -62,7 +62,7 @@ export function ParetoChart({ title, items, drill, labels, locale }: { title: st
                 width={bw * 0.72}
                 height={h}
                 rx="4"
-                fill={isTop ? '#5B9BFF' : '#3B5B8F'}
+                fill={isTop ? '#8FB3D1' : '#3B5B8F'}
                 className={seen ? 'pa-bar' : 'pa-hide'}
                 style={{ animationDelay: `${i * 90}ms` }}
               />
@@ -71,11 +71,11 @@ export function ParetoChart({ title, items, drill, labels, locale }: { title: st
             </g>
           );
         })}
-        <polyline points={pts.map(([x, y]) => `${x},${y}`).join(' ')} fill="none" stroke="#22D3EE" strokeWidth="2.5" pathLength={1} className={seen ? 'pa-line' : 'pa-hide'} />
+        <polyline points={pts.map(([x, y]) => `${x},${y}`).join(' ')} fill="none" stroke="#F7782A" strokeWidth="2.5" pathLength={1} className={seen ? 'pa-line' : 'pa-hide'} />
         {pts.map(([x, y, p], i) => (
           <g key={i} className={seen ? 'pa-fade' : 'pa-hide'} style={{ animationDelay: `${900 + i * 80}ms` }}>
-            <circle cx={x} cy={y} r="4.5" fill="#22D3EE" stroke="#0A0F16" strokeWidth="1.5" />
-            {i < pts.length - 1 && <text x={x + 6} y={y - 8} fontSize="14" fontWeight="700" fill="#22D3EE" stroke="#0A0F16" strokeWidth="3" paintOrder="stroke">{p}%</text>}
+            <circle cx={x} cy={y} r="4.5" fill="#F7782A" stroke="#0A0F16" strokeWidth="1.5" />
+            {i < pts.length - 1 && <text x={x + 6} y={y - 8} fontSize="14" fontWeight="700" fill="#F7782A" stroke="#0A0F16" strokeWidth="3" paintOrder="stroke">{p}%</text>}
           </g>
         ))}
         <text x={W0} y={BOT + 44} fontSize="14" fill="#93A3B5">▮ {labels.count}   — {labels.cumulative}</text>

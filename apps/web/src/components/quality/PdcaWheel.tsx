@@ -8,8 +8,8 @@ export function PdcaWheel({ labels }: { labels: { plan: string; do: string; chec
   const cy = 150;
   // Quadrants clockwise from top-right: Plan (TR), Do (BR), Check (BL), Act (TL).
   const quads = [
-    { key: 'plan', a0: -90, label: labels.plan, color: '#5B9BFF', lx: 44, ly: -40 },
-    { key: 'do', a0: 0, label: labels.do, color: '#22D3EE', lx: 44, ly: 52 },
+    { key: 'plan', a0: -90, label: labels.plan, color: '#8FB3D1', lx: 44, ly: -40 },
+    { key: 'do', a0: 0, label: labels.do, color: '#F7782A', lx: 44, ly: 52 },
     { key: 'check', a0: 90, label: labels.check, color: '#A78BFA', lx: -44, ly: 52 },
     { key: 'act', a0: 180, label: labels.act, color: '#34D399', lx: -44, ly: -40 },
   ];
@@ -27,27 +27,27 @@ export function PdcaWheel({ labels }: { labels: { plan: string; do: string; chec
       <svg viewBox="0 0 400 300" role="img" aria-label={`PDCA: ${labels.plan}, ${labels.do}, ${labels.check}, ${labels.act}. ${labels.caption}`} className="block w-full">
         <defs>
           <linearGradient id="pdca-slope" x1="0" x2="1">
-            <stop offset="0" stopColor="#22D3EE" stopOpacity="0.05" />
-            <stop offset="1" stopColor="#22D3EE" stopOpacity="0.35" />
+            <stop offset="0" stopColor="#F7782A" stopOpacity="0.05" />
+            <stop offset="1" stopColor="#F7782A" stopOpacity="0.35" />
           </linearGradient>
         </defs>
         {/* slope */}
         <path d="M10,300 L390,230 L390,300 Z" fill="url(#pdca-slope)" />
-        <path d="M10,300 L390,230" stroke="#22D3EE" strokeOpacity="0.6" strokeWidth="2" />
+        <path d="M10,300 L390,230" stroke="#F7782A" strokeOpacity="0.6" strokeWidth="2" />
         <g className="pdca-climb">
           {quads.map((q, i) => (
             <path key={q.key} d={arc(q.a0)} fill={q.color} className="pdca-q" style={{ animationDelay: `${i * 2}s` }} />
           ))}
           <circle cx={cx} cy={cy} r={R} fill="none" stroke="#E8EEF5" strokeOpacity="0.25" strokeWidth="1.5" />
-          <circle cx={cx} cy={cy} r={R + 10} fill="none" stroke="#22D3EE" strokeWidth="2" strokeDasharray="10 8" className="pdca-ring" />
-          <path d={`M${cx - R},${cy} H${cx + R} M${cx},${cy - R} V${cy + R}`} stroke="#0E131A" strokeWidth="3" />
+          <circle cx={cx} cy={cy} r={R + 10} fill="none" stroke="#F7782A" strokeWidth="2" strokeDasharray="10 8" className="pdca-ring" />
+          <path d={`M${cx - R},${cy} H${cx + R} M${cx},${cy - R} V${cy + R}`} stroke="#16191D" strokeWidth="3" />
           {quads.map((q, i) => (
             <text key={q.key} x={cx + q.lx} y={cy + q.ly} textAnchor="middle" className="pdca-t" style={{ animationDelay: `${i * 2}s` }}>
               <tspan x={cx + q.lx} dy="0" className="pdca-l">{q.key === 'plan' ? 'P' : q.key === 'do' ? 'D' : q.key === 'check' ? 'C' : 'A'}</tspan>
               <tspan x={cx + q.lx} dy="20" className="pdca-s">{q.label}</tspan>
             </text>
           ))}
-          <circle cx={cx} cy={cy} r="7" fill="#0E131A" stroke="#E8EEF5" strokeWidth="2" />
+          <circle cx={cx} cy={cy} r="7" fill="#16191D" stroke="#E8EEF5" strokeWidth="2" />
         </g>
         {/* wedge = standard */}
         <g className="pdca-wedge">

@@ -99,7 +99,7 @@ export function RotoMachine({ parts, labels }: { parts: MachinePart[]; labels: R
           <rect x="630" y="76" width="220" height="180" rx="8" fill="url(#rm-cool)" stroke="#2F5577" />
           {[652, 828].map((x) => (
             <g key={x}>
-              <circle cx={x} cy="110" r="18" fill="#0E131A" stroke="#4C7BA6" />
+              <circle cx={x} cy="110" r="18" fill="#16191D" stroke="#4C7BA6" />
               <g className="rm-fan" style={{ transformOrigin: `${x}px 110px` }}>
                 {[0, 120, 240].map((a) => (
                   <path key={a} d={`M${x} 110q12 -4 14 -14q-10 2 -14 14Z`} transform={`rotate(${a} ${x} 110)`} fill="#7DD3FC" fillOpacity="0.8" />
@@ -117,9 +117,9 @@ export function RotoMachine({ parts, labels }: { parts: MachinePart[]; labels: R
               <rect x="-24" y="-114" width="48" height="12" rx="3" fill="url(#rm-steel)" stroke="#6B7C92" />
               <path d="M0 -102V0" stroke="#5A6B81" strokeWidth="5" />
               {/* internal air temperature probe on the spindle */}
-              <rect x="-9" y="-84" width="18" height="14" rx="3" fill="#0E131A" stroke="#22D3EE" />
-              <path d="M0 -84V-94" stroke="#22D3EE" strokeWidth="1.5" />
-              <path className="rm-radio" d="M6 -96q5 4 0 9M10 -99q9 7 0 15" fill="none" stroke="#22D3EE" strokeWidth="1.5" />
+              <rect x="-9" y="-84" width="18" height="14" rx="3" fill="#16191D" stroke="#F7782A" />
+              <path d="M0 -84V-94" stroke="#F7782A" strokeWidth="1.5" />
+              <path className="rm-radio" d="M6 -96q5 4 0 9M10 -99q9 7 0 15" fill="none" stroke="#F7782A" strokeWidth="1.5" />
               {/* loose powder pool (stays at the bottom) */}
               <ellipse className="rm-pool" cx="0" cy="10" rx="30" ry="5" fill="#E8EEF5" />
               <g className="rm-tilt">
@@ -127,7 +127,7 @@ export function RotoMachine({ parts, labels }: { parts: MachinePart[]; labels: R
                   <path className="rm-lower" d="M-60 0V22Q-60 40 -42 40H42Q60 40 60 22V0Z" fill="url(#rm-steel)" stroke="#8DA0B6" fillOpacity="0.55" />
                   <path className="rm-lid" d="M-60 0V-22Q-60 -40 -42 -40H42Q60 -40 60 -22V0Z" fill="url(#rm-steel)" stroke="#8DA0B6" fillOpacity="0.55" />
                   <rect className="rm-hot" x="-60" y="-40" width="120" height="80" rx="18" fill="#FF6A1A" />
-                  <rect className="rm-skin" x="-54" y="-34" width="108" height="68" rx="14" fill="#5B9BFF" fillOpacity="0" stroke="#FF8A2A" strokeWidth="5" />
+                  <rect className="rm-skin" x="-54" y="-34" width="108" height="68" rx="14" fill="#8FB3D1" fillOpacity="0" stroke="#FF8A2A" strokeWidth="5" />
                   <path d="M-66 0H66" stroke="#C9D3DF" strokeWidth="2" />
                 </g>
               </g>
@@ -139,10 +139,10 @@ export function RotoMachine({ parts, labels }: { parts: MachinePart[]; labels: R
           <rect x="630" y="76" width="220" height="180" rx="8" fill="none" stroke="#38BDF8" strokeOpacity="0.5" strokeWidth="2" />
 
           {/* internal air temperature, drawn in step */}
-          <rect x="876" y="62" width="112" height="96" rx="6" fill="#0E131A" stroke="#263244" />
+          <rect x="876" y="62" width="112" height="96" rx="6" fill="#16191D" stroke="#263244" />
           <path d="M886 72V148H980" fill="none" stroke="#3A4859" />
           <path d="M886 140L906 122L914 118L922 106L934 90L944 82L952 92L962 116L980 134" fill="none" stroke="#263244" strokeWidth="2.5" />
-          <path className="rm-curve" pathLength="100" d="M886 140L906 122L914 118L922 106L934 90L944 82L952 92L962 116L980 134" fill="none" stroke="#22D3EE" strokeWidth="2.5" strokeDasharray="100" />
+          <path className="rm-curve" pathLength="100" d="M886 140L906 122L914 118L922 106L934 90L944 82L952 92L962 116L980 134" fill="none" stroke="#F7782A" strokeWidth="2.5" strokeDasharray="100" />
           <circle cx="944" cy="82" r="3" fill="#F0A030" className="rm-peak" />
         </>
       }

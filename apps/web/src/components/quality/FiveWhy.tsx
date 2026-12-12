@@ -26,7 +26,7 @@ export function FiveWhy({ chains, labels }: { chains: FiveWhyChain[]; labels: Fi
               aria-selected={i === tab}
               onClick={() => { setTab(i); setShown(1); }}
               className="rounded-full border px-3 py-1.5 text-sm font-semibold transition"
-              style={i === tab ? { background: TONE[x.kind], borderColor: TONE[x.kind], color: '#0E131A' } : { borderColor: 'rgb(255 255 255 / 0.15)', color: '#C9D3DF' }}
+              style={i === tab ? { background: TONE[x.kind], borderColor: TONE[x.kind], color: '#16191D' } : { borderColor: 'rgb(255 255 255 / 0.15)', color: '#C9D3DF' }}
             >
               {x.title}
             </button>
@@ -38,7 +38,7 @@ export function FiveWhy({ chains, labels }: { chains: FiveWhyChain[]; labels: Fi
         {c.whys.slice(0, shown).map((w, i) => (
           <li key={`${tab}-${i}`} className="fw-in flex items-start gap-3" style={{ marginLeft: `${Math.min(i, 4) * 14}px` }}>
             <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border text-xs font-bold" style={{ borderColor: tone, color: tone }}>{i + 1}</span>
-            <span className="flex-1 rounded-lg border border-white/10 bg-[#0E131A] px-3 py-2 text-[15px] leading-relaxed">
+            <span className="flex-1 rounded-lg border border-white/10 bg-[#16191D] px-3 py-2 text-[15px] leading-relaxed">
               <span className="mr-1 text-xs font-semibold uppercase tracking-wide text-[#93A3B5]">{labels.askWhy}</span> {w}
             </span>
           </li>
@@ -53,7 +53,7 @@ export function FiveWhy({ chains, labels }: { chains: FiveWhyChain[]; labels: Fi
       <div className="mt-4 flex flex-wrap gap-2">
         {!done ? (
           <>
-            <button type="button" onClick={() => setShown(shown + 1)} className="rounded-lg px-4 py-2 text-sm font-bold text-[#0E131A]" style={{ background: tone }}>
+            <button type="button" onClick={() => setShown(shown + 1)} className="rounded-lg px-4 py-2 text-sm font-bold text-[#16191D]" style={{ background: tone }}>
               {labels.askWhy} ↓
             </button>
             <button type="button" onClick={() => setShown(c.whys.length + 1)} className="rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-[#C9D3DF] hover:border-white/40">{labels.showAll}</button>

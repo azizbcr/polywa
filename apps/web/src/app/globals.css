@@ -17,7 +17,9 @@
   --color-warning: var(--pw-warning);
   --color-danger: var(--pw-danger);
   --color-navy: var(--pw-brand-navy);
-  --color-teal: var(--pw-brand-teal);
+  --color-teal: var(--pw-teal);
+  --color-orange: var(--pw-brand-teal);
+  --color-ink: var(--pw-brand-navy);
   --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display), var(--font-sans), ui-sans-serif, sans-serif;
   --font-mono: var(--font-mono), ui-monospace, monospace;
@@ -25,23 +27,27 @@
   --color-cls-thermoset: var(--pw-cls-thermoset);
   --color-cls-elastomer: var(--pw-cls-elastomer);
   --color-cls-tpe: var(--pw-cls-tpe);
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 16px;
-  --radius-2xl: 20px;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
 }
 
 html { color-scheme: light; }
 html.dark { color-scheme: dark; }
 body { background: var(--pw-bg); color: var(--pw-text); }
 .tnum { font-variant-numeric: tabular-nums; }
-/* Space Grotesk runs wide: tighten headings slightly. */
-.font-display { letter-spacing: -0.015em; }
-h1.font-display, .display-xl { letter-spacing: -0.03em; }
-/* Signature: blue-to-cyan gradient used for the hero's second line and task icons. */
-.text-gradient { background: linear-gradient(90deg, #3B82F6, #22D3EE); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.bg-gradient-brand { background-image: linear-gradient(135deg, #3B82F6, #22D3EE); }
+/* Barlow Condensed is the heavy industrial display face; headings run tight but not squeezed. */
+.font-display { letter-spacing: 0; }
+h1.font-display, .display-xl { letter-spacing: -0.01em; line-height: 1.02; }
+/* "teal" is the highlight colour. On light surfaces it is the deep orange (AA on white);
+   inside ink bands (bg-navy) it switches to the bright signal orange (AA on ink). */
+:root { --pw-teal: var(--pw-accent); }
+.bg-navy, .bg-ink { --pw-teal: #F7782A; }
+/* Signature: solid signal orange (the old gradient utilities keep their names). */
+.text-gradient { color: #F7782A; }
+.bg-gradient-brand { background-color: var(--pw-primary); }
 :focus-visible { outline: 2px solid var(--pw-focus); outline-offset: 2px; }
 
 /* Structure-class hues used by the polymer chart (thermoplastic / thermoset / elastomer / TPE). */
@@ -61,7 +67,7 @@ html.dark {
 
 /* Categorical series hues for comparison charts, fixed order by selection slot (never by rank). */
 :root {
-  --pw-series-1: #2563EB;
+  --pw-series-1: #CC4B08;
   --pw-series-2: #C4581F;
   --pw-series-3: #2C8A6E;
   --pw-series-4: #B08300;

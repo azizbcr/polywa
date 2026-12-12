@@ -1,7 +1,7 @@
 /** Small schematic drawing of each process for index cards. Static SVG, no values. */
 const S = { fill: 'none', stroke: '#8FA3BA', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
 const HOT = '#FF8A2A';
-const COLD = '#22D3EE';
+const COLD = '#F7782A';
 
 export function ProcessGlyph({ slug, className = '' }: { slug: string; className?: string }) {
   return (
@@ -95,7 +95,7 @@ const GLYPHS: Record<string, React.ReactNode> = {
   'composite-processing': (
     <>
       <path d="M14 56h132" {...S} />
-      {[0, 1, 2, 3].map((i) => <path key={i} d={`M28 ${50 - i * 5}h104`} stroke={i % 2 ? '#5B9BFF' : COLD} strokeWidth="3" />)}
+      {[0, 1, 2, 3].map((i) => <path key={i} d={`M28 ${50 - i * 5}h104`} stroke={i % 2 ? '#8FB3D1' : COLD} strokeWidth="3" />)}
       <path d="M20 54q0-26 20-26h80q20 0 20 26" {...S} strokeDasharray="4 3" />
       <path d="M80 28V12M74 16l6-6 6 6" {...S} stroke={HOT} />
     </>

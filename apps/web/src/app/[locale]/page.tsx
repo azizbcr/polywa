@@ -91,7 +91,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </a>
         <div className="relative mx-auto flex min-h-[34rem] max-w-6xl flex-col justify-center px-4 pb-20 pt-10 lg:min-h-[40rem] lg:px-8 lg:pb-28 lg:pt-16">
           <p className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-black/30 px-3 py-1 text-[13px] text-[#B8C4D3] backdrop-blur">
-            <span aria-hidden className="size-1.5 rounded-full bg-teal shadow-[0_0_8px_#22D3EE]" />
+            <span aria-hidden className="size-1.5 rounded-full bg-teal shadow-[0_0_8px_#F7782A]" />
             {t('heroBadge', { count: counts.materials })}
           </p>
           <h1 className="mt-5 max-w-[17ch] font-display text-[2.4rem] font-bold leading-[1.05] sm:text-5xl lg:max-w-[19ch] lg:text-[3.6rem]">
@@ -223,7 +223,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             { href: '/test-methods', text: t('watch.allTests', { count: ANIMATED_TESTS.length }) },
           ].map((x) => (
             <Link key={x.href} href={x.href} className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 text-sm font-medium text-fg hover:border-primary hover:text-primary">
-              <span aria-hidden className="grid size-5 place-items-center rounded-full bg-[linear-gradient(135deg,#3B82F6,#22D3EE)]">
+              <span aria-hidden className="grid size-5 place-items-center rounded-full bg-[linear-gradient(135deg,#5B87AD,#F7782A)]">
                 <svg viewBox="0 0 24 24" className="size-2.5 translate-x-px fill-[#06111F]"><path d="M7 4.5v15l12-7.5z" /></svg>
               </span>
               {x.text}
@@ -389,7 +389,7 @@ function DefectPreview({ locale, labels, anim }: { locale: string; labels: { fro
           <span className="size-2.5 rounded-full bg-white/15" />
           <span className="ml-3 text-xs text-white/45">{labels.from}</span>
         </div>
-        <div className="rounded-xl border border-white/8 bg-[#151C26] p-5">
+        <div className="rounded-xl border border-white/8 bg-[#1F2328] p-5">
           <p className="text-xs text-white/50">{getProcess(d.process) ? pick(getProcess(d.process)!.name, locale) : d.process}</p>
           <p className="mt-1 font-display text-2xl font-bold">{pick(d.name, locale)}</p>
           <MouldingDefectAnimation variant="flash" labels={anim} className="mt-4" />
