@@ -13,9 +13,9 @@ export function RecycleLoop({ center, stations, note }: { center: string; statio
   };
   const icons = [
     // pellets
-    <g key="p" fill="#22D3EE">{[[-6, -3], [4, -5], [-2, 5], [7, 4]].map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="4.5" ry="3.2" />)}</g>,
+    <g key="p" fill="#F7782A">{[[-6, -3], [4, -5], [-2, 5], [7, 4]].map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="4.5" ry="3.2" />)}</g>,
     // bottle / part
-    <path key="b" d="M-5 10v-11q0-4 3-6v-4h4v4q3 2 3 6v11z" fill="#5B9BFF" />,
+    <path key="b" d="M-5 10v-11q0-4 3-6v-4h4v4q3 2 3 6v11z" fill="#8FB3D1" />,
     // use: hand-ish cup
     <path key="u" d="M-8-4h16l-2 12h-12z M8-1h3q2 3-1 5h-2" fill="none" stroke="#E8EEF5" strokeWidth="2" strokeLinejoin="round" />,
     // collection bin
@@ -29,17 +29,17 @@ export function RecycleLoop({ center, stations, note }: { center: string; statio
       <svg viewBox="-60 0 540 330" className="block w-full" role="img" aria-label={`${center}: ${stations.join(' → ')}`}>
         <defs>
           <linearGradient id="rlp-ring" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#22D3EE" />
-            <stop offset="1" stopColor="#5B9BFF" />
+            <stop offset="0" stopColor="#F7782A" />
+            <stop offset="1" stopColor="#8FB3D1" />
           </linearGradient>
         </defs>
         <circle cx={cx} cy={cy} r={R} fill="none" stroke="#FFFFFF" strokeOpacity="0.07" strokeWidth="16" />
         <circle className="rlp-trail" cx={cx} cy={cy} r={R} fill="none" stroke="url(#rlp-ring)" strokeWidth="3" strokeDasharray="10 8" transform={`rotate(-90 ${cx} ${cy})`} />
         <g className="rlp-dot" style={{ transformOrigin: `${cx}px ${cy}px`, transformBox: 'view-box' }}>
-          <circle cx={cx} cy={cy - R} r="9" className="rlp-heat" fill="#22D3EE" />
-          <circle cx={cx} cy={cy - R} r="15" fill="none" stroke="#22D3EE" strokeOpacity="0.35" />
+          <circle cx={cx} cy={cy - R} r="9" className="rlp-heat" fill="#F7782A" />
+          <circle cx={cx} cy={cy - R} r="15" fill="none" stroke="#F7782A" strokeOpacity="0.35" />
         </g>
-        <circle cx={cx} cy={cy} r="46" fill="#0E1C2E" stroke="#22D3EE" strokeOpacity="0.45" />
+        <circle cx={cx} cy={cy} r="46" fill="#0E1C2E" stroke="#F7782A" strokeOpacity="0.45" />
         <text x={cx} y={cy + 8} textAnchor="middle" fill="#E8EEF5" fontSize="24" fontWeight="700" fontFamily="var(--font-display, sans-serif)">{center}</text>
         {stations.map((s, i) => {
           const [x, y, cos] = pos(i);
@@ -64,7 +64,7 @@ const CSS = `
 .rlp .rlp-dot{animation:rlp-spin 10s linear infinite}
 @keyframes rlp-spin{to{transform:rotate(360deg)}}
 .rlp .rlp-heat{animation:rlp-heat 30s linear infinite}
-@keyframes rlp-heat{0%{fill:#22D3EE}33%{fill:#A3E635}66%{fill:#FBBF24}100%{fill:#FB923C}}
+@keyframes rlp-heat{0%{fill:#F7782A}33%{fill:#A3E635}66%{fill:#FBBF24}100%{fill:#FB923C}}
 .rlp .rlp-trail{animation:rlp-trail 3s linear infinite}
 @keyframes rlp-trail{to{stroke-dashoffset:-36}}
 html.calm-motion{.rlp *{animation:none!important}}

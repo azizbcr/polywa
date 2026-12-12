@@ -76,7 +76,7 @@ export function CompoundingLine({ parts, labels }: { parts: MachinePart[]; label
           {/* feeders on load cells */}
           {[
             { x: 104, c: '#C9D3DF' },
-            { x: 160, c: '#22D3EE' },
+            { x: 160, c: '#F7782A' },
           ].map(({ x, c }, i) => (
             <g key={x}>
               <path d={`M${x} 26H${x + 46}L${x + 34} 70H${x + 12}Z`} fill="url(#tc-steel)" stroke="#6B7C92" />
@@ -152,7 +152,7 @@ export function CompoundingLine({ parts, labels }: { parts: MachinePart[]; label
           ))}
 
           {/* water bath and air knife */}
-          <rect x="690" y="150" width="150" height="40" rx="4" fill="#22D3EE" fillOpacity="0.12" stroke="#2F5D74" />
+          <rect x="690" y="150" width="150" height="40" rx="4" fill="#F7782A" fillOpacity="0.12" stroke="#2F5D74" />
           <path className="tc-wave" d="M694 156Q712 152 730 156T766 156T802 156T836 156" fill="none" stroke="#7DD3FC" strokeOpacity="0.5" />
           <rect x="840" y="130" width="10" height="18" rx="2" fill="#2B3747" stroke="#6B7C92" />
           {[0, 1].map((k) => (
@@ -172,7 +172,7 @@ export function CompoundingLine({ parts, labels }: { parts: MachinePart[]; label
           {[0, 1, 2, 3].map((k) => (
             <rect key={k} className="tc-pellet" style={{ animationDelay: `${k * 0.3}s` }} x={898 + (k % 2) * 8} y="204" width="5" height="4" rx="1.5" fill="#9CB6D3" />
           ))}
-          <path d="M872 216V240H944V216" fill="#151C26" stroke="#6B7C92" />
+          <path d="M872 216V240H944V216" fill="#1F2328" stroke="#6B7C92" />
           {[[884, 234], [894, 232], [904, 235], [914, 233], [924, 234], [934, 232], [889, 228], [909, 229], [929, 228]].map(([x, y]) => (
             <rect key={`${x}-${y}`} x={x} y={y} width="5" height="4" rx="1.5" fill="#9CB6D3" />
           ))}

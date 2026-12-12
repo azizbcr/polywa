@@ -11,7 +11,7 @@ const SPOTS: Record<string, MachineSpot> = {
 };
 
 const steel = { fill: 'url(#rl-steel)', stroke: '#6B7C92' } as const;
-const ITEM_COLORS = ['#5B9BFF', '#E8EEF5', '#22D3EE', '#FF8A2A', '#34D399', '#E8EEF5'];
+const ITEM_COLORS = ['#8FB3D1', '#E8EEF5', '#F7782A', '#FF8A2A', '#34D399', '#E8EEF5'];
 
 /**
  * Side view of a mechanical recycling line, left to right: a sorting belt with a near-infrared sensor and an
@@ -121,19 +121,19 @@ export function RecyclingLine({ parts, labels, className = '' }: { parts: Machin
           {/* 6 Strands, water bath, cutter, pellets. */}
           <path d="M854 170H900" stroke="url(#rl-hot)" strokeWidth="4" />
           <rect x="872" y="176" width="60" height="18" rx="3" fill="url(#rl-water)" stroke="#6B7C92" />
-          <path d="M880 172H940" stroke="#22D3EE" strokeWidth="4" />
+          <path d="M880 172H940" stroke="#F7782A" strokeWidth="4" />
           <rect x="936" y="148" width="40" height="44" rx="5" {...steel} />
           <g className="rl-cutter">
             <circle cx="956" cy="170" r="13" fill="#1B2430" stroke="#B8C4D3" strokeWidth="2" />
             {[0, 90, 180, 270].map((a) => <path key={a} d="M956 170v-13" stroke="#E8EEF5" strokeWidth="2.5" transform={`rotate(${a} 956 170)`} />)}
           </g>
           <path d="M934 214h44l-6 40h-32z" {...steel} />
-          {[0, 1, 2, 3].map((i) => <ellipse key={i} className="rl-pellet" style={{ animationDelay: `${i * 0.35}s` }} cx={950 + (i % 2) * 10} cy="196" rx="4" ry="3" fill="#22D3EE" />)}
-          {[944, 954, 964, 949, 959].map((x, i) => <ellipse key={i} cx={x} cy={i < 3 ? 248 : 242} rx="4.5" ry="3" fill="#22D3EE" opacity="0.85" />)}
+          {[0, 1, 2, 3].map((i) => <ellipse key={i} className="rl-pellet" style={{ animationDelay: `${i * 0.35}s` }} cx={950 + (i % 2) * 10} cy="196" rx="4" ry="3" fill="#F7782A" />)}
+          {[944, 954, 964, 949, 959].map((x, i) => <ellipse key={i} cx={x} cy={i < 3 ? 248 : 242} rx="4.5" ry="3" fill="#F7782A" opacity="0.85" />)}
 
           {/* Flow arrows between stations. */}
           {[[206, 230], [330, 344], [522, 546], [634, 660]].map(([a, b]) => (
-            <path key={a} d={`M${a} 256H${b}`} stroke="#22D3EE" strokeOpacity="0.4" strokeWidth="1.5" strokeDasharray="3 4" />
+            <path key={a} d={`M${a} 256H${b}`} stroke="#F7782A" strokeOpacity="0.4" strokeWidth="1.5" strokeDasharray="3 4" />
           ))}
         </>
       }

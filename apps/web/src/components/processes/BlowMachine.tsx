@@ -96,14 +96,14 @@ export function BlowMachine({ parts, labels }: { parts: MachinePart[]; labels: B
             <rect x="300" y="130" width="100" height="146" rx="4" fill="url(#bm-steel)" stroke="#6B7C92" />
             <path d={BOTTLE} fill="#0A0F16" clipPath="url(#bm-left)" />
             {[[322, 160], [322, 214], [340, 250]].map(([x, y]) => (
-              <circle key={`${x}-${y}`} className="bm-cool" cx={x} cy={y} r="5" fill="#1C3A52" stroke="#3B82F6" />
+              <circle key={`${x}-${y}`} className="bm-cool" cx={x} cy={y} r="5" fill="#1C3A52" stroke="#5B87AD" />
             ))}
           </g>
           <g className="bm-mr">
             <rect x="400" y="130" width="100" height="146" rx="4" fill="url(#bm-steel)" stroke="#6B7C92" />
             <path d={BOTTLE} fill="#0A0F16" clipPath="url(#bm-right)" />
             {[[478, 160], [478, 214], [460, 250]].map(([x, y]) => (
-              <circle key={`${x}-${y}`} className="bm-cool" cx={x} cy={y} r="5" fill="#1C3A52" stroke="#3B82F6" />
+              <circle key={`${x}-${y}`} className="bm-cool" cx={x} cy={y} r="5" fill="#1C3A52" stroke="#5B87AD" />
             ))}
           </g>
 
@@ -137,7 +137,7 @@ export function BlowMachine({ parts, labels }: { parts: MachinePart[]; labels: B
           {/* leak tester */}
           <rect x="782" y="136" width="76" height="12" rx="3" fill="url(#bm-steel)" stroke="#6B7C92" />
           <path d="M790 148V268M850 148V268" stroke="#3A4859" strokeWidth="3" />
-          <circle cx="820" cy="118" r="9" fill="#0E131A" stroke="#6B7C92" />
+          <circle cx="820" cy="118" r="9" fill="#16191D" stroke="#6B7C92" />
           <path className="bm-needle" d="M820 118L826 112" stroke="#F0A030" strokeWidth="2" strokeLinecap="round" style={{ transformOrigin: '820px 118px' }} />
           <g className="bm-ok">
             <circle cx="880" cy="160" r="12" fill="#34D399" fillOpacity="0.15" stroke="#34D399" />

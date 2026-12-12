@@ -49,7 +49,7 @@ export function CarExplorer({ parts, labels }: { parts: ScenePart[]; labels: Sce
               </linearGradient>
               <linearGradient id="cx-glass" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" stopColor="#7DD3FC" stopOpacity="0.35" />
-                <stop offset="1" stopColor="#0E131A" stopOpacity="0.6" />
+                <stop offset="1" stopColor="#16191D" stopOpacity="0.6" />
               </linearGradient>
               <radialGradient id="cx-beam" cx="0" cy="0.5" r="1">
                 <stop offset="0" stopColor="#FFF4C2" stopOpacity="0.55" />
@@ -74,7 +74,7 @@ export function CarExplorer({ parts, labels }: { parts: ScenePart[]; labels: Sce
             <path className="sx-body" d="M300 214L342 160Q352 150 372 149L512 145Q535 145 548 156L618 214Z" fill="url(#cx-glass)" stroke="#6B8CB3" />
             <path d="M440 146V214" stroke="#22344B" strokeWidth="7" />
             {/* doors, handles */}
-            <g className="sx-body" stroke="#0E131A" strokeOpacity="0.7" strokeWidth="1.6" fill="none">
+            <g className="sx-body" stroke="#16191D" strokeOpacity="0.7" strokeWidth="1.6" fill="none">
               <path d="M300 214V318Q300 326 308 326H432" />
               <path d="M440 214V326" />
               <path d="M618 214Q632 260 626 326H448" />
@@ -86,7 +86,7 @@ export function CarExplorer({ parts, labels }: { parts: ScenePart[]; labels: Sce
             {/* lamps, grille, bumpers */}
             <path d="M872 250Q900 248 914 258L912 268Q890 266 870 262Z" fill="#E8F4FF" opacity="0.9" />
             <path d="M90 244L116 240L118 258L92 262Z" fill="#E5484D" />
-            <path d="M904 276H926L928 294H906Z" fill="#0E131A" stroke="#6B8CB3" />
+            <path d="M904 276H926L928 294H906Z" fill="#16191D" stroke="#6B8CB3" />
             <path className="sx-body" d="M860 300H926L918 330H840Q848 312 860 300Z" fill="#1A2738" stroke="#6B8CB3" />
             <path className="sx-body" d="M88 300H150Q162 314 170 330H95Z" fill="#1A2738" stroke="#6B8CB3" />
 
@@ -112,7 +112,7 @@ export function CarExplorer({ parts, labels }: { parts: ScenePart[]; labels: Sce
               {/* wheel arch liners */}
               <path d="M194 330A56 56 0 0 1 306 330M704 330A56 56 0 0 1 816 330" strokeWidth="3" />
             </g>
-            <rect className="sx-scan" x="80" y="120" width="3" height="214" fill="#22D3EE" opacity="0" clipPath="url(#cx-body)" />
+            <rect className="sx-scan" x="80" y="120" width="3" height="214" fill="#F7782A" opacity="0" clipPath="url(#cx-body)" />
 
             {/* wheels */}
             {[250, 760].map((x) => (

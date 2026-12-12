@@ -35,8 +35,8 @@ export function MouldingDefectAnimation({ variant, labels, className = '' }: { v
             <stop offset="1" stopColor="#FFE27A" />
           </linearGradient>
           <linearGradient id="fa-cold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#5B9BFF" />
-            <stop offset="1" stopColor="#22D3EE" />
+            <stop offset="0" stopColor="#8FB3D1" />
+            <stop offset="1" stopColor="#F7782A" />
           </linearGradient>
           <filter id="fa-glow" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="3.5" result="b" />
@@ -153,11 +153,11 @@ export function MouldingDefectAnimation({ variant, labels, className = '' }: { v
       <figcaption className="relative grid min-h-12 border-t border-white/10 px-4 py-2.5 text-sm leading-snug text-white/85">
         {steps.map((s, i) => (
           <span key={s} className={`fa-cap fa-cap${i} col-start-1 row-start-1 flex items-center gap-2.5`}>
-            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#3B82F6,#22D3EE)] text-[11px] font-bold text-[#06111F]">{i + 1}</span>
+            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#5B87AD,#F7782A)] text-[11px] font-bold text-[#06111F]">{i + 1}</span>
             {s}
           </span>
         ))}
-        <span aria-hidden className="fa-progress absolute bottom-0 left-0 h-0.5 w-full origin-left bg-[linear-gradient(90deg,#3B82F6,#22D3EE)]" />
+        <span aria-hidden className="fa-progress absolute bottom-0 left-0 h-0.5 w-full origin-left bg-[linear-gradient(90deg,#5B87AD,#F7782A)]" />
       </figcaption>
     </figure>
   );

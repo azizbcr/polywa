@@ -16,7 +16,7 @@ import { pick } from '@/lib/content/locale';
 import { polymerNames } from '@/lib/content/polymer-names';
 
 const PRODUCT_PHOTOS: Partial<Record<string, PhotoKey>> = { pipe: 'pipes', cable: 'cables' };
-const ZONE_TONES = ['border-t-[#5B9BFF]', 'border-t-[#F0A030]', 'border-t-[#FF7A3C]', 'border-t-[#22D3EE]', 'border-t-[#93A3B5]', 'border-t-[#34D399]'];
+const ZONE_TONES = ['border-t-[#8FB3D1]', 'border-t-[#F0A030]', 'border-t-[#FF7A3C]', 'border-t-[#F7782A]', 'border-t-[#93A3B5]', 'border-t-[#34D399]'];
 const HERO_PHOTOS: Partial<Record<string, PhotoKey>> = { 'injection-molding': 'moldingLine', 'twin-screw-compounding': 'masterbatch', 'blow-molding': 'bottles', thermoforming: 'containers', 'composite-processing': 'hexagons' };
 
 /** Long-form process page: interactive line, screw zones, settings, products, start-up, comparison, defects. */

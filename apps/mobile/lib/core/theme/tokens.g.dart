@@ -2,47 +2,47 @@
 import 'package:flutter/painting.dart';
 
 abstract final class BrandColors {
-  static const navy = Color(0xFF0E131A);
-  static const blue = Color(0xFF3B82F6);
-  static const teal = Color(0xFF22D3EE);
-  static const light = Color(0xFFF4F7FB);
-  static const dark = Color(0xFF151C26);
+  static const navy = Color(0xFF16191D);
+  static const blue = Color(0xFFCC4B08);
+  static const teal = Color(0xFFF26B1D);
+  static const light = Color(0xFFF3F4F6);
+  static const dark = Color(0xFF1F2328);
 }
 
 abstract final class LightColors {
-  static const bg = Color(0xFFF4F7FB);
+  static const bg = Color(0xFFF3F4F6);
   static const surface = Color(0xFFFFFFFF);
-  static const surfaceMuted = Color(0xFFEAEFF6);
-  static const border = Color(0xFFD5DDE8);
-  static const text = Color(0xFF0E131A);
-  static const textMuted = Color(0xFF4A5A6E);
-  static const primary = Color(0xFF2563EB);
+  static const surfaceMuted = Color(0xFFE9EBEE);
+  static const border = Color(0xFFD6DADF);
+  static const text = Color(0xFF16191D);
+  static const textMuted = Color(0xFF4E5661);
+  static const primary = Color(0xFFCC4B08);
   static const primaryText = Color(0xFFFFFFFF);
-  static const accent = Color(0xFF0E7490);
+  static const accent = Color(0xFFA63A06);
   static const success = Color(0xFF047857);
   static const warning = Color(0xFF92400E);
   static const danger = Color(0xFFB91C1C);
-  static const focus = Color(0xFF2563EB);
+  static const focus = Color(0xFFCC4B08);
 }
 
 abstract final class DarkColors {
-  static const bg = Color(0xFF0E131A);
-  static const surface = Color(0xFF151C26);
-  static const surfaceMuted = Color(0xFF1C2533);
-  static const border = Color(0xFF263244);
-  static const text = Color(0xFFE8EEF5);
-  static const textMuted = Color(0xFF93A3B5);
-  static const primary = Color(0xFF5B9BFF);
-  static const primaryText = Color(0xFF06111F);
-  static const accent = Color(0xFF22D3EE);
+  static const bg = Color(0xFF16191D);
+  static const surface = Color(0xFF1F2328);
+  static const surfaceMuted = Color(0xFF272C32);
+  static const border = Color(0xFF363C44);
+  static const text = Color(0xFFEEF0F2);
+  static const textMuted = Color(0xFFA3ABB5);
+  static const primary = Color(0xFFF58A3D);
+  static const primaryText = Color(0xFF16191D);
+  static const accent = Color(0xFFFFA45C);
   static const success = Color(0xFF34D399);
   static const warning = Color(0xFFFBBF24);
   static const danger = Color(0xFFF87171);
-  static const focus = Color(0xFF22D3EE);
+  static const focus = Color(0xFFF58A3D);
 }
 
 abstract final class ChartColors {
-  static const series = <Color>[Color(0xFF3B82F6), Color(0xFF22D3EE), Color(0xFFF59E0B), Color(0xFF94A3B8), Color(0xFFF472B6)];
+  static const series = <Color>[Color(0xFFCC4B08), Color(0xFF2F5D7C), Color(0xFFE0A100), Color(0xFF8A939D), Color(0xFF7A4E9C)];
 }
 
 abstract final class Space {
@@ -57,7 +57,7 @@ abstract final class Space {
 }
 
 abstract final class Radii {
-  static const double sm = 6;
-  static const double md = 10;
-  static const double lg = 16;
+  static const double sm = 2;
+  static const double md = 4;
+  static const double lg = 6;
 }

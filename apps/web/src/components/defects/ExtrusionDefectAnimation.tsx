@@ -26,12 +26,12 @@ export function ExtrusionDefectAnimation({ variant, labels, className = '' }: { 
           </linearGradient>
           <linearGradient id="xa-rod" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="#FFB020" />
-            <stop offset="0.35" stopColor="#5B9BFF" />
-            <stop offset="1" stopColor="#22D3EE" />
+            <stop offset="0.35" stopColor="#8FB3D1" />
+            <stop offset="1" stopColor="#F7782A" />
           </linearGradient>
           <linearGradient id="xa-cold" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#5B9BFF" />
-            <stop offset="1" stopColor="#22D3EE" />
+            <stop offset="0" stopColor="#8FB3D1" />
+            <stop offset="1" stopColor="#F7782A" />
           </linearGradient>
           <clipPath id="xa-run"><rect x="372" y="96" width="268" height="72" /></clipPath>
           <clipPath id="xa-shaft"><rect x="40" y="124" width="276" height="12" /></clipPath>
@@ -109,8 +109,8 @@ export function ExtrusionDefectAnimation({ variant, labels, className = '' }: { 
               <g className="xa-move">
                 {Array.from({ length: 40 }, (_, i) => 372 - 120 + i * 10).map((x) => (
                   <g key={x}>
-                    <path d={`M${x} ${ROD_Y}l5-4l5 4z`} fill="#5B9BFF" />
-                    <path d={`M${x} ${ROD_Y + ROD_H}l5 4l5-4z`} fill="#5B9BFF" />
+                    <path d={`M${x} ${ROD_Y}l5-4l5 4z`} fill="#8FB3D1" />
+                    <path d={`M${x} ${ROD_Y + ROD_H}l5 4l5-4z`} fill="#8FB3D1" />
                   </g>
                 ))}
               </g>
@@ -196,11 +196,11 @@ export function ExtrusionDefectAnimation({ variant, labels, className = '' }: { 
       <figcaption className="relative grid min-h-12 border-t border-white/10 px-4 py-2.5 text-sm leading-snug text-white/85">
         {labels.steps.map((s, i) => (
           <span key={s} className={`xa-cap xa-cap${i} col-start-1 row-start-1 flex items-center gap-2.5`}>
-            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#3B82F6,#22D3EE)] text-[11px] font-bold text-[#06111F]">{i + 1}</span>
+            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#5B87AD,#F7782A)] text-[11px] font-bold text-[#06111F]">{i + 1}</span>
             {s}
           </span>
         ))}
-        <span aria-hidden className="xa-progress absolute bottom-0 left-0 h-0.5 w-full origin-left bg-[linear-gradient(90deg,#3B82F6,#22D3EE)]" />
+        <span aria-hidden className="xa-progress absolute bottom-0 left-0 h-0.5 w-full origin-left bg-[linear-gradient(90deg,#5B87AD,#F7782A)]" />
       </figcaption>
     </figure>
   );
@@ -213,8 +213,8 @@ function Lens({ variant }: { variant: ExtrusionDefect }) {
       return (
         <>
           <rect x="430" y={y} width="80" height="28" fill="url(#xa-cold)" />
-          <path d={`M430 ${y}${Array.from({ length: 9 }, () => 'l5-7l5 7').join('')}`} fill="#5B9BFF" />
-          <path d={`M430 ${y + 28}${Array.from({ length: 9 }, () => 'l5 7l5-7').join('')}`} fill="#5B9BFF" />
+          <path d={`M430 ${y}${Array.from({ length: 9 }, () => 'l5-7l5 7').join('')}`} fill="#8FB3D1" />
+          <path d={`M430 ${y + 28}${Array.from({ length: 9 }, () => 'l5 7l5-7').join('')}`} fill="#8FB3D1" />
         </>
       );
     case 'die-lines':

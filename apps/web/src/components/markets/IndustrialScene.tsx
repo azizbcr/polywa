@@ -67,7 +67,7 @@ export function IndustrialScene({ parts, labels }: { parts: ScenePart[]; labels:
             <rect x="136" y="38" width="30" height="20" rx="3" fill="#1E293B" stroke="#94A3B8" />
             <rect x="148" y="58" width="6" height="96" fill="#CBD5E1" />
             <g className="in-grip">
-              <path d="M140 154H162M142 154V170M160 154V170" stroke="#22D3EE" strokeWidth="4" strokeLinecap="round" />
+              <path d="M140 154H162M142 154V170M160 154V170" stroke="#F7782A" strokeWidth="4" strokeLinecap="round" />
             </g>
           </g>
 
@@ -77,9 +77,9 @@ export function IndustrialScene({ parts, labels }: { parts: ScenePart[]; labels:
           <rect x="38" y="224" width="466" height="12" fill="#F59E0B" />
           <path className="in-belt" d="M38 230H504" stroke="#1F2937" strokeWidth="12" strokeDasharray="2 7" />
           <circle cx="40" cy="236" r="12" fill="#334155" stroke="#94A3B8" />
-          <circle cx="40" cy="236" r="5" fill="#0E131A" stroke="#22D3EE" strokeWidth="2.5" />
+          <circle cx="40" cy="236" r="5" fill="#16191D" stroke="#F7782A" strokeWidth="2.5" />
           <circle cx="502" cy="236" r="12" fill="#334155" stroke="#94A3B8" />
-          <circle cx="502" cy="236" r="5" fill="#0E131A" stroke="#22D3EE" strokeWidth="2.5" />
+          <circle cx="502" cy="236" r="5" fill="#16191D" stroke="#F7782A" strokeWidth="2.5" />
           <path d="M40 206H504" stroke="#64748B" strokeWidth="4" />
           <path d="M40 212H504" stroke="#F8FAFC" strokeWidth="5" />
           {[80, 200, 320, 440].map((x) => (
@@ -87,7 +87,7 @@ export function IndustrialScene({ parts, labels }: { parts: ScenePart[]; labels:
           ))}
           {[0, 1, 2].map((k) => (
             <g key={k} className="in-crate" style={{ animationDelay: `${-k * 2.4}s` }}>
-              <rect x="40" y="194" width="44" height="30" rx="3" fill="#2563EB" />
+              <rect x="40" y="194" width="44" height="30" rx="3" fill="#CC4B08" />
               <path d="M44 204H80M44 214H80" stroke="#1D4ED8" strokeWidth="3" />
             </g>
           ))}
@@ -114,7 +114,7 @@ export function IndustrialScene({ parts, labels }: { parts: ScenePart[]; labels:
           ))}
           {[[552, 296], [608, 296], [580, 266]].map(([x, y]) => (
             <g key={`${x}-${y}`}>
-              <rect x={x} y={y} width="52" height="30" rx="3" fill="#2563EB" />
+              <rect x={x} y={y} width="52" height="30" rx="3" fill="#CC4B08" />
               <path d={`M${x + 4} ${y + 10}H${x + 48}M${x + 4} ${y + 20}H${x + 48}`} stroke="#1D4ED8" strokeWidth="3" />
             </g>
           ))}
@@ -131,8 +131,8 @@ export function IndustrialScene({ parts, labels }: { parts: ScenePart[]; labels:
             <rect className="in-level" x="684" y="150" width="102" height="120" fill="#A3E635" fillOpacity="0.35" />
           </g>
           <ellipse cx="735" cy="92" rx="55" ry="8" fill="#E2E8F0" stroke="#94A3B8" />
-          <rect x="694" y="120" width="10" height="130" rx="3" fill="#0E131A" fillOpacity="0.25" />
-          <path d="M716 180h38M716 196h30" stroke="#0E131A" strokeOpacity="0.25" strokeWidth="3" />
+          <rect x="694" y="120" width="10" height="130" rx="3" fill="#16191D" fillOpacity="0.25" />
+          <path d="M716 180h38M716 196h30" stroke="#16191D" strokeOpacity="0.25" strokeWidth="3" />
 
           {/* piping: tank to pump, pump up through valve and flange */}
           <path d="M735 272V306H842" fill="none" stroke="#64748B" strokeWidth="12" />
@@ -157,7 +157,7 @@ export function IndustrialScene({ parts, labels }: { parts: ScenePart[]; labels:
               <path key={a} d="M868 296q6 -8 3 -15" fill="none" stroke="#A3E635" strokeWidth="3" strokeLinecap="round" transform={`rotate(${a} 868 296)`} />
             ))}
           </g>
-          <rect x="894" y="282" width="70" height="30" rx="5" fill="#2563EB" />
+          <rect x="894" y="282" width="70" height="30" rx="5" fill="#CC4B08" />
           {[904, 916, 928, 940, 952].map((x) => (
             <path key={x} d={`M${x} 286V308`} stroke="#1D4ED8" strokeWidth="3" />
           ))}

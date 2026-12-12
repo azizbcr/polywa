@@ -1,6 +1,6 @@
 import type { AdditiveEffect, EffectTrend } from '@polywa/content';
 
-const COLOR: Record<EffectTrend, string> = { up: '#5B9BFF', down: '#FF9A62', mixed: '#F5B544', little: '#5B6B80' };
+const COLOR: Record<EffectTrend, string> = { up: '#8FB3D1', down: '#FF9A62', mixed: '#F5B544', little: '#5B6B80' };
 
 /**
  * One glance at what an additive does: the base polymer in the middle, one spoke per property area.
@@ -20,8 +20,8 @@ export function EffectCompass({ effects, names, trendNames, center, title, subti
       <svg viewBox={`0 -40 ${W} 420`} className="block w-full" role="img" aria-label={`${title}. ${effects.map((e) => `${names[e.area]}: ${trendNames[e.trend]}`).join(', ')}`}>
         <defs>
           <radialGradient id="ec-core">
-            <stop offset="0" stopColor="#22D3EE" stopOpacity="0.35" />
-            <stop offset="1" stopColor="#22D3EE" stopOpacity="0" />
+            <stop offset="0" stopColor="#F7782A" stopOpacity="0.35" />
+            <stop offset="1" stopColor="#F7782A" stopOpacity="0" />
           </radialGradient>
         </defs>
         {/* the additive's name, so the figure still says what it shows when shared on its own */}
@@ -29,7 +29,7 @@ export function EffectCompass({ effects, names, trendNames, center, title, subti
         {subtitle && <text x="14" y="8" fill="#93A3B5" fontSize="12" fontFamily="var(--font-sans, sans-serif)">{subtitle}</text>}
         <circle cx={cx} cy={cy} r={r1 + 14} fill="none" stroke="#FFFFFF" strokeOpacity="0.06" />
         <circle cx={cx} cy={cy} r={r0 + 26} fill="url(#ec-core)" />
-        <circle cx={cx} cy={cy} r={r0} fill="#0E1C2E" stroke="#22D3EE" strokeOpacity="0.5" />
+        <circle cx={cx} cy={cy} r={r0} fill="#0E1C2E" stroke="#F7782A" strokeOpacity="0.5" />
         <text x={cx} y={cy + 5} textAnchor="middle" fill="#E8EEF5" fontSize="13" fontWeight="700" fontFamily="var(--font-display, sans-serif)">{center}</text>
         {effects.map((e, i) => {
           const a = -Math.PI / 2 + (2 * Math.PI * i) / n;
