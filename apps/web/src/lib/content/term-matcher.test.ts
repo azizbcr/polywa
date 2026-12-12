@@ -32,3 +32,16 @@ describe('findTerms on the flash page text', () => {
     expect(all).toEqual(expect.arrayContaining(['projected-area', 'clamp-force', 'melt-temperature', 'viscosity', 'switch-over', 'parting-line']));
   });
 });
+
+describe('findTerms on quality text', () => {
+  it('matches short acronyms exactly and case-sensitively', () => {
+    const s = new Set<string>();
+    const slugs = findTerms('8D raporunda Cpk düşük, SPC kartı ve FMEA güncellendi', 'tr', s).map((h) => h.slug);
+    expect(slugs).toEqual(expect.arrayContaining(['8d', 'process-capability', 'spc', 'fmea']));
+    expect(findTerms('the spcial word and cpk lowercase', 'en', new Set()).map((h) => h.slug)).not.toContain('spc');
+  });
+  it('finds Turkish quality vocabulary with suffixes', () => {
+    const slugs = findTerms('Kök nedeni bulmak için balık kılçığı diyagramı ve kontrol planını kullandık', 'tr', new Set()).map((h) => h.slug);
+    expect(slugs).toEqual(expect.arrayContaining(['root-cause', 'ishikawa', 'control-plan']));
+  });
+});

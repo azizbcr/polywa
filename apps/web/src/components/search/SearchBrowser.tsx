@@ -6,7 +6,7 @@ import { Link } from '@/i18n/navigation';
 import { IconSearch } from '@/components/layout/Icons';
 import type { SearchEntry, SearchKind } from '@/lib/search-index';
 
-const KIND_ORDER: SearchKind[] = ['polymer', 'tradeName', 'calculator', 'test', 'process', 'defect', 'additive', 'recycling', 'term'];
+const KIND_ORDER: SearchKind[] = ['polymer', 'tradeName', 'calculator', 'test', 'process', 'defect', 'additive', 'recycling', 'quality', 'term'];
 const MAX_PER_KIND = 8;
 
 /** Global search over static content. Titles that start with the query come first within each kind. */

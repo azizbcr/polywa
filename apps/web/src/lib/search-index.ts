@@ -1,8 +1,8 @@
-import { ADDITIVES, PROCESS_DEFECTS, GLOSSARY, POLYMER_INDEX, PROCESSES, RECYCLED_POLYMERS, TEST_METHODS, TRADE_NAMES, getTestStandards, foldSearch, getPolymerOverview, polymerSearchText } from '@polywa/content';
+import { ADDITIVES, PROCESS_DEFECTS, GLOSSARY, POLYMER_INDEX, PROCESSES, RECYCLED_POLYMERS, TEST_METHODS, TRADE_NAMES, QUALITY_TOOLS, QMS_STANDARDS, getTestStandards, foldSearch, getPolymerOverview, polymerSearchText } from '@polywa/content';
 import { CALCULATORS } from '@polywa/calc';
 import { pick } from '@/lib/content/locale';
 
-export type SearchKind = 'polymer' | 'test' | 'process' | 'defect' | 'additive' | 'recycling' | 'term' | 'calculator' | 'tradeName';
+export type SearchKind = 'polymer' | 'test' | 'process' | 'defect' | 'additive' | 'recycling' | 'term' | 'calculator' | 'tradeName' | 'quality';
 
 export interface SearchEntry {
   kind: SearchKind;
@@ -40,6 +40,8 @@ export function buildSearchIndex(locale: string, calcTitle: (key: string) => { t
       const { title, description } = calcTitle(c.key);
       return { kind: 'calculator' as const, title, subtitle: clip(description), href: `/calculators/${c.key}`, search: foldSearch(title) };
     }),
+    ...QMS_STANDARDS.map((x) => ({ kind: 'quality' as const, title: pick(x.name, locale), subtitle: clip(pick(x.tagline, locale)), href: `/quality/${x.slug}`, search: foldSearch(`${x.code} ${x.code.replace(/[\s/.]/g, '')} ${x.name.en} ${x.name.tr}`) })),
+    ...QUALITY_TOOLS.map((x) => ({ kind: 'quality' as const, title: pick(x.name, locale), subtitle: clip(pick(x.tagline, locale)), href: `/quality/${x.slug}`, search: foldSearch(`${x.abbr} ${x.name.en} ${x.name.tr}`) })),
     ...GLOSSARY.map((g) => ({ kind: 'term' as const, title: pick(g.term, locale), subtitle: clip(pick(g.definition, locale)), href: `/glossary/${g.slug}`, search: both(g.term) })),
   ];
 }

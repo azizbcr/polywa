@@ -726,7 +726,8 @@
       "testing": "Testing",
       "additives": "Additives",
       "processing": "Processing",
-      "recycling": "Recycling"
+      "recycling": "Recycling",
+      "quality": "Quality"
     },
     "usedInDefects": "In the troubleshooting guide",
     "usedInAdditives": "Related additives",
@@ -1050,7 +1051,8 @@
       "additives": "Additives",
       "recycling": "Recycling",
       "markets": "Applications",
-      "tradeNames": "Trade names"
+      "tradeNames": "Trade names",
+      "quality": "Quality"
     },
     "termTitle": "Term of the day",
     "draftNote": "Draft content, pending editorial review.",
@@ -1312,7 +1314,8 @@
       "recycling": "Recycling",
       "term": "Glossary",
       "defect": "Process defects",
-      "tradeName": "Trade names"
+      "tradeName": "Trade names",
+      "quality": "Quality"
     }
   },
   "units": {
@@ -1781,5 +1784,125 @@
     "mapTests": "Tests",
     "standardsUsed": "Standards for this step",
     "back": "Test equipment"
+  },
+  "quality": {
+    "title": "Quality management",
+    "navTitle": "Quality",
+    "lead": "ISO 9001, IATF 16949, the automotive core tools and problem solving with 8D, fishbone and 5 Why, explained for supplier quality and quality engineers in plastics plants. Every term is one tap away.",
+    "heroBadge": "ISO 9001:2026 is the current edition",
+    "jump": "On this page",
+    "mapTitle": "How it all fits together",
+    "mapLead": "The quality loop of a plastics part, from the customer’s drawing to a complaint and back. Tap a step to open it.",
+    "map": {
+      "customer": "Customer requirements",
+      "apqp": "APQP plan",
+      "fmea": "FMEA",
+      "cp": "Control plan",
+      "msa": "MSA",
+      "spc": "SPC & Cpk",
+      "ppap": "PPAP approval",
+      "series": "Series production",
+      "complaint": "Complaint",
+      "eightD": "8D",
+      "loopBack": "Lessons go back into the FMEA"
+    },
+    "standardsTitle": "Management-system standards",
+    "standardsLead": "Which standard, who needs it, and whether it is certified. Editions were checked in the publishers’ catalogues.",
+    "col": {
+      "code": "Standard",
+      "what": "What it is",
+      "who": "Who needs it in plastics",
+      "cert": "Certification",
+      "edition": "Status"
+    },
+    "certYes": "Certifiable",
+    "certNo": "Not certified",
+    "certLab": "Accreditation",
+    "coreTitle": "Core tools",
+    "coreLead": "The automotive toolkit that every SQA is expected to read and challenge.",
+    "problemTitle": "Problem solving",
+    "problemLead": "From a complaint to a verified root cause and a fix that stays fixed.",
+    "preventionTitle": "Prevention and audits",
+    "preventionLead": "Stop defects at the source and check that controls stay in place.",
+    "groups": {
+      "core-tools": "Core tools",
+      "problem-solving": "Problem solving",
+      "prevention": "Prevention and audits"
+    },
+    "families": {
+      "quality": "Quality",
+      "automotive": "Automotive",
+      "environment-safety": "Environment & safety",
+      "sector": "Sector",
+      "audit-lab": "Audit & laboratory"
+    },
+    "abbrTitle": "Abbreviations at a glance",
+    "abbrLead": "The letters you will see in every customer e-mail and audit report.",
+    "abbrCol": {
+      "abbr": "Abbreviation",
+      "expansion": "Stands for",
+      "meaning": "Meaning"
+    },
+    "glossaryTitle": "Quality dictionary",
+    "glossaryLead": "Short definitions of {count} quality terms. They are also underlined wherever they appear on this site.",
+    "openGlossary": "Open the full dictionary",
+    "sourcesTitle": "Sources",
+    "sourcesLead": "Standard names, editions and publishers checked on {date}. Summaries are our own words; no standard text is reproduced.",
+    "casesTitle": "Worked cases",
+    "casesLead": "Plastics-plant scenarios solved step by step. The cases are fictional and for teaching.",
+    "what": "What it is",
+    "whenToUse": "When to use it",
+    "steps": "Step by step",
+    "outputs": "What you end up with",
+    "example": "Example from a plastics plant",
+    "exampleNote": "Illustrative scenario",
+    "pitfalls": "Common mistakes",
+    "sqaTips": "SQA tips",
+    "terms": "Terms on this page",
+    "sources": "Sources",
+    "back": "Quality",
+    "whoNeedsIt": "Who needs it",
+    "keyIdeas": "Key ideas",
+    "auditorAsks": "What an auditor asks to see",
+    "relatedTools": "Related tools",
+    "standard": "Standard",
+    "checked": "checked {date}",
+    "termHint": "Underlined words open a short definition.",
+    "cpk": {
+      "title": "Capability explorer",
+      "lead": "Move the process mean and spread and watch Cp and Cpk react. Limits are in arbitrary units.",
+      "mean": "Process mean",
+      "sigma": "Spread (σ)",
+      "lsl": "LSL",
+      "usl": "USL",
+      "target": "Target",
+      "outside": "Expected outside the limits",
+      "verdictGood": "Comfortably capable",
+      "verdictMid": "Borderline: check the customer requirement",
+      "verdictBad": "Not capable: containment and improvement needed",
+      "centre": "Centre it",
+      "note": "Assumes a stable process with normally distributed data and a capable gauge."
+    },
+    "chart": {
+      "title": "Control chart in action",
+      "lead": "Part weight, one point per shot. Watch for the signal.",
+      "ucl": "UCL",
+      "lcl": "LCL",
+      "cl": "CL",
+      "signal": "Signal: point outside the control limit",
+      "run": "Signal: run of points on one side",
+      "common": "Common-cause variation: leave it alone",
+      "replay": "Replay",
+      "caption": "Illustrative data."
+    },
+    "pdca": {
+      "plan": "Plan",
+      "do": "Do",
+      "check": "Check",
+      "act": "Act",
+      "wedge": "Standard",
+      "caption": "The standard is the wedge that stops the wheel rolling back."
+    },
+    "interactive": "Interactive"
   }
 }
