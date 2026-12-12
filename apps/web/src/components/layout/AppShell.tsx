@@ -5,25 +5,26 @@ import { ThemeToggle } from './ThemeToggle';
 import { AccountMenu } from './AccountMenu';
 import { Logo } from './Logo';
 import { BottomTab, TopTab } from './TabLink';
-import { IconMore, IconSearch } from './Icons';
+import { IconBook, IconMore, IconQuality, IconRecommend, IconSearch } from './Icons';
 import { SearchHotkey } from '@/components/search/SearchHotkey';
 import { MORE, TABS } from './nav';
 import { MoreMenu } from './MoreMenu';
 
 /**
  * App frame. Phones: compact top bar + fixed bottom tab bar (app style).
- * Desktop: ink top bar with text tabs, plus a "More" menu for the other tools. A footer states how data is handled.
+ * Desktop: white corporate bar + orange sticky menu strip, plus a "More" menu. Dark footer with an orange CTA band.
  */
 export async function AppShell({ children }: { children: React.ReactNode }) {
   const t = await getTranslations('nav');
   const tt = await getTranslations('tabs');
   const th = await getTranslations('home2');
   const tf = await getTranslations('footer');
+  const ts = await getTranslations('shell');
 
-  const moreMenu = (
+  const moreMenu = (tone: 'light' | 'dark') => (
     <MoreMenu
       summary={
-        <summary className="flex cursor-pointer list-none items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-sm font-medium text-white/75 hover:bg-white/10 hover:text-white [&::-webkit-details-marker]:hidden">
+        <summary className={`flex cursor-pointer list-none items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-[15px] font-semibold [&::-webkit-details-marker]:hidden ${tone === 'light' ? 'text-white/90 hover:bg-black/10 hover:text-white' : 'text-fg-muted hover:bg-surface-muted hover:text-fg'}`}>
           <IconMore className="size-5" />
           <span className="hidden lg:inline">{tt('more')}</span>
         </summary>
@@ -57,19 +58,50 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-sm focus:bg-surface focus:px-3 focus:py-2">
         {t('skipToContent')}
       </a>
-      <header className="print:hidden sticky top-0 z-30 border-b border-white/10 bg-navy/90 text-white backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 lg:h-16 lg:px-8">
-          <Link href="/" className="mr-4 flex items-center gap-2.5" aria-label="Polywa">
-            <Logo />
-            <span className="font-display text-[21px] font-bold tracking-[-0.02em]">polywa<span className="text-teal">.</span></span>
+      {/* White corporate bar: logo, two plain promises, the main call to action. Scrolls away. */}
+      <div className="print:hidden border-b border-border bg-surface">
+        <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 lg:h-[88px] lg:px-8">
+          <Link href="/" className="flex items-center gap-2.5 text-ink dark:text-white" aria-label="Polywa">
+            <span className="flex size-9 items-center justify-center rounded-sm bg-ink text-white lg:size-11">
+              <Logo />
+            </span>
+            <span className="font-display text-[26px] font-bold leading-none tracking-[-0.01em] lg:text-[30px]">polywa<span className="text-orange">.</span></span>
           </Link>
-          <nav aria-label={tt('mainNav')} className="hidden h-full items-stretch md:flex">
-            {TABS.filter((x) => x.key !== 'home').map(({ key, href }) => (
+          <div className="ml-auto hidden items-center gap-8 lg:flex">
+            {[
+              { Icon: IconQuality, title: ts('info1'), sub: ts('info1Sub') },
+              { Icon: IconBook, title: ts('info2'), sub: ts('info2Sub') },
+            ].map(({ Icon, title, sub }) => (
+              <div key={title} className="flex items-center gap-3">
+                <Icon className="size-8 text-orange" />
+                <span className="leading-tight">
+                  <span className="block text-[15px] font-semibold text-fg">{title}</span>
+                  <span className="block text-sm text-fg-muted">{sub}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+          <div className="ml-auto flex items-center gap-2 lg:ml-6">
+            <Link href="/search" aria-label={t('search')} title={`${t('search')} (Ctrl+K)`} className="rounded-sm p-2 text-fg-muted hover:bg-surface-muted hover:text-fg md:hidden">
+              <IconSearch className="size-5" />
+            </Link>
+            <Link href="/recommend" className="hidden items-center rounded-sm bg-ink px-5 py-3 font-display text-[17px] font-semibold text-white hover:bg-primary sm:inline-flex dark:bg-primary dark:text-on-primary">
+              {ts('cta')}
+            </Link>
+            <span className="md:hidden">{moreMenu('dark')}</span>
+          </div>
+        </div>
+      </div>
+      {/* Orange menu strip: the section tabs. Sticks to the top while scrolling (desktop and tablet). */}
+      <header className="print:hidden sticky top-0 z-30 hidden bg-primary text-white shadow-[0_2px_0_rgba(0,0,0,0.08)] md:block">
+        <div className="mx-auto flex h-14 max-w-6xl items-stretch px-4 lg:px-8">
+          <nav aria-label={tt('mainNav')} className="-ml-3 flex h-full items-stretch">
+            {TABS.map(({ key, href }) => (
               <TopTab key={key} href={href} label={tt(key)} />
             ))}
           </nav>
           <div className="ml-auto flex items-center gap-1">
-            <Link href="/search" aria-label={t('search')} title={`${t('search')} (Ctrl+K)`} className="rounded-sm p-2 text-white/75 hover:bg-white/10 hover:text-white">
+            <Link href="/search" aria-label={t('search')} title={`${t('search')} (Ctrl+K)`} className="rounded-sm p-2 text-white/90 hover:bg-black/10 hover:text-white">
               <IconSearch className="size-5" />
             </Link>
             <span className="hidden lg:block">
@@ -78,7 +110,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             <span className="mx-1 hidden sm:block">
               <AccountMenu />
             </span>
-            {moreMenu}
+            {moreMenu('light')}
           </div>
         </div>
       </header>
@@ -87,27 +119,35 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
         {children}
       </main>
 
-      <footer className="print:hidden border-t border-border bg-surface pb-24 md:pb-0">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
+      <footer className="print:hidden bg-ink pb-24 text-white md:pb-0">
+        {/* Orange call-to-action band on the footer's top edge. */}
+        <div className="bg-primary">
+          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-7 sm:flex-row sm:items-center lg:px-8">
+            <IconRecommend className="hidden size-11 shrink-0 sm:block" />
+            <div className="flex-1">
+              <p className="font-display text-2xl font-bold leading-tight lg:text-[28px]">{ts('footerCta')}</p>
+              <p className="mt-1 text-[15px] text-white/90">{ts('footerCtaSub')}</p>
+            </div>
+            <Link href="/recommend" className="inline-flex self-start rounded-sm bg-ink px-6 py-3 font-display text-[17px] font-semibold text-white hover:bg-black sm:self-auto">{ts('cta')}</Link>
+          </div>
+        </div>
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.5fr_1fr_1fr] lg:px-8 lg:py-16">
           <div className="max-w-sm">
-            <p className="flex items-center gap-2 font-display text-lg font-bold text-fg">
-              <span className="text-navy dark:text-white">
-                <Logo />
-              </span>
-              <span className="tracking-[-0.02em]">
-                polywa<span className="text-accent">.</span>
-              </span>
+            <p className="flex items-center gap-2.5 font-display text-[26px] font-bold leading-none">
+              <span className="flex size-9 items-center justify-center rounded-sm bg-white/10"><Logo /></span>
+              <span>polywa<span className="text-orange">.</span></span>
             </p>
-            <p className="mt-3 text-sm leading-relaxed text-fg-muted">{tf('principles')}</p>
-            <Link href="/editorial" className="mt-2 inline-block text-sm text-primary hover:underline">{tf('editorial')} →</Link>
+            <p className="mt-5 text-[15px] leading-relaxed text-white/70">{tf('principles')}</p>
+            <Link href="/editorial" className="mt-4 inline-block font-semibold text-[#F7782A] hover:underline">{tf('editorial')}</Link>
           </div>
           {footerCols.map((col) => (
             <nav key={col.title} aria-label={col.title}>
-              <p className="text-sm font-semibold text-fg">{col.title}</p>
-              <ul className="mt-3 space-y-2 text-sm">
+              <p className="font-display text-xl font-bold">{col.title}</p>
+              <span aria-hidden className="mt-2 block h-[3px] w-10 bg-orange" />
+              <ul className="mt-5 space-y-2.5 text-[15px]">
                 {col.links.map((l) => (
                   <li key={l.key}>
-                    <Link href={l.href} className="text-fg-muted hover:text-primary">
+                    <Link href={l.href} className="text-white/70 hover:text-white">
                       {label(l.key)}
                     </Link>
                   </li>
@@ -116,8 +156,11 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             </nav>
           ))}
         </div>
-        <div className="border-t border-border">
-          <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-fg-muted lg:px-8">{tf('note')}</p>
+        <div className="border-t border-white/10 bg-black/25">
+          <div className="mx-auto flex max-w-6xl flex-col gap-1 px-4 py-4 text-sm text-white/60 sm:flex-row sm:justify-between lg:px-8">
+            <p>© {new Date().getFullYear()} {ts('rights')}</p>
+            <p>{tf('note')}</p>
+          </div>
         </div>
       </footer>
 

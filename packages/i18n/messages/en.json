@@ -1965,5 +1965,15 @@
       "play": "Play",
       "pause": "Pause"
     }
+  },
+  "shell": {
+    "info1": "Sourced values",
+    "info1Sub": "Every value with its standard",
+    "info2": "English and Turkish",
+    "info2Sub": "A reference for engineers",
+    "cta": "Recommend a material",
+    "footerCta": "Which plastic fits your part?",
+    "footerCtaSub": "Pick your conditions and the recommender ranks candidates with reasons.",
+    "rights": "Polywa. A polymer engineering reference."
   }
 }

@@ -18,14 +18,14 @@ export function BottomTab({ href, label, children }: { href: string; label: stri
   );
 }
 
-/** Top tab (desktop): text only, the current section carries a short bar along the bottom edge. */
+/** Top tab (desktop, on the orange strip): the current section is a solid ink block. */
 export function TopTab({ href, label }: { href: string; label: string }) {
   const active = isActive(usePathname(), href);
   return (
     <Link
       href={href}
       aria-current={active ? 'page' : undefined}
-      className={`relative flex h-full items-center whitespace-nowrap px-3 text-[15px] font-medium transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-t-sm ${active ? 'text-white after:bg-[var(--pw-brand-teal)]' : 'text-white/70 hover:text-white after:bg-transparent'}`}
+      className={`flex h-full items-center whitespace-nowrap px-4 font-display text-[17px] font-semibold text-white transition-colors ${active ? 'bg-ink' : 'hover:bg-black/15'}`}
     >
       {label}
     </Link>
