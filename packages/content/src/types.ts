@@ -48,7 +48,7 @@ export interface TestMethodGuide {
   useItFor: Bi<string[]>;
   /** Things that change the result: conditions to always report alongside it. */
   report: Bi<string[]>;
-  /** The test device(s) used, by generic name (no brands, no standard numbers). */
+  /** The test device(s) used, by generic name (no brands). */
   instrument: Bi<string>;
   category: TestCategory;
   review: ReviewState;
@@ -80,7 +80,7 @@ export interface PolymerIndexEntry {
   name: Bi<string>;
 }
 
-export type TestCategory = 'rheological' | 'physical' | 'mechanical' | 'thermal' | 'analytical' | 'optical';
+export type TestCategory = 'rheological' | 'physical' | 'mechanical' | 'thermal' | 'flammability' | 'analytical' | 'optical';
 
 /** A short, qualitative polymer fact or practical tip for the home screen. */
 export interface PolymerTip {

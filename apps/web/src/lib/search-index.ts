@@ -1,4 +1,4 @@
-import { ADDITIVES, PROCESS_DEFECTS, GLOSSARY, POLYMER_INDEX, PROCESSES, RECYCLED_POLYMERS, TEST_METHODS, TRADE_NAMES, foldSearch, getPolymerOverview, polymerSearchText } from '@polywa/content';
+import { ADDITIVES, PROCESS_DEFECTS, GLOSSARY, POLYMER_INDEX, PROCESSES, RECYCLED_POLYMERS, TEST_METHODS, TRADE_NAMES, getTestStandards, foldSearch, getPolymerOverview, polymerSearchText } from '@polywa/content';
 import { CALCULATORS } from '@polywa/calc';
 import { pick } from '@/lib/content/locale';
 
@@ -31,7 +31,7 @@ export function buildSearchIndex(locale: string, calcTitle: (key: string) => { t
       const ov = getPolymerOverview(p.slug);
       return { kind: 'polymer' as const, title: `${p.abbreviation} · ${pick(p.name, locale)}`, subtitle: ov ? clip(pick(ov.summary, locale)) : '', href: `/polymers/${p.slug}`, search: polymerSearchText(p.slug) };
     }),
-    ...TEST_METHODS.map((m) => ({ kind: 'test' as const, title: pick(m.name, locale), subtitle: clip(pick(m.measures, locale)), href: `/test-methods/${m.slug}`, search: both(m.name) })),
+    ...TEST_METHODS.map((m) => ({ kind: 'test' as const, title: pick(m.name, locale), subtitle: clip(pick(m.measures, locale)), href: `/test-methods/${m.slug}`, search: foldSearch(`${m.name.en} ${m.name.tr} ${(getTestStandards(m.slug)?.standards ?? []).map((x) => `${x.code} ${x.code.replace(/\s/g, '')}`).join(' ')}`) })),
     ...PROCESSES.map((p) => ({ kind: 'process' as const, title: pick(p.name, locale), subtitle: clip(pick(p.summary, locale)), href: `/processes/${p.slug}`, search: both(p.name) })),
     ...PROCESS_DEFECTS.map((x) => ({ kind: 'defect' as const, title: pick(x.name, locale), subtitle: clip(pick(x.symptoms, locale)[0]), href: `/processes/troubleshooting#${x.slug}`, search: both(x.name) })),
     ...ADDITIVES.map((a) => ({ kind: 'additive' as const, title: pick(a.name, locale), subtitle: clip(pick(a.summary, locale)), href: `/additives/${a.slug}`, search: both(a.name) })),

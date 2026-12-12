@@ -20,6 +20,7 @@ import '../../features/recommend/recommend_screen.dart';
 import '../../features/search/search_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/shell/app_shell.dart';
+import '../../features/testing/specimen_prep_screen.dart';
 import '../../features/testing/test_method_screen.dart';
 import '../../features/testing/testing_screen.dart';
 
@@ -43,7 +44,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             GoRoute(
               path: '/testing',
               builder: (_, __) => const TestingScreen(),
-              routes: [GoRoute(path: ':slug', builder: (_, state) => TestMethodScreen(slug: state.pathParameters['slug']!))],
+              routes: [
+                GoRoute(path: 'specimen-preparation', builder: (_, __) => const SpecimenPrepScreen()),
+                GoRoute(path: ':slug', builder: (_, state) => TestMethodScreen(slug: state.pathParameters['slug']!)),
+              ],
             ),
           ]),
           StatefulShellBranch(routes: [

@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { TEST_METHODS, type TestCategory } from '@polywa/content';
+import { TEST_METHODS, getTestStandards, type TestCategory } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
@@ -8,7 +8,7 @@ import { ANIMATED_TESTS } from '@/components/testing/TestAnimation';
 
 const ANIMATED = new Set<string>(ANIMATED_TESTS);
 
-const ORDER: TestCategory[] = ['mechanical', 'rheological', 'thermal', 'physical', 'analytical', 'optical'];
+const ORDER: TestCategory[] = ['mechanical', 'rheological', 'thermal', 'flammability', 'physical', 'analytical', 'optical'];
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'testing2' });
@@ -19,6 +19,7 @@ export default async function TestEquipmentPage({ params }: { params: Promise<{ 
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('testing2');
+  const tm = await getTranslations('testing');
   const groups = ORDER.map((c) => ({ c, items: TEST_METHODS.filter((m) => m.category === c) })).filter((g) => g.items.length);
 
   return (
@@ -31,6 +32,13 @@ export default async function TestEquipmentPage({ params }: { params: Promise<{ 
           </a>
         ))}
       </nav>
+      <Link href="/test-methods/specimen-preparation" className="group flex flex-col gap-1 rounded-xl border border-teal/40 bg-teal/5 p-5 transition-colors hover:border-teal sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <span>
+          <span className="block font-display text-lg font-bold text-fg group-hover:text-primary">{tm('prepGuide')}</span>
+          <span className="mt-1 block text-sm leading-snug text-fg-muted">{tm('prepGuideLead')}</span>
+        </span>
+        <span aria-hidden className="shrink-0 text-xl text-teal">→</span>
+      </Link>
       {groups.map(({ c, items }) => (
         <section key={c} id={`cat-${c}`} aria-labelledby={`cat-${c}-h`} className="scroll-mt-24">
           <h2 id={`cat-${c}-h`} className="flex items-baseline justify-between border-b border-border pb-2 font-display text-xl font-bold text-fg sm:text-2xl">
@@ -44,6 +52,13 @@ export default async function TestEquipmentPage({ params }: { params: Promise<{ 
                   <span className="font-display text-[17px] font-bold leading-snug text-fg group-hover:text-primary">{pick(m.name, locale)}</span>
                   <span className="mt-1 text-xs leading-snug text-fg-muted">{pick(m.instrument, locale)}</span>
                   <span className="mt-3 text-sm leading-snug text-fg">{pick(m.measures, locale)}</span>
+                  {(getTestStandards(m.slug)?.standards.length ?? 0) > 0 && (
+                    <span className="mt-3 flex flex-wrap gap-1">
+                      {getTestStandards(m.slug)!.standards.map((x) => (
+                        <span key={x.code} className="rounded-sm border border-border px-1.5 py-0.5 font-mono text-[11px] text-fg-muted">{x.code}</span>
+                      ))}
+                    </span>
+                  )}
                   {ANIMATED.has(m.slug) && (
                     <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-teal">
                       <span aria-hidden className="grid size-6 place-items-center rounded-full bg-[linear-gradient(135deg,#3B82F6,#22D3EE)]">

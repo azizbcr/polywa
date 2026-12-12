@@ -2,6 +2,8 @@ export * from './types';
 export { GLOSSARY } from './glossary';
 export { PROCESSES } from './processes';
 export { TEST_METHODS } from './test-methods';
+export { TEST_STANDARDS, getTestStandards, PREP_STANDARDS, SPECIMEN_PREP_STEPS, SPECIMEN_MAP, STANDARDS_CHECKED_ON } from './test-standards';
+export type { StandardRef, StandardBody, TestStandards, PrepStep } from './test-standards';
 export { POLYMER_OVERVIEWS } from './polymers';
 export { POLYMER_INDEX, POLYMER_CATEGORIES } from './polymer-index';
 export { POLYMER_TIPS } from './tips';

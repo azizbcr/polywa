@@ -806,7 +806,14 @@
     "principle": "How it works",
     "useItFor": "Use it for",
     "report": "Always report",
-    "standardsNote": "Applicable ISO and ASTM standards will be linked here once an editor has verified them."
+    "standardsNote": "Standard numbers and titles were checked against the ISO, ASTM, IEC and UL catalogues on 12 December 2026. Links open the current edition. This page is a summary in our own words; work from the standard itself when you test.",
+    "standards": "Standards",
+    "specimen": "Specimen preparation",
+    "conditioning": "Conditioning",
+    "pitfalls": "Preparation mistakes that change the result",
+    "prepGuide": "Specimen preparation guide",
+    "prepGuideLead": "How specimens are moulded, machined, notched and conditioned, and which specimen goes to which test.",
+    "standardsCount": "{count} standards"
   },
   "polymersExtra": {
     "overview": "Overview",
@@ -1154,7 +1161,8 @@
       "mechanical": "Mechanical",
       "thermal": "Thermal",
       "analytical": "Analytical",
-      "optical": "Colour and appearance"
+      "optical": "Colour and appearance",
+      "flammability": "Fire behaviour"
     },
     "category": "Category",
     "howItRuns": "How it runs",
@@ -1763,5 +1771,15 @@
     "count": "{count} brands",
     "otherGrades": "Other sourced grades",
     "disclaimer": "Trade names are trademarks of their owners. A brand usually covers many grades with very different properties: always use the datasheet of the exact grade."
+  },
+  "specimenPrep": {
+    "title": "Specimen preparation and conditioning",
+    "subtitle": "Most odd test results start before the test: wet granules, a blunt notch, a bar from the wrong mould or skipped conditioning. This guide covers the steps and the standards behind them.",
+    "step": "Step {n}",
+    "mapTitle": "Which specimen for which test",
+    "mapSpecimen": "Specimen",
+    "mapTests": "Tests",
+    "standardsUsed": "Standards for this step",
+    "back": "Test equipment"
   }
 }
