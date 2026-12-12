@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { pageMeta } from '@/lib/seo';
 import { PageHero } from '@/components/layout/PageHero';
+import { JsonLd } from '@/components/seo/JsonLd';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -16,6 +17,14 @@ export default async function EditorialPage({ params }: { params: Promise<{ loca
   const values = t.raw('values') as string[];
   const statuses = t.raw('statuses') as [string, string][];
   const text = t.raw('text') as string[];
+  const faq = t.raw('faq') as [string, string][];
+  // FAQPage structured data mirrors the visible questions word for word.
+  const faqLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: locale,
+    mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  };
   const card = 'rounded-2xl border border-border bg-surface p-5 sm:p-6';
   const h2 = 'font-display text-xl font-bold text-fg';
   return (
@@ -54,6 +63,22 @@ export default async function EditorialPage({ params }: { params: Promise<{ loca
           <p className="mt-4 text-sm leading-relaxed text-fg-muted">{t('use')}</p>
         </section>
       </div>
+      <section id="faq" aria-labelledby="faq-h" className="scroll-mt-24 pt-4">
+        <JsonLd data={faqLd} />
+        <h2 id="faq-h" className="font-display text-3xl font-bold text-fg">{t('faqTitle')}</h2>
+        <span aria-hidden className="mt-2 block h-1 w-12 bg-orange" />
+        <div className="mt-5 divide-y divide-border rounded-lg border border-border bg-surface">
+          {faq.map(([q, a]) => (
+            <details key={q} className="group">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 font-semibold text-fg hover:bg-surface-muted [&::-webkit-details-marker]:hidden">
+                {q}
+                <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-sm bg-primary text-lg leading-none text-white"><span className="transition-transform group-open:rotate-45">+</span></span>
+              </summary>
+              <p className="max-w-[70ch] px-5 pb-5 text-[15px] leading-relaxed text-fg-muted">{a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

@@ -1407,7 +1407,8 @@
     "principles": "Türkçe ve İngilizce polimer mühendisliği başvuru kaynağı. Her özellik değeri kaynağını ve test standardını gösterir, editör onayı bekleyen değerler işaretlidir, eksik veriler tahminle doldurulmaz.",
     "note": "Değerler yön göstermek içindir. Satın aldığınız kalitenin güncel veri sayfasıyla mutlaka doğrulayın.",
     "markets": "Uygulama alanları",
-    "editorial": "Nasıl çalışıyoruz"
+    "editorial": "Nasıl çalışıyoruz",
+    "faq": "Sık sorulan sorular"
   },
   "markets": {
     "title": "Uygulama alanları",
@@ -1772,7 +1773,38 @@
       "Bir editör sayfayı incelediğinde sayfa \"Editör incelemesinden geçti\" olarak işaretlenir."
     ],
     "useTitle": "Verileri kullanırken",
-    "use": "Değerler yön göstermek ve erken malzeme seçimi içindir. Tasarlamadan ya da satın almadan önce kullanacağın kalitenin güncel veri sayfasını mutlaka kontrol et."
+    "use": "Değerler yön göstermek ve erken malzeme seçimi içindir. Tasarlamadan ya da satın almadan önce kullanacağın kalitenin güncel veri sayfasını mutlaka kontrol et.",
+    "faqTitle": "Sık sorulan sorular",
+    "faq": [
+      [
+        "Polywa nedir?",
+        "Polimer mühendisleri ve üretimdeki ekipler için Türkçe ve İngilizce bir başvuru kaynağı: malzeme özellikleri, test yöntemleri, karşılaştırma, malzeme önerici, proses ve hata rehberleri, katkılar, geri dönüşüm ve kalite araçları tek yerde."
+      ],
+      [
+        "Özellik değerleri nereden geliyor?",
+        "Her değer adı belli bir kaynaktan gelir: üretici veri sayfası, standart ya da literatür. Kaynak, kalite adı ve test koşulları değerin hemen yanında gösterilir."
+      ],
+      [
+        "Bazı hücreler neden boş?",
+        "Hiçbir değer tahminle doldurulmaz. Kaynak bir değer vermiyorsa hücre boş kalır; boşluk, bilginin olmadığını dürüstçe gösterir."
+      ],
+      [
+        "Buradaki değerlerle doğrudan parça tasarlayabilir miyim?",
+        "Hayır. Değerler yön göstermek ve erken malzeme seçimi içindir. Tasarlamadan ya da satın almadan önce kullanacağın kalitenin güncel veri sayfasını tedarikçiden kontrol et."
+      ],
+      [
+        "“Editör incelemesi sürüyor” ne anlama geliyor?",
+        "Sayfa genel mühendislik bilgisiyle yazıldı ve bir editörün kaynaklara göre kontrol etmesini bekliyor. Kontrol edilen sayfalar “Editör incelemesinden geçti” olarak işaretlenir."
+      ],
+      [
+        "Malzeme önerici nasıl karar veriyor?",
+        "İhtiyaçlarını seçersin (örneğin yüksek akışkanlık ve darbe dayanımı); önerici polimerleri bu ihtiyaçlarla eşleştirir ve her öneri için gerekçesini gösterir. Sonuç bir başlangıç listesidir, son karar veri sayfası ve denemeyle verilir."
+      ],
+      [
+        "Kalite bölümündeki vaka çalışmaları gerçek mi?",
+        "Hayır. Vakalar araçların nasıl kullanıldığını göstermek için yazılmış temsili senaryolardır ve her sayfada böyle etiketlenir. Gerçek bir firmayı ya da ürünü anlatmaz."
+      ]
+    ]
   },
   "tradeNames": {
     "title": "Ticari adlar",
