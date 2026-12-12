@@ -1181,7 +1181,7 @@
     "placeholder": "e.g. high MFI with good impact strength",
     "examples": "Try",
     "needsTitle": "Needs",
-    "needsHint": "Picked from your text. Tap to add or remove.",
+    "needsHint": "Picked from your text. Tap: add (must) → nice to have → remove. Nice-to-haves never change the group, only the order.",
     "noNeeds": "Pick at least one need, or type what you need above.",
     "results": "Candidates",
     "groupAll": "Fits every need",
@@ -1197,12 +1197,28 @@
     "compareTop": "Compare these",
     "none": "No candidates for this combination.",
     "how": "How this works",
-    "howBody": "Matches come from the qualitative strengths and limitations in each polymer overview, plus well-known grade options (for example impact-copolymer PP, HIPS or glass-filled polyamide). The order is a grouping, not a score.",
+    "howBody": "Your text is turned into needs; use words such as \"gear\", \"under-hood\" or \"connector\" add the needs that use usually has, and \"preferably\" or \"not needed\" set priority. Matches come from an editor's assessment for the common families and, for every other polymer, from the strength and limitation lines of its own overview; that line is shown under each candidate as the reason. The order is a grouping, not a score.",
     "numericNote": "Values listed under a match come from cited datasheets or literature, with the grade and test conditions. Polywa does not rank by them: grades of one polymer differ widely, and values from different test methods are not comparable. Values still awaiting an editor's check are marked \"in review\". Always confirm the grade on its datasheet.",
     "draft": "Draft guidance for early material selection, not a specification.",
     "evidenceTitle": "Sourced values (not a ranking)",
     "groupGrades": "Meets every need with a suitable grade",
-    "unknownWords": "Not understood, so not used: {words}. Pick a need from the list instead."
+    "unknownWords": "Not understood, so not used: {words}. Pick a need from the list instead.",
+    "readAs": "How I read it",
+    "mustLabel": "must",
+    "niceLabel": "nice to have",
+    "skipped": "Left out because you said it is not needed: {needs}",
+    "why": "Why this candidate?",
+    "src": {
+      "curated": "Editor's assessment",
+      "overview": "From the polymer overview",
+      "family": "Polymer class rule"
+    },
+    "gradeHint": "Grade tip",
+    "seeAlso": "See",
+    "tradeOffs": "Things to check",
+    "showMore": "Show {n} more",
+    "sourceLink": "Source",
+    "noReason": "No reason sentence"
   },
   "compareMobile": {
     "pick": "Pick 2 to 4 polymers.",
@@ -1965,5 +1981,54 @@
       "play": "Play",
       "pause": "Pause"
     }
+  },
+  "shell": {
+    "info1": "Sourced values",
+    "info1Sub": "Every value with its standard",
+    "info2": "English and Turkish",
+    "info2Sub": "A reference for engineers",
+    "cta": "Recommend a material",
+    "footerCta": "Which plastic fits your part?",
+    "footerCtaSub": "Pick your conditions and the recommender ranks candidates with reasons.",
+    "rights": "Polywa. A polymer engineering reference."
+  },
+  "home3": {
+    "heroCtaFix": "Fix a defect",
+    "servicesTitle": "Three reference areas for people who work with plastics",
+    "services": {
+      "testing": {
+        "title": "Test equipment",
+        "body": "Tensile, impact, MFI, HDT and more: standard, specimen and conditioning step by step."
+      },
+      "processes": {
+        "title": "Processing methods",
+        "body": "Injection, extrusion, blow moulding and more: machine, cycle and typical defects."
+      },
+      "quality": {
+        "title": "Quality",
+        "body": "Quality management standards, core tools and problem-solving methods with worked cases."
+      }
+    },
+    "open": "Explore",
+    "stepsTitle": "The right material in four steps",
+    "stepsLead": "The jobs usually come in this order: find candidates, weigh them up, shortlist, then fix what goes wrong in production.",
+    "fixPoints": {
+      "symptom": "Start from the symptom you see on the part",
+      "cause": "See likely causes in order of frequency",
+      "action": "Learn the first setting to try on the machine"
+    },
+    "fixBadge": "defects animated",
+    "statsTitle": "What is inside Polywa?",
+    "statsLead": "All in English and Turkish. The numbers grow with every new entry.",
+    "quickTitle": "Quick material recommendation",
+    "quickLead": "Tick what your part needs and the recommender lists suitable polymer families with reasons. It invents no numbers: sourced values are shown where they exist.",
+    "quickPoints": {
+      "needs": "{count} need criteria",
+      "reasons": "Strengths and weaknesses for every candidate",
+      "values": "Sourced values alongside"
+    },
+    "quickFormTitle": "What does your part need?",
+    "quickTextLabel": "Or describe it in your own words",
+    "quickSubmit": "Show candidates"
   }
 }

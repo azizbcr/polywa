@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { GLOSSARY, PROCESSES, TEST_METHODS, POLYMER_INDEX, POLYMER_TIPS, RECOMMENDER_NEEDS, POLYMER_FITS, EXAMPLE_QUERIES, recommend, parseNeeds, unmatchedWords, POLYMER_ALIASES, matchesSearch, polymerSearchText } from '../src';
+import { GLOSSARY, PROCESSES, TEST_METHODS, POLYMER_INDEX, POLYMER_TIPS, RECOMMENDER_NEEDS, POLYMER_FITS, POLYMER_FIT_REASONS, POLYMER_OVERVIEWS, APPLICATION_PRESETS, EXAMPLE_QUERIES, recommend, parseNeeds, parseQuery, tradeOffs, unmatchedWords, POLYMER_ALIASES, matchesSearch, polymerSearchText } from '../src';
 
 const seed = readFileSync(new URL('../../../supabase/seed.sql', import.meta.url), 'utf8');
 const NUMERIC_WITH_UNIT = /\d+(?:[.,]\d+)?\s?(?:°C|°F|MPa|GPa|kJ|J\/m|g\/cm|kg\/m|%|g\/10)/;
@@ -136,5 +136,75 @@ describe('recommender: new needs and unmatched words', () => {
     expect(unmatchedWords('gıda temaslı, food contact')).toEqual([]);
     expect(unmatchedWords('geri dönüştürülebilir')).toEqual([]);
     expect(unmatchedWords('')).toEqual([]);
+  });
+});
+
+describe('recommender: reasons, coverage and free-text priorities', () => {
+  const slugs = POLYMER_INDEX.map((p) => p.slug);
+  const needKeys = new Set(RECOMMENDER_NEEDS.map((n) => n.key));
+
+  it('covers every polymer in the index (at least the melt-flow statement)', () => {
+    for (const s of slugs) expect(POLYMER_FITS[s]?.high_flow, s).toBeDefined();
+    const withMore = slugs.filter((s) => Object.keys(POLYMER_FITS[s] ?? {}).length > 1);
+    expect(withMore.length).toBeGreaterThan(200);
+  });
+
+  it('every reason line is a real overview line, in both languages, with no numbers', () => {
+    const lines = new Set(POLYMER_OVERVIEWS.flatMap((o) => [...o.strengths.en, ...o.limitations.en, ...o.strengths.tr, ...o.limitations.tr]));
+    for (const [slug, r] of Object.entries(POLYMER_FIT_REASONS)) {
+      for (const [need, fr] of Object.entries(r)) {
+        expect(needKeys.has(need), need).toBe(true);
+        for (const w of fr.why) {
+          if (fr.source !== 'family') {
+            expect(lines.has(w.en), `${slug}.${need}: ${w.en}`).toBe(true);
+            expect(lines.has(w.tr), `${slug}.${need}: ${w.tr}`).toBe(true);
+          }
+        }
+        if (fr.hint?.see) expect(slugs, fr.hint.see).toContain(fr.hint.see);
+      }
+    }
+    expect(JSON.stringify(POLYMER_FIT_REASONS)).not.toMatch(NUMERIC_WITH_UNIT);
+  });
+
+  it('overview strength and limitation lists are parallel in EN and TR', () => {
+    for (const o of POLYMER_OVERVIEWS) {
+      expect(o.strengths.tr.length, o.slug).toBe(o.strengths.en.length);
+      expect(o.limitations.tr.length, o.slug).toBe(o.limitations.en.length);
+    }
+  });
+
+  it('curated fits win over overview-derived ones', () => {
+    expect(POLYMER_FITS.pc?.impact).toBe('strong');
+    expect(POLYMER_FITS.pla?.heat).toBe('weak');
+    expect(POLYMER_FIT_REASONS.pp?.impact?.hint?.see).toBe('pp-b');
+  });
+
+  it('reads application words, nice-to-have and "not needed" clauses', () => {
+    const gear = parseQuery('Dişli için, tercihen ucuz');
+    expect(gear.needs).toEqual(expect.arrayContaining(['wear', 'stiffness', 'dimensional', 'low_cost']));
+    expect(gear.nice).toEqual(['low_cost']);
+    expect(gear.terms.find((t) => t.need === 'wear')?.via).toBe('gear');
+    const skip = parseQuery('şeffaf olmasına gerek yok ama ısıya dayanıklı ve tok');
+    expect(skip.needs).toEqual(['impact', 'heat']);
+    expect(skip.skipped).toEqual(['transparency']);
+    expect(parseQuery('food contact').needs).toEqual(['food_contact']); // "contact" is not "conta"
+    expect(parseQuery('yağda şişmesin').needs).toEqual(['oil_fuel']); // swelling, not a bottle
+    for (const a of APPLICATION_PRESETS) for (const n of a.needs) expect(needKeys.has(n), n).toBe(true);
+    expect(unmatchedWords('Dişli için, tercihen ucuz')).toEqual([]);
+  });
+
+  it('nice-to-have needs order results but never decide the group', () => {
+    const strict = recommend(['transparency', 'low_cost'], slugs);
+    const relaxed = recommend(['transparency', 'low_cost'], slugs, ['low_cost']);
+    const g = (r: typeof strict, s: string) => r.find((x) => x.slug === s)?.group;
+    expect(g(relaxed, 'pc')).toBe('all');
+    expect(g(strict, 'pc')).not.toBe('all');
+  });
+
+  it('trade-offs list limitations not already given as a reason', () => {
+    const t = tradeOffs('pc', ['impact']);
+    expect(t.length).toBeGreaterThan(0);
+    const shown = POLYMER_FIT_REASONS.pc!.impact!.why.map((w) => w.en);
+    for (const x of t) expect(shown).not.toContain(x.en);
   });
 });
