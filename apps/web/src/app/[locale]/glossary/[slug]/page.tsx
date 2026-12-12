@@ -77,7 +77,7 @@ export default async function GlossaryTermPage({ params }: Params) {
     <article className="space-y-10">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
         <img src={photoUrl(photo, 2000)} alt="" className="absolute inset-0 size-full object-cover opacity-20" />
-        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(14_19_26/0.97)_40%,rgb(14_19_26/0.8))]" />
+        <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(22_25_29/0.97)_40%,rgb(22_25_29/0.8))]" />
         <div className="relative mx-auto max-w-6xl px-4 py-10 lg:px-8 lg:py-14">
           <Link href="/glossary" className="inline-block text-sm text-teal hover:underline">← {t('title')}</Link>
           <p className="mt-6 w-fit rounded-full border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{t(`categories.${g.category}` as 'categories.testing')}</p>
