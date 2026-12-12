@@ -26,8 +26,7 @@ export default async function RecyclingTroubleshootingPage({ params }: { params:
 
   return (
     <div className="space-y-10">
-      <Link href="/recycling" className="text-sm text-primary hover:underline">← {t('title')}</Link>
-      <PageHero photo="recyclingBales" title={t('troubleshooting')} lead={t('troubleshootingLead')} />
+      <PageHero photo="recyclingBales" title={t('troubleshooting')} lead={t('troubleshootingLead')} back={{ href: '/recycling', label: t('title') }} />
       <OpenHashDetails />
 
       <section className="space-y-2">

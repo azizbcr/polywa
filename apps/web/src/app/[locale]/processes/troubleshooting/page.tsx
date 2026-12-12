@@ -48,8 +48,7 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
 
   return (
     <div className="space-y-8">
-      <Link href="/processes" className="text-sm text-primary hover:underline">← {t('title')}</Link>
-      <PageHero photo="productionLine" title={t('troubleshooting')} lead={t('troubleshootingLead')} />
+      <PageHero photo="productionLine" title={t('troubleshooting')} lead={t('troubleshootingLead')} back={{ href: '/processes', label: t('title') }} />
       <OpenHashDetails />
 
       <nav className="flex flex-wrap items-center gap-2" aria-label={t('troubleshooting')}>
