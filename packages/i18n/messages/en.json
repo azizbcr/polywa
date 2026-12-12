@@ -1975,5 +1975,44 @@
     "footerCta": "Which plastic fits your part?",
     "footerCtaSub": "Pick your conditions and the recommender ranks candidates with reasons.",
     "rights": "Polywa. A polymer engineering reference."
+  },
+  "home3": {
+    "heroCtaFix": "Fix a defect",
+    "servicesTitle": "Three reference areas for people who work with plastics",
+    "services": {
+      "testing": {
+        "title": "Test equipment",
+        "body": "Tensile, impact, MFI, HDT and more: standard, specimen and conditioning step by step."
+      },
+      "processes": {
+        "title": "Processing methods",
+        "body": "Injection, extrusion, blow moulding and more: machine, cycle and typical defects."
+      },
+      "quality": {
+        "title": "Quality",
+        "body": "Quality management standards, core tools and problem-solving methods with worked cases."
+      }
+    },
+    "open": "Explore",
+    "stepsTitle": "The right material in four steps",
+    "stepsLead": "The jobs usually come in this order: find candidates, weigh them up, shortlist, then fix what goes wrong in production.",
+    "fixPoints": {
+      "symptom": "Start from the symptom you see on the part",
+      "cause": "See likely causes in order of frequency",
+      "action": "Learn the first setting to try on the machine"
+    },
+    "fixBadge": "defects animated",
+    "statsTitle": "What is inside Polywa?",
+    "statsLead": "All in English and Turkish. The numbers grow with every new entry.",
+    "quickTitle": "Quick material recommendation",
+    "quickLead": "Tick what your part needs and the recommender lists suitable polymer families with reasons. It invents no numbers: sourced values are shown where they exist.",
+    "quickPoints": {
+      "needs": "{count} need criteria",
+      "reasons": "Strengths and weaknesses for every candidate",
+      "values": "Sourced values alongside"
+    },
+    "quickFormTitle": "What does your part need?",
+    "quickTextLabel": "Or describe it in your own words",
+    "quickSubmit": "Show candidates"
   }
 }

@@ -31,12 +31,15 @@ const STATUS_STYLE: Record<EvidenceItem['status'], string> = {
   disputed: 'text-danger',
 };
 
-export function Recommender({ polymers, evidence = {}, initialQuery }: { polymers: RecPolymer[]; evidence?: Record<string, EvidenceItem[]>; initialQuery: string }) {
+export function Recommender({ polymers, evidence = {}, initialQuery, initialNeeds = [] }: { polymers: RecPolymer[]; evidence?: Record<string, EvidenceItem[]>; initialQuery: string; initialNeeds?: string[] }) {
   const t = useTranslations('recommend');
   const tp = useTranslations('polymers');
   const locale = useLocale();
   const [text, setText] = useState(initialQuery);
-  const [needs, setNeeds] = useState<string[]>(() => parseNeeds(initialQuery));
+  const [needs, setNeeds] = useState<string[]>(() => {
+    const parsed = new Set([...initialNeeds, ...parseNeeds(initialQuery)]);
+    return RECOMMENDER_NEEDS.map((n) => n.key).filter((k) => parsed.has(k));
+  });
   const bySlug = useMemo(() => new Map(polymers.map((p) => [p.slug, p])), [polymers]);
   const results = useMemo(() => recommend(needs, polymers.map((p) => p.slug)), [needs, polymers]);
   const needLabel = (k: string) => {
