@@ -37,7 +37,7 @@ export const RECOMMENDER_NEEDS: RecommenderNeed[] = [
   { key: 'weathering', label: { en: 'Outdoor / UV resistance', tr: 'Dış ortam / UV dayanımı' }, keywords: ['uv', 'güneş', 'gunes', 'dış ortam', 'dis ortam', 'hava koşul', 'hava kosul', 'outdoor', 'weather', 'ozon', 'ozone'] },
   { key: 'flame', label: { en: 'Flame resistance', tr: 'Alev dayanımı' }, keywords: ['alev', 'yanmaz', 'yangın', 'yangin', 'flame', 'fire', 'yanma'] },
   { key: 'wear', label: { en: 'Low friction / wear resistance', tr: 'Düşük sürtünme / aşınma dayanımı' }, keywords: ['aşınma', 'asinma', 'sürtünme', 'surtunme', 'wear', 'friction', 'abrasion', 'dişli', 'disli', 'gear', 'yatak', 'bearing'] },
-  { key: 'dimensional', label: { en: 'Dimensional stability', tr: 'Boyutsal kararlılık' }, keywords: ['boyut', 'çekme', 'cekme', 'çarpılma', 'carpilma', 'dimension', 'shrinkage', 'warp', 'tolerans', 'tolerance'] },
+  { key: 'dimensional', label: { en: 'Dimensional stability', tr: 'Boyutsal kararlılık' }, keywords: ['boyut', 'çekme', 'cekme', 'çarpılma', 'carpilma', 'dimension', 'shrinkage', 'warp', 'tolerans', 'tolerance', 'water absorption', 'moisture uptake', 'moisture absorption', 'su emme', 'su alma', 'nem alma', 'nem çekme', 'nem cekme'] },
   { key: 'electrical', label: { en: 'Electrical insulation', tr: 'Elektriksel yalıtım' }, keywords: ['elektrik', 'yalıtım', 'yalitim', 'izolasyon', 'electrical', 'insulat'] },
   { key: 'barrier', label: { en: 'Moisture / gas barrier', tr: 'Nem / gaz bariyeri' }, keywords: ['bariyer', 'barrier', 'gaz geçir', 'gaz gecir', 'nem geçir', 'nem gecir'] },
   { key: 'bio', label: { en: 'Bio-based / biodegradable', tr: 'Biyo bazlı / biyobozunur' }, keywords: ['biyo', 'bio', 'doğada', 'dogada', 'kompost', 'compost', 'çevreci', 'cevreci', 'sürdürülebilir', 'surdurulebilir', 'sustainab'] },
@@ -75,6 +75,25 @@ export const RECOMMENDER_NEEDS: RecommenderNeed[] = [
     caveat: {
       en: 'Means an established mechanical recycling stream exists for the family. Whether a part is recycled depends on local collection, colour, fillers and multi-material design.',
       tr: 'Aile için yerleşik bir mekanik geri dönüşüm akışı olduğunu anlatır. Parçanın gerçekten geri dönüşmesi yerel toplamaya, renge, dolgulara ve çok malzemeli tasarıma bağlıdır.',
+    },
+  },
+  {
+    key: 'low_temp',
+    label: { en: 'Low-temperature toughness', tr: 'Soğukta tokluk' },
+    keywords: ['soğuk', 'soguk', 'düşük sıcaklık', 'dusuk sicaklik', 'dondurucu', 'kış', 'cold', 'low-temperature', 'low temperature', 'freezer', 'sub-zero'],
+  },
+  {
+    key: 'hydrolysis',
+    label: { en: 'Hot water / hydrolysis resistance', tr: 'Sıcak su / hidroliz dayanımı' },
+    keywords: ['hidroliz', 'sıcak su', 'sicak su', 'kaynar', 'hydrolys', 'hot water', 'boiling'],
+  },
+  {
+    key: 'creep',
+    label: { en: 'Creep resistance under load', tr: 'Yük altında sünme dayanımı' },
+    keywords: ['sünme', 'sunme', 'sürünme', 'surunme', 'creep', 'cold flow', 'soğuk akma', 'soguk akma', 'sürekli yük', 'surekli yuk'],
+    caveat: {
+      en: 'Creep depends on load, temperature and time; reinforced grades creep much less. Use the grade’s creep curves for design.',
+      tr: 'Sünme yüke, sıcaklığa ve süreye bağlıdır; takviyeli grade’ler çok daha az süner. Tasarım için grade’in sünme eğrilerini kullanın.',
     },
   },
 ];
@@ -152,6 +171,20 @@ set('sterilization', 'weak', ['pe', 'ldpe', 'lldpe', 'ps', 'pla', 'pet']);
 set('low_cost', 'strong', ['pp', 'pe', 'hdpe', 'ldpe', 'lldpe', 'pvc', 'ps']);
 set('low_cost', 'weak', ['peek', 'pei', 'pps', 'psu', 'ptfe']);
 
+// Toughness in the cold: PE/LLDPE, PC and the rubbers stay tough; PP homopolymer turns brittle (impact copolymers help).
+set('low_temp', 'strong', ['pe', 'lldpe', 'pc', 'tpu', 'epdm', 'tpe']);
+set('low_temp', 'grades', ['pp', 'abs', 'pa6', 'pom']);
+set('low_temp', 'weak', ['ps', 'pmma', 'pla', 'pvc']);
+
+// Long exposure to hot water: polyolefins, PPS and the sulfones resist it; polyesters and PC hydrolyse.
+set('hydrolysis', 'strong', ['pp', 'pe', 'hdpe', 'pps', 'psu', 'peek', 'ptfe']);
+set('hydrolysis', 'weak', ['pet', 'pbt', 'pla', 'pc', 'pha', 'pbs']);
+
+// Creep under sustained load: high-Tg / highly crystalline polymers resist; soft polyolefins and PTFE (cold flow) do not.
+set('creep', 'strong', ['pom', 'peek', 'pps', 'pei', 'phenolic', 'epoxy']);
+set('creep', 'grades', ['pa66', 'pa6', 'pbt', 'pp']); // glass-reinforced
+set('creep', 'weak', ['pe', 'ldpe', 'lldpe', 'ptfe']);
+
 // Established mechanical recycling streams vs crosslinked materials that cannot be remelted.
 set('recyclable', 'strong', ['pet', 'hdpe', 'pp', 'ldpe', 'pe']);
 set('recyclable', 'weak', ['epoxy', 'phenolic', 'unsaturated-polyester', 'epdm', 'nbr', 'sbr']);
@@ -217,30 +250,39 @@ export function recommend(needs: string[], slugs: string[]): RecommendResult[] {
 /** Lower-case and fold dotted/dotless i, so "MFI", "mfı" and "ISI" all match. */
 const norm = (s: string) => s.replace(/İ/g, 'i').toLowerCase().replace(/ı/g, 'i');
 
-/** Maps free text ("yüksek MFI'lı, darbe dayanımı iyi") to need keys by keyword (TR + EN). */
+/** Phrases that look like a need but are not one (processing data, insulation), blanked before matching. */
+const NOISE = ['processing temperature', 'process temperature', 'işleme sıcaklığı', 'isleme sicakligi', 'thermal insulation', 'heat insulation', 'ısı yalıtım', 'isi yalitim'].map((x) => norm(x));
+
+/** Does keyword k start a word somewhere in t? (so "tok" does not match "stok") */
+const startsWord = (t: string, k: string) => {
+  for (let j = t.indexOf(k); j >= 0; j = t.indexOf(k, j + 1)) {
+    const prev = j === 0 ? ' ' : t[j - 1]!;
+    if (!/[a-zçğöşü0-9]/.test(prev)) return true;
+  }
+  return false;
+};
+
+/**
+ * Maps free text ("yüksek MFI'lı, darbe dayanımı iyi") to need keys by keyword (TR + EN).
+ * A multi-word keyword belongs to its need: "düşük sıcaklık" or "sıcak su" are blanked before other needs are
+ * matched, so they do not also read as heat resistance.
+ */
 export function parseNeeds(text: string): string[] {
-  const t = norm(text);
+  let base = norm(text);
+  for (const x of NOISE) base = base.split(x).join(' ');
+  const owned = RECOMMENDER_NEEDS.map((n) => ({ key: n.key, phrases: n.keywords.map(norm).filter((k) => k.includes(' ') || k.includes('-')) }));
   const found: string[] = [];
   for (const n of RECOMMENDER_NEEDS) {
-    const hit = n.keywords.map(norm).some((k) => {
-      const i = t.indexOf(k);
-      if (i < 0) return false;
-      // must start a word, so "tok" does not match "stok"
-      for (let j = i; j >= 0; j = t.indexOf(k, j + 1)) {
-        const prev = j === 0 ? ' ' : t[j - 1]!;
-        if (!/[a-zçğöşü0-9]/.test(prev)) return true;
-        if (j + 1 >= t.length) break;
-      }
-      return false;
-    });
-    if (hit) found.push(n.key);
+    let t = base;
+    for (const o of owned) if (o.key !== n.key) for (const ph of o.phrases) if (startsWord(t, ph)) t = t.split(ph).join(' ');
+    if (n.keywords.map(norm).some((k) => startsWord(t, k))) found.push(n.key);
   }
   return found;
 }
 
 const STOPWORDS = new Set(
   ('ve ile bir için icin iyi yüksek yuksek düşük dusuk çok cok daha az olan olmalı olmali gerek gerekli lazım lazim malzeme malzemesi polimer plastik parça parca ' +
-    'dayanım dayanim dayanımı dayanimi dayanımlı dayanimli dayanıklı dayanikli istiyorum arıyorum ariyorum bana uygun uyumlu olsun temas temaslı temasli temasa' +
+    'dayanım dayanim dayanımı dayanimi dayanımlı dayanimli dayanıklı dayanikli kararlı kararli istiyorum arıyorum ariyorum bana uygun uyumlu olsun temas temaslı temasli temasa' +
     ' and with high low good very for the material polymer plastic part resistant resistance need want contact')
     .split(' ')
     .map((w) => norm(w)),
@@ -269,4 +311,6 @@ export const EXAMPLE_QUERIES = [
   { en: 'Outdoor seal, flexible and UV resistant', tr: 'Dış ortam contası: esnek ve UV dayanımlı' },
   { en: 'Under-hood: heat, oil and fuel resistance', tr: 'Motor altı: ısı, yağ ve yakıt dayanımı' },
   { en: 'Food contact, transparent, autoclavable', tr: 'Gıda temaslı, şeffaf, otoklavlanabilir' },
+  { en: 'Freezer box: tough in the cold, food contact', tr: 'Dondurucu kabı: soğukta tok, gıda temaslı' },
+  { en: 'Hot-water fitting: hydrolysis and creep resistance', tr: 'Sıcak su bağlantısı: hidroliz ve sünme dayanımı' },
 ];

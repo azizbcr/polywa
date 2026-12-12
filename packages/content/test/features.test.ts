@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { GLOSSARY, PROCESSES, TEST_METHODS, POLYMER_INDEX, POLYMER_TIPS, RECOMMENDER_NEEDS, POLYMER_FITS, EXAMPLE_QUERIES, recommend, parseNeeds, unmatchedWords, POLYMER_ALIASES, matchesSearch, polymerSearchText } from '../src';
+import { GLOSSARY, PROCESSES, TEST_METHODS, POLYMER_INDEX, POLYMER_TIPS, RECOMMENDER_NEEDS, POLYMER_FITS, EXAMPLE_QUERIES, FIT_REASONS, rankPolymers, recommend, parseNeeds, unmatchedWords, POLYMER_ALIASES, matchesSearch, polymerSearchText } from '../src';
 
 const seed = readFileSync(new URL('../../../supabase/seed.sql', import.meta.url), 'utf8');
 const NUMERIC_WITH_UNIT = /\d+(?:[.,]\d+)?\s?(?:°C|°F|MPa|GPa|kJ|J\/m|g\/cm|kg\/m|%|g\/10)/;
@@ -136,5 +136,40 @@ describe('recommender: new needs and unmatched words', () => {
     expect(unmatchedWords('gıda temaslı, food contact')).toEqual([]);
     expect(unmatchedWords('geri dönüştürülebilir')).toEqual([]);
     expect(unmatchedWords('')).toEqual([]);
+  });
+});
+
+describe('recommender: scored ranking', () => {
+  it('covers far more polymers than the curated table, each derived fit backed by its overview sentence', () => {
+    expect(Object.keys(FIT_REASONS).length).toBeGreaterThan(200);
+    for (const row of Object.values(FIT_REASONS))
+      for (const r of Object.values(row)) if (r.source === 'overview') expect(r.text?.en.length).toBeGreaterThan(0);
+  });
+  it('never makes melt flow or food contact unconditional', () => {
+    for (const row of Object.values(FIT_REASONS)) {
+      expect(row.high_flow?.level).not.toBe('strong');
+      expect(row.food_contact?.level).not.toBe('strong');
+    }
+  });
+  it('ranks known full matches first and keeps scores in 0..100', () => {
+    const r = rankPolymers(['impact', 'transparency']);
+    expect(r.slice(0, 2).map((x) => x.slug)).toEqual(['pc', 'petg']);
+    expect(r.every((x) => x.score >= 0 && x.score <= 100)).toBe(true);
+  });
+  it('excludes a known weakness on a must-have and sorts it last', () => {
+    const r = rankPolymers(['heat', 'transparency'], { must: ['heat'] });
+    const pla = r.find((x) => x.slug === 'pla');
+    expect(pla?.excluded).toBe(true);
+    expect(r.findIndex((x) => x.excluded)).toBeGreaterThan(r.findIndex((x) => x.slug === 'psu'));
+  });
+  it('filters by process and class', () => {
+    const r = rankPolymers(['flexibility'], { classes: ['elastomer'] });
+    expect(r.length).toBeGreaterThan(0);
+    expect(r.every((x) => POLYMER_INDEX.find((p) => p.slug === x.slug)!.structureClass === 'elastomer')).toBe(true);
+    expect(rankPolymers(['impact'], { process: 'rotational-molding' }).map((x) => x.slug)).toContain('pe');
+  });
+  it('does not read "low temperature" or "sıcak su" as heat resistance', () => {
+    expect(parseNeeds('düşük sıcaklıkta tok')).toEqual(['impact', 'low_temp']);
+    expect(parseNeeds('sıcak suya dayanıklı')).toEqual(['hydrolysis']);
   });
 });

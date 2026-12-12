@@ -9,6 +9,8 @@ export { POLYMER_INDEX, POLYMER_CATEGORIES } from './polymer-index';
 export { POLYMER_TIPS } from './tips';
 export { RECOMMENDER_NEEDS, POLYMER_FITS, EXAMPLE_QUERIES, recommend, parseNeeds, unmatchedWords, NEED_PROPERTIES } from './recommender';
 export type { RecommendResult } from './recommender';
+export { FIT_REASONS, rankPolymers } from './recommender-rank';
+export type { FitReason, RankOptions, RankedResult } from './recommender-rank';
 export { ADDITIVES, ADDITIVE_GROUPS, EFFECT_AREAS } from './additives';
 export { POLYMER_ALIASES, foldSearch, polymerSearchText, matchesSearch } from './search';
 export { RECYCLING_TOPICS, RECYCLED_POLYMERS, RECYCLING_PROBLEMS, RECYCLING_QC } from './recycling';
