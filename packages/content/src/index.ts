@@ -50,3 +50,5 @@ export { QUALITY_SOURCES, QMS_STANDARDS, QUALITY_CHECKED_ON, QUALITY_ABBREVIATIO
 export type { QualitySource, QualitySourceKey, QmsStandard, StandardFamily, QualityAbbreviation } from './quality';
 export { QUALITY_TOOLS, QUALITY_TOOL_GROUPS, getQualityTool } from './quality-tools';
 export type { QualityTool, QualityToolGroup, QualityWidget, QualityTable } from './quality-tools';
+export { QUALITY_CASES, FISHBONE_CATEGORIES, getQualityCase } from './quality-cases';
+export type { QualityCase, Fishbone, FishboneCategory, FishboneCause, CauseStatus, WhyChain, ParetoData, EightDStep } from './quality-cases';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GLOSSARY, QMS_STANDARDS, QUALITY_ABBREVIATIONS, QUALITY_SOURCES, QUALITY_TOOLS } from '../src';
+import { GLOSSARY, QMS_STANDARDS, QUALITY_ABBREVIATIONS, QUALITY_CASES, QUALITY_SOURCES, QUALITY_TOOLS } from '../src';
 
 const terms = new Set(GLOSSARY.map((t) => t.slug));
 const sources = new Set(QUALITY_SOURCES.map((s) => s.key));
@@ -70,5 +70,19 @@ describe('quality section', () => {
     const q = GLOSSARY.filter((g) => g.category === 'quality');
     expect(q.length).toBeGreaterThanOrEqual(60);
     expect(JSON.stringify(q)).not.toMatch(/\d+(?:[.,]\d+)?\s?(?:°C|°F|MPa|GPa|kJ|J\/m|g\/cm|kg\/m|%|g\/10)/);
+  });
+
+  it('worked cases are complete, linked and marked fictional in the data file', () => {
+    const cases = new Set(QUALITY_CASES.map((c) => c.slug));
+    expect(cases.size).toBe(QUALITY_CASES.length);
+    for (const c of QUALITY_CASES) {
+      checkBilingual(c, c.slug);
+      for (const t of c.tools) expect(pages.has(t), `${c.slug} -> ${t}`).toBe(true);
+      for (const r of c.relatedTerms) expect(terms.has(r), `${c.slug} -> ${r}`).toBe(true);
+      expect(c.whys.length, c.slug).toBeGreaterThan(0);
+      if (c.eightD) expect(c.eightD.map((s) => s.step)).toEqual(['D0', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6', 'D7', 'D8']);
+      for (const tb of [c.isIsNot, c.results]) if (tb) for (const loc of ['en', 'tr'] as const) for (const r of tb.rows[loc]) expect(r.length).toBe(tb.head[loc].length);
+    }
+    for (const t of QUALITY_TOOLS) for (const c of t.cases ?? []) expect(cases.has(c), `${t.slug} -> ${c}`).toBe(true);
   });
 });

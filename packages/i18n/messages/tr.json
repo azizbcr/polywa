@@ -1903,6 +1903,67 @@
       "wedge": "Standart",
       "caption": "Standart, çarkın geri yuvarlanmasını engelleyen takozdur."
     },
-    "interactive": "İnteraktif"
+    "interactive": "İnteraktif",
+    "case": {
+      "fictional": "Kurgusal eğitim vakası",
+      "fictionalNote": "Parçalar, sayılar ve puanlar araçların birlikte nasıl çalıştığını göstermek için uydurulmuştur. Gerçek bir ürün, malzeme veya tedarikçiye ait veri değildir.",
+      "complaint": "Şikâyet",
+      "isIsNot": "Problemi tanımla",
+      "pareto": "Acı nerede?",
+      "fishbone": "Nedenleri topla ve test et",
+      "whys": "Neden diye sor",
+      "eightD": "Adım adım 8D",
+      "results": "Sonuçlar",
+      "lessons": "Öğrenilmiş dersler",
+      "toolsUsed": "Bu vakada kullanılan araçlar",
+      "open": "Vakayı aç",
+      "onTool": "Örnek vakada gör",
+      "part": "Parça",
+      "process": "Proses",
+      "drill": "Detaya in",
+      "back": "Tüm kategorilere dön",
+      "cumulative": "Kümülatif",
+      "count": "Adet",
+      "cats": {
+        "man": "İnsan",
+        "machine": "Makine / kalıp",
+        "method": "Metot",
+        "material": "Malzeme",
+        "measurement": "Ölçüm",
+        "environment": "Çevre"
+      },
+      "status": {
+        "root": "Doğrulanmış kök neden",
+        "contributor": "Katkıda bulunan",
+        "ruled-out": "Elendi"
+      },
+      "evidence": "Kanıt",
+      "pickBone": "Nedenlerini görmek için bir kılçığa dokunun.",
+      "problem": "Problem",
+      "kinds": {
+        "occurrence": "Neden oluştu?",
+        "escape": "Neden yakalanmadı?",
+        "systemic": "Sistem neden izin verdi?"
+      },
+      "askWhy": "Neden?",
+      "showAll": "Hepsini göster",
+      "reset": "Baştan başla",
+      "action": "Kök nedene yönelik aksiyon",
+      "steps": {
+        "D0": "Hazırlık",
+        "D1": "Ekip",
+        "D2": "Tanımla",
+        "D3": "Ara önlem",
+        "D4": "Kök neden",
+        "D5": "Aksiyon seç",
+        "D6": "Uygula ve doğrula",
+        "D7": "Tekrarı önle",
+        "D8": "Kapat"
+      },
+      "prev": "Önceki",
+      "next": "Sonraki",
+      "play": "Oynat",
+      "pause": "Duraklat"
+    }
   }
 }
