@@ -144,17 +144,60 @@ class Need {
 
 enum Fit { strong, grades, weak }
 
-/// all: every need is a known strength; grades: every need met, some only with suitable grades.
+/// all: every must-have need is a known strength; grades: every must-have met, some only with suitable grades;
+/// partial: some must-have needs unknown; conflict: a must-have need is a known limitation.
 enum RecGroup { all, grades, partial, conflict }
 
 class RecResult {
-  RecResult(this.slug, this.fits, this.met, this.strong, this.weak, this.group);
+  RecResult(this.slug, this.fits, this.met, this.strong, this.weak, this.mustMet, this.group, this.core, this.score);
   final String slug;
   final Map<String, Fit?> fits;
   final int met;
   final int strong;
   final int weak;
+  final int mustMet;
   final RecGroup group;
+  final bool core;
+  final double score;
+}
+
+/// Why a polymer fits a need (same as FitReason in packages/content).
+class FitReason {
+  FitReason.fromJson(Map<String, dynamic> j)
+      : level = Fit.values.byName(j['level'] as String),
+        source = j['source'] as String,
+        why = [for (final w in j['why'] as List) Bi.from(w)],
+        hint = j['hint'] == null ? null : Bi.from((j['hint'] as Map)['text']),
+        hintSee = (j['hint'] as Map?)?['see'] as String?;
+  final Fit level;
+  /// curated | overview | family
+  final String source;
+  final List<Bi> why;
+  final Bi? hint;
+  final String? hintSee;
+}
+
+class AppPreset {
+  AppPreset.fromJson(Map<String, dynamic> j)
+      : key = j['key'] as String,
+        label = Bi.from(j['label']),
+        keywords = List<String>.from(j['keywords'] as List),
+        needs = List<String>.from(j['needs'] as List);
+  final String key;
+  final Bi label;
+  final List<String> keywords;
+  final List<String> needs;
+}
+
+/// What produced a need: the query word, and 'keyword' or the application preset key.
+typedef QueryTerm = ({String need, String term, String via});
+
+class ParsedQuery {
+  ParsedQuery(this.needs, this.nice, this.skipped, this.terms);
+  final List<String> needs;
+  final List<String> nice;
+  final List<String> skipped;
+  final List<QueryTerm> terms;
 }
 
 class AdditiveEffect {
@@ -453,6 +496,17 @@ class Content {
           for (final e in (j['fits'] as Map<String, dynamic>).entries)
             e.key: {for (final f in (e.value as Map<String, dynamic>).entries) f.key: Fit.values.byName(f.value as String)},
         },
+        fitReasons = {
+          for (final e in ((j['fitReasons'] as Map<String, dynamic>?) ?? const {}).entries)
+            e.key: {for (final f in (e.value as Map<String, dynamic>).entries) f.key: FitReason.fromJson(f.value as Map<String, dynamic>)},
+        },
+        presets = [for (final p in (j['presets'] as List? ?? const [])) AppPreset.fromJson(p as Map<String, dynamic>)],
+        corePolymers = {...List<String>.from(j['corePolymers'] as List? ?? const [])},
+        _mustWords = _words(j, 'must'),
+        _niceWords = _words(j, 'nice'),
+        _skipWords = _words(j, 'skip'),
+        _falseFriends = _words(j, 'falseFriends'),
+        _stopwords = _words(j, 'stopwords').map(_norm).toSet(),
         examples = [for (final e in j['examples'] as List) Bi.from(e)],
         additives = [for (final a in j['additives'] as List) Additive.fromJson(a as Map<String, dynamic>)],
         recyclingTopics = [for (final t in j['recyclingTopics'] as List) RecyclingTopic.fromJson(t as Map<String, dynamic>)],
@@ -490,6 +544,12 @@ class Content {
   final List<Process> processes;
   final List<Need> needs;
   final Map<String, Map<String, Fit>> fits;
+  final Map<String, Map<String, FitReason>> fitReasons;
+  final List<AppPreset> presets;
+  final Set<String> corePolymers;
+  final List<String> _mustWords, _niceWords, _skipWords, _falseFriends;
+  final Set<String> _stopwords;
+  static List<String> _words(Map<String, dynamic> j, String k) => List<String>.from(((j['recommenderWords'] as Map?)?[k] as List?) ?? const []);
   final List<Bi> examples;
   final List<Additive> additives;
   final List<RecyclingTopic> recyclingTopics;
@@ -541,34 +601,56 @@ class Content {
   static String _norm(String s) => s.replaceAll('İ', 'i').toLowerCase().replaceAll('ı', 'i');
   static final _wordChar = RegExp('[a-zçğöşü0-9]');
 
-  /// Same rules as parseNeeds() in packages/content: keyword must start a word; dotted/dotless i folded.
-  List<String> parseNeeds(String text) {
-    final t = _norm(text);
-    final found = <String>[];
-    for (final n in needs) {
-      final hit = n.keywords.map(_norm).any((k) {
-        for (var j = t.indexOf(k); j >= 0; j = t.indexOf(k, j + 1)) {
-          final prev = j == 0 ? ' ' : t[j - 1];
-          if (!_wordChar.hasMatch(prev)) return true;
-          if (j + 1 >= t.length) break;
-        }
-        return false;
-      });
-      if (hit) found.add(n.key);
+  bool _atWordStart(String t, String k) {
+    for (var j = t.indexOf(k); j >= 0; j = t.indexOf(k, j + 1)) {
+      final prev = j == 0 ? ' ' : t[j - 1];
+      if (!_wordChar.hasMatch(prev) && !_falseFriends.any((f) => f.startsWith(k) && t.startsWith(f, j))) return true;
     }
-    return found;
+    return false;
   }
 
-  static final _stopwords = ('ve ile bir için icin iyi yüksek yuksek düşük dusuk çok cok daha az olan olmalı olmali gerek gerekli lazım lazim malzeme malzemesi polimer plastik parça parca '
-          'dayanım dayanim dayanımı dayanimi dayanımlı dayanimli dayanıklı dayanikli istiyorum arıyorum ariyorum bana uygun uyumlu olsun temas temaslı temasli temasa'
-          ' and with high low good very for the material polymer plastic part resistant resistance need want contact')
-      .split(' ')
-      .map(_norm)
-      .toSet();
+  bool _hasAny(String t, List<String> words) => words.any((w) => _atWordStart(t, _norm(w)));
+
+  /// Same rules as parseQuery() in packages/content: clauses split at punctuation and "ama/but";
+  /// "tercihen" makes a clause nice-to-have, "gerek yok" drops it, application words add their usual needs.
+  ParsedQuery parseQuery(String text) {
+    final clauses = _norm(text).split(RegExp(r'[,;.!?\n+/]|\b(?:ama|ancak|fakat|but|however)\b'));
+    final terms = <QueryTerm>[];
+    final must = <String>{}, nice = <String>{}, skip = <String>{};
+    for (final c in clauses) {
+      if (c.trim().isEmpty) continue;
+      final found = <QueryTerm>[];
+      for (final n in needs) {
+        final k = n.keywords.where((kw) => _atWordStart(c, _norm(kw))).firstOrNull;
+        if (k != null) found.add((need: n.key, term: k, via: 'keyword'));
+      }
+      for (final a in presets) {
+        final k = a.keywords.where((kw) => _atWordStart(c, _norm(kw))).firstOrNull;
+        if (k == null) continue;
+        for (final need in a.needs) {
+          if (!found.any((f) => f.need == need)) found.add((need: need, term: k, via: a.key));
+        }
+      }
+      final target = _hasAny(c, _skipWords) ? skip : (_hasAny(c, _niceWords) && !_hasAny(c, _mustWords) ? nice : must);
+      target.addAll(found.map((f) => f.need));
+      terms.addAll(found);
+    }
+    final order = needs.map((n) => n.key).toList();
+    final out = order.where((k) => (must.contains(k) || nice.contains(k)) && !(skip.contains(k) && !must.contains(k))).toList();
+    final seen = <String>{};
+    return ParsedQuery(
+      out,
+      out.where((k) => nice.contains(k) && !must.contains(k)).toList(),
+      order.where((k) => skip.contains(k) && !must.contains(k) && !nice.contains(k)).toList(),
+      [for (final t in terms) if (out.contains(t.need) && seen.add(t.need)) t],
+    );
+  }
+
+  List<String> parseNeeds(String text) => parseQuery(text).needs;
 
   /// Same rules as unmatchedWords() in packages/content: words that matched no need and are not filler words.
   List<String> unmatchedWords(String text) {
-    final keys = needs.expand((n) => n.keywords.map(_norm)).toList();
+    final keys = [...needs.expand((n) => n.keywords), ...presets.expand((a) => a.keywords), ..._mustWords, ..._niceWords, ..._skipWords].map(_norm).toList();
     final words = _norm(text).split(RegExp('[^a-zçğöşü0-9]+')).where((w) => w.length >= 3).toList();
     bool used(int i) {
       final w = words[i];
@@ -587,42 +669,68 @@ class Content {
     return out;
   }
 
-  /// Same grouping as recommend() in packages/content. Qualitative grouping, not a numeric ranking.
-  List<RecResult> recommend(List<String> wanted) {
+  /// Same grouping and order as recommend() in packages/content. `nice` needs only change the order inside a group.
+  List<RecResult> recommend(List<String> wanted, {List<String> nice = const []}) {
     if (wanted.isEmpty) return [];
+    final niceSet = nice.where(wanted.contains).toSet();
+    final must = wanted.where((n) => !niceSet.contains(n)).toList();
+    final mustList = must.isEmpty ? wanted : must;
+    final mustSet = mustList.toSet();
+    const w = {Fit.strong: 3, Fit.grades: 2, Fit.weak: -3};
     final out = <RecResult>[];
     for (final p in polymers) {
       final f = fits[p.slug] ?? const {};
       final row = <String, Fit?>{};
-      var met = 0, strong = 0, weak = 0;
+      var met = 0, strong = 0, weak = 0, mustMet = 0, mustStrong = 0, mustWeak = 0;
+      var score = 0.0;
       for (final n in wanted) {
         final lv = f[n];
         row[n] = lv;
+        final m = mustSet.contains(n);
+        if (lv != null) score += w[lv]! * (m ? 1 : 0.34);
         if (lv == Fit.strong) {
           met++;
           strong++;
+          if (m) {
+            mustMet++;
+            mustStrong++;
+          }
         } else if (lv == Fit.grades) {
           met++;
+          if (m) mustMet++;
         } else if (lv == Fit.weak) {
           weak++;
+          if (m) mustWeak++;
         }
       }
       if (met == 0) continue;
-      final group = weak > 0
+      final group = mustWeak > 0
           ? RecGroup.conflict
-          : met < wanted.length
+          : mustMet < mustList.length
               ? RecGroup.partial
-              : (strong == wanted.length ? RecGroup.all : RecGroup.grades);
-      out.add(RecResult(p.slug, row, met, strong, weak, group));
+              : (mustStrong == mustList.length ? RecGroup.all : RecGroup.grades);
+      out.add(RecResult(p.slug, row, met, strong, weak, mustMet, group, corePolymers.contains(p.slug), score));
     }
     out.sort((a, b) {
       final g = a.group.index - b.group.index;
       if (g != 0) return g;
-      if (b.met != a.met) return b.met - a.met;
-      if (b.strong != a.strong) return b.strong - a.strong;
+      if (b.mustMet != a.mustMet) return b.mustMet - a.mustMet;
+      if (b.score != a.score) return b.score.compareTo(a.score);
+      if (a.core != b.core) return a.core ? -1 : 1;
       return a.slug.compareTo(b.slug);
     });
     return out;
+  }
+
+  /// Overview limitations not already shown as a reason for the chosen needs (same as tradeOffs()).
+  List<Bi> tradeOffs(String slug, List<String> wanted) {
+    final o = overviews[slug];
+    if (o == null) return [];
+    final shown = {for (final n in wanted) ...?fitReasons[slug]?[n]?.why.map((w) => w.en)};
+    return [
+      for (var i = 0; i < o.limitations.en.length; i++)
+        if (!shown.contains(o.limitations.en[i])) Bi(o.limitations.en[i], i < o.limitations.tr.length ? o.limitations.tr[i] : o.limitations.en[i]),
+    ];
   }
 }
 

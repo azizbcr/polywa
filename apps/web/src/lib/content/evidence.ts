@@ -17,6 +17,8 @@ export interface EvidenceItem {
   /** True for a filled or reinforced grade (e.g. GF30): shown as evidence, never as the polymer's own value. */
   filled?: boolean;
   source: string | null;
+  /** Link to the source document, when the source record has one. */
+  sourceUrl?: string | null;
   status: 'unverified' | 'in_review' | 'verified' | 'disputed';
 }
 
@@ -28,7 +30,7 @@ export async function listEvidence(keys: string[], locale: string): Promise<Reco
     .select(
       'value_min, value_max, value_typical, value_text, unit, test_conditions, verification_status, ' +
         'polymers!inner(slug, is_demo), property_definitions!inner(key, sort_order, property_definition_translations(locale, name)), ' +
-        'polymer_grades(manufacturer, grade_code, filler_summary), sources(title)',
+        'polymer_grades(manufacturer, grade_code, filler_summary), sources(title, url)',
     )
     .in('property_definitions.key', keys)
     .neq('verification_status', 'deprecated')
@@ -41,7 +43,7 @@ export async function listEvidence(keys: string[], locale: string): Promise<Reco
     value_min: number | null; value_max: number | null; value_typical: number | null; value_text: string | null; unit: string | null;
     test_conditions: string | null; verification_status: EvidenceItem['status'];
     polymers: { slug: string }; property_definitions: { key: string; sort_order: number; property_definition_translations: Tr[] };
-    polymer_grades: { manufacturer: string; grade_code: string; filler_summary: string | null } | null; sources: { title: string } | null;
+    polymer_grades: { manufacturer: string; grade_code: string; filler_summary: string | null } | null; sources: { title: string; url: string | null } | null;
   };
   const out: Record<string, (EvidenceItem & { order: number })[]> = {};
   for (const r of data as unknown as Row[]) {
@@ -55,6 +57,7 @@ export async function listEvidence(keys: string[], locale: string): Promise<Reco
       grade: r.polymer_grades ? `${r.polymer_grades.grade_code} (${r.polymer_grades.manufacturer})` : null,
       filled: !!r.polymer_grades?.filler_summary?.trim(),
       source: r.sources?.title ?? null,
+      sourceUrl: r.sources?.url ?? null,
       status: r.verification_status,
     });
   }

@@ -81,5 +81,35 @@ void main() {
     expect(c.unmatchedWords('Darbeye dayanıklı ve şeffaf bir malzeme'), isEmpty);
     expect(c.unmatchedWords('şeffaf ve kokusuz bir parça'), ['kokusuz']);
     expect(c.unmatchedWords('geri dönüştürülebilir'), isEmpty);
+    expect(c.unmatchedWords('Dişli için, tercihen ucuz'), isEmpty);
+  });
+
+  test('application words, nice-to-have and "not needed" clauses', () {
+    final gear = c.parseQuery('Dişli için, tercihen ucuz');
+    expect(gear.needs, containsAll(['wear', 'stiffness', 'dimensional', 'low_cost']));
+    expect(gear.nice, ['low_cost']);
+    expect(gear.terms.firstWhere((t) => t.need == 'wear').via, 'gear');
+    final skip = c.parseQuery('şeffaf olmasına gerek yok ama ısıya dayanıklı ve tok');
+    expect(skip.needs, ['impact', 'heat']);
+    expect(skip.skipped, ['transparency']);
+    expect(c.parseQuery('food contact').needs, ['food_contact']);
+    expect(c.parseQuery('yağda şişmesin').needs, ['oil_fuel']);
+  });
+
+  test('nice-to-have needs order results but never decide the group', () {
+    RecGroup? g(List<RecResult> r, String s) => r.where((x) => x.slug == s).firstOrNull?.group;
+    expect(g(c.recommend(['transparency', 'low_cost'], nice: ['low_cost']), 'pc'), RecGroup.all);
+    expect(g(c.recommend(['transparency', 'low_cost']), 'pc'), isNot(RecGroup.all));
+  });
+
+  test('every polymer has reasons and trade-offs skip lines already shown', () {
+    for (final p in c.polymers) {
+      expect(c.fitReasons[p.slug]?['high_flow'], isNotNull, reason: p.slug);
+    }
+    expect(c.fitReasons['pp']!['impact']!.hintSee, 'pp-b');
+    final shown = c.fitReasons['pc']!['impact']!.why.map((w) => w.en);
+    for (final t in c.tradeOffs('pc', ['impact'])) {
+      expect(shown, isNot(contains(t.en)));
+    }
   });
 }

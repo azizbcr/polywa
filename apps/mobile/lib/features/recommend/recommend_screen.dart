@@ -18,6 +18,16 @@ class RecommendScreen extends StatefulWidget {
 class _RecommendScreenState extends State<RecommendScreen> {
   late final TextEditingController _ctrl = TextEditingController(text: widget.initialQuery);
   List<String>? _needs;
+  List<String>? _nice;
+  final Set<RecGroup> _expanded = {};
+  static const _limit = 8;
+
+  void _parse(Content c, String text) {
+    final q = c.parseQuery(text);
+    _needs = q.needs;
+    _nice = q.nice;
+    _expanded.clear();
+  }
 
   @override
   void dispose() {
@@ -41,8 +51,12 @@ class _RecommendScreenState extends State<RecommendScreen> {
     return Scaffold(
       appBar: AppBar(title: Text(s('recommend.title'))),
       body: ContentGate(builder: (context, c) {
-        final needs = _needs ??= c.parseNeeds(widget.initialQuery);
-        final results = c.recommend(needs);
+        if (_needs == null) _parse(c, widget.initialQuery);
+        final needs = _needs!;
+        final nice = _nice!;
+        final parsed = c.parseQuery(_ctrl.text);
+        final results = c.recommend(needs, nice: nice);
+        var openWhy = 3;
         final groups = [(RecGroup.all, s('recommend.groupAll')), (RecGroup.grades, s('recommend.groupGrades')), (RecGroup.partial, s('recommend.groupPartial')), (RecGroup.conflict, s('recommend.groupConflict'))];
         final firstGroup = results.isEmpty ? null : results.first.group;
         final compare = results.take(4).map((r) => r.slug).toList();
@@ -61,9 +75,28 @@ class _RecommendScreenState extends State<RecommendScreen> {
                 minLines: 2,
                 maxLines: 3,
                 style: const TextStyle(color: LightColors.text),
-                onChanged: (v) => setState(() => _needs = c.parseNeeds(v)),
+                onChanged: (v) => setState(() => _parse(c, v)),
                 decoration: InputDecoration(fillColor: Colors.white, hintText: s('recommend.placeholder'), hintStyle: const TextStyle(color: LightColors.textMuted)),
               ),
+              if (parsed.terms.isNotEmpty) ...[
+                const SizedBox(height: Space.s3),
+                Text(s('recommend.readAs'), style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 12, fontWeight: FontWeight.w600)),
+                const SizedBox(height: 4),
+                for (final e in _readAs(parsed))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 2),
+                    child: Text.rich(
+                      TextSpan(children: [
+                        TextSpan(text: e.term, style: const TextStyle(color: BrandColors.teal, fontWeight: FontWeight.w600)),
+                        if (e.app != null) TextSpan(text: ' (${c.presets.firstWhere((a) => a.key == e.app).label.of(locale)})', style: TextStyle(color: Colors.white.withValues(alpha: 0.6))),
+                        TextSpan(text: '  →  ${e.needs.map((n) => nice.contains(n) ? '${label(n)} (${s('recommend.niceLabel')})' : label(n)).join(', ')}'),
+                      ]),
+                      style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12),
+                    ),
+                  ),
+                if (parsed.skipped.isNotEmpty)
+                  Text(s('recommend.skipped', {'needs': parsed.skipped.map(label).join(', ')}), style: TextStyle(color: Colors.white.withValues(alpha: 0.6), fontSize: 12)),
+              ],
               const SizedBox(height: Space.s3),
               SizedBox(
                 height: 34,
@@ -78,7 +111,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
                           customBorder: const StadiumBorder(),
                           onTap: () => setState(() {
                             _ctrl.text = e.of(locale);
-                            _needs = c.parseNeeds(_ctrl.text);
+                            _parse(c, _ctrl.text);
                           }),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -102,12 +135,19 @@ class _RecommendScreenState extends State<RecommendScreen> {
                 Padding(
                   padding: const EdgeInsets.only(right: Space.s2),
                   child: FilterChip(
-                    label: Text(n.label.of(locale)),
-                    selected: needs.contains(n.key),
-                    onSelected: (on) => setState(() {
-                      final set = {...needs};
-                      on ? set.add(n.key) : set.remove(n.key);
-                      _needs = [for (final x in c.needs) if (set.contains(x.key)) x.key];
+                    label: Text(needs.contains(n.key) ? '${n.label.of(locale)} · ${nice.contains(n.key) ? s('recommend.niceLabel') : s('recommend.mustLabel')}' : n.label.of(locale)),
+                    selected: needs.contains(n.key) && !nice.contains(n.key),
+                    side: nice.contains(n.key) ? BorderSide(color: theme.colorScheme.secondary) : null,
+                    // off -> must -> nice to have -> off
+                    onSelected: (_) => setState(() {
+                      if (!needs.contains(n.key)) {
+                        _needs = [for (final x in c.needs) if (needs.contains(x.key) || x.key == n.key) x.key];
+                      } else if (!nice.contains(n.key)) {
+                        _nice = [...nice, n.key];
+                      } else {
+                        _needs = needs.where((x) => x != n.key).toList();
+                        _nice = nice.where((x) => x != n.key).toList();
+                      }
                     }),
                   ),
                 ),
@@ -141,7 +181,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
                   initiallyExpanded: g == firstGroup || (g == RecGroup.grades && firstGroup == RecGroup.all),
                   title: Text('$title (${results.where((r) => r.group == g).length})', style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
                   children: [
-                    for (final r in results.where((r) => r.group == g))
+                    for (final r in results.where((r) => r.group == g).take(_expanded.contains(g) ? 1 << 20 : _limit))
                       Padding(
                         padding: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s2),
                         child: DecoratedBox(
@@ -163,12 +203,27 @@ class _RecommendScreenState extends State<RecommendScreen> {
                                       for (final k in needs)
                                         Pill('${r.fits[k] == null ? '–' : fitMark[r.fits[k]]} ${label(k)}', color: r.fits[k] == null ? theme.colorScheme.onSurfaceVariant : fitColor[r.fits[k]]!),
                                     ]),
+                                    _Why(
+                                      c: c,
+                                      slug: r.slug,
+                                      needs: needs,
+                                      nice: nice,
+                                      label: label,
+                                      initiallyOpen: g == firstGroup && openWhy-- > 0,
+                                      fitColor: fitColor,
+                                      fitMark: fitMark,
+                                    ),
                                   ]),
                                 ),
                               ]),
                             ),
                           ),
                         ),
+                      ),
+                    if (!_expanded.contains(g) && results.where((r) => r.group == g).length > _limit)
+                      TextButton(
+                        onPressed: () => setState(() => _expanded.add(g)),
+                        child: Text(s('recommend.showMore', {'n': results.where((r) => r.group == g).length - _limit})),
                       ),
                   ],
                 ),
@@ -189,6 +244,91 @@ class _RecommendScreenState extends State<RecommendScreen> {
           ),
         ]);
       }),
+    );
+  }
+
+  List<({String term, String? app, List<String> needs})> _readAs(ParsedQuery q) {
+    final m = <String, ({String term, String? app, List<String> needs})>{};
+    for (final t in q.terms) {
+      final e = m.putIfAbsent(t.term, () => (term: t.term, app: t.via == 'keyword' ? null : t.via, needs: <String>[]));
+      e.needs.add(t.need);
+    }
+    return m.values.toList();
+  }
+}
+
+/// "Why this candidate?": the overview line or editor's note behind each fit, grade tips and trade-offs.
+class _Why extends StatelessWidget {
+  const _Why({required this.c, required this.slug, required this.needs, required this.nice, required this.label, required this.initiallyOpen, required this.fitColor, required this.fitMark});
+  final Content c;
+  final String slug;
+  final List<String> needs;
+  final List<String> nice;
+  final String Function(String) label;
+  final bool initiallyOpen;
+  final Map<Fit, Color> fitColor;
+  final Map<Fit, String> fitMark;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.s;
+    final locale = s.locale.languageCode;
+    final theme = Theme.of(context);
+    final small = theme.textTheme.bodySmall;
+    final muted = theme.colorScheme.onSurfaceVariant;
+    final reasons = c.fitReasons[slug] ?? const {};
+    final offs = c.tradeOffs(slug, needs).take(2).toList();
+    return Theme(
+      data: theme.copyWith(dividerColor: Colors.transparent),
+      child: ExpansionTile(
+        initiallyExpanded: initiallyOpen,
+        tilePadding: EdgeInsets.zero,
+        childrenPadding: const EdgeInsets.only(bottom: Space.s2),
+        dense: true,
+        visualDensity: VisualDensity.compact,
+        expandedCrossAxisAlignment: CrossAxisAlignment.start,
+        title: Text(s('recommend.why'), style: theme.textTheme.labelMedium?.copyWith(color: muted, fontWeight: FontWeight.w700)),
+        children: [
+          for (final k in needs)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                SizedBox(
+                  width: 18,
+                  child: Text(reasons[k] == null ? '–' : fitMark[reasons[k]!.level]!, style: small?.copyWith(color: reasons[k] == null ? muted : fitColor[reasons[k]!.level])),
+                ),
+                Expanded(
+                  child: Text.rich(
+                    TextSpan(children: [
+                      TextSpan(text: '${label(k)}${nice.contains(k) ? ' (${s('recommend.niceLabel')})' : ''}: ', style: const TextStyle(fontWeight: FontWeight.w700)),
+                      if (reasons[k] == null)
+                        TextSpan(text: s('recommend.fit.none'), style: TextStyle(color: muted))
+                      else ...[
+                        TextSpan(text: reasons[k]!.why.isEmpty ? s('recommend.fit.${reasons[k]!.level.name}') : reasons[k]!.why.map((w) => w.of(locale)).join(' · ')),
+                        TextSpan(text: ' · ${s('recommend.src.${reasons[k]!.source}')}', style: TextStyle(color: muted)),
+                        if (reasons[k]!.hint != null)
+                          TextSpan(
+                            text: '\n${s('recommend.gradeHint')}: ${reasons[k]!.hint!.of(locale)}'
+                                '${reasons[k]!.hintSee != null && c.polymer(reasons[k]!.hintSee!) != null ? ' (${s('recommend.seeAlso')} ${c.polymer(reasons[k]!.hintSee!)!.abbreviation})' : ''}',
+                            style: TextStyle(color: theme.colorScheme.primary),
+                          ),
+                      ],
+                    ]),
+                    style: small,
+                  ),
+                ),
+              ]),
+            ),
+          if (offs.isNotEmpty)
+            Text.rich(
+              TextSpan(children: [
+                TextSpan(text: '${s('recommend.tradeOffs')}: ', style: TextStyle(color: theme.colorScheme.tertiary, fontWeight: FontWeight.w700)),
+                TextSpan(text: offs.map((o) => o.of(locale)).join(' · ')),
+              ]),
+              style: small?.copyWith(color: muted),
+            ),
+        ],
+      ),
     );
   }
 }
