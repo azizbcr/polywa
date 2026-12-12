@@ -8,7 +8,7 @@ import 'scene.dart';
 const _steel = [Color(0xFF6A7B91), Color(0xFF3F4D5F), Color(0xFF26313F)];
 const _tool = [Color(0xFF8DA0B6), Color(0xFF56677D)];
 const _hot = Color(0xFFF0A030);
-const _cured = Color(0xFF5B9BFF);
+const _cured = Color(0xFF8FB3D1);
 
 /// Downstroke hydraulic press with heated platens, set up for compression or transfer moulding (port of the
 /// web PressMachine). One press cycle is 9 s; the loop runs seven cycles so the drum and the degating
@@ -83,7 +83,7 @@ class PressMachineScene extends MachineScene {
       for (var i = 0; i < 3; i++) {
         rect(c, 84.0 + (i % 2) * 4, 206.0 - i * 20, 60, 18, r: 3, color: _hot, stroke: const Color(0xFF7C4A10), opacity: 1 - i * .2);
       }
-      rect(c, 150, 238, 22, 4, r: 1, color: const Color(0xFF22D3EE));
+      rect(c, 150, 238, 22, 4, r: 1, color: const Color(0xFFF7782A));
     }
 
     // Frame and bed.
@@ -125,7 +125,7 @@ class PressMachineScene extends MachineScene {
     for (final x in const [356.0, 616.0]) {
       st(x, 42, 28, 30, r: 3, stroke: const Color(0xFF8DA0B6));
     }
-    circle(c, 702, 56, 17, const Color(0xFF0E131A), stroke: edge);
+    circle(c, 702, 56, 17, const Color(0xFF16191D), stroke: edge);
     c.save();
     c.translate(702, 56);
     arcDeg(c, 14.4, 146.3, 247.4, const Color(0xFF263244), 3);

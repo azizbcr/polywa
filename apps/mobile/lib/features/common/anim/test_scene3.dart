@@ -26,7 +26,7 @@ double _l2(double p) => fade(p, 66, 70, 96, 100);
 void _ftir(Canvas c, double p, Lbl L) {
   rect(c, 40, 226, 290, 40, r: 6, grad: steel, stroke: edge);
   fillPath(c, 'M120 226l20-30h90l20 30z', color: const Color(0xFF1E3A5F));
-  strokePath(c, 'M120 226l20-30h90l20 30z', const Color(0xFF5B9BFF), 1, opacity: .6);
+  strokePath(c, 'M120 226l20-30h90l20 30z', const Color(0xFF8FB3D1), 1, opacity: .6);
   label(c, L('crystal'), 185, 252, size: 11);
   c.save();
   c.translate(0, kf(p, const [(6, -24), (16, 0), (92, 0), (100, -24)]));
@@ -41,7 +41,7 @@ void _ftir(Canvas c, double p, Lbl L) {
   rect(c, 306, 204, 22, 20, r: 3, color: const Color(0xFF0E151F), stroke: const Color(0xFF93A3B5));
   label(c, L('detector'), 330, 198, size: 11, align: TextAlign.right);
   chart2(c, 392, 30, 232, 230, L('wavenumber'), L('transmittance'));
-  strokePath(c, 'M418 64H440L446 120L452 66H478L482 96L486 66H508L512 150L516 70L522 66H540L544 108L548 66H566L570 90L574 66H612', const Color(0xFF22D3EE), 2.5, join: StrokeJoin.round, drawn: _curve(p));
+  strokePath(c, 'M418 64H440L446 120L452 66H478L482 96L486 66H508L512 150L516 70L522 66H540L544 108L548 66H566L570 90L574 66H612', const Color(0xFFF7782A), 2.5, join: StrokeJoin.round, drawn: _curve(p));
   final l1 = fade(p, 50, 56, 96, 100), l2 = _l2(p);
   strokePath(c, 'M512 160v14', amber, 1, opacity: l1);
   tagText(c, L('peaks'), 512, 190, align: TextAlign.center, opacity: l1);
@@ -76,14 +76,14 @@ void _rheo(Canvas c, double p, Lbl L) {
   strokePath(c, 'M226 74l4 6-7 2', amber, 2);
   tagText(c, L('torque'), 240, 70);
   chart2(c, 392, 30, 232, 230, L('rate'), L('viscosity'));
-  strokePath(c, 'M420 80H486C530 80 548 140 604 214', const Color(0xFF22D3EE), 3, join: StrokeJoin.round, drawn: _curve(p));
+  strokePath(c, 'M420 80H486C530 80 548 140 604 214', const Color(0xFFF7782A), 3, join: StrokeJoin.round, drawn: _curve(p));
   final l1 = fade(p, 40, 44, 96, 100), l2 = _l2(p);
   tagText(c, L('plateau'), 424, 70, opacity: l1);
   strokePath(c, 'M552 174l26-8', amber, 1, opacity: l2);
   tagText(c, L('thinning'), 548, 184, align: TextAlign.right, opacity: l2);
 }
 
-const _bands = [Color(0xFF7C3AED), Color(0xFF3B82F6), Color(0xFF06B6D4), Color(0xFF22C55E), Color(0xFFEAB308), Color(0xFFF97316), Color(0xFFEF4444)];
+const _bands = [Color(0xFF7C3AED), Color(0xFF5B87AD), Color(0xFF06B6D4), Color(0xFF22C55E), Color(0xFFEAB308), Color(0xFFF97316), Color(0xFFEF4444)];
 const _bandH = [.2, .55, .75, .5, .35, .25, .2];
 
 void _colour(Canvas c, double p, Lbl L) {
@@ -117,7 +117,7 @@ void _colour(Canvas c, double p, Lbl L) {
     ..color = const Color(0xFFE8EEF5));
   label(c, L('standard'), 96, 160, size: 11, align: TextAlign.right);
   final l1 = fade(p, 50, 56, 96, 100), l2 = _l2(p);
-  circle(c, 128, 184, 6, const Color(0xFF22D3EE), opacity: l1);
+  circle(c, 128, 184, 6, const Color(0xFFF7782A), opacity: l1);
   label(c, L('batch'), 140, 198, size: 11, align: TextAlign.left, opacity: l1);
   strokePath(c, 'M112 170L124 180', amber, 2, opacity: l2);
   tagText(c, L('deltaE'), 136, 168, opacity: l2);
@@ -132,7 +132,7 @@ void _sem(Canvas c, double p, Lbl L) {
   rect(c, 130, 226, 120, 16, r: 3, color: const Color(0xFF8FA3BA));
   fillPath(c, 'M140 226l10-14 12 8 14-12 12 10 14-8 12 10 16-6v22H140z', color: const Color(0xFF3B6EA8));
   strokePath(c, 'M140 226l10-14 12 8 14-12 12 10 14-8 12 10 16-6', amber, 2, opacity: fade(p, 4, 12, 96, 100));
-  label(c, L('coating'), 258, 222, size: 11, color: amber, weight: FontWeight.w700, family: 'SpaceGrotesk', align: TextAlign.left);
+  label(c, L('coating'), 258, 222, size: 11, color: amber, weight: FontWeight.w700, family: 'BarlowCondensed', align: TextAlign.left);
   final zig = <(double, double)>[(16, -40)];
   for (var k = 0; k < 12; k++) {
     zig.add((22.0 + k * 4, k.isEven ? 40 : -40));
@@ -174,6 +174,6 @@ void _sem(Canvas c, double p, Lbl L) {
   strokePath(c, 'M120 60l26-20', amber, 1.5, opacity: l2);
   final w = math.max(98.0, textWidth(L('fibre'), 11) + 20);
   rect(c, 169 - w / 2, 26, w, 22, r: 11, color: amber, opacity: l2);
-  label(c, L('fibre'), 169, 41, size: 11, color: const Color(0xFF0A0F16), weight: FontWeight.w700, family: 'SpaceGrotesk', opacity: l2);
+  label(c, L('fibre'), 169, 41, size: 11, color: const Color(0xFF0A0F16), weight: FontWeight.w700, family: 'BarlowCondensed', opacity: l2);
   c.restore();
 }

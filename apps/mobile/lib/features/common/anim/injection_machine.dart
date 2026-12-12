@@ -70,7 +70,7 @@ class InjectionMachineScene extends MachineScene {
         ..strokeJoin = StrokeJoin.round
         ..strokeCap = StrokeCap.round
         ..color = const Color(0xFF7C8DA3));
-      circle(c, kx, ky, 5.5, const Color(0xFF0E131A), stroke: const Color(0xFFC9D3DF), strokeWidth: 2);
+      circle(c, kx, ky, 5.5, const Color(0xFF16191D), stroke: const Color(0xFFC9D3DF), strokeWidth: 2);
       circle(c, 130, y, 4, const Color(0xFFC9D3DF));
     }
 
@@ -91,7 +91,7 @@ class InjectionMachineScene extends MachineScene {
       rect(c, 244 + ej, y - 2, 18, 4, color: const Color(0xFFC9D3DF));
     }
     for (final (x, y) in const [(250.0, 100.0), (250.0, 200.0), (282.0, 150.0)]) {
-      circle(c, x, y, 4.5, coolCol, stroke: const Color(0xFF3B82F6));
+      circle(c, x, y, 4.5, coolCol, stroke: const Color(0xFF5B87AD));
     }
     c.restore();
 
@@ -99,7 +99,7 @@ class InjectionMachineScene extends MachineScene {
     _stPath(c, 'M290 90H352V210H290V188H308V112H290Z');
     _st(c, 352, 70, 18, 160, r: 3, v: true);
     for (final (x, y) in const [(330.0, 100.0), (330.0, 200.0), (338.0, 126.0), (338.0, 174.0)]) {
-      circle(c, x, y, 4.5, coolCol, stroke: const Color(0xFF3B82F6));
+      circle(c, x, y, 4.5, coolCol, stroke: const Color(0xFF5B87AD));
     }
     rect(c, 308, 147, 62, 6, color: const Color(0xFF0A0F16));
     final sp = kf(p, const [(10, 0), (12, 1), (36, 1), (60, 0)], linear: true);

@@ -31,7 +31,7 @@ class ExtrusionScene extends Scene {
   @override
   int get hashCode => Object.hash(variant, tag);
 
-  static const _rod = [Color(0xFFFFB020), Color(0xFF5B9BFF), Color(0xFF22D3EE)];
+  static const _rod = [Color(0xFFFFB020), Color(0xFF8FB3D1), Color(0xFFF7782A)];
 
   void _cold(Canvas c, String d, {double opacity = 1}) => fillPath(c, d, grad: cold, begin: Alignment.topLeft, end: Alignment.bottomRight, opacity: opacity);
 
@@ -155,7 +155,7 @@ class ExtrusionScene extends Scene {
         final x = 252 + i * 10;
         b.write('M$x ${_y}l5-4l5 4z M$x ${_y + _h}l5 4l5-4z ');
       }
-      fillPath(c, b.toString(), color: const Color(0xFF5B9BFF), opacity: rough);
+      fillPath(c, b.toString(), color: const Color(0xFF8FB3D1), opacity: rough);
       c.restore();
     }
     if (v == 'die-lines') {
@@ -223,8 +223,8 @@ class ExtrusionScene extends Scene {
     switch (variant) {
       case 'melt-fracture':
         _cold(c, 'M430 ${y}h80v28h-80z');
-        fillPath(c, 'M430 $y${List.filled(9, 'l5-7l5 7').join()}', color: const Color(0xFF5B9BFF));
-        fillPath(c, 'M430 ${y + 28}${List.filled(9, 'l5 7l5-7').join()}', color: const Color(0xFF5B9BFF));
+        fillPath(c, 'M430 $y${List.filled(9, 'l5-7l5 7').join()}', color: const Color(0xFF8FB3D1));
+        fillPath(c, 'M430 ${y + 28}${List.filled(9, 'l5 7l5-7').join()}', color: const Color(0xFF8FB3D1));
       case 'die-lines':
         _cold(c, 'M430 ${y}h80v28h-80z');
         strokePath(c, 'M430 ${y + 8}H510M430 ${y + 19}H510', const Color(0xFF0B1A2E), 2.5);

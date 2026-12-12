@@ -71,7 +71,7 @@ class CompoundingLineScene extends MachineScene {
     c.restore();
 
     // Feeders on load cells.
-    for (final (i, (x, col)) in const [(104.0, Color(0xFFC9D3DF)), (160.0, Color(0xFF22D3EE))].indexed) {
+    for (final (i, (x, col)) in const [(104.0, Color(0xFFC9D3DF)), (160.0, Color(0xFFF7782A))].indexed) {
       stPath('M$x 26H${x + 46}L${x + 34} 70H${x + 12}Z');
       rect(c, x + 6, 70, 34, 10, r: 2, color: const Color(0xFF2B3747), stroke: edge);
       strokePath(c, 'M${x + 4} 84H${x + 42}', const Color(0xFFF0A030), 2);
@@ -163,7 +163,7 @@ class CompoundingLineScene extends MachineScene {
     }
 
     // Water bath and air knife.
-    rect(c, 690, 150, 150, 40, r: 4, color: const Color(0xFF22D3EE), opacity: .12, stroke: const Color(0xFF2F5D74));
+    rect(c, 690, 150, 150, 40, r: 4, color: const Color(0xFFF7782A), opacity: .12, stroke: const Color(0xFF2F5D74));
     c.save();
     c.translate(0, 2 * tri(1.4));
     strokePath(c, 'M694 156Q712 152 730 156T766 156T802 156T836 156', const Color(0xFF7DD3FC), 1, opacity: .5);
@@ -197,7 +197,7 @@ class CompoundingLineScene extends MachineScene {
       final f = loop(.9, k * .3);
       rect(c, 898.0 + (k % 2) * 8, 204 + 26 * f * f, 5, 4, r: 1.5, color: const Color(0xFF9CB6D3), opacity: f < .2 ? f / .2 : 1 - (f - .2) / .8);
     }
-    fillPath(c, 'M872 216V240H944V216', color: const Color(0xFF151C26));
+    fillPath(c, 'M872 216V240H944V216', color: const Color(0xFF1F2328));
     strokePath(c, 'M872 216V240H944V216', edge, 1);
     for (final (x, y) in const [(884.0, 234.0), (894.0, 232.0), (904.0, 235.0), (914.0, 233.0), (924.0, 234.0), (934.0, 232.0), (889.0, 228.0), (909.0, 229.0), (929.0, 228.0)]) {
       rect(c, x, y, 5, 4, r: 1.5, color: const Color(0xFF9CB6D3));

@@ -75,7 +75,7 @@ class Plaque extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 2),
               child: FittedBox(
                 fit: BoxFit.scaleDown,
-                child: Text(abbreviation, style: TextStyle(fontFamily: 'SpaceGrotesk', fontWeight: FontWeight.w700, fontSize: fs, color: fg, letterSpacing: -0.2)),
+                child: Text(abbreviation, style: TextStyle(fontFamily: 'BarlowCondensed', fontWeight: FontWeight.w700, fontSize: fs, color: fg, letterSpacing: -0.2)),
               ),
             ),
           ),
@@ -106,21 +106,21 @@ class PolymerBadge extends StatelessWidget {
 class SectionTitle extends StatelessWidget {
   const SectionTitle(this.text, {super.key, this.icon, this.padding = const EdgeInsets.fromLTRB(Space.s4, Space.s8, Space.s4, 0)});
   final String text;
-  // Kept for call-site compatibility; the ruled style does not show icons.
+  // Kept for call-site compatibility; the industrial style does not show icons.
   final IconData? icon;
   final EdgeInsets padding;
 
+  /// Heavy condensed heading with a short orange rule beneath (the web's section style).
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
       padding: padding,
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.only(bottom: Space.s2),
-        decoration: BoxDecoration(border: Border(bottom: BorderSide(color: theme.colorScheme.onSurface.withValues(alpha: 0.8)))),
-        child: Text(text, style: theme.textTheme.titleLarge),
-      ),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(text, style: theme.textTheme.titleLarge?.copyWith(fontSize: 25, height: 1.1)),
+        const SizedBox(height: 6),
+        Container(width: 40, height: 3, color: BrandColors.teal),
+      ]),
     );
   }
 }

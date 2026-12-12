@@ -12,7 +12,7 @@ import '../common/anim/machines.dart';
 import '../common/anim/market_scenes.dart';
 import '../common/ui.dart';
 
-const _stageTones = [Color(0xFF5B9BFF), Color(0xFFF0A030), Color(0xFFFF7A3C), Color(0xFF22D3EE), Color(0xFF93A3B5), Color(0xFF34D399)];
+const _stageTones = [Color(0xFF8FB3D1), Color(0xFFF0A030), Color(0xFFFF7A3C), Color(0xFFF7782A), Color(0xFF93A3B5), Color(0xFF34D399)];
 const _amber = Color(0xFFF5B544);
 
 /// Mobile counterpart of the web deep-dive page: machine parts to tap through, a looping cycle strip,
@@ -71,7 +71,7 @@ class ProcessDeepScreen extends StatelessWidget {
               title: Text(guide.name.of(locale), style: const TextStyle(fontFamily: AppFonts.display, fontWeight: FontWeight.w700, color: Colors.white)),
               background: const DecoratedBox(
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(colors: [Color(0xFF0E131A), Color(0xFF13243A)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                  gradient: LinearGradient(colors: [Color(0xFF16191D), Color(0xFF13243A)], begin: Alignment.topLeft, end: Alignment.bottomRight),
                 ),
               ),
             ),
@@ -130,7 +130,7 @@ class ProcessDeepScreen extends StatelessWidget {
                   const SizedBox(height: Space.s2),
                   _Row(icon: Icons.arrow_upward, color: const Color(0xFFFF7A3C), title: s('processes.deep.tooHigh'), body: x.tooHigh.of(locale)),
                   const SizedBox(height: Space.s2),
-                  _Row(icon: Icons.arrow_downward, color: const Color(0xFF5B9BFF), title: s('processes.deep.tooLow'), body: x.tooLow.of(locale)),
+                  _Row(icon: Icons.arrow_downward, color: const Color(0xFF8FB3D1), title: s('processes.deep.tooLow'), body: x.tooLow.of(locale)),
                 ]),
               ),
 
@@ -178,7 +178,7 @@ class ProcessDeepScreen extends StatelessWidget {
                   Text(x.aspect.of(locale), style: const TextStyle(fontWeight: FontWeight.w700)),
                   const SizedBox(height: Space.s2),
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Expanded(child: _Side(head: deep.compareA.of(locale), body: x.a.of(locale), color: const Color(0xFF5B9BFF))),
+                    Expanded(child: _Side(head: deep.compareA.of(locale), body: x.a.of(locale), color: const Color(0xFF8FB3D1))),
                     const SizedBox(width: Space.s3),
                     Expanded(child: _Side(head: deep.compareB.of(locale), body: x.b.of(locale), color: BrandColors.teal)),
                   ]),
@@ -537,12 +537,12 @@ class _MarketPainter extends CustomPainter {
       if (o == null || !visible.contains(k)) continue;
       final on = k == active;
       if (on) {
-        circle(canvas, o.dx, o.dy, 19 * ds * (1 + .15 * ring), Colors.transparent, stroke: const Color(0xFF22D3EE), strokeWidth: 2 * ds, opacity: 1 - .4 * ring);
+        circle(canvas, o.dx, o.dy, 19 * ds * (1 + .15 * ring), Colors.transparent, stroke: const Color(0xFFF7782A), strokeWidth: 2 * ds, opacity: 1 - .4 * ring);
       } else if (ping < .7) {
-        circle(canvas, o.dx, o.dy, 14 * ds * (.7 + .9 * ping / .7), const Color(0xFF22D3EE), opacity: .35 * (1 - ping / .7));
+        circle(canvas, o.dx, o.dy, 14 * ds * (.7 + .9 * ping / .7), const Color(0xFFF7782A), opacity: .35 * (1 - ping / .7));
       }
-      circle(canvas, o.dx, o.dy, 11 * ds, on ? const Color(0xFF22D3EE) : const Color(0xFF0E131A), stroke: const Color(0xFF22D3EE), strokeWidth: 1.6 * ds);
-      label(canvas, '${i + 1}', o.dx, o.dy + 4 * ds, size: 11 * ds, weight: FontWeight.w700, color: on ? const Color(0xFF06111F) : const Color(0xFF22D3EE));
+      circle(canvas, o.dx, o.dy, 11 * ds, on ? const Color(0xFFF7782A) : const Color(0xFF16191D), stroke: const Color(0xFFF7782A), strokeWidth: 1.6 * ds);
+      label(canvas, '${i + 1}', o.dx, o.dy + 4 * ds, size: 11 * ds, weight: FontWeight.w700, color: on ? const Color(0xFF06111F) : const Color(0xFFF7782A));
     }
     canvas.restore();
   }

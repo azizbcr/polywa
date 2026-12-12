@@ -85,7 +85,7 @@ class _FigurePainter extends CustomPainter {
 
 // ---- additive effect compass (web additives/EffectCompass) -------------------------------------
 
-const _trendColor = {'up': Color(0xFF5B9BFF), 'down': Color(0xFFFF9A62), 'mixed': Color(0xFFF5B544), 'little': Color(0xFF5B6B80)};
+const _trendColor = {'up': Color(0xFF8FB3D1), 'down': Color(0xFFFF9A62), 'mixed': Color(0xFFF5B544), 'little': Color(0xFF5B6B80)};
 
 /// One spoke per property area around the base polymer: arrows out when the area tends to rise, in when it
 /// tends to fall, both ways when it depends, a dot when it barely changes. Directions only.
@@ -106,13 +106,13 @@ class EffectCompass extends StatelessWidget {
         period: 2.4 * 10,
         painter: (c, sec) {
           const cx = 260.0, cy = 190.0, r0 = 48.0, r1 = 104.0;
-          label(c, title, 14, -12, size: 24, weight: FontWeight.w700, color: hex(0xE8EEF5), family: 'SpaceGrotesk', align: TextAlign.left);
+          label(c, title, 14, -12, size: 24, weight: FontWeight.w700, color: hex(0xE8EEF5), family: 'BarlowCondensed', align: TextAlign.left);
           if (subtitle != null) label(c, subtitle!, 14, 10, size: 15, color: hex(0x93A3B5), align: TextAlign.left);
           sc(c, cx, cy, r1 + 14, stroke: Colors.white.withValues(alpha: .06));
           final core = Path()..addOval(Rect.fromCircle(center: const Offset(cx, cy), radius: r0 + 26));
           c.drawPath(core, Paint()..shader = RadialGradient(colors: [hex(0x22D3EE, .35), hex(0x22D3EE, 0)]).createShader(core.getBounds()));
           sc(c, cx, cy, r0, fill: hex(0x0E1C2E), stroke: hex(0x22D3EE, .5));
-          label(c, center, cx, cy + 5, size: 15, weight: FontWeight.w700, color: hex(0xE8EEF5), family: 'SpaceGrotesk');
+          label(c, center, cx, cy + 5, size: 15, weight: FontWeight.w700, color: hex(0xE8EEF5), family: 'BarlowCondensed');
           final n = effects.length;
           for (final (i, (name, trend, trendName)) in effects.indexed) {
             final a = -math.pi / 2 + 2 * math.pi * i / n;
@@ -207,10 +207,10 @@ class RecycleLoop extends StatelessWidget {
             c.drawPath(dashPath(ring, const [10, 8], offset: 36 * loop(sec, 3)), Paint()
               ..style = PaintingStyle.stroke
               ..strokeWidth = 3
-              ..shader = const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF22D3EE), Color(0xFF5B9BFF)]).createShader(ring.getBounds()));
+              ..shader = const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFFF7782A), Color(0xFF8FB3D1)]).createShader(ring.getBounds()));
           });
           final heat = kf(loop(sec, 30) * 100, const [(0, 0), (33, 1), (66, 2), (100, 3)], linear: true);
-          const temps = [Color(0xFF22D3EE), Color(0xFFA3E635), Color(0xFFFBBF24), Color(0xFFFB923C)];
+          const temps = [Color(0xFFF7782A), Color(0xFFA3E635), Color(0xFFFBBF24), Color(0xFFFB923C)];
           final hi = heat.floor().clamp(0, 2);
           final dotCol = Color.lerp(temps[hi], temps[hi + 1], heat - hi)!;
           rotated(c, 360 * loop(sec, 10), cx, cy, () {
@@ -218,7 +218,7 @@ class RecycleLoop extends StatelessWidget {
             sc(c, cx, cy - r, 15, stroke: hex(0x22D3EE, .35));
           });
           sc(c, cx, cy, 46, fill: hex(0x0E1C2E), stroke: hex(0x22D3EE, .45));
-          label(c, center, cx, cy + 8, size: 24, weight: FontWeight.w700, color: hex(0xE8EEF5), family: 'SpaceGrotesk');
+          label(c, center, cx, cy + 8, size: 24, weight: FontWeight.w700, color: hex(0xE8EEF5), family: 'BarlowCondensed');
           for (final (i, s) in stations.indexed) {
             final a = -math.pi / 2 + 2 * math.pi * i / 5;
             final x = cx + r * math.cos(a), y = cy + r * math.sin(a), cos = math.cos(a);

@@ -65,7 +65,8 @@ final routerProvider = Provider<GoRouter>((ref) {
               // key: a new ?q= from the home search box starts a fresh recommender
               builder: (_, state) {
                 final q = state.uri.queryParameters['q'] ?? '';
-                return RecommendScreen(key: ValueKey(q), initialQuery: q);
+                final need = state.uri.queryParameters['need'] ?? '';
+                return RecommendScreen(key: ValueKey('$q|$need'), initialQuery: q, initialNeeds: need.isEmpty ? const [] : need.split(','));
               },
             ),
           ]),

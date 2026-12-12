@@ -60,7 +60,7 @@ void _flexural(Canvas c, double p, Lbl L) {
   c.restore();
   strokePath(c, 'M205 18v-10M199 12l6 7 6-7', amber, 2, opacity: _arrow(p));
   chart2(c, 392, 30, 232, 230, L('deflection'), L('force'));
-  strokePath(c, 'M416 230L470 120Q500 84 540 76L596 72', const Color(0xFF22D3EE), 3, join: StrokeJoin.round, drawn: _curve(p));
+  strokePath(c, 'M416 230L470 120Q500 84 540 76L596 72', const Color(0xFFF7782A), 3, join: StrokeJoin.round, drawn: _curve(p));
   final l1 = fade(p, 34, 38, 96, 100), l2 = fade(p, 66, 70, 96, 100);
   strokePath(c, 'M436 196l-14-6', amber, 1, opacity: l1);
   tagText(c, L('modulus'), 444, 206, opacity: l1);
@@ -109,7 +109,7 @@ void _shore(Canvas c, double p, Lbl L, bool sharp) {
 /// Balance read-outs shared by density and ash: first weighing, then the second one.
 void _readouts(Canvas c, double p, double x, double y, double w1, double w2, Color c2) {
   final o1 = kf(p, const [(44, 1), (48, 0)], linear: true);
-  around(c, x, y + 4, () => rect(c, x, y, w1, 8, r: 2, color: const Color(0xFF22D3EE), opacity: o1), sx: kf(p, const [(12, .05), (32, 1)]));
+  around(c, x, y + 4, () => rect(c, x, y, w1, 8, r: 2, color: const Color(0xFFF7782A), opacity: o1), sx: kf(p, const [(12, .05), (32, 1)]));
   final o2 = kf(p, const [(46, 0), (50, 1), (96, 1), (100, 0)], linear: true);
   around(c, x, y + 4, () => rect(c, x, y, w2, 8, r: 2, color: c2, opacity: o2), sx: kf(p, const [(50, .05), (66, 1)]));
 }
@@ -120,24 +120,24 @@ void _density(Canvas c, double p, Lbl L) {
   _readouts(c, p, 88, 245, 70, 52, amber);
   strokePath(c, 'M200 230V86M150 86h100', const Color(0xFF8FA3BA), 4, cap: StrokeCap.round);
   strokePath(c, 'M220 86v24M210 110h20', const Color(0xFFB8C4D3), 2);
-  rect(c, 212, 98 + kf(p, const [(10, -16), (18, 0)]), 16, 12, r: 2, color: const Color(0xFF5B9BFF), opacity: kf(p, const [(10, 0), (18, 1), (44, 1), (48, 0)]));
+  rect(c, 212, 98 + kf(p, const [(10, -16), (18, 0)]), 16, 12, r: 2, color: const Color(0xFF8FB3D1), opacity: kf(p, const [(10, 0), (18, 1), (44, 1), (48, 0)]));
   strokePath(c, 'M170 86v86', const Color(0xFFB8C4D3), 1.5);
-  rect(c, 162, 172 + kf(p, const [(46, -40), (56, 0)]), 16, 12, r: 2, color: const Color(0xFF5B9BFF), opacity: fade(p, 46, 56, 96, 100));
+  rect(c, 162, 172 + kf(p, const [(46, -40), (56, 0)]), 16, 12, r: 2, color: const Color(0xFF8FB3D1), opacity: fade(p, 46, 56, 96, 100));
   strokePath(c, 'M120 150v74h100v-74', const Color(0xFFC9D3DF), 2);
   rect(c, 122, 160, 96, 62, color: const Color(0xFF1E4E8C), opacity: .55);
   strokePath(c, 'M122 160h96', const Color(0xFF93C5FD), 1, opacity: .7);
-  strokePath(c, 'M170 210v-16M164 200l6-7 6 7', const Color(0xFF22D3EE), 2, opacity: fade(p, 58, 64, 94, 98));
+  strokePath(c, 'M170 210v-16M164 200l6-7 6 7', const Color(0xFFF7782A), 2, opacity: fade(p, 58, 64, 94, 98));
   whiteText(c, L('air'), 236, 104);
   whiteText(c, L('liquid'), 230, 196);
   c.save();
   c.translate(400, 60);
   rect(c, 0, 0, 220, 170, r: 10, color: const Color(0xFF0A0F16), stroke: const Color(0xFF263244));
   label(c, L('air'), 16, 30, size: 12, align: TextAlign.left);
-  around(c, 16, 47, () => rect(c, 16, 40, 160, 14, r: 3, color: const Color(0xFF22D3EE)), sx: kf(p, const [(14, 0), (32, 1), (96, 1), (100, 0)]));
+  around(c, 16, 47, () => rect(c, 16, 40, 160, 14, r: 3, color: const Color(0xFFF7782A)), sx: kf(p, const [(14, 0), (32, 1), (96, 1), (100, 0)]));
   label(c, L('liquid'), 16, 78, size: 12, align: TextAlign.left);
   around(c, 16, 95, () => rect(c, 16, 88, 118, 14, r: 3, color: amber), sx: kf(p, const [(50, 0), (66, 1), (96, 1), (100, 0)]));
   final d = fade(p, 70, 74, 96, 100);
-  strokePath(c, 'M134 95h42', const Color(0xFF22D3EE), 2, dash: const [4, 3], opacity: d);
+  strokePath(c, 'M134 95h42', const Color(0xFFF7782A), 2, dash: const [4, 3], opacity: d);
   tagText(c, L('buoyancy'), 16, 132, opacity: d);
   label(c, L('ratio'), 16, 152, size: 11, align: TextAlign.left, opacity: d);
   c.restore();
@@ -152,7 +152,7 @@ void _tga(Canvas c, double p, double sec, Lbl L) {
   rect(c, 70, 110, 180, 140, r: 14, grad: steel, stroke: edge);
   rect(c, 86, 126, 148, 108, r: 10, color: Color.lerp(const Color(0xFF0E1C2E), const Color(0xFF3A1A0C), kf(p, const [(14, 0), (92, 1), (100, 0)], linear: true))!);
   fillPath(c, 'M140 160h40l-4 10h-32z', color: const Color(0xFFB8C4D3));
-  around(c, 160, 160, () => rect(c, 146, 150, 28, 10, r: 2, color: const Color(0xFF5B9BFF)), sy: kf(p, const [(44, 1), (62, .25), (96, .25), (100, 1)]));
+  around(c, 160, 160, () => rect(c, 146, 150, 28, 10, r: 2, color: const Color(0xFF8FB3D1)), sy: kf(p, const [(44, 1), (62, .25), (96, .25), (100, 1)]));
   rect(c, 148, 156, 24, 4, r: 1, color: const Color(0xFF93A3B5));
   for (var i = 0; i < 2; i++) {
     final f = ((sec - i * .45) % 1.4) / 1.4 * 100;
@@ -168,7 +168,7 @@ void _tga(Canvas c, double p, double sec, Lbl L) {
   c.restore();
   label(c, L('gas'), 4, 204, size: 10, align: TextAlign.left);
   chart2(c, 340, 30, 284, 230, L('temperature'), L('mass'));
-  strokePath(c, 'M368 60H470C500 60 504 190 540 190H608', const Color(0xFF22D3EE), 3, join: StrokeJoin.round, drawn: _curve(p));
+  strokePath(c, 'M368 60H470C500 60 504 190 540 190H608', const Color(0xFFF7782A), 3, join: StrokeJoin.round, drawn: _curve(p));
   final l1 = fade(p, 34, 38, 96, 100), l2 = fade(p, 66, 70, 96, 100);
   strokePath(c, 'M508 120h22', amber, 1, opacity: l1);
   tagText(c, L('decomp'), 534, 124, opacity: l1);
@@ -181,7 +181,7 @@ void _ash(Canvas c, double p, Lbl L) {
     fillPath(c, 'M-22 -18h44l-6 30h-32z', color: _white, opacity: o);
     strokePath(c, 'M-22 -18h44l-6 30h-32z', const Color(0xFFC9D3DF), 1, opacity: o);
     if (sample) {
-      fillPath(c, 'M-17 -10h34l-2 12h-30z', color: const Color(0xFF5B9BFF), opacity: o);
+      fillPath(c, 'M-17 -10h34l-2 12h-30z', color: const Color(0xFF8FB3D1), opacity: o);
     } else {
       fillPath(c, 'M-10 4h20l-1 6h-18z', color: const Color(0xFF93A3B5), opacity: o);
     }
@@ -221,7 +221,7 @@ void _ash(Canvas c, double p, Lbl L) {
   c.translate(470, 60);
   rect(c, 0, 0, 150, 160, r: 10, color: const Color(0xFF0A0F16), stroke: const Color(0xFF263244));
   label(c, L('before'), 14, 28, size: 12, align: TextAlign.left);
-  rect(c, 14, 38, 120, 14, r: 3, color: const Color(0xFF22D3EE));
+  rect(c, 14, 38, 120, 14, r: 3, color: const Color(0xFFF7782A));
   label(c, L('after'), 14, 78, size: 12, align: TextAlign.left);
   final af = fade(p, 76, 80, 96, 100);
   rect(c, 14, 88, 26, 14, r: 3, color: const Color(0xFF94A3B8), opacity: af);

@@ -90,7 +90,7 @@ class ExtrusionLineScene extends MachineScene {
     c.restore();
 
     // Zone brackets.
-    for (final (i, (a, b, col)) in const [(94.0, 238.0, Color(0xFF5B9BFF)), (242.0, 378.0, Color(0xFFF0A030)), (382.0, 514.0, Color(0xFFFF7A3C))].indexed) {
+    for (final (i, (a, b, col)) in const [(94.0, 238.0, Color(0xFF8FB3D1)), (242.0, 378.0, Color(0xFFF0A030)), (382.0, 514.0, Color(0xFFFF7A3C))].indexed) {
       strokePath(c, 'M$a 200V205H${b}V200', col, 1);
       if (i < stages.length) label(c, stages[i], (a + b) / 2, 222, size: 11);
     }
@@ -138,7 +138,7 @@ class ExtrusionLineScene extends MachineScene {
       strokePath(c, 'M${x - 4} ${124 + dy}v5', const Color(0xFF7DD3FC), 1.2, cap: StrokeCap.round, opacity: o);
     }
     final w = loop(3.2);
-    strokePath(c, 'M736 ${190 - 3 * (w < .5 ? w * 2 : 2 - w * 2)}H840', const Color(0xFF22D3EE), 1.2, opacity: .35);
+    strokePath(c, 'M736 ${190 - 3 * (w < .5 ? w * 2 : 2 - w * 2)}H840', const Color(0xFFF7782A), 1.2, opacity: .35);
 
     // Haul-off belts.
     for (final (y, dir) in const [(118.0, 1.0), (170.0, -1.0)]) {
