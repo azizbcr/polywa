@@ -10,6 +10,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.g.dart';
 import '../common/anim/machines.dart';
 import '../common/anim/market_scenes.dart';
+import '../common/motion.dart';
 import '../common/ui.dart';
 
 const _stageTones = [Color(0xFF8FB3D1), Color(0xFFF0A030), Color(0xFFFF7A3C), Color(0xFFF7782A), Color(0xFF93A3B5), Color(0xFF34D399)];
@@ -272,7 +273,7 @@ class _CycleStripState extends State<_CycleStrip> {
 
   @override
   Widget build(BuildContext context) {
-    final reduce = MediaQuery.of(context).disableAnimations;
+    final reduce = teachingMotionOff(context);
     return Container(
       margin: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s3),
       padding: const EdgeInsets.all(Space.s4),
@@ -351,7 +352,7 @@ class _PartExplorerState extends State<PartExplorer> with SingleTickerProviderSt
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (widget.machine == null) return;
-    if (MediaQuery.of(context).disableAnimations) {
+    if (teachingMotionOff(context)) {
       _c.value = .5;
       _c.stop();
     } else if (!_c.isAnimating) {
@@ -613,7 +614,7 @@ class _MarketSceneSectionState extends State<MarketSceneSection> with SingleTick
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (widget.art == null) return;
-    if (MediaQuery.of(context).disableAnimations) {
+    if (teachingMotionOff(context)) {
       _clock.stop();
     } else if (!_clock.isAnimating) {
       _clock.repeat();

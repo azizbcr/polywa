@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 
 import '../../core/theme/tokens.g.dart';
 import 'anim/scene.dart';
+import 'motion.dart';
 
 /// Looping step-by-step card: segmented progress bar plus the current step's caption.
 /// Mobile counterpart of the web SVG animations (same captions). Tap to pause or resume.
-/// With reduced motion it shows all steps as a numbered list instead.
+/// (A numbered-list fallback exists for when [teachingMotionOff] is true.)
 /// With a [scene] it also draws the animation above the captions, timed by the scene's own step starts.
 class StepLoop extends StatefulWidget {
   const StepLoop({super.key, required this.title, required this.steps, this.tag, this.margin = const EdgeInsets.symmetric(horizontal: Space.s4), this.stepDuration = const Duration(milliseconds: 2800), this.scene});
@@ -41,7 +42,7 @@ class _StepLoopState extends State<StepLoop> with SingleTickerProviderStateMixin
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (MediaQuery.of(context).disableAnimations) {
+    if (teachingMotionOff(context)) {
       _c.stop();
     } else if (!_paused && !_c.isAnimating) {
       _c.repeat();
@@ -68,7 +69,7 @@ class _StepLoopState extends State<StepLoop> with SingleTickerProviderStateMixin
   @override
   Widget build(BuildContext context) {
     final n = widget.steps.length;
-    final reduced = MediaQuery.of(context).disableAnimations;
+    final reduced = teachingMotionOff(context);
     const gradient = LinearGradient(colors: [BrandColors.blue, BrandColors.teal]);
     Widget badge(int i) => Container(
           width: 24,
