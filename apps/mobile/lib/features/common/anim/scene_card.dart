@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/theme/tokens.g.dart';
+import '../motion.dart';
 import 'scene.dart';
 
 /// Small looping preview of a drawn animation with a title and an "open" cue; the whole card is a link.
@@ -22,7 +23,7 @@ class _SceneCardState extends State<SceneCard> with SingleTickerProviderStateMix
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (MediaQuery.of(context).disableAnimations) {
+    if (teachingMotionOff(context)) {
       _c.stop();
     } else if (!_c.isAnimating) {
       _c.repeat();
@@ -38,7 +39,7 @@ class _SceneCardState extends State<SceneCard> with SingleTickerProviderStateMix
   @override
   Widget build(BuildContext context) {
     final sc = widget.scene;
-    final reduced = MediaQuery.of(context).disableAnimations;
+    final reduced = teachingMotionOff(context);
     return SizedBox(
       width: widget.width,
       child: Material(

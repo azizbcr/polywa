@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../motion.dart';
 import 'market_art.dart';
 import 'scene.dart';
 
@@ -23,7 +24,7 @@ class _FigurePanelState extends State<FigurePanel> with SingleTickerProviderStat
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (MediaQuery.of(context).disableAnimations) {
+    if (teachingMotionOff(context)) {
       _c.stop();
     } else if (!_c.isAnimating) {
       _c.repeat();

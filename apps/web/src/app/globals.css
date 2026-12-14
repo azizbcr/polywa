@@ -71,9 +71,13 @@ h1.font-display, .display-xl { letter-spacing: -0.01em; line-height: 1.02; }
 .bg-primary :focus-visible, .bg-ink :focus-visible, .bg-navy :focus-visible, .bg-primary:focus-visible { outline-color: #fff; }
 /* Links inside running text are underlined so they don't rely on colour alone (WCAG 1.4.1). */
 .prose-links a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
-/* Reduced motion: loops stop on their last frame (the finished state), transitions are instant. */
+/* Reduced motion: UI chrome (hover/menu transitions, smooth scroll) goes instant.
+   Teaching animations (defects, tests, machines, scenes) are the content, so they keep playing
+   here; they only stop under html.calm-motion (see #107). Never put a global `*` animation
+   override in this block: it froze every animation on phones with Reduce Motion / battery saver. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; animation-fill-mode: both !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  details[open] > .menu-pop { animation: none; }
 }
 
 /* Structure-class hues used by the polymer chart (thermoplastic / thermoset / elastomer / TPE). */
