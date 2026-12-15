@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aziz Ahmet Biçer</title>
+<meta name="claude:search" content="Bir polimer malzeme mühendisinin kişisel portfolyo sitesi; macOS masaüstüne benzeyen arayüzde menü çubuğu, Dock ve sürüklenebilir pencereler var. Ziyaretçi klasörlere çift tıklayarak hakkında, deneyim, projeler, eğitim ve yetenek pencerelerini açar, terminalde komut yazabilir. Masaüstü işletim sistemi temalı portfolyo, desktop OS portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--win:light-dark(#f6f6f7,#1f1f22);--side:light-dark(#e9e8ec,#29292d);--bar:light-dark(#ececef,#2c2c30);--ink:light-dark(#1d1d1f,#f2f2f4);--mute:light-dark(#6b6b72,#a0a0a8);--line:light-dark(#d6d6db,#3a3a40);--acc:#0a84ff;--card:light-dark(#fff,#2a2a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:15px/1.5 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;background:#0e1a3a}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#wall{position:fixed;inset:0;background:
+radial-gradient(120% 80% at 85% 110%,#ff8a3d 0,#ff5e62 18%,transparent 48%),
+radial-gradient(90% 70% at 10% 100%,#7b2ff7 0,transparent 55%),
+radial-gradient(80% 60% at 70% 10%,#1e6bff 0,transparent 60%),
+linear-gradient(160deg,#0b1a4a 0%,#2b1a6b 45%,#c2417a 80%,#ff9a52 100%)}
+#wall::after{content:"";position:absolute;inset:0;background:
+repeating-radial-gradient(ellipse at 50% 140%,rgba(255,255,255,.05) 0 2px,transparent 2px 46px);mix-blend-mode:screen}
+#menubar{position:fixed;top:0;left:0;right:0;height:28px;display:flex;align-items:center;gap:4px;padding:0 10px;background:rgba(20,20,30,.28);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);color:#fff;font-size:13.5px;z-index:9000}
+#menubar .m{padding:2px 9px;border-radius:5px;background:none;border:0}
+#menubar .m:hover{background:rgba(255,255,255,.18)}
+#menubar b{font-weight:700}
+#menubar .r{margin-left:auto;display:flex;align-items:center;gap:14px}
+#menubar svg{display:block}
+@media(max-width:700px){#menubar .hide{display:none}}
+</style>
+<div id="wall"></div>
+<div id="menubar">
+  <button class="m" id="logo" aria-label="Profil hakkında"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg></button>
+  <button class="m" id="appname"><b>Masaüstü</b></button>
+  <button class="m hide">Dosya</button><button class="m hide">Düzen</button><button class="m hide">Görünüm</button><button class="m hide" data-open="terminal">Git</button><button class="m hide">Pencere</button><button class="m hide" data-open="help">Yardım</button>
+  <div class="r">
+    <svg class="hide" width="24" height="12" viewBox="0 0 24 12"><rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="#fff" opacity=".7"/><rect x="2" y="2" width="15" height="8" rx="1.5" fill="#fff"/><rect x="21.5" y="4" width="1.6" height="4" rx=".8" fill="#fff" opacity=".7"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="#fff"><path d="M8 12l2.3-2.8a3.6 3.6 0 0 0-4.6 0z"/><path d="M3.4 6.4a7.2 7.2 0 0 1 9.2 0l-1.2 1.5a5.3 5.3 0 0 0-6.8 0z"/><path d="M1 3.4a11 11 0 0 1 14 0l-1.2 1.5a9.1 9.1 0 0 0-11.6 0z"/></svg>
+    <span id="clock"></span>
+  </div>
+</div>
+
+<style>
+#icons{position:fixed;top:44px;right:18px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,96px);height:calc(100% - 150px);gap:6px 10px;direction:rtl;z-index:1}
+.di{direction:ltr;width:86px;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:6px 2px;border-radius:8px;color:#fff;font-size:12.5px;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.di svg{width:56px;height:48px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
+.di span{padding:1px 5px;border-radius:4px;line-height:1.25}
+.di.sel span{background:var(--acc)}
+.di.sel svg{filter:brightness(.8) drop-shadow(0 3px 6px rgba(0,0,0,.3))}
+#note{position:fixed;left:28px;top:52px;width:230px;padding:16px 16px 18px;background:#ffe680;color:#3b3100;border-radius:3px;box-shadow:0 12px 30px rgba(0,0,0,.35);transform:rotate(-2deg);font-size:14px;z-index:1}
+#note b{display:block;font-size:17px;margin-bottom:4px}
+@media(max-width:700px){#icons{left:0;right:0;top:40px;height:auto;grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(4,1fr);direction:ltr;justify-items:center}#note{display:none}}
+</style>
+<div id="note"><b>Merhaba, ben Aziz.</b>Bu benim masaüstüm. Klasörlere çift tıkla, Dock'tan bir uygulama aç ya da Terminal'e <code>help</code> yaz.</div>
+<div id="icons"></div>
+
+<style>
+#desk{position:fixed;inset:28px 0 0 0;z-index:5;pointer-events:none}
+.win{position:absolute;pointer-events:auto;display:flex;flex-direction:column;background:var(--win);border-radius:12px;box-shadow:0 0 0 .5px rgba(0,0,0,.35),0 22px 60px rgba(0,0,0,.45);overflow:hidden;animation:pop .22s cubic-bezier(.2,.9,.3,1.2);user-select:text;-webkit-user-select:text}
+.win.blur .bar{opacity:.85}.win.blur .l{background:light-dark(#d2d2d6,#55555b)!important}
+.win.max{left:0!important;top:0!important;width:100%!important;height:calc(100% - 86px)!important;border-radius:0}
+.win.gone{display:none}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.bar{height:40px;flex:none;display:flex;align-items:center;padding:0 12px;background:var(--bar);border-bottom:1px solid var(--line);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.bar:active{cursor:grabbing}
+.lights{display:flex;gap:8px}
+.l{width:13px;height:13px;border-radius:50%;border:0;padding:0;position:relative}
+.l.r{background:#ff5f57}.l.y{background:#febc2e}.l.g{background:#28c840}
+.l::after{content:"";position:absolute;inset:-8px}
+.ttl{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:13.5px;pointer-events:none;color:var(--mute)}
+.wb{flex:1;overflow:auto;position:relative}
+@media(max-width:700px){.win{left:6px!important;top:6px!important;width:calc(100% - 12px)!important;height:calc(100% - 100px)!important}}
+</style>
+<div id="desk"></div>
+
+<style>
+#dockwrap{position:fixed;left:0;right:0;bottom:8px;display:flex;justify-content:center;z-index:9000;pointer-events:none}
+#dock{pointer-events:auto;display:flex;align-items:flex-end;gap:6px;padding:6px 8px;height:72px;border-radius:20px;background:rgba(255,255,255,.2);backdrop-filter:blur(30px) saturate(1.7);-webkit-backdrop-filter:blur(30px) saturate(1.7);border:1px solid rgba(255,255,255,.3);max-width:calc(100% - 16px);overflow-x:auto;overflow-y:visible;scrollbar-width:none}
+.dk{position:relative;flex:none;width:54px;height:54px;border:0;padding:0;background:none;transition:width .12s,height .12s;display:flex;align-items:flex-end}
+.dk .ic{width:100%;height:100%;border-radius:23%;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 0 0 .5px rgba(255,255,255,.3)}
+.dk .ic svg{width:58%;height:58%}
+.dk.on::after{content:"";position:absolute;bottom:-5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:rgba(255,255,255,.9)}
+.dk .tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);padding:3px 10px;border-radius:6px;background:rgba(40,40,45,.85);color:#fff;font-size:12.5px;white-space:nowrap;opacity:0;pointer-events:none}
+.dk:hover .tip{opacity:1}
+.sep{flex:none;width:1px;height:46px;margin:0 4px 4px;background:rgba(255,255,255,.35)}
+.dk:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:12px}
+@media(max-width:700px){#dock{height:62px;gap:5px}.dk{width:46px;height:46px}.dk .tip{display:none}}
+</style>
+<div id="dockwrap"><div id="dock"></div></div>
+
+<style>
+.pad{padding:22px 26px 30px}
+.pad h1{font-size:30px;line-height:1.08;margin:0 0 4px;letter-spacing:-.02em}
+.pad h2{font-size:17px;margin:24px 0 8px}
+.pad p{margin:0 0 10px;max-width:64ch}
+.sub{color:var(--mute);margin-bottom:14px!important}
+.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.avatar{width:92px;height:92px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:700;color:#fff;background:linear-gradient(140deg,#1e6bff,#7b2ff7 60%,#ff5e62)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:4px 11px;border-radius:999px;background:light-dark(#e4ecfb,#23324d);color:light-dark(#0b4fb3,#9cc3ff);font-size:13px;font-weight:500}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:20px}
+.job{position:relative;padding-bottom:20px}
+.job::before{content:"";position:absolute;left:-27px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--win)}
+.job h3{margin:0;font-size:17px}.job .when{color:var(--mute);font-size:13.5px;margin-bottom:6px}
+.job ul,.pj ul{margin:6px 0 0;padding-left:18px}.job li,.pj li{margin:3px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{margin:0 0 8px;font-size:15px}
+.meter{height:6px;border-radius:3px;background:var(--line);margin:3px 0 9px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#1e6bff,#7b2ff7)}
+.row{display:flex;justify-content:space-between;font-size:14px}
+</style>
+<style>
+.finder{display:flex;height:100%}
+.fside{width:200px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:12px 8px;overflow:auto}
+.fside small{display:block;color:var(--mute);font-size:11.5px;font-weight:600;padding:8px 10px 4px}
+.fi{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:7px;font-size:14px}
+.fi:hover{background:light-dark(#dcdce2,#36363c)}
+.fi.act{background:light-dark(#d2d4dc,#3f4046)}
+.fi i{width:10px;height:10px;border-radius:50%;flex:none}
+.fmain{flex:1;overflow:auto}
+.pj .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:light-dark(#fde7d6,#4a2b17);color:light-dark(#a24a00,#ffb37a);margin-bottom:8px}
+.pj .big{width:100%;aspect-ratio:16/6;border-radius:12px;margin:4px 0 16px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:clamp(22px,4vw,34px);letter-spacing:-.02em}
+@media(max-width:700px){.finder{flex-direction:column}.fside{width:auto;display:flex;gap:4px;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}.fside small{display:none}.fi{width:auto;flex:none;white-space:nowrap}}
+</style>
+<style>
+.term{background:#151518;color:#e6e6e6;font:14px/1.55 "JetBrains Mono",ui-monospace,monospace;padding:14px 16px;height:100%;overflow:auto}
+.term .p{color:#7ee787}.term .h{color:#79c0ff}.term .y{color:#f2cc60}
+.term form{display:flex;gap:8px}
+.term input{flex:1;background:none;border:0;outline:0;color:inherit;font:inherit;font-size:16px;padding:0}
+.term pre{margin:0;white-space:pre-wrap;font:inherit}
+.aboutm{text-align:center;padding:26px 22px}
+.aboutm .avatar{margin:0 auto 12px;width:110px;height:110px}
+.aboutm dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;text-align:left;max-width:380px;margin:16px auto 0;font-size:14px}
+.aboutm dt{color:var(--mute);text-align:right}.aboutm dd{margin:0}
+</style>
+
+<script>
+{
+const C={email:"",linkedin:"",medium:"",github:""}; // İletişim bilgilerini buraya yaz
+
+const ico={
+folder:'<svg viewBox="0 0 64 52"><path d="M2 8a6 6 0 0 1 6-6h14l6 6h28a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6z" fill="#3d8ee6"/><path d="M2 16a6 6 0 0 1 6-6h48a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6z" fill="#6cb6fb"/></svg>',
+doc:'<svg viewBox="0 0 64 52"><path d="M16 1h24l12 12v37a1 1 0 0 1-1 1H16a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="#fff"/><path d="M40 1v12h12" fill="#dcdce2"/><g stroke="#b5b5bd" stroke-width="2"><path d="M21 22h24M21 28h24M21 34h24M21 40h16"/></g></svg>',
+pdf:'<svg viewBox="0 0 64 52"><path d="M16 1h24l12 12v37a1 1 0 0 1-1 1H16a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="#fff"/><path d="M40 1v12h12" fill="#dcdce2"/><rect x="18" y="28" width="28" height="12" rx="3" fill="#e5383b"/><text x="32" y="37.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif">APP</text></svg>'};
+const g=(bg,path)=>`<span class="ic" style="background:${bg}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;
+const apps={
+about:{t:'Hakkımda',ic:g('linear-gradient(160deg,#5ac8fa,#0a63d8)','<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),w:620,h:540},
+projects:{t:'Projeler',ic:g('linear-gradient(160deg,#6cb6fb,#2f7fe0)','<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),w:860,h:580},
+exp:{t:'Deneyim',ic:g('linear-gradient(160deg,#ffb347,#e2640e)','<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'),w:680,h:560},
+edu:{t:'Eğitim',ic:g('linear-gradient(160deg,#8e7bff,#4b2bd6)','<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>'),w:600,h:460},
+skills:{t:'Yetenekler',ic:g('linear-gradient(160deg,#34d3b0,#0b8f7a)','<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/>'),w:720,h:580},
+polywa:{t:'Polywa',ic:g('linear-gradient(160deg,#ff8a3d,#c2417a 60%,#7b2ff7)','<path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/><circle cx="12" cy="12" r="2.5"/>'),w:560,h:520},
+terminal:{t:'Terminal',ic:g('linear-gradient(160deg,#3a3a40,#111114)','<path d="M5 8l4 4-4 4M12 16h7"/>'),w:640,h:420},
+contact:{t:'İletişim',ic:g('linear-gradient(160deg,#5ac8fa,#1a73e8)','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),w:480,h:380},
+sys:{t:'Bu Profil Hakkında',ic:g('linear-gradient(160deg,#9aa0a6,#4b5056)','<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),w:440,h:470},
+help:{t:'Yardım',ic:g('linear-gradient(160deg,#9aa0a6,#4b5056)','<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.5"/>'),w:440,h:340}};
+
+const projects=[
+{id:'polywa',n:'Polywa',c:'#ff8a3d',tag:'Mobil uygulama · geliştiriliyor',bg:'linear-gradient(120deg,#ff8a3d,#c2417a,#7b2ff7)',
+d:'Polimerlerle çalışan mühendisler ve teknisyenler için cepte taşınan bir referans uygulaması. Sahada ya da laboratuvarda aranan temel verileri tek yerde toplamayı hedefliyor.',
+li:['Malzemelerin Tg, Tm ve kalıp sıcaklığı verileri','Kullanım koşuluna göre malzeme önerisi','Test cihazları hakkında bilgiler']},
+{id:'tubitak',n:'TÜBİTAK 2209-B',c:'#e5383b',tag:'Ar-Ge projesi · proje yürütücüsü',bg:'linear-gradient(120deg,#e5383b,#8f1d2c)',
+d:'Keten tohumu yağının PC/ABS karışımlarına etkisini inceleyen sanayiye yönelik araştırma projesi. Demo Plastik’te yürütüldü, ardından bitirme projesi olarak devam etti.',
+li:['Proje yürütücüsü olarak planlama ve deney tasarımı','PC/ABS sistemlerinde katkı etkisinin karakterizasyonu','Endüstri ile üniversite arasında ortak çalışma']},
+{id:'dsc',n:'Burpol DSC Analyzer',c:'#1e6bff',tag:'Fabrika içi uygulama',bg:'linear-gradient(120deg,#0b1f4b,#1e6bff)',
+d:'Shimadzu DSC-60 Plus’tan alınan pik sıcaklığı ve entalpi değerleriyle polimer bileşimini hızlıca hesaplayan sade bir laboratuvar aracı.',
+li:['Girdi: malzeme adı, pik sıcaklığı, entalpi','Sonuç doğrudan bileşim olarak, ör. %98 PP · %2 PE','Sıcaklık aralığı → malzeme eşleşmeleri ayarlardan değiştirilebilir','Analiz geçmişi ve rapor çıktısı']},
+{id:'kul',n:'Kül / Dolgu Takip',c:'#34c759',tag:'Fabrika içi uygulama',bg:'linear-gradient(120deg,#0b8f7a,#34d3b0)',
+d:'Kalite laboratuvarında defterle tutulan kül/dolgu ölçümlerini bilgisayara taşıyan, çevrimdışı çalışan tek dosyalık uygulama.',
+li:['Kül % = (yakma sonrası − boş kroze) / malzeme × 100','Vardiyalar satır rengiyle ayrılıyor','Fırın süresi uyarısı: 35–40 dk sarı, 40 dk üstü kırmızı','Makine filtresi (M1, M2 katkıları vb.)']},
+{id:'palet',n:'Palet Takip',c:'#ffb347',tag:'Fabrika içi uygulama',bg:'linear-gradient(120deg,#e2640e,#ffb347)',
+d:'PP sevkiyatlarında son giden palet numarasının Not Defteri’nde elle tutulmasına son veren, ortak klasörden çalışan takip aracı.',
+li:['Tarih bazlı lot kuralı, yeni lotta sayaç 1’den başlar','Fabrikadaki tüm bilgisayarlarda aynı liste','Küçük, kendi penceresinde açılan sade arayüz']},
+{id:'karisim',n:'Karışım İş Emri Otomasyonu',c:'#8e7bff',tag:'Excel otomasyonu',bg:'linear-gradient(120deg,#4b2bd6,#8e7bff)',
+d:'Üretim Excel’inden seçilip kopyalanan satırlarla karışım iş emri formunu otomatik dolduran çalışma; elle kopyala-yapıştırı ortadan kaldırıyor.',
+li:['Müşteri, lot ve palet numaraları otomatik yazılır','Kg, yapıştırılan palet sayısına göre hesaplanır','Siyah-beyaz yazdırmaya uygun form düzeni']},
+{id:'3d',n:'3D Baskı',c:'#9aa0a6',tag:'Kişisel',bg:'linear-gradient(120deg,#3a3a40,#9aa0a6)',
+d:'Kendi 3D yazıcımla parça ve prototip basıyorum; malzeme davranışını işin pratik tarafında da görmeyi seviyorum. Kalıp tasarımı deneyimim üniversite derslerinden.',
+li:['Kişisel yazıcıda prototip baskılar','Üniversitede kalıp tasarımı çalışmaları']}];
+
+const body={
+about:()=>`<div class="pad"><div class="hero"><div class="avatar">AB</div><div><h1>Aziz Ahmet Biçer</h1><p class="sub">Polimer Malzeme Mühendisi · Kalite Mühendisi @ Burpol</p><div class="chips"><span class="chip">Bursa</span><span class="chip">Plastik sektörü</span><span class="chip">Malzeme & Ar-Ge</span></div></div></div>
+<p>Bursa Teknik Üniversitesi Polimer Malzeme Mühendisliği mezunuyum. Ekim 2025’ten beri Burpol’de dört ekstrüzyon hattının kalitesinden sorumlu Kalite Mühendisi olarak çalışıyorum.</p>
+<p>Günlük işim geri dönüştürülmüş PP başta olmak üzere hammadde kalifikasyonu, laboratuvar testleri ve proses takibi. Katkı kararlarında ve gerektiğinde reçete değişikliklerinde yer alıyorum. Fabrikada elle yürüyen işleri küçük uygulamalarla dijitale taşımayı seviyorum.</p>
+<p>Uzun vadede malzeme geliştirme, Ar-Ge ve kompozit malzemeler üzerine çalışmak istiyorum; otomotiv ve savunma sanayii ilgimi en çok çeken alanlar. Boş zamanlarımda Medium’da teknik yazılar yazıyor ve Polywa adlı mobil uygulamamı geliştiriyorum.</p>
+<h2>Şu an öğreniyorum</h2><div class="chips"><span class="chip">İngilizce · C1 / IELTS</span><span class="chip">CATIA</span><span class="chip">İşaret dili</span></div></div>`,
+exp:()=>`<div class="pad"><h1>Deneyim</h1><p class="sub">Sahadan laboratuvara, üretimden Ar-Ge’ye.</p><div class="tl">
+<div class="job"><h3>Kalite Mühendisi · Burpol</h3><div class="when">Ekim 2025 – Günümüz</div><ul>
+<li>Dört ekstrüzyon hattında üretim kalitesinin ve proses kararlılığının takibi</li>
+<li>Geri dönüştürülmüş PP ve kompoundlarda hammadde kalifikasyonu</li>
+<li>MFI, DSC, kül/dolgu, yoğunluk ve fiziksel özellik testleri</li>
+<li>Katkı kararları ve gerektiğinde reçete değişiklikleri</li>
+<li>ISO 14001 / ISO 45001 süreçleri ve QDMS üzerinden kalite sürekliliği; IATF 16949 ile bağlantılı müşteri gereklilikleri</li>
+<li>Laboratuvar ve sevkiyat için fabrika içi takip uygulamaları geliştirme</li></ul></div>
+<div class="job"><h3>Ar-Ge Stajyeri (Uzun Dönem) · Demo Plastik</h3><div class="when">Ağustos 2023 – Ocak 2024</div><ul>
+<li>TÜBİTAK 2209-B projesinin yürütücüsü: keten tohumu yağının PC/ABS’ye etkisi</li>
+<li>Malzeme hazırlama, karakterizasyon ve test süreçleri</li>
+<li>Endüstriyel Ar-Ge ortamında proje yürütme deneyimi</li></ul></div></div></div>`,
+edu:()=>`<div class="pad"><h1>Eğitim</h1><p class="sub">Polimer bilimi, malzeme ve İngilizce.</p><div class="tl">
+<div class="job"><h3>Bursa Teknik Üniversitesi</h3><div class="when">Polimer Malzeme Mühendisliği · Eylül 2020 – Şubat 2025</div><ul>
+<li>%30 İngilizce eğitim veren bölüm</li><li>Bitirme projesi: TÜBİTAK 2209-B kapsamında PC/ABS çalışmasının devamı</li><li>Kalıp tasarımı dersleri ve projeleri</li></ul></div>
+<div class="job"><h3>İngilizce Hazırlık Programı</h3><div class="when">Bursa Teknik Üniversitesi</div><ul><li>98/100 ile mezuniyet</li></ul></div></div></div>`,
+skills:()=>{const s=(t,a)=>`<div class="card"><h3>${t}</h3><div class="chips">${a.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`;
+return `<div class="pad"><h1>Yetenekler</h1><p class="sub">Laboratuvarda ve üretimde her gün kullandıklarım.</p><div class="grid2">
+${s('Malzemeler',['Geri dönüştürülmüş PP','ABS kompoundları','PA kompoundları','Cam elyaf takviyeli sistemler','Mineral dolgulu sistemler'])}
+${s('Test ve analiz',['MFI','DSC','FTIR','Mekanik testler','Termal testler','Yoğunluk','Fiziksel özellik testleri','Kül / dolgu tayini'])}
+${s('Proses',['Ekstrüzyon','Enjeksiyon kalıplama','Hammadde kalifikasyonu','Proses kontrol','Üretim kalite yönetimi'])}
+${s('Kalite sistemleri',['ISO 14001','ISO 45001','QDMS'])}
+${s('Araçlar',['Excel otomasyonu','Fabrika içi uygulamalar','3D baskı'])}
+<div class="card"><h3>Diller</h3><div class="row"><span>Türkçe</span><span>Ana dil</span></div><div class="meter"><i style="width:100%"></i></div><div class="row"><span>İngilizce</span><span>Hazırlık 98/100</span></div><div class="meter"><i style="width:72%"></i></div><p style="font-size:13px;color:var(--mute);margin:0">Hedef: C1 · IELTS hazırlığı sürüyor</p></div>
+</div></div>`},
+projects:()=>`<div class="finder"><nav class="fside"><small>Projeler</small>${projects.map((p,i)=>`<button class="fi${i?'':' act'}" data-p="${p.id}"><i style="background:${p.c}"></i>${p.n}</button>`).join('')}</nav><div class="fmain"></div></div>`,
+polywa:()=>{const p=projects[0];return `<div class="pad pj"><span class="tag">${p.tag}</span><div class="big" style="background:${p.bg}">Polywa</div><p>${p.d}</p><ul>${p.li.map(x=>`<li>${x}</li>`).join('')}</ul></div>`},
+terminal:()=>`<div class="term"><pre>Last login: <span id="ll"></span> on ttys000
+<span class="y">Aziz’in terminaline hoş geldin.</span> Komutları görmek için <span class="h">help</span> yaz.</pre><div class="out"></div><form><span class="p">aziz@burpol ~ %</span><input autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Komut"></form></div>`,
+contact:()=>{const L=[['E-posta',C.email,C.email&&'mailto:'+C.email],['LinkedIn',C.linkedin,C.linkedin],['Medium',C.medium,C.medium],['GitHub',C.github,C.github]].filter(x=>x[1]);
+return `<div class="pad"><h1>İletişim</h1><p class="sub">Kalite, proses, Ar-Ge veya kompozit malzeme pozisyonları için konuşmaya açığım.</p>${L.length?L.map(x=>`<div class="card" style="margin-bottom:8px"><div style="color:var(--mute);font-size:13px">${x[0]}</div><a href="${x[2]}" target="_blank" rel="noopener">${x[1]}</a></div>`).join(''):'<div class="card">Bağlantı bilgileri çok yakında burada.</div>'}</div>`},
+sys:()=>`<div class="aboutm"><div class="avatar">AB</div><h2 style="margin:0;font-size:22px">Aziz Ahmet Biçer</h2><div style="color:var(--mute)">Polimer Malzeme Mühendisi</div><dl>
+<dt>Sürüm</dt><dd>2026 · Kalite Mühendisi</dd><dt>İşlemci</dt><dd>4 ekstrüzyon hattı @ Burpol</dd><dt>Bellek</dt><dd>PP, ABS, PA, cam elyaf, mineral dolgu</dd><dt>Sensörler</dt><dd>MFI · DSC · FTIR</dd><dt>Seri no</dt><dd>BTÜ 2020–2025</dd><dt>Güncelleme</dt><dd>Kompozit malzemeler, indiriliyor…</dd></dl></div>`,
+help:()=>`<div class="pad"><h1 style="font-size:24px">Nasıl gezilir?</h1><p>Masaüstündeki klasör ve dosyalara çift tıkla (telefonda tek dokunuş yeter) ya da alttaki Dock’u kullan.</p><p>Pencereleri başlık çubuğundan sürükleyebilir; kırmızı ile kapatır, sarı ile küçültür, yeşil ile büyütürsün.</p><p>Terminal’de <code>help</code> yazarak komutlarla da gezebilirsin.</p></div>`};
+
+const desk=document.getElementById('desk'),open={};let z=10,n=0;
+const name=document.getElementById('appname');
+function focus(id){for(const k in open)open[k].classList.add('blur');const w=open[id];if(!w)return;w.classList.remove('blur','gone');w.style.zIndex=++z;name.innerHTML='<b>'+apps[id].t+'</b>';dockState();try{history.replaceState(null,'','#'+id)}catch(e){}}
+function openApp(id){if(!apps[id])return;if(open[id]){focus(id);return}
+const a=apps[id],W=desk.clientWidth,H=desk.clientHeight-90,w=Math.min(a.w,W-40),h=Math.min(a.h,H-20);
+const el=document.createElement('div');el.className='win';el.id='w-'+id;
+el.style.cssText=`width:${w}px;height:${h}px;left:${Math.max(10,(W-w)/2-120+n*28)}px;top:${Math.max(8,(H-h)/2-20+n*24)}px`;n=(n+1)%6;
+el.innerHTML=`<div class="bar"><div class="lights"><button class="l r" aria-label="Kapat"></button><button class="l y" aria-label="Küçült"></button><button class="l g" aria-label="Büyüt"></button></div><div class="ttl">${a.t}</div></div><div class="wb">${body[id]()}</div>`;
+desk.appendChild(el);open[id]=el;
+el.addEventListener('pointerdown',()=>focus(id));
+el.querySelector('.r').onclick=e=>{e.stopPropagation();el.remove();delete open[id];name.innerHTML='<b>Masaüstü</b>';dockState()};
+el.querySelector('.y').onclick=e=>{e.stopPropagation();el.classList.add('gone');dockState()};
+el.querySelector('.g').onclick=e=>{e.stopPropagation();el.classList.toggle('max')};
+el.querySelector('.bar').ondblclick=()=>el.classList.toggle('max');
+drag(el);
+if(id==='projects')projInit(el);
+if(id==='terminal')termInit(el);
+focus(id)}
+function drag(el){const b=el.querySelector('.bar');let sx,sy,ox,oy,on=false;
+b.addEventListener('pointerdown',e=>{if(e.target.closest('.l')||innerWidth<=700||el.classList.contains('max'))return;on=true;sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;b.setPointerCapture(e.pointerId)});
+b.addEventListener('pointermove',e=>{if(!on)return;el.style.left=Math.min(desk.clientWidth-80,Math.max(-el.offsetWidth+120,ox+e.clientX-sx))+'px';el.style.top=Math.min(desk.clientHeight-120,Math.max(0,oy+e.clientY-sy))+'px'});
+b.addEventListener('pointerup',()=>on=false)}
+function projInit(el){const m=el.querySelector('.fmain');
+const show=pid=>{const p=projects.find(x=>x.id===pid);m.innerHTML=`<div class="pad pj"><span class="tag">${p.tag}</span><div class="big" style="background:${p.bg}">${p.n}</div><p>${p.d}</p><ul>${p.li.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;m.scrollTop=0;
+el.querySelectorAll('.fi').forEach(b=>b.classList.toggle('act',b.dataset.p===pid))};
+el.querySelectorAll('.fi').forEach(b=>b.onclick=()=>show(b.dataset.p));show(projects[0].id)}
+
+const cmds={
+help:()=>'Komutlar:\n  <span class="h">whoami</span>      kimim\n  <span class="h">deneyim</span>     iş geçmişi\n  <span class="h">projeler</span>    proje listesi\n  <span class="h">egitim</span>      eğitim\n  <span class="h">yetenekler</span>  test ve malzemeler\n  <span class="h">polywa</span>      mobil uygulamam\n  <span class="h">iletisim</span>    bağlantılar\n  <span class="h">open</span> &lt;ad&gt;   pencere aç (ör. open projects)\n  <span class="h">date</span>, <span class="h">clear</span>',
+whoami:()=>'Aziz Ahmet Biçer — Polimer Malzeme Mühendisi, Burpol’de Kalite Mühendisi.',
+deneyim:()=>'2025– Kalite Mühendisi · Burpol (4 ekstrüzyon hattı)\n2023–24 Ar-Ge Stajyeri · Demo Plastik (TÜBİTAK 2209-B yürütücüsü)',
+projeler:()=>projects.map(p=>'• '+p.n+'  <span class="y">'+p.tag+'</span>').join('\n'),
+egitim:()=>'Bursa Teknik Üniversitesi — Polimer Malzeme Mühendisliği (2020–2025)\nİngilizce hazırlık: 98/100',
+yetenekler:()=>'Test: MFI · DSC · FTIR · mekanik · termal · yoğunluk\nMalzeme: rPP · ABS · PA · cam elyaf · mineral dolgu\nProses: ekstrüzyon · enjeksiyon',
+polywa:()=>{openApp('polywa');return 'Polywa açılıyor…'},
+iletisim:()=>{openApp('contact');return 'İletişim penceresi açıldı.'},
+date:()=>new Date().toLocaleString('tr-TR'),
+sudo:a=>a.join(' ')==='hire aziz'?'<span class="p">✓ Harika karar. İletişim penceresine bak.</span>':'sudo: izin reddedildi. (ipucu: sudo hire aziz)',
+open:a=>apps[a[0]]?(openApp(a[0]),a[0]+' açıldı.'):'Bilinmeyen pencere. Seçenekler: '+Object.keys(apps).join(', ')};
+function termInit(el){const t=el.querySelector('.term'),o=t.querySelector('.out'),f=t.querySelector('form'),i=f.querySelector('input');
+t.querySelector('#ll').textContent=new Date().toLocaleString('tr-TR');
+t.onclick=()=>i.focus();
+f.onsubmit=e=>{e.preventDefault();const v=i.value.trim();i.value='';
+const line=document.createElement('pre');line.innerHTML='<span class="p">aziz@burpol ~ %</span> ';line.append(v);o.append(line);
+if(!v)return;const [c,...a]=v.toLowerCase().split(/\s+/);
+if(c==='clear'){o.innerHTML='';return}
+const r=document.createElement('pre');r.innerHTML=cmds[c]?cmds[c](a):'zsh: komut bulunamadı: '+c.replace(/[<&>]/g,'')+' — <span class="h">help</span> yaz';o.append(r);t.scrollTop=t.scrollHeight};
+setTimeout(()=>{if(innerWidth>700)i.focus()},50)}
+
+const dockIds=['about','projects','exp','edu','skills','polywa','terminal','contact'];
+const dock=document.getElementById('dock');
+dock.innerHTML=dockIds.map(id=>`<button class="dk" data-id="${id}" aria-label="${apps[id].t}">${apps[id].ic}<span class="tip">${apps[id].t}</span></button>`).join('')+
+`<span class="sep"></span><button class="dk" data-id="sys" aria-label="Bu Profil Hakkında">${apps.sys.ic}<span class="tip">Bu Profil Hakkında</span></button>`;
+dock.querySelectorAll('.dk').forEach(b=>b.onclick=()=>openApp(b.dataset.id));
+function dockState(){dock.querySelectorAll('.dk').forEach(b=>b.classList.toggle('on',!!open[b.dataset.id]))}
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+const items=[...dock.querySelectorAll('.dk')];
+dock.addEventListener('mousemove',e=>items.forEach(b=>{const r=b.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2)),s=54+30*Math.max(0,1-d/130);b.style.width=b.style.height=s+'px'}));
+dock.addEventListener('mouseleave',()=>items.forEach(b=>b.style.width=b.style.height=''))}
+
+const icons=[['about','Hakkımda.txt','doc'],['projects','Projeler','folder'],['exp','Deneyim','folder'],['edu','Eğitim','folder'],['skills','Yetenekler','folder'],['polywa','Polywa.app','pdf']];
+const ib=document.getElementById('icons');
+ib.innerHTML=icons.map(([id,t,k])=>`<button class="di" data-id="${id}">${ico[k]}<span>${t}</span></button>`).join('');
+ib.querySelectorAll('.di').forEach(b=>{b.onclick=e=>{ib.querySelectorAll('.di').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(innerWidth<=700||e.detail===0)openApp(b.dataset.id)};b.ondblclick=()=>openApp(b.dataset.id)});
+document.getElementById('wall').onclick=()=>ib.querySelectorAll('.di').forEach(x=>x.classList.remove('sel'));
+document.getElementById('logo').onclick=()=>openApp('sys');
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openApp(b.dataset.open));
+
+const ck=document.getElementById('clock');
+const tick=()=>{ck.textContent=new Date().toLocaleString('tr-TR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};tick();setInterval(tick,15000);
+
+const h=location.hash.slice(1);openApp(apps[h]?h:'about');
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(apps[k])openApp(k)});
+}
+</script>
+</body>
+</html>
