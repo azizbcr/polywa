@@ -56,6 +56,11 @@ html { color-scheme: light; }
 html.dark { color-scheme: dark; }
 body { background: var(--pw-bg); color: var(--pw-text); }
 .tnum { font-variant-numeric: tabular-nums; }
+/* Table figures line up in columns (property values, comparisons, standards). */
+td, th { font-variant-numeric: tabular-nums; }
+/* Headings break into even lines; body copy avoids a lone last word (Turkish words run long). */
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, dd, figcaption { text-wrap: pretty; }
 /* Barlow Condensed is the heavy industrial display face; headings run tight but not squeezed. */
 .font-display { letter-spacing: 0; }
 h1.font-display, .display-xl { letter-spacing: -0.01em; line-height: 1.02; }

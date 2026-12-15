@@ -105,7 +105,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <Link href="/polymers" className={`${btn} bg-primary text-on-primary hover:bg-[#9A3605]`}>{t('heroCta')}</Link>
             <Link href="/processes/troubleshooting" className={`${btn} bg-white text-ink hover:bg-white/85`}>{h('heroCtaFix')}</Link>
           </div>
-          <form action={`/${locale}/search`} method="get" role="search" className="mt-8 flex w-full max-w-lg items-center gap-2 rounded-sm bg-white p-1.5 pl-4 text-fg shadow-lg">
+          <form action={`/${locale}/search`} method="get" role="search" className="mt-8 flex w-full max-w-lg items-center gap-2 rounded-sm bg-white p-1.5 pl-4 text-fg shadow-lg ring-[#F7782A] focus-within:ring-2">
             <label htmlFor="home-q" className="sr-only">{t('searchLabel')}</label>
             <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0 text-[#6B7480]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
             <input id="home-q" name="q" type="search" placeholder={t('searchHint')} className="min-w-0 flex-1 bg-transparent py-2 text-[15px] text-[#16191D] placeholder:text-[#6B7480] focus:outline-none" />
@@ -340,7 +340,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               </div>
             </fieldset>
             <label htmlFor="qr-q" className="mt-5 block text-sm font-semibold text-fg-muted">{h('quickTextLabel')}</label>
-            <input id="qr-q" name="q" type="text" placeholder={t('searchPlaceholder')} className="mt-1.5 w-full rounded-sm border border-border bg-bg px-3.5 py-3 text-[15px] focus:border-primary focus:outline-none" />
+            <input id="qr-q" name="q" type="text" placeholder={t('searchPlaceholder')} className="mt-1.5 w-full rounded-sm border border-border bg-bg px-3.5 py-3 text-[15px] placeholder:text-fg-muted focus:border-primary focus:outline-none" />
             <button type="submit" className={`${btn} mt-5 w-full bg-ink text-white hover:bg-black`}>{h('quickSubmit')}</button>
           </form>
         </div>
