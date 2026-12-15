@@ -51,7 +51,7 @@ export function TradeNameBrowser({
 
   return (
     <div className="space-y-4">
-      <label className="flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-3 focus-within:border-primary">
+      <label className="flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-3 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
         <span className="sr-only">{labels.search}</span>
         <input
           type="search"

@@ -109,7 +109,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
             value={text}
             onChange={(e) => onText(e.target.value)}
             placeholder={t('placeholder')}
-            className="mt-2 w-full resize-none rounded-lg bg-white/5 px-3.5 py-2.5 text-[15px] text-white ring-1 ring-inset ring-white/15 placeholder:text-white/45 focus:outline-none focus:ring-2 focus:ring-teal"
+            className="mt-2 w-full resize-none rounded-lg bg-white/5 px-3.5 py-2.5 text-[15px] text-white ring-1 ring-inset ring-white/15 placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-teal"
           />
           {readAs.length > 0 && (
             <div className="mt-3">
@@ -237,8 +237,8 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
         )}
         <section className="rounded-lg bg-surface-muted p-5 text-sm">
           <h3 className="font-display font-bold text-fg">{t('how')}</h3>
-          <p className="mt-1 text-fg-muted">{t('howBody')}</p>
-          <p className="mt-2 font-medium text-fg">{t('numericNote')}</p>
+          <p className="mt-1 max-w-[72ch] text-fg-muted">{t('howBody')}</p>
+          <p className="mt-2 max-w-[72ch] font-medium text-fg">{t('numericNote')}</p>
           <p className="mt-2 text-xs text-fg-muted">{t('draft')}</p>
         </section>
       </div>
