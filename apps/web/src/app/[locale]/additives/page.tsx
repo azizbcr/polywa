@@ -25,7 +25,7 @@ export default async function AdditivesPage({ params }: { params: Promise<{ loca
   return (
     <div className="space-y-6">
       <PageHero photo="masterbatch" title={t('title')} lead={t('subtitle')} />
-      <p className="max-w-3xl border-l-2 border-warning pl-4 text-sm text-fg">{t('caveat')}</p>
+      <p className="max-w-3xl rounded-sm border border-warning/45 bg-warning/8 px-4 py-3 text-sm leading-relaxed text-fg">{t('caveat')}</p>
 
       <nav aria-label={t('title')} className="flex flex-wrap gap-x-5 gap-y-1 border-y border-border py-3 text-sm">
         {groups.map((g) => (

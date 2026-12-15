@@ -309,7 +309,7 @@ export function CalculatorView({ calcKey }: { calcKey: string }) {
           </details>
         )}
 
-        <div className="border-l-2 border-primary pl-4 text-sm">
+        <div className="border-t border-border pt-5 text-sm">
           <h2 className="font-display text-lg font-semibold text-fg">{t('common.formula')}</h2>
           <p className="mt-2 text-fg">{tl(`calc.items.${calcKey}.formula`)}</p>
         </div>
