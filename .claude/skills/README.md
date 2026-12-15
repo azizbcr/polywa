@@ -13,10 +13,10 @@ replace it unless asked).
 | unslop | github.com/heydamir/unslop (896748a), by Damir Sokolovsky | CC BY 4.0 |
 | ui-ux-pro-max | github.com/nextlevelbuilder/ui-ux-pro-max-skill (527fd5e), tests removed | MIT |
 | hairline-create, hairline-adopt | github.com/lucasmarkes/hairline (034f4bf) | MIT |
+| taste-skill | github.com/Leonxlnx/taste-skill (952435f); bundled photo library (`assets/photos/img`) and `_demo` images left out to keep the repo light, so use its live photo search or Polywa's own photo registry | MIT |
 | animate, animation-*, ask-emil, break-ui, choreograph, emil-design-eng, find-animation-opportunities, fix-layout-shift, gestures, improve-animations, interrupt-ui, remove-animations, review-animations | github.com/emilkowalski/skills (8660ace); iOS/Expo-only skills left out | MIT |
 
 Not vendored:
-- taste-skill (github.com/Leonxlnx/taste-skill): ~40 MB of assets; install as a plugin locally.
 - frontend-design (anthropics/claude-plugins-official): install as a plugin.
 - Astryx (github.com/meta/astryx): a React component library, not just a skill; adopting it would be a redesign decision.
 - awesome-design-md: used as the format for `/DESIGN.md` instead of copying another brand's file.
