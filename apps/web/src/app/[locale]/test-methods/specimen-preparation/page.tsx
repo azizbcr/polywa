@@ -33,7 +33,7 @@ export default async function SpecimenPrepPage({ params }: { params: Promise<{ l
             <div className="space-y-4">
               <ul className="space-y-2.5">
                 {pick(s.body, locale).map((x) => (
-                  <li key={x} className="max-w-[56ch] border-l-4 border-l-primary/60 pl-4 text-base leading-relaxed text-fg">{x}</li>
+                  <li key={x} className="flex max-w-[56ch] gap-3 text-base leading-relaxed text-fg"><span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 bg-primary" /><span>{x}</span></li>
                 ))}
               </ul>
               {s.standards.length > 0 && (

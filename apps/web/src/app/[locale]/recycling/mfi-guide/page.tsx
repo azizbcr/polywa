@@ -49,12 +49,12 @@ export default async function MfiGuidePage({ params }: { params: Promise<{ local
           <section key={g.slug} id={g.slug} aria-labelledby={`${g.slug}-h`} className="max-w-5xl scroll-mt-20 border-t border-border pt-4">
             <h2 id={`${g.slug}-h`} className="font-display text-xl font-bold text-fg">{pick(g.name, locale)}</h2>
             <div className="mt-3 grid gap-4 md:grid-cols-2">
-              <div className="border-l-2 border-border pl-3">
+              <div className="border-t border-border pt-3">
                 <h3 className="font-semibold text-fg">↑ {t('up')}</h3>
                 <p className="mb-2 text-xs text-fg-muted">{t('upHint')}</p>
                 <MarkList items={pick(g.up, locale)} mark="?" tone="text-warning" />
               </div>
-              <div className="border-l-2 border-border pl-3">
+              <div className="border-t border-border pt-3">
                 <h3 className="font-semibold text-fg">↓ {t('down')}</h3>
                 <p className="mb-2 text-xs text-fg-muted">{t('downHint')}</p>
                 <MarkList items={pick(g.down, locale)} mark="?" tone="text-warning" />

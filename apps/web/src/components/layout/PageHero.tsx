@@ -8,7 +8,7 @@ import { Link } from '@/i18n/navigation';
  */
 export function PageHero({ photo, title, lead, position = '50% 50%', back }: { photo: PhotoKey; title: ReactNode; lead?: ReactNode; position?: string; back?: { href: string; label: string } }) {
   return (
-    <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden bg-navy text-white lg:-mt-10">
+    <header className="relative -mt-5 mx-[calc(50%-50vw)] mb-10 overflow-hidden bg-navy text-white lg:-mt-10 lg:mb-14">
       <img
         src={photoUrl(photo, 1600)}
         srcSet={[800, 1200, 1600, 2400].map((w) => `${photoUrl(photo, w)} ${w}w`).join(', ')}
