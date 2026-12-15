@@ -92,9 +92,9 @@ export function MachineExplorer({
                 {part.name}
               </p>
               <p className="mt-1 text-xs font-semibold text-teal">{labels.does}</p>
-              <p className="mt-1 text-[15px] leading-relaxed text-white/85">{part.does}</p>
+              <p className="mt-1 text-base leading-relaxed text-white/85">{part.does}</p>
               {part.points && part.points.length > 0 && (
-                <ul className="mt-3 space-y-1.5 text-[14px] leading-snug text-white/80">
+                <ul className="mt-3 space-y-1.5 text-sm leading-snug text-white/80">
                   {part.points.map((x) => (
                     <li key={x} className="flex gap-2"><span aria-hidden className="font-bold text-[#34D399]">+</span>{x}</li>
                   ))}
@@ -103,7 +103,7 @@ export function MachineExplorer({
             </div>
             <div className="rounded-lg border border-[#F0A030]/30 bg-[#F0A030]/[0.07] p-3.5">
               <p className="text-xs font-semibold text-[#F5B544]">{labels.watch}</p>
-              <p className="mt-1 text-[14.5px] leading-relaxed text-white/85">{part.watch}</p>
+              <p className="mt-1 text-base leading-relaxed text-white/85">{part.watch}</p>
             </div>
           </div>
         )}

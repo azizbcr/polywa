@@ -23,7 +23,7 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
   const t = await getTranslations('quality');
   const terms = GLOSSARY.filter((g) => g.category === 'quality').sort((a, b) => pick(a.term, locale).localeCompare(pick(b.term, locale), locale));
   const date = new Intl.DateTimeFormat(locale === 'tr' ? 'tr-TR' : 'en-GB', { dateStyle: 'long' }).format(new Date(QUALITY_CHECKED_ON));
-  const h2 = 'font-display text-2xl font-bold text-fg sm:text-3xl';
+  const h2 = 'font-display text-section font-bold text-fg';
   const sections = [
     ['map', t('mapTitle')],
     ['standards', t('standardsTitle')],
@@ -42,11 +42,11 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
         <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:px-8 lg:py-14">
           <div>
             <p className="w-fit rounded-sm border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{t('heroBadge')}</p>
-            <h1 className="mt-4 font-display text-[2.4rem] font-bold leading-[1.05] sm:text-5xl">
+            <h1 className="mt-4 font-display text-title font-bold">
               {t('title')}
               <span className="text-gradient">.</span>
             </h1>
-            <p className="mt-5 max-w-[56ch] text-[17px] leading-relaxed text-[#C9D3DF]">{t('lead')}</p>
+            <p className="mt-5 max-w-[56ch] text-lead leading-relaxed text-[#C9D3DF]">{t('lead')}</p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {['iso-9001', 'iatf-16949', '8d', 'ishikawa', 'five-why', 'capability'].map((s) => {
                 const x = QMS_STANDARDS.find((q) => q.slug === s) ?? QUALITY_TOOLS.find((q) => q.slug === s)!;
@@ -157,12 +157,12 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
           {QUALITY_CASES.map((c) => (
             <li key={c.slug}>
               <Link href={`/quality/cases/${c.slug}`} className="group flex h-full flex-col rounded-md bg-navy p-5 text-white hover:bg-[#242930] sm:p-6">
-                <span className="w-fit rounded-sm border border-[#FBBF24]/50 bg-[#FBBF24]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#FBBF24]">{t('case.fictional')}</span>
+                <span className="w-fit rounded-sm border border-[#FBBF24]/50 bg-[#FBBF24]/10 px-2.5 py-0.5 text-xs font-semibold text-[#FBBF24]">{t('case.fictional')}</span>
                 <span className="mt-3 font-display text-xl font-bold leading-snug group-hover:text-teal">{pick(c.title, locale)}</span>
                 <span className="mt-2 text-sm leading-relaxed text-[#C9D3DF]">{pick(c.summary, locale)}</span>
                 <span className="mt-auto flex flex-wrap gap-1.5 pt-4">
                   {c.tools.slice(0, 6).map((s) => (
-                    <span key={s} className="rounded-sm border border-white/15 px-2 py-0.5 text-[11px] font-semibold text-[#93A3B5]">{getQualityTool(s)!.abbr}</span>
+                    <span key={s} className="rounded-sm border border-white/15 px-2 py-0.5 text-xs font-semibold text-[#93A3B5]">{getQualityTool(s)!.abbr}</span>
                   ))}
                 </span>
               </Link>
@@ -191,7 +191,7 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
                   const href = a.page ? `/quality/${a.page}` : a.term ? `/glossary/${a.term}` : null;
                   return (
                     <tr key={a.abbr} className="border-t border-border hover:bg-primary/5">
-                      <th scope="row" className="sticky left-0 whitespace-nowrap bg-surface px-4 py-2.5 text-left font-mono text-[13px] font-bold text-teal">
+                      <th scope="row" className="sticky left-0 whitespace-nowrap bg-surface px-4 py-2.5 text-left font-mono text-label font-medium text-teal">
                         {href ? <Link href={href} className="hover:underline">{a.abbr}</Link> : a.abbr}
                       </th>
                       <td className="px-4 py-2.5 text-fg">{a.expansion}</td>
@@ -233,7 +233,7 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
 
       <section id="sources" className="scroll-mt-24 space-y-3">
         <h2 className={h2}>{t('sourcesTitle')}</h2>
-        <p className="max-w-3xl text-sm text-fg-muted">{t('sourcesLead', { date })}</p>
+        <p className="max-w-[60ch] text-sm text-fg-muted">{t('sourcesLead', { date })}</p>
         <ul className="grid border-t border-border sm:grid-cols-2 sm:gap-x-8">
           {QUALITY_SOURCES.map((s) => (
             <li key={s.key} className="border-b border-border py-3 text-sm">

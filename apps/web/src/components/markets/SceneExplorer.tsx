@@ -135,7 +135,7 @@ export function SceneExplorer({
                 {part.name}
               </p>
               <p className="mt-2 text-xs font-semibold text-teal">{labels.why}</p>
-              <p className="mt-1 text-[15px] leading-relaxed text-white/85">{part.why}</p>
+              <p className="mt-1 text-base leading-relaxed text-white/85">{part.why}</p>
             </div>
             <div>
               <p className="text-xs font-semibold text-white/60">{labels.polymers}</p>
@@ -143,7 +143,7 @@ export function SceneExplorer({
                 {part.polymers.map((pl) => (
                   <li key={pl.slug}>
                     <Link href={`/polymers/${pl.slug}`} className="group flex items-center gap-3 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 hover:border-teal/60">
-                      <span className="min-w-14 rounded bg-teal/15 px-2 py-0.5 text-center font-mono text-xs font-semibold text-teal">{pl.abbr}</span>
+                      <span className="min-w-14 rounded bg-teal/15 px-2 py-0.5 text-center font-mono text-xs font-medium text-teal">{pl.abbr}</span>
                       <span className="text-sm text-white/85 group-hover:text-white">{pl.name}</span>
                     </Link>
                   </li>

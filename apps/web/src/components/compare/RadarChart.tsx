@@ -2,7 +2,7 @@ import type { RadarAxis } from '@/lib/compare/compare';
 import { Marker, SERIES, SHAPES } from './series';
 
 /** Hand-rolled SVG radar (no chart dependency). Each vertex carries a native tooltip with the raw value. */
-export function RadarChart({ axes, series, format, labelClassName = 'text-[13px]' }: { axes: RadarAxis[]; series: string[]; format: (n: number) => string; labelClassName?: string }) {
+export function RadarChart({ axes, series, format, labelClassName = 'text-label' }: { axes: RadarAxis[]; series: string[]; format: (n: number) => string; labelClassName?: string }) {
   const W = 600;
   const H = 380;
   const cx = W / 2;

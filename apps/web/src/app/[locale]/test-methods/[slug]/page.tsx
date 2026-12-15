@@ -43,7 +43,7 @@ export default async function TestMethodPage({ params }: Params) {
   const seen = new Set<string>();
   const termLabels = { open: tp('defect.termOpen'), close: tp('defect.termClose') };
   const tt = (text: string, id: string) => <TermText text={text} locale={locale} seen={seen} idPrefix={id} labels={termLabels} />;
-  const heading = 'font-display text-[1.75rem] font-bold leading-tight text-fg';
+  const heading = 'font-display text-section font-bold text-fg';
 
   return (
     <article className="space-y-12">
@@ -54,8 +54,8 @@ export default async function TestMethodPage({ params }: Params) {
           <div>
             <Link href="/test-methods" className="inline-block text-sm text-teal hover:underline">← {t2('title')}</Link>
             <p className="mt-6 w-fit rounded-sm border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{t2(`categories.${m.category}`)}</p>
-            <h1 className="mt-3 font-display text-[2.3rem] font-bold leading-[1.05] sm:text-5xl">{pick(m.name, locale)}</h1>
-            <p className="mt-5 max-w-[48ch] text-[17px] leading-relaxed text-[#C9D3DF]">{pick(m.measures, locale)}</p>
+            <h1 className="mt-3 font-display text-title font-bold">{pick(m.name, locale)}</h1>
+            <p className="mt-5 max-w-[48ch] text-lead leading-relaxed text-[#C9D3DF]">{pick(m.measures, locale)}</p>
             <p className="mt-5 flex max-w-[48ch] items-start gap-2.5 text-sm text-[#C9D3DF]">
               <IconTesting className="mt-0.5 size-5 shrink-0 text-teal" />
               <span><span className="text-[#93A3B5]">{t2('instrument')}: </span>{pick(m.instrument, locale)}</span>
@@ -73,14 +73,14 @@ export default async function TestMethodPage({ params }: Params) {
 
       <section className="grid gap-6 lg:grid-cols-[14rem_1fr]">
         <h2 className={heading}>{t('principle')}</h2>
-        <p className="max-w-[68ch] text-[17px] leading-relaxed text-fg">{tt(pick(m.principle, locale), 'p')}</p>
+        <p className="max-w-[56ch] text-lead leading-relaxed text-fg">{tt(pick(m.principle, locale), 'p')}</p>
       </section>
 
       <section className="grid gap-6 lg:grid-cols-[14rem_1fr]">
         <h2 className={heading}>{t('useItFor')}</h2>
         <ul className="grid gap-3 sm:grid-cols-2">
           {pick(m.useItFor, locale).map((x, i) => (
-            <li key={x} className="flex gap-3 rounded-md border border-border bg-surface p-4 text-[15px] leading-relaxed text-fg"><span aria-hidden className="mt-2 size-2 shrink-0 bg-primary" /><span>{tt(x, `u${i}`)}</span></li>
+            <li key={x} className="flex gap-3 rounded-md border border-border bg-surface p-4 text-base leading-relaxed text-fg"><span aria-hidden className="mt-2 size-2 shrink-0 bg-primary" /><span>{tt(x, `u${i}`)}</span></li>
           ))}
         </ul>
       </section>
@@ -89,8 +89,8 @@ export default async function TestMethodPage({ params }: Params) {
         <h2 className={heading}>{t('report')}</h2>
         <ul className="grid gap-2 sm:grid-cols-2">
           {pick(m.report, locale).map((x) => (
-            <li key={x} className="flex items-start gap-3 rounded-lg border border-border bg-surface p-4 text-[15px] leading-snug text-fg">
-              <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-[4px] border-[1.5px] border-teal text-[11px] font-bold text-teal">✓</span>
+            <li key={x} className="flex items-start gap-3 rounded-lg border border-border bg-surface p-4 text-base leading-snug text-fg">
+              <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-[4px] border-[1.5px] border-teal text-xs font-bold text-teal">✓</span>
               {x}
             </li>
           ))}
@@ -103,7 +103,7 @@ export default async function TestMethodPage({ params }: Params) {
             <h2 className={heading}>{t('standards')}</h2>
             <div className="space-y-3">
               {std.standards.length > 0 && <StandardsList items={std.standards} locale={locale} />}
-              {std.noStandardNote && <p className="max-w-[68ch] rounded-lg border border-dashed border-border p-4 text-[15px] leading-relaxed text-fg-muted">{pick(std.noStandardNote, locale)}</p>}
+              {std.noStandardNote && <p className="max-w-[56ch] rounded-lg border border-dashed border-border p-4 text-base leading-relaxed text-fg-muted">{pick(std.noStandardNote, locale)}</p>}
             </div>
           </section>
 
@@ -112,7 +112,7 @@ export default async function TestMethodPage({ params }: Params) {
             <div className="space-y-6">
               <ol className="space-y-3">
                 {pick(std.specimen, locale).map((x, i) => (
-                  <li key={x} className="flex items-start gap-3 text-[16px] leading-relaxed text-fg">
+                  <li key={x} className="flex items-start gap-3 text-base leading-relaxed text-fg">
                     <span aria-hidden className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary tnum">{i + 1}</span>
                     <span>{tt(x, `s${i}`)}</span>
                   </li>
@@ -120,13 +120,13 @@ export default async function TestMethodPage({ params }: Params) {
               </ol>
               <div className="rounded-lg border border-border bg-surface p-4">
                 <h3 className="text-sm font-semibold text-fg">{t('conditioning')}</h3>
-                <ul className="mt-2 space-y-1.5 text-[15px] leading-relaxed text-fg">
+                <ul className="mt-2 space-y-1.5 text-base leading-relaxed text-fg">
                   {pick(std.conditioning, locale).map((x) => <li key={x} className="pl-4 [text-indent:-1rem] before:mr-2 before:text-teal before:content-['•']">{x}</li>)}
                 </ul>
               </div>
               <div className="rounded-lg border border-[#F59E0B]/40 bg-[#F59E0B]/5 p-4">
                 <h3 className="text-sm font-semibold text-fg">{t('pitfalls')}</h3>
-                <ul className="mt-2 space-y-1.5 text-[15px] leading-relaxed text-fg">
+                <ul className="mt-2 space-y-1.5 text-base leading-relaxed text-fg">
                   {pick(std.pitfalls, locale).map((x) => <li key={x} className="pl-4 [text-indent:-1rem] before:mr-2 before:text-[#F59E0B] before:content-['!']">{x}</li>)}
                 </ul>
               </div>
@@ -145,7 +145,7 @@ export default async function TestMethodPage({ params }: Params) {
       )}
 
       <DraftNote review={m.review} />
-      <p className="max-w-3xl text-sm text-fg-muted">{t('standardsNote')}</p>
+      <p className="max-w-[60ch] text-sm text-fg-muted">{t('standardsNote')}</p>
     </article>
   );
 }

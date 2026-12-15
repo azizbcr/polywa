@@ -39,7 +39,7 @@ export function EightDFlow({ steps, labels }: { steps: EightDStepView[]; labels:
                 >
                   {x.step}
                 </button>
-                <span className={`mt-2 text-center text-[11px] leading-tight ${on ? 'font-semibold text-white' : 'text-[#93A3B5]'}`}>{x.name}</span>
+                <span className={`mt-2 text-center text-xs leading-tight ${on ? 'font-semibold text-white' : 'text-[#93A3B5]'}`}>{x.name}</span>
               </li>
             );
           })}
@@ -52,7 +52,7 @@ export function EightDFlow({ steps, labels }: { steps: EightDStepView[]; labels:
         </p>
         <ul className="mt-3 space-y-2">
           {s.points.map((p) => (
-            <li key={p} className="flex gap-2.5 text-[15px] leading-relaxed text-[#E8EEF5]">
+            <li key={p} className="flex gap-2.5 text-base leading-relaxed text-[#E8EEF5]">
               <span aria-hidden className="mt-2 inline-block size-1.5 shrink-0 rounded-full bg-[#F7782A]" />
               {p}
             </li>

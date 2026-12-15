@@ -177,7 +177,7 @@ export function MorphologyViz({ kind, labels }: { kind: MorphKind; labels: Morph
         )}
       </svg>
       <figcaption className="border-t border-white/10 bg-[#16191D]/80 p-4 sm:p-5">
-        <p key={String(on)} className="mv-cap max-w-[70ch] text-[15px] leading-relaxed text-white/85">
+        <p key={String(on)} className="mv-cap max-w-[56ch] text-base leading-relaxed text-white/85">
           {on ? labels.captionB : labels.captionA}
         </p>
         <p className="mt-2 text-xs text-white/45">{labels.lead}</p>

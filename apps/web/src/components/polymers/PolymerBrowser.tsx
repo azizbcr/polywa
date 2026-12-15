@@ -46,10 +46,10 @@ export function PolymerBrowser({ items, categories }: { items: BrowserItem[]; ca
         <Plaque abbreviation={p.abbreviation} structureClass={p.structureClass} size="sm" className="mt-0.5" />
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-baseline gap-x-2">
-            <span className="font-display text-[17px] font-bold leading-tight text-fg group-hover:text-primary">{p.name || p.abbreviation}</span>
+            <span className="font-display text-ui font-bold leading-tight text-fg group-hover:text-primary">{p.name || p.abbreviation}</span>
             <span className="text-sm font-medium text-fg-muted">{p.abbreviation}</span>
           </span>
-          <span className="mt-0.5 block text-[13px] text-fg-muted">
+          <span className="mt-0.5 block text-label text-fg-muted">
             {tp(`structureClass.${p.structureClass}` as 'structureClass.thermoplastic')}
             {p.morphology !== 'not_applicable' && <>, {tp(`morphologyValues.${p.morphology}` as 'morphologyValues.amorphous').toLocaleLowerCase()}</>}
           </span>

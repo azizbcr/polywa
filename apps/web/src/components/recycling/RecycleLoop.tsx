@@ -55,7 +55,7 @@ export function RecycleLoop({ center, stations, note }: { center: string; statio
           );
         })}
       </svg>
-      <figcaption className="px-2 pb-1 text-[13px] text-white/60">{note}</figcaption>
+      <figcaption className="px-2 pb-1 text-label text-white/60">{note}</figcaption>
     </figure>
   );
 }
