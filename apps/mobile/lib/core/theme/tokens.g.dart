@@ -22,6 +22,7 @@ abstract final class LightColors {
   static const success = Color(0xFF047857);
   static const warning = Color(0xFF92400E);
   static const danger = Color(0xFFB91C1C);
+  static const info = Color(0xFF2F5D7C);
   static const focus = Color(0xFFB94207);
 }
 
@@ -38,11 +39,12 @@ abstract final class DarkColors {
   static const success = Color(0xFF34D399);
   static const warning = Color(0xFFFBBF24);
   static const danger = Color(0xFFF87171);
+  static const info = Color(0xFF8DBBDD);
   static const focus = Color(0xFFF58A3D);
 }
 
 abstract final class ChartColors {
-  static const series = <Color>[Color(0xFFB94207), Color(0xFF2F5D7C), Color(0xFFE0A100), Color(0xFF8A939D), Color(0xFF7A4E9C)];
+  static const series = <Color>[Color(0xFFB94207), Color(0xFF2F5D7C), Color(0xFF2C8A6E), Color(0xFFA87A00), Color(0xFF5E6772)];
 }
 
 abstract final class Space {

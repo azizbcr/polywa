@@ -17,8 +17,8 @@ export interface RecPolymer {
 }
 
 const FIT_STYLE: Record<FitLevel | 'none', string> = {
-  strong: 'bg-success/12 text-success',
-  grades: 'bg-primary/10 text-primary',
+  strong: 'bg-success/[0.07] text-success',
+  grades: 'bg-warning/10 text-warning',
   weak: 'bg-danger/10 text-danger',
   none: 'bg-surface-muted text-fg-muted',
 };
@@ -183,10 +183,10 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
               )}
             </div>
             {unknown.length > 0 && (
-              <p className="border-l-[3px] border-border bg-surface-muted/60 px-3.5 py-2.5 text-sm text-fg-muted">{t('unknownWords', { words: unknown.join(', ') })}</p>
+              <p className="rounded-sm border border-border bg-surface-muted/60 px-3.5 py-2.5 text-sm text-fg-muted">{t('unknownWords', { words: unknown.join(', ') })}</p>
             )}
             {caveats.map((n) => (
-              <p key={n.key} className="border-l-[3px] border-warning bg-warning/8 px-3.5 py-2.5 text-sm text-fg">
+              <p key={n.key} className="rounded-sm border border-warning/40 bg-warning/[0.09] px-3.5 py-2.5 text-sm text-fg">
                 <span className="font-semibold">{pick(n.label, locale)}: </span>
                 {pick(n.caveat!, locale)}
               </p>
@@ -262,7 +262,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
                 <span className="text-fg">{fr.why.length ? fr.why.map((w) => pick(w, locale)).join(' · ') : t(`fit.${lv}`)}</span>
                 <span className="text-fg-muted"> · {t(`src.${fr.source}`)}</span>
                 {fr.hint && (
-                  <span className="mt-0.5 block text-primary">
+                  <span className="mt-0.5 block text-warning">
                     {t('gradeHint')}: {pick(fr.hint.text, locale)}
                     {fr.hint.see && bySlug.get(fr.hint.see) && (
                       <>

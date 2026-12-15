@@ -7,6 +7,7 @@ import { ChipLinks } from '@/components/content/ChipLinks';
 import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
 import { pick } from '@/lib/content/locale';
+import { Notice } from '@/components/content/Notice';
 import { pageMeta } from '@/lib/seo';
 import { QualityTableView } from '@/components/quality/QualityTableView';
 import { CaseEightD, CaseFishbone, CasePareto, CaseWhys } from '@/components/quality/QualityWidgetView';
@@ -78,7 +79,7 @@ export default async function QualityCasePage({ params }: Params) {
         </div>
       </header>
 
-      <p className="max-w-3xl border-l-2 border-warning pl-4 text-sm text-fg-muted">{t('case.fictionalNote')}</p>
+      <div className="max-w-3xl"><Notice tone="warning">{t('case.fictionalNote')}</Notice></div>
 
       {step(t('case.complaint'), (
         <blockquote className="relative rounded-md border border-danger/40 bg-danger/5 p-5 text-[16px] leading-relaxed text-fg">

@@ -39,10 +39,10 @@ export default async function RecycledPolymerPage({ params }: Params) {
   const termLabels = { open: tp('defect.termOpen'), close: tp('defect.termClose') };
   const tt = (text: string, id: string) => <TermText text={text} locale={locale} seen={seen} idPrefix={id} labels={termLabels} />;
   const blocks = [
-    ['sources', r.sources, '•', 'text-primary', 'border-l-primary'],
-    ['challenges', r.challenges, '!', 'text-warning', 'border-l-warning'],
-    ['tips', r.processingTips, '+', 'text-success', 'border-l-success'],
-    ['qcFocus', r.qcFocus, '✓', 'text-accent', 'border-l-accent'],
+    ['sources', r.sources, '•', 'text-primary', 'bg-primary'],
+    ['challenges', r.challenges, '!', 'text-warning', 'bg-warning'],
+    ['tips', r.processingTips, '+', 'text-success', 'bg-success'],
+    ['qcFocus', r.qcFocus, '✓', 'text-info', 'bg-info'],
   ] as const;
   const short = `r${r.slug.slice(1).toUpperCase()}`;
 
@@ -68,9 +68,9 @@ export default async function RecycledPolymerPage({ params }: Params) {
       </header>
 
       <div className="grid gap-5 md:grid-cols-2">
-        {blocks.map(([key, list, mark, tone, border]) => (
-          <section key={key} className={`rounded-xl border border-border border-l-4 ${border} bg-surface p-5`}>
-            <h2 className="mb-3 font-display text-xl font-bold text-fg">{t(key)}</h2>
+        {blocks.map(([key, list, mark, tone, swatch]) => (
+          <section key={key} className="rounded-xl border border-border bg-surface p-5">
+            <h2 className="mb-3 flex items-center gap-2.5 font-display text-xl font-bold text-fg"><span aria-hidden className={`size-2.5 shrink-0 ${swatch}`} />{t(key)}</h2>
             <ul className="space-y-2.5">
               {pick(list, locale).map((x, i) => (
                 <li key={x} className="flex gap-2.5 text-[15px] leading-relaxed text-fg">

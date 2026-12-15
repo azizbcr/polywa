@@ -78,7 +78,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <label htmlFor="home-q" className="sr-only">{t('searchLabel')}</label>
               <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0 text-[#6B7480]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
               <input id="home-q" name="q" type="search" autoComplete="off" placeholder={t('searchHint')} className="min-w-0 flex-1 bg-transparent py-2.5 text-[16px] text-[#16191D] placeholder:text-[#5A626D] focus:outline-none" />
-              <button type="submit" className="rounded-sm bg-primary px-5 py-3 font-display text-[16px] font-semibold text-white hover:bg-[#9A3605]">{t('searchButton')}</button>
+              <button type="submit" className="rounded-sm bg-primary px-5 py-3 font-display text-[16px] font-semibold text-white hover:bg-[#9A3605] dark:bg-band">{t('searchButton')}</button>
             </form>
             <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[15px]">
               <span className="text-white/70">{t('popular')}:</span>
@@ -164,7 +164,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </section>
 
       {/* Quick recommendation: orange band with a white form card; submits to the recommender. */}
-      <section aria-labelledby="qr-h" className={`${bleed} bg-primary text-white`}>
+      <section aria-labelledby="qr-h" className={`${bleed} bg-primary text-white dark:bg-band`}>
         <div className={`${inner} grid grid-cols-[minmax(0,1fr)] gap-10 py-14 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16 lg:py-20`}>
           <div>
             <h2 id="qr-h" className="font-display text-4xl font-bold leading-tight lg:text-5xl">{h('quickTitle')}</h2>

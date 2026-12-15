@@ -72,7 +72,7 @@ export default async function EditorialPage({ params }: { params: Promise<{ loca
             <details key={q} className="group">
               <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3.5 font-semibold text-fg hover:bg-surface-muted [&::-webkit-details-marker]:hidden">
                 {q}
-                <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-sm bg-primary text-lg leading-none text-white"><span className="transition-transform group-open:rotate-45">+</span></span>
+                <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-sm bg-primary text-lg leading-none text-white dark:bg-band"><span className="transition-transform group-open:rotate-45">+</span></span>
               </summary>
               <p className="max-w-[70ch] px-5 pb-5 text-[15px] leading-relaxed text-fg-muted">{a}</p>
             </details>

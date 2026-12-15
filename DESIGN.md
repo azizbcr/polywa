@@ -36,9 +36,21 @@ Karşılaştır, Malzeme öner, Hatayı çöz) are a real sequence and may be nu
 - Light: text `#16191D`, muted `#4E5661`. Dark: text `#EEF0F2`, muted `#A3ABB5`.
 - On orange bands use solid white text (white at 90% opacity fails contrast).
 
+### Colour roles
+- Orange = brand and action (buttons, links, active strip). Do not spend it on status or info.
+- Orange bands with white text (menu strip, quick-recommend band, search button) use
+  `bg-primary dark:bg-band`: `band` is always `#B94207`, because the dark-theme primary
+  `#F58A3D` with white text fails contrast (2.4:1).
+
 ### Status and charts
-- Success `#047857`, warning `#92400E`, danger `#B91C1C` (light theme).
-- Chart series: `#B94207`, `#2F5D7C`, `#E0A100`, `#8A939D`, `#7A4E9C`.
+- Success `#047857`, warning `#92400E`, danger `#B91C1C`, info steel blue `#2F5D7C`
+  (dark: `#34D399`, `#FBBF24`, `#F87171`, `#8DBBDD`).
+- Status notes (`components/content/Notice.tsx`): tinted box with a full hairline border in the
+  tone's hue plus a leading glyph. No coloured stripe down one side.
+- Recommender fit chips: strong = success, depends on grade = warning (amber), weak = danger.
+- Chart series (compare radar), fixed by selection slot, same hue order in both themes:
+  orange `#B94207`, steel blue `#2F5D7C`, green `#2C8A6E`, mustard `#A87A00`
+  (dark: `#F58A3D`, `#7FB0D6`, `#3FBF95`, `#E0B13A`). Each slot also has its own marker shape.
 
 ## Typography
 
