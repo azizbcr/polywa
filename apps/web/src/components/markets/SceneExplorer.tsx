@@ -170,7 +170,7 @@ const CSS = `
 @keyframes sx-ping{0%{opacity:.35;transform:scale(.7)}70%,100%{opacity:0;transform:scale(1.6)}}
 .sx .sx-ring{animation:sx-ring 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes sx-ring{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.15);opacity:.6}}
-.sx .sx-dot:focus-visible circle:last-of-type{stroke-width:3}
+.sx .sx-dot:focus-visible circle:last-of-type{stroke:#fff;stroke-width:3}
 .sx .sx-card{animation:sx-card .3s ease-out}
 @keyframes sx-card{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 html.calm-motion{.sx *{animation:none!important;transition:none!important}}
