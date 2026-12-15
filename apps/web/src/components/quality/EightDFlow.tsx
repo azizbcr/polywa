@@ -25,7 +25,7 @@ export function EightDFlow({ steps, labels }: { steps: EightDStepView[]; labels:
       <div className="-mx-2 overflow-x-auto px-2 pb-2">
         <ol className="relative flex min-w-[36rem] justify-between">
           <span aria-hidden className="absolute left-5 right-5 top-5 h-1 rounded bg-white/10" />
-          <span aria-hidden className="absolute left-5 top-5 h-1 rounded bg-gradient-to-r from-[#8FB3D1] to-[#F7782A] transition-all duration-500" style={{ width: `calc((100% - 2.5rem) * ${i / (steps.length - 1)})` }} />
+          <span aria-hidden className="absolute left-5 right-5 top-5 h-1 origin-left rounded bg-[#F7782A] transition-transform duration-500 ease-[cubic-bezier(0.45,0,0.55,1)]" style={{ transform: `scaleX(${i / (steps.length - 1)})` }} />
           {steps.map((x, k) => {
             const on = k === i;
             const past = k < i;
@@ -62,7 +62,11 @@ export function EightDFlow({ steps, labels }: { steps: EightDStepView[]; labels:
       <div className="mt-4 flex flex-wrap gap-2">
         <button type="button" disabled={i === 0} onClick={() => { setI(i - 1); setPlaying(false); }} className="rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-[#C9D3DF] hover:border-white/40 disabled:opacity-40">← {labels.prev}</button>
         <button type="button" disabled={i === steps.length - 1} onClick={() => { setI(i + 1); setPlaying(false); }} className="rounded-lg border border-white/15 px-4 py-2 text-sm font-semibold text-[#C9D3DF] hover:border-white/40 disabled:opacity-40">{labels.next} →</button>
-        <button type="button" onClick={() => setPlaying(!playing)} className="rounded-lg bg-[#F7782A] px-4 py-2 text-sm font-bold text-[#16191D]">{playing ? `❚❚ ${labels.pause}` : `▶ ${labels.play}`}</button>
+        <button type="button" onClick={() => setPlaying(!playing)} className="rounded-lg bg-[#F7782A] px-4 py-2 text-sm font-bold text-[#16191D]">{playing ? (
+          <><svg aria-hidden viewBox="0 0 16 16" className="mr-1.5 inline size-3.5 align-[-2px]" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" /><rect x="9.5" y="2" width="3.5" height="12" /></svg>{labels.pause}</>
+        ) : (
+          <><svg aria-hidden viewBox="0 0 16 16" className="mr-1.5 inline size-3.5 align-[-2px]" fill="currentColor"><path d="M4 2v12l10-6z" /></svg>{labels.play}</>
+        )}</button>
       </div>
       <style>{`.ed-in{animation:ed-in .4s ease-out}@keyframes ed-in{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}`}</style>
     </figure>

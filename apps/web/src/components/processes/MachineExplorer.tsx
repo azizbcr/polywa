@@ -118,7 +118,7 @@ const CSS = `
 @keyframes mx-hl{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
 .mx .mx-ping{animation:mx-ping 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes mx-ping{0%{opacity:.35;transform:scale(.7)}70%,100%{opacity:0;transform:scale(1.5)}}
-.mx .mx-dot:focus-visible circle:last-of-type{stroke-width:3}
+.mx .mx-dot:focus-visible circle:last-of-type{stroke:#fff;stroke-width:3}
 .mx .mx-card{animation:mx-card .3s ease-out}
 @keyframes mx-card{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 html.calm-motion{.mx *{animation:none!important}}

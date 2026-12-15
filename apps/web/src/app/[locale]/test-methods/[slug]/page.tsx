@@ -80,7 +80,7 @@ export default async function TestMethodPage({ params }: Params) {
         <h2 className={heading}>{t('useItFor')}</h2>
         <ul className="grid gap-3 sm:grid-cols-2">
           {pick(m.useItFor, locale).map((x, i) => (
-            <li key={x} className="rounded-lg border border-border border-l-4 border-l-primary bg-surface p-4 text-[15px] leading-relaxed text-fg">{tt(x, `u${i}`)}</li>
+            <li key={x} className="flex gap-3 rounded-md border border-border bg-surface p-4 text-[15px] leading-relaxed text-fg"><span aria-hidden className="mt-2 size-2 shrink-0 bg-primary" /><span>{tt(x, `u${i}`)}</span></li>
           ))}
         </ul>
       </section>

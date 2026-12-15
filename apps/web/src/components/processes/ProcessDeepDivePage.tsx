@@ -17,7 +17,7 @@ import { polymerNames } from '@/lib/content/polymer-names';
 import { heroImg } from '@/lib/photo';
 
 const PRODUCT_PHOTOS: Partial<Record<string, PhotoKey>> = { pipe: 'pipes', cable: 'cables' };
-const ZONE_TONES = ['border-t-[#8FB3D1]', 'border-t-[#F0A030]', 'border-t-[#FF7A3C]', 'border-t-[#F7782A]', 'border-t-[#93A3B5]', 'border-t-[#34D399]'];
+const ZONE_TONES = ['bg-[#8FB3D1]', 'bg-[#F0A030]', 'bg-[#FF7A3C]', 'bg-[#F7782A]', 'bg-[#93A3B5]', 'bg-[#34D399]'];
 const HERO_PHOTOS: Partial<Record<string, PhotoKey>> = { 'injection-molding': 'moldingLine', 'twin-screw-compounding': 'masterbatch', 'blow-molding': 'bottles', thermoforming: 'containers', 'composite-processing': 'hexagons' };
 
 /** Long-form process page: interactive line, screw zones, settings, products, start-up, comparison, defects. */
@@ -103,8 +103,8 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
         </div>
         <ol className="grid gap-4 md:grid-cols-3">
           {deep.stages.map((z, i) => (
-            <li key={z.key} className={`rounded-xl border border-border border-t-4 ${ZONE_TONES[i]} bg-surface p-5`}>
-              <p className="font-mono text-xs text-fg-muted">{i + 1} / {deep.stages.length}</p>
+            <li key={z.key} className="rounded-md border border-border bg-surface p-5">
+              <p className="flex items-center gap-2 font-mono text-xs text-fg-muted"><span aria-hidden className={`h-1 w-8 ${ZONE_TONES[i]}`} />{i + 1} / {deep.stages.length}</p>
               <h3 className="mt-1 font-display text-lg font-bold text-fg">{z.name[loc]}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-fg">{tt(z.does[loc], `z-${i}`)}</p>
             </li>
