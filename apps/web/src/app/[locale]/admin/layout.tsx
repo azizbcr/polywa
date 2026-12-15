@@ -23,6 +23,7 @@ export default async function AdminLayout({ children, params }: { children: Reac
         <nav className="flex gap-3 text-sm">
           <Link href="/admin" className="text-primary hover:underline">{t('nav.overview')}</Link>
           <Link href="/admin/sources" className="text-primary hover:underline">{t('nav.sources')}</Link>
+          <Link href="/admin/cv-downloads" className="text-primary hover:underline">{locale === 'tr' ? 'CV indirenler' : 'CV downloads'}</Link>
         </nav>
       </div>
       {children}
