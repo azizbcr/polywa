@@ -32,44 +32,52 @@ export default async function TestEquipmentPage({ params }: { params: Promise<{ 
           </a>
         ))}
       </nav>
-      <Link href="/test-methods/specimen-preparation" className="group flex flex-col gap-1 rounded-xl border border-teal/40 bg-teal/5 p-5 transition-colors hover:border-teal sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <Link href="/test-methods/specimen-preparation" className="group flex flex-col gap-1 rounded-md bg-ink p-5 dark:bg-surface text-white transition-colors hover:bg-[#242930] sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <span>
-          <span className="block font-display text-lg font-bold text-fg group-hover:text-primary">{tm('prepGuide')}</span>
-          <span className="mt-1 block text-sm leading-snug text-fg-muted">{tm('prepGuideLead')}</span>
+          <span className="block font-display text-xl font-bold text-white">{tm('prepGuide')}</span>
+          <span className="mt-1 block text-sm leading-snug text-white/80">{tm('prepGuideLead')}</span>
         </span>
         <span aria-hidden className="shrink-0 text-xl text-teal">→</span>
       </Link>
       {groups.map(({ c, items }) => (
         <section key={c} id={`cat-${c}`} aria-labelledby={`cat-${c}-h`} className="scroll-mt-24">
-          <h2 id={`cat-${c}-h`} className="flex items-baseline justify-between border-b border-border pb-2 font-display text-xl font-bold text-fg sm:text-2xl">
+          <h2 id={`cat-${c}-h`} className="flex items-baseline justify-between border-b-2 border-ink pb-2 dark:border-fg font-display text-xl font-bold text-fg sm:text-2xl">
             {t(`categories.${c}`)}
             <span className="font-sans text-sm font-normal text-fg-muted tnum">{items.length}</span>
           </h2>
-          <ul className="mt-4 grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((m) => (
-              <li key={m.slug}>
-                <Link href={`/test-methods/${m.slug}`} className="group flex h-full flex-col rounded-xl border border-border bg-surface p-4 transition-colors hover:border-primary/60">
-                  <span className="font-display text-[17px] font-bold leading-snug text-fg group-hover:text-primary">{pick(m.name, locale)}</span>
-                  <span className="mt-1 text-xs leading-snug text-fg-muted">{pick(m.instrument, locale)}</span>
-                  <span className="mt-3 text-sm leading-snug text-fg">{pick(m.measures, locale)}</span>
-                  {(getTestStandards(m.slug)?.standards.length ?? 0) > 0 && (
-                    <span className="mt-3 flex flex-wrap gap-1">
-                      {getTestStandards(m.slug)!.standards.map((x) => (
-                        <span key={x.code} className="rounded-sm border border-border px-1.5 py-0.5 font-mono text-[11px] text-fg-muted">{x.code}</span>
+          <ul className="border-b border-border">
+            {items.map((m) => {
+              const std = getTestStandards(m.slug)?.standards ?? [];
+              return (
+                <li key={m.slug} className="border-t border-border first:border-t-0">
+                  <Link
+                    href={`/test-methods/${m.slug}`}
+                    className="group/t grid gap-x-6 gap-y-1 py-4 transition-colors hover:bg-surface lg:grid-cols-[minmax(0,15rem)_minmax(0,1fr)_minmax(0,12rem)_11rem] lg:items-baseline lg:px-2"
+                  >
+                    <span>
+                      <span className="block font-display text-lg font-bold leading-snug text-fg group-hover/t:text-primary">{pick(m.name, locale)}</span>
+                      <span className="block text-xs leading-snug text-fg-muted">{pick(m.instrument, locale)}</span>
+                    </span>
+                    <span className="text-sm leading-snug text-fg">{pick(m.measures, locale)}</span>
+                    <span className="flex flex-wrap gap-x-3 gap-y-0.5 font-mono text-xs text-fg-muted">
+                      {std.map((x) => (
+                        <span key={x.code}>{x.code}</span>
                       ))}
                     </span>
-                  )}
-                  {ANIMATED.has(m.slug) && (
-                    <span className="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-medium text-teal">
-                      <span aria-hidden className="grid size-6 place-items-center rounded-sm bg-[#F7782A]">
-                        <svg viewBox="0 0 24 24" className="size-3 translate-x-px fill-[#06111F]"><path d="M7 4.5v15l12-7.5z" /></svg>
-                      </span>
-                      {t('watchHow')}
+                    <span className="whitespace-nowrap text-sm font-medium text-primary lg:text-right">
+                      {ANIMATED.has(m.slug) ? (
+                        <span className="inline-flex items-center gap-1.5">
+                          <svg aria-hidden viewBox="0 0 24 24" className="size-3 fill-current"><path d="M7 4.5v15l12-7.5z" /></svg>
+                          {t('watchHow')}
+                        </span>
+                      ) : (
+                        <span aria-hidden className="hidden lg:inline">→</span>
+                      )}
                     </span>
-                  )}
-                </Link>
-              </li>
-            ))}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </section>
       ))}
