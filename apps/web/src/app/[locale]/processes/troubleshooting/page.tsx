@@ -40,7 +40,7 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
       key={href}
       href={href}
       aria-current={on ? 'page' : undefined}
-      className={`inline-block rounded-sm border px-3.5 py-1.5 text-sm ${on ? 'border-teal/60 bg-teal/15 font-semibold text-teal' : 'border-border bg-surface text-fg hover:border-primary hover:text-primary'}`}
+      className={`inline-block rounded-sm border px-3.5 py-1.5 text-sm ${on ? 'border-ink bg-ink font-semibold text-white dark:border-white dark:bg-white dark:text-ink' : 'border-border bg-surface text-fg hover:border-primary hover:text-primary'}`}
     >
       {label}
     </Link>

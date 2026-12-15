@@ -32,7 +32,7 @@ export function PolymerBrowser({ items, categories }: { items: BrowserItem[]; ca
     return items.filter((p) => (!cat || p.categorySlug === cat) && (!morph || p.morphology === morph) && matchesSearch(q, p.search));
   }, [items, q, cat, morph]);
   const chip = (active: boolean) =>
-    `shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors ${active ? 'border-teal/60 bg-teal/15 text-teal' : 'border-border bg-surface text-fg hover:border-primary hover:text-primary'}`;
+    `shrink-0 rounded-sm border px-3.5 py-2 text-sm font-medium transition-colors ${active ? 'border-ink bg-ink text-white dark:border-white dark:bg-white dark:text-ink' : 'border-border bg-surface text-fg hover:border-fg'}`;
 
   // With no filter the list reads like a catalogue: one ruled section per category.
   const grouped = !cat && !morph && !q.trim();
@@ -42,7 +42,7 @@ export function PolymerBrowser({ items, categories }: { items: BrowserItem[]; ca
 
   const row = (p: BrowserItem) => (
     <li key={p.slug}>
-      <Link href={`/polymers/${p.slug}`} className="group flex h-full gap-4 rounded-xl border border-border bg-surface p-3.5 transition-colors hover:border-primary/60">
+      <Link href={`/polymers/${p.slug}`} className="group flex h-full gap-4 border-b border-border py-4 transition-colors">
         <Plaque abbreviation={p.abbreviation} structureClass={p.structureClass} size="sm" className="mt-0.5" />
         <span className="min-w-0 flex-1">
           <span className="flex flex-wrap items-baseline gap-x-2">
@@ -87,18 +87,18 @@ export function PolymerBrowser({ items, categories }: { items: BrowserItem[]; ca
       </div>
       <p className="text-sm text-fg-muted lg:hidden">{t('count', { count: shown.length })}</p>
       {shown.length === 0 ? (
-        <p className="rounded-xl border border-border bg-surface py-10 text-center text-fg-muted">{t('empty')}</p>
+        <p className="border-y border-border py-10 text-center text-fg-muted">{t('empty')}</p>
       ) : (
         <div className="space-y-10">
           {sections.map((g) => (
             <section key={g.key} aria-label={g.title ?? undefined}>
               {g.title && (
-                <h2 className="flex items-baseline justify-between border-b border-border pb-2 font-display text-xl font-bold text-fg">
+                <h2 className="flex items-baseline justify-between border-b-2 border-ink pb-2 font-display text-2xl font-bold text-fg dark:border-white">
                   {g.title}
                   <span className="font-sans text-sm font-normal text-fg-muted tnum">{g.items.length}</span>
                 </h2>
               )}
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{g.items.map(row)}</ul>
+              <ul className="grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">{g.items.map(row)}</ul>
             </section>
           ))}
         </div>
