@@ -13,7 +13,7 @@ export async function DraftNote({ review = 'draft' }: { review?: ReviewState }) 
   return (
     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-fg-muted">
       <span
-        className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-medium ${reviewed ? 'border-success/40 text-success' : 'border-border text-fg-muted'}`}
+        className={`inline-flex items-center gap-1.5 rounded-sm border px-2.5 py-0.5 font-medium ${reviewed ? 'border-success/40 text-success' : 'border-border text-fg-muted'}`}
       >
         <span aria-hidden className={`h-1.5 w-1.5 rounded-full ${reviewed ? 'bg-success' : 'bg-accent'}`} />
         {reviewed ? t('reviewed') : t('inReview')}

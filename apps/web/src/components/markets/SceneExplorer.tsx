@@ -55,7 +55,7 @@ export function SceneExplorer({
   };
 
   return (
-    <figure ref={ref} className={`sx scroll-mt-24 overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(120%_100%_at_50%_20%,#15243A_0%,#0A0F16_75%)] ${xray ? 'sx-xray' : ''}`}>
+    <figure ref={ref} className={`sx scroll-mt-24 overflow-hidden rounded-2xl border border-white/10 bg-[#16191D] ${xray ? 'sx-xray' : ''}`}>
       <style>{CSS}</style>
       <div className="flex flex-wrap gap-1.5 border-b border-white/10 px-4 py-3 sm:px-5" role="group" aria-label={labels.title}>
         {[['all', labels.all], ...Object.entries(labels.areas)].map(([k, v]) => (
@@ -64,7 +64,7 @@ export function SceneExplorer({
             type="button"
             aria-pressed={area === k}
             onClick={() => chooseArea(k)}
-            className={`rounded-full border px-3 py-1 text-sm transition ${area === k ? 'border-teal bg-teal/15 text-teal' : 'border-white/10 text-white/70 hover:border-white/30 hover:text-white'}`}
+            className={`rounded-sm border px-3 py-1 text-sm transition ${area === k ? 'border-teal bg-teal/15 text-teal' : 'border-white/10 text-white/70 hover:border-white/30 hover:text-white'}`}
           >
             {v}
           </button>
@@ -119,7 +119,7 @@ export function SceneExplorer({
               role="tab"
               aria-selected={p.key === part?.key}
               onClick={() => pick(p.key)}
-              className={`shrink-0 rounded-full border px-3 py-1 text-sm transition ${p.key === part?.key ? 'border-teal bg-teal/15 text-teal' : 'border-white/10 text-white/70 hover:border-white/30 hover:text-white'}`}
+              className={`shrink-0 rounded-sm border px-3 py-1 text-sm transition ${p.key === part?.key ? 'border-teal bg-teal/15 text-teal' : 'border-white/10 text-white/70 hover:border-white/30 hover:text-white'}`}
             >
               <span className="mr-1.5 font-mono text-xs opacity-70">{parts.indexOf(p) + 1}</span>
               {p.name}

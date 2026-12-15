@@ -90,7 +90,7 @@ export function MorphologyViz({ kind, labels }: { kind: MorphKind; labels: Morph
   const stretchy = kind === 'elastomer' || kind === 'tpe';
 
   return (
-    <figure className={`mv overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(130%_100%_at_50%_30%,#142235_0%,#0A0F16_75%)] ${on ? 'mv-on' : ''}`}>
+    <figure className={`mv overflow-hidden rounded-2xl border border-white/10 bg-[#16191D] ${on ? 'mv-on' : ''}`}>
       <style>{CSS}</style>
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
         <p className="font-display text-lg font-bold text-white">{labels.title}</p>
@@ -101,7 +101,7 @@ export function MorphologyViz({ kind, labels }: { kind: MorphKind; labels: Morph
               type="button"
               aria-pressed={on === v}
               onClick={() => setOn(v)}
-              className={`rounded-full border px-3 py-1 text-sm transition ${on === v ? (v ? 'border-[#F0A030] bg-[#F0A030]/15 text-[#F5B544]' : 'border-teal bg-teal/15 text-teal') : 'border-white/10 text-white/70 hover:border-white/30 hover:text-white'}`}
+              className={`rounded-sm border px-3 py-1 text-sm transition ${on === v ? (v ? 'border-[#F0A030] bg-[#F0A030]/15 text-[#F5B544]' : 'border-teal bg-teal/15 text-teal') : 'border-white/10 text-white/70 hover:border-white/30 hover:text-white'}`}
             >
               {v ? labels.b : labels.a}
             </button>

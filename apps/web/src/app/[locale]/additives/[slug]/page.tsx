@@ -65,7 +65,7 @@ export default async function AdditivePage({ params }: Params) {
         <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:px-8 lg:py-14">
           <div>
             <Link href="/additives" className="inline-block text-sm text-teal hover:underline">← {t('title')}</Link>
-            <p className="mt-6 w-fit rounded-full border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{t(`groups.${a.group}` as 'groups.filler')}</p>
+            <p className="mt-6 w-fit rounded-sm border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{t(`groups.${a.group}` as 'groups.filler')}</p>
             <h1 className="mt-3 font-display text-[2.3rem] font-bold leading-[1.05] sm:text-5xl">{pick(a.name, locale)}</h1>
             <p className="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-[#C9D3DF]">{tt(pick(a.summary, locale), 'h')}</p>
             <p className="mt-4 text-sm text-[#93A3B5]"><span aria-hidden className="mr-1.5 underline decoration-teal decoration-dotted decoration-2 underline-offset-4">Aa</span>{tp('defect.termHint')}</p>

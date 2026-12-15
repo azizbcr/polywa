@@ -43,7 +43,7 @@ export function TradeNameBrowser({
       type="button"
       onClick={() => setFilter(f)}
       aria-pressed={filter === f}
-      className={`rounded-full border px-3 py-1 text-sm transition-colors ${filter === f ? 'border-accent/60 bg-accent/15 text-fg' : 'border-border text-fg-muted hover:border-primary hover:text-fg'}`}
+      className={`rounded-sm border px-3 py-1 text-sm transition-colors ${filter === f ? 'border-accent/60 bg-accent/15 text-fg' : 'border-border text-fg-muted hover:border-primary hover:text-fg'}`}
     >
       {text}
     </button>
@@ -82,7 +82,7 @@ export function TradeNameBrowser({
               <ul className="mt-3 flex flex-wrap gap-1.5">
                 {c.polymers.map((p) => (
                   <li key={p.slug}>
-                    <Link href={`/polymers/${p.slug}`} title={p.name} className="inline-block rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-fg hover:border-primary hover:text-primary">
+                    <Link href={`/polymers/${p.slug}`} title={p.name} className="inline-block rounded-sm border border-border px-2.5 py-0.5 text-xs font-medium text-fg hover:border-primary hover:text-primary">
                       {p.abbreviation}
                     </Link>
                   </li>

@@ -53,7 +53,7 @@ export default async function TestMethodPage({ params }: Params) {
         <div className={`relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:px-8 lg:py-14 ${anim ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center' : ''}`}>
           <div>
             <Link href="/test-methods" className="inline-block text-sm text-teal hover:underline">← {t2('title')}</Link>
-            <p className="mt-6 w-fit rounded-full border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{t2(`categories.${m.category}`)}</p>
+            <p className="mt-6 w-fit rounded-sm border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{t2(`categories.${m.category}`)}</p>
             <h1 className="mt-3 font-display text-[2.3rem] font-bold leading-[1.05] sm:text-5xl">{pick(m.name, locale)}</h1>
             <p className="mt-5 max-w-[48ch] text-[17px] leading-relaxed text-[#C9D3DF]">{pick(m.measures, locale)}</p>
             <p className="mt-5 flex max-w-[48ch] items-start gap-2.5 text-sm text-[#C9D3DF]">

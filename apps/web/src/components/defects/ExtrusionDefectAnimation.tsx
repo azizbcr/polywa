@@ -15,7 +15,7 @@ const ROD_H = 16;
  */
 export function ExtrusionDefectAnimation({ variant, labels, className = '' }: { variant: ExtrusionDefect; labels: ExtrusionAnimationLabels; className?: string }) {
   return (
-    <figure className={`xa v-${variant} overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(120%_90%_at_50%_40%,#132033_0%,#0A0F16_70%)] ${className}`}>
+    <figure className={`xa v-${variant} overflow-hidden rounded-xl border border-white/10 bg-[#16191D] ${className}`}>
       <style>{CSS}</style>
       <svg viewBox="0 0 640 260" role="img" aria-label={`${labels.title}: ${labels.steps.join(', ')}`} className="block w-full">
         <defs>
@@ -196,11 +196,11 @@ export function ExtrusionDefectAnimation({ variant, labels, className = '' }: { 
       <figcaption className="relative grid min-h-12 border-t border-white/10 px-4 py-2.5 text-sm leading-snug text-white/85">
         {labels.steps.map((s, i) => (
           <span key={s} className={`xa-cap xa-cap${i} col-start-1 row-start-1 flex items-center gap-2.5`}>
-            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#5B87AD,#F7782A)] text-[11px] font-bold text-[#06111F]">{i + 1}</span>
+            <span className="grid size-6 shrink-0 place-items-center rounded-sm bg-[#F7782A] text-[11px] font-bold text-[#06111F]">{i + 1}</span>
             {s}
           </span>
         ))}
-        <span aria-hidden className="xa-progress absolute bottom-0 left-0 h-0.5 w-full origin-left bg-[linear-gradient(90deg,#5B87AD,#F7782A)]" />
+        <span aria-hidden className="xa-progress absolute bottom-0 left-0 h-0.5 w-full origin-left bg-[#F7782A]" />
       </figcaption>
     </figure>
   );

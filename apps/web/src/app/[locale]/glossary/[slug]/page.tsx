@@ -95,7 +95,7 @@ export default async function GlossaryTermPage({ params }: Params) {
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(22_25_29/0.97)_40%,rgb(22_25_29/0.8))]" />
         <div className="relative mx-auto max-w-6xl px-4 py-10 lg:px-8 lg:py-14">
           <Link href="/glossary" className="inline-block text-sm text-teal hover:underline">← {t('title')}</Link>
-          <p className="mt-6 w-fit rounded-full border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{t(`categories.${g.category}` as 'categories.testing')}</p>
+          <p className="mt-6 w-fit rounded-sm border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{t(`categories.${g.category}` as 'categories.testing')}</p>
           <h1 className="mt-3 font-display text-[2.4rem] font-bold leading-[1.05] sm:text-6xl">{g.term[l]}</h1>
           {g.term[o].toLocaleLowerCase(l) !== g.term[l].toLocaleLowerCase(l) && (
             <p className="mt-1 font-display text-lg text-[#93A3B5]">

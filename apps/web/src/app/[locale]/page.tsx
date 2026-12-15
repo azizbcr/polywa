@@ -445,7 +445,7 @@ function SampleValueRow({ labels }: { labels: { caption: string; property: strin
           <span className="rounded-md bg-surface-muted px-2.5 py-1.5 font-mono text-[12.5px] text-fg">DIN EN ISO 527-2 · 50 mm/min</span>
         </div>
         <div className="mt-3 flex items-center gap-3 text-sm">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-2.5 py-0.5 font-semibold text-[#03664A] dark:text-success">
+          <span className="inline-flex items-center gap-1.5 rounded-sm bg-success/10 px-2.5 py-0.5 font-semibold text-[#03664A] dark:text-success">
             <span aria-hidden className="size-1.5 rounded-full bg-success" />
             {labels.verified}
           </span>

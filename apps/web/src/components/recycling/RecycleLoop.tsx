@@ -24,7 +24,7 @@ export function RecycleLoop({ center, stations, note }: { center: string; statio
     <g key="r"><rect x="-10" y="-6" width="20" height="12" rx="3" fill="#8FA3BA" /><path d="M-6-6l4 12M0-6l4 12M6-6l2 6" stroke="#1B2430" strokeWidth="1.5" /><circle cx="12" cy="0" r="2.5" fill="#FF8A2A" /></g>,
   ];
   return (
-    <figure className="rlp rounded-xl border border-white/10 bg-[radial-gradient(120%_90%_at_50%_45%,#132033_0%,#0A0F16_70%)] p-3">
+    <figure className="rlp rounded-xl border border-white/10 bg-[#16191D] p-3">
       <style>{CSS}</style>
       <svg viewBox="-60 0 540 330" className="block w-full" role="img" aria-label={`${center}: ${stations.join(' → ')}`}>
         <defs>

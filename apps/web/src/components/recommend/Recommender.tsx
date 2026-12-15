@@ -149,12 +149,12 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
                   type="button"
                   aria-pressed={on}
                   onClick={() => cycle(n.key)}
-                  className={`shrink-0 rounded-full border px-3 py-1 text-sm transition-colors ${
+                  className={`shrink-0 rounded-sm border px-3 py-1 text-sm transition-colors ${
                     isNice ? 'border-dashed border-teal/60 text-teal' : on ? 'border-teal/60 bg-teal/15 font-semibold text-teal' : 'border-border bg-surface text-fg hover:border-primary hover:text-primary'
                   }`}
                 >
                   {pick(n.label, locale)}
-                  {on && <span className="ml-1 text-[10px] font-normal uppercase tracking-wide opacity-75">{isNice ? t('niceLabel') : t('mustLabel')}</span>}
+                  {on && <span className="ml-1 text-[10px] font-normal font-semibold opacity-75">{isNice ? t('niceLabel') : t('mustLabel')}</span>}
                 </button>
               );
             })}
