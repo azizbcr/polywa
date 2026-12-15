@@ -86,7 +86,7 @@ export default async function DefectPage({ params }: Params) {
         <h2 id="symptoms" className="font-display text-2xl font-bold text-fg">{t('symptoms')}</h2>
         <ul className={`grid gap-3 ${symptoms.length > 1 ? 'sm:grid-cols-2' : ''}`}>
           {symptoms.map((s) => (
-            <li key={s} className="rounded-lg border border-border border-l-4 border-l-primary bg-surface p-5 text-[17px] leading-relaxed text-fg">{tt(s, `s${symptoms.indexOf(s)}`)}</li>
+            <li key={s} className="flex gap-3 rounded-md border border-border bg-surface p-5 text-[17px] leading-relaxed text-fg"><span aria-hidden className="mt-2.5 size-2 shrink-0 bg-primary" /><span>{tt(s, `s${symptoms.indexOf(s)}`)}</span></li>
           ))}
         </ul>
       </section>

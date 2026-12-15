@@ -162,9 +162,10 @@ export default async function PolymerPage({ params }: Params) {
           <h2 id="overview-h" className={heading}>{tx('overview')}</h2>
           <DraftNote review={overview.review} />
           <div className="grid gap-4 md:grid-cols-3">
-            {([['strengths', overview.strengths, 'border-t-[#34D399]'], ['limitations', overview.limitations, 'border-t-[#F0A030]'], ['applications', overview.applications, 'border-t-[#8FB3D1]']] as const).map(([key, list, tone]) => (
-              <div key={key} className={`rounded-xl border border-border border-t-4 ${tone} bg-surface p-5`}>
-                <h3 className="font-display text-lg font-bold text-fg">{tx(key)}</h3>
+            {([['strengths', overview.strengths, 'bg-[#047857]'], ['limitations', overview.limitations, 'bg-[#B45309]'], ['applications', overview.applications, 'bg-[#2F5D7C]']] as const).map(([key, list, tone]) => (
+              <div key={key} className="rounded-md border border-border bg-surface p-5">
+                <span aria-hidden className={`block h-1 w-8 ${tone}`} />
+                <h3 className="mt-3 font-display text-lg font-bold text-fg">{tx(key)}</h3>
                 <ul className="mt-3 space-y-2 text-[15px] leading-snug text-fg">
                   {pick(list, locale).map((x, i) => <li key={x}>{tt(x, `o${key}-${i}`)}</li>)}
                 </ul>

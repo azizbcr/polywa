@@ -222,7 +222,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   <span className="relative mt-auto">
                     <Icon className="size-8" />
                     <span className="mt-3 block font-display text-2xl font-bold">{t(`task.${key}.title`)}</span>
-                    <span className="mt-1.5 block text-[15px] leading-snug text-white/85">{t(`task.${key}.body`, { count })}</span>
+                    <span className="mt-1.5 block min-h-[2.75em] text-[15px] leading-snug text-white/85">{t(`task.${key}.body`, { count })}</span>
                   </span>
                 </Link>
               </li>

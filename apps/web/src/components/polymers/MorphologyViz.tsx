@@ -201,7 +201,7 @@ const CSS = `
 .mv .mv-net{transform-box:fill-box;transform-origin:center}
 .mv.mv-on .mv-net{animation:mv-vib .18s linear infinite alternate}
 @keyframes mv-vib{from{transform:translate(-1px,0)}to{transform:translate(1px,1px)}}
-.mv .mv-stretch{transform-box:fill-box;transform-origin:center;transition:transform 1s cubic-bezier(.3,1.4,.5,1)}
+.mv .mv-stretch{transform-box:fill-box;transform-origin:center;transition:transform 1s cubic-bezier(.22,1,.36,1)}
 .mv.mv-on .mv-stretch{transform:scale(1.45,.62)}
 .mv .mv-cap{animation:mv-cap .35s ease-out}
 @keyframes mv-cap{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
