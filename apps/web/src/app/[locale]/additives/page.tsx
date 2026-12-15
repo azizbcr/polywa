@@ -3,6 +3,7 @@ import { ADDITIVES, ADDITIVE_GROUPS, type EffectArea } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
 import { TrendMark } from '@/components/additives/Trend';
 import { pick } from '@/lib/content/locale';
+import { Notice } from '@/components/content/Notice';
 import { pageMeta } from '@/lib/seo';
 import { PageHero } from '@/components/layout/PageHero';
 
@@ -25,7 +26,7 @@ export default async function AdditivesPage({ params }: { params: Promise<{ loca
   return (
     <div className="space-y-6">
       <PageHero photo="masterbatch" title={t('title')} lead={t('subtitle')} />
-      <p className="max-w-[60ch] rounded-sm border border-warning/45 bg-warning/8 px-4 py-3 text-sm leading-relaxed text-fg">{t('caveat')}</p>
+      <div className="max-w-[60ch]"><Notice tone="warning">{t('caveat')}</Notice></div>
 
       <nav aria-label={t('title')} className="flex flex-wrap gap-x-5 gap-y-1 border-y border-border py-3 text-sm">
         {groups.map((g) => (

@@ -16,6 +16,9 @@
   --color-success: var(--pw-success);
   --color-warning: var(--pw-warning);
   --color-danger: var(--pw-danger);
+  --color-info: var(--pw-info);
+  /* Orange bands with white text keep the deep orange in both themes (dark primary is too light for white). */
+  --color-band: #B94207;
   --color-navy: var(--pw-brand-navy);
   --color-teal: var(--pw-teal);
   --color-orange: var(--pw-brand-teal);
@@ -114,18 +117,20 @@ html.dark {
   --pw-cls-tpe: #2F7169;
 }
 
-/* Categorical series hues for comparison charts, fixed order by selection slot (never by rank). */
+/* Categorical series hues for comparison charts, fixed order by selection slot (never by rank).
+   Same hue order in both themes (orange, steel blue, green, mustard), split by lightness as well as hue,
+   and every series also has its own marker shape, so colour is never the only cue. All >= 3:1 on surface. */
 :root {
   --pw-series-1: #B94207;
-  --pw-series-2: #C4581F;
+  --pw-series-2: #2F5D7C;
   --pw-series-3: #2C8A6E;
-  --pw-series-4: #B08300;
+  --pw-series-4: #A87A00;
 }
 html.dark {
-  --pw-series-1: #338ced;
-  --pw-series-2: #e76624;
-  --pw-series-3: #00a888;
-  --pw-series-4: #d28e05;
+  --pw-series-1: #F58A3D;
+  --pw-series-2: #7FB0D6;
+  --pw-series-3: #3FBF95;
+  --pw-series-4: #E0B13A;
 }
 
 /* Printing (formulation sheets): plain black on white regardless of theme. */

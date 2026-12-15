@@ -99,7 +99,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       {/* Orange menu strip: the section tabs. Sticks to the top while scrolling (desktop and tablet). */}
-      <nav aria-label={tt('mainNav')} className="print:hidden sticky top-0 z-30 hidden bg-primary text-white shadow-[0_2px_0_rgba(0,0,0,0.08)] md:block">
+      <nav aria-label={tt('mainNav')} className="print:hidden sticky top-0 z-30 hidden bg-primary text-white dark:bg-band shadow-[0_2px_0_rgba(0,0,0,0.08)] md:block">
         <div className="mx-auto flex h-14 max-w-6xl items-stretch px-4 lg:px-8">
           <div className="-ml-4 flex h-full items-stretch">
             {STRIP.map(({ key, href, from }) => (

@@ -17,8 +17,8 @@ export interface RecPolymer {
 }
 
 const FIT_STYLE: Record<FitLevel | 'none', string> = {
-  strong: 'bg-success/12 text-success',
-  grades: 'bg-primary/10 text-primary',
+  strong: 'bg-success/[0.07] text-success',
+  grades: 'bg-warning/10 text-warning',
   weak: 'bg-danger/10 text-danger',
   none: 'bg-surface-muted text-fg-muted',
 };
@@ -262,7 +262,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
                 <span className="text-fg">{fr.why.length ? fr.why.map((w) => pick(w, locale)).join(' · ') : t(`fit.${lv}`)}</span>
                 <span className="text-fg-muted"> · {t(`src.${fr.source}`)}</span>
                 {fr.hint && (
-                  <span className="mt-0.5 block text-primary">
+                  <span className="mt-0.5 block text-warning">
                     {t('gradeHint')}: {pick(fr.hint.text, locale)}
                     {fr.hint.see && bySlug.get(fr.hint.see) && (
                       <>
