@@ -13,7 +13,7 @@ import '../common/anim/test_scene.dart';
 import '../common/ui.dart';
 import '../learn/markets_screen.dart';
 
-/// Home: what Polywa is for, the four main jobs, then "Did you know?", other tools and the term of the day.
+/// Home: search, every section grouped, the production methods, animations, markets, quick recommend, tips, term of the day.
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -39,118 +39,57 @@ class HomeScreen extends StatelessWidget {
         final tips = [...c.tips.sublist(start), ...c.tips.sublist(0, start)].take(6).toList();
         final term = c.glossary[day % c.glossary.length];
         final defects = c.defects.length;
-        // The four jobs people come here for: pick, weigh up, shortlist, fix.
-        final tasks = [
-          ('find', '/materials', c.polymers.length, Icons.hexagon_outlined, false),
-          ('compare', '/compare', 0, Icons.compare_arrows, false),
-          ('recommend', '/recommend', 0, Icons.auto_awesome_outlined, false),
-          ('fix', '/processes/troubleshooting', defects > 3 ? defects - 3 : 0, Icons.build_outlined, true),
+        // Every section of the app, grouped the way the web menu groups them.
+        final groups = [
+          ('materials', [
+            ('polymers', '/materials', c.polymers.length, Icons.hexagon_outlined),
+            ('markets', '/markets', 0, Icons.factory_outlined),
+            ('tradeNames', '/trade-names', 0, Icons.sell_outlined),
+            ('additives', '/additives', 0, Icons.science_outlined),
+            ('recycling', '/recycling', 0, Icons.recycling),
+          ]),
+          ('production', [
+            ('processes', '/processes', 0, Icons.precision_manufacturing_outlined),
+            ('troubleshooting', '/processes/troubleshooting', defects, Icons.build_outlined),
+            ('testing', '/testing', c.testMethods.length, Icons.straighten),
+            ('quality', '/quality', 0, Icons.verified_outlined),
+          ]),
+          ('tools', [
+            ('compare', '/compare', 0, Icons.compare_arrows),
+            ('recommend', '/recommend', 0, Icons.tune),
+            ('calculators', '/calculate', 0, Icons.calculate_outlined),
+            ('glossary', '/glossary', c.glossary.length, Icons.menu_book_outlined),
+          ]),
         ];
-        final tools = [
-          ('quality', '/quality'),
-          ('markets', '/markets'),
-          ('tradeNames', '/trade-names'),
-          ('calculators', '/calculate'),
-          ('additives', '/additives'),
-          ('recycling', '/recycling'),
-          ('processes', '/processes'),
-          ('glossary', '/glossary'),
-        ];
-        final stats = [
-          (c.polymers.length, s('home2.statLabels.polymers')),
-          (c.testMethods.length, s('home2.statLabels.tests')),
-          (defects, s('home2.statLabels.defects')),
-          (c.glossary.length, s('home2.statLabels.terms')),
-        ];
+        const tabs = {'/materials', '/testing', '/compare', '/recommend'};
+        void open(String route) => tabs.contains(route) ? context.go(route) : context.push(route);
         return ListView(
           padding: EdgeInsets.zero,
           children: [
             _Hero(count: c.polymers.length),
-            // Three reference areas as photo cards.
-            SizedBox(
-              height: 262,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.fromLTRB(Space.s4, Space.s6, Space.s4, 0),
-                children: [
-                  for (final (key, route, photo, icon) in const [
-                    ('testing', '/testing', 'photo-1764835711461-117d67799a7d', Icons.science_outlined),
-                    ('processes', '/processes', 'photo-1730705788367-dbd288c40ee7', Icons.precision_manufacturing_outlined),
-                    ('quality', '/quality', 'photo-1716191300020-b52dec5b70a8', Icons.verified_outlined),
-                  ]) ...[
-                    _ServiceCard(
-                      title: s('home3.services.$key.title'),
-                      body: s('home3.services.$key.body'),
-                      photo: photo,
-                      icon: icon,
-                      onTap: () => route == '/testing' ? context.go(route) : context.push(route),
-                    ),
-                    const SizedBox(width: 12),
-                  ],
-                ],
-              ),
+            SectionTitle(s('home4.indexTitle')),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.s4, Space.s2, Space.s4, 0),
+              child: Text(s('home4.indexLead'), style: theme.textTheme.bodyMedium?.copyWith(color: muted, height: 1.45)),
             ),
-            // Orange split: why the values can be trusted.
-            Container(
-              margin: const EdgeInsets.only(top: Space.s8),
-              color: theme.colorScheme.primary,
-              padding: const EdgeInsets.fromLTRB(Space.s4, Space.s8, Space.s4, Space.s8),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(s('home2.trustTitle'), style: const TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 32, fontWeight: FontWeight.w700, height: 1.05)),
-                const SizedBox(height: Space.s2),
-                Text(s('home2.trustLead'), style: const TextStyle(color: Colors.white, fontSize: 15.5, height: 1.45)),
-                const SizedBox(height: Space.s4),
-                for (final k in const ['sourced', 'noGuess', 'shopfloor'])
-                  Padding(
-                    padding: const EdgeInsets.only(top: Space.s3),
-                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Container(
-                        width: 26,
-                        height: 26,
-                        decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-                        child: Icon(Icons.check, size: 16, color: theme.colorScheme.primary),
-                      ),
-                      const SizedBox(width: Space.s3),
-                      Expanded(
-                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text(s('home2.trust.$k.title'), style: const TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 19, fontWeight: FontWeight.w700)),
-                          Text(s('home2.trust.$k.body'), style: TextStyle(color: Colors.white.withValues(alpha: 0.92), fontSize: 14, height: 1.4)),
-                        ]),
-                      ),
-                    ]),
-                  ),
-              ]),
-            ),
-            // The four jobs in the order they arise, as numbered tiles on ink.
-            Container(
-              color: BrandColors.navy,
-              padding: const EdgeInsets.fromLTRB(Space.s4, Space.s8, Space.s4, Space.s8),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(s('home3.stepsTitle'), style: const TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 30, fontWeight: FontWeight.w700, height: 1.05)),
-                const SizedBox(height: Space.s2),
-                Text(s('home3.stepsLead'), style: TextStyle(color: Colors.white.withValues(alpha: 0.75), fontSize: 14.5, height: 1.45)),
-                const SizedBox(height: Space.s4),
-                GridView.count(
-                  crossAxisCount: 2,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: 0.82,
-                  children: [
-                    for (var i = 0; i < tasks.length; i++)
-                      _StepTile(
-                        n: i + 1,
-                        title: s('home2.task.${tasks[i].$1}.title'),
-                        body: s('home2.task.${tasks[i].$1}.body', {'count': tasks[i].$3}),
-                        icon: tasks[i].$4,
-                        highlight: i == 0,
-                        onTap: () => tasks[i].$5 ? context.push(tasks[i].$2) : context.go(tasks[i].$2),
-                      ),
-                  ],
+            for (final (group, items) in groups) ...[
+              Padding(
+                padding: const EdgeInsets.fromLTRB(Space.s4, Space.s6, Space.s4, Space.s1),
+                child: Container(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  decoration: BoxDecoration(border: Border(bottom: BorderSide(color: theme.colorScheme.onSurface, width: 2))),
+                  child: Text(s('sections.groups.$group'), style: theme.textTheme.titleMedium?.copyWith(fontFamily: AppFonts.display, fontSize: 19, fontWeight: FontWeight.w700)),
                 ),
-              ]),
-            ),
+              ),
+              for (final (key, route, count, icon) in items)
+                RuledRow(
+                  leading: Icon(icon, size: 22, color: theme.colorScheme.primary),
+                  title: s('sections.items.$key.title'),
+                  subtitle: s('sections.items.$key.body', {'count': count}),
+                  onTap: () => open(route),
+                ),
+            ],
+            _Processes(processes: c.processes),
             SectionTitle(s('home2.watch.title')),
             Padding(
               padding: const EdgeInsets.fromLTRB(Space.s4, Space.s2, Space.s4, 0),
@@ -222,34 +161,6 @@ class HomeScreen extends StatelessWidget {
                 child: TextButton(onPressed: () => context.push('/markets'), child: Text(s('markets.back'))),
               ),
             ),
-            // Orange figures box.
-            Container(
-              margin: const EdgeInsets.fromLTRB(Space.s4, Space.s6, Space.s4, 0),
-              color: theme.colorScheme.primary,
-              padding: const EdgeInsets.all(Space.s6),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(s('home3.statsTitle'), style: const TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 26, fontWeight: FontWeight.w700, height: 1.05)),
-                const SizedBox(height: Space.s4),
-                GridView.count(
-                  crossAxisCount: 2,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  mainAxisSpacing: 14,
-                  crossAxisSpacing: 14,
-                  childAspectRatio: 1.9,
-                  children: [
-                    for (final (v, label) in stats)
-                      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text('$v', style: const TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 38, fontWeight: FontWeight.w700, height: 1)),
-                        const SizedBox(height: 4),
-                        Container(height: 1, color: Colors.white.withValues(alpha: 0.35)),
-                        const SizedBox(height: 4),
-                        Text(label, style: const TextStyle(color: Colors.white, fontSize: 13.5, fontWeight: FontWeight.w500)),
-                      ]),
-                  ],
-                ),
-              ]),
-            ),
             _QuickRecommend(needs: c.needs),
             SectionTitle(s('home2.insightsTitle')),
             for (final t in tips)
@@ -280,8 +191,6 @@ class HomeScreen extends StatelessWidget {
                   ),
                 );
               }),
-            SectionTitle(s('home2.toolsTitle')),
-            for (final (key, route) in tools) RuledRow(title: s('home2.tools.$key'), onTap: () => context.push(route)),
             SectionTitle(s('home2.termTitle')),
             InkWell(
               onTap: () => context.push('/glossary?q=${Uri.encodeComponent(term.term.of(locale))}'),
@@ -302,90 +211,55 @@ class HomeScreen extends StatelessWidget {
   }
 }
 
-String _photo(String id, int w) => 'https://images.unsplash.com/$id?w=$w&q=75&fm=jpg&fit=crop&auto=format';
-
-/// Photo card with an orange icon square, like the web's three reference-area cards.
-class _ServiceCard extends StatelessWidget {
-  const _ServiceCard({required this.title, required this.body, required this.photo, required this.icon, required this.onTap});
-  final String title;
-  final String body;
-  final String photo;
-  final IconData icon;
-  final VoidCallback onTap;
+/// Ink band: every production method by name, so the section is visible without opening a menu.
+class _Processes extends StatelessWidget {
+  const _Processes({required this.processes});
+  final List<Process> processes;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return SizedBox(
-      width: 250,
-      child: Material(
-        color: theme.colorScheme.surface,
-        shape: RoundedRectangleBorder(side: BorderSide(color: theme.colorScheme.outline)),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(
-              height: 104,
-              child: Stack(clipBehavior: Clip.none, fit: StackFit.expand, children: [
-                Image.network(_photo(photo, 600), fit: BoxFit.cover, errorBuilder: (_, _, _) => const ColoredBox(color: BrandColors.navy)),
-                Positioned(
-                  left: Space.s4,
-                  bottom: -22,
-                  child: Container(width: 46, height: 46, color: theme.colorScheme.primary, child: Icon(icon, color: Colors.white, size: 24)),
+    final s = context.s;
+    final locale = s.locale.languageCode;
+    return Container(
+      margin: const EdgeInsets.only(top: Space.s8),
+      color: BrandColors.navy,
+      padding: const EdgeInsets.fromLTRB(Space.s4, Space.s8, Space.s4, Space.s6),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(s('home4.procTitle'), style: const TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 32, fontWeight: FontWeight.w700, height: 1.05)),
+        const SizedBox(height: 6),
+        Container(width: 40, height: 3, color: BrandColors.teal),
+        const SizedBox(height: Space.s3),
+        Text(s('home4.procLead', {'count': processes.length}), style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 14.5, height: 1.45)),
+        const SizedBox(height: Space.s3),
+        for (final p in processes)
+          InkWell(
+            onTap: () => context.push('/processes/${p.slug}'),
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: Space.s3),
+              decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: Color(0x33FFFFFF)))),
+              child: Row(children: [
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(p.name.of(locale), style: const TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 21, fontWeight: FontWeight.w700, height: 1.1)),
+                    const SizedBox(height: 2),
+                    Text(p.summary.of(locale), maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.75), fontSize: 13.5, height: 1.4)),
+                  ]),
                 ),
+                const SizedBox(width: Space.s2),
+                const Icon(Icons.chevron_right, color: BrandColors.teal),
               ]),
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(Space.s4, 30, Space.s4, Space.s3),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(title, style: const TextStyle(fontFamily: AppFonts.display, fontSize: 21, fontWeight: FontWeight.w700, height: 1.05)),
-                const SizedBox(height: 4),
-                Text(body, maxLines: 3, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant, height: 1.35)),
-              ]),
-            ),
-          ]),
+          ),
+        const SizedBox(height: Space.s3),
+        TextButton(
+          style: TextButton.styleFrom(foregroundColor: Colors.white, padding: EdgeInsets.zero),
+          onPressed: () => context.push('/processes'),
+          child: Text('${s('home4.procAll')} →', style: const TextStyle(fontWeight: FontWeight.w700, decoration: TextDecoration.underline, decorationColor: BrandColors.teal)),
         ),
-      ),
+      ]),
     );
   }
 }
-
-/// Numbered step tile on ink; the first one is orange.
-class _StepTile extends StatelessWidget {
-  const _StepTile({required this.n, required this.title, required this.body, required this.icon, required this.highlight, required this.onTap});
-  final int n;
-  final String title;
-  final String body;
-  final IconData icon;
-  final bool highlight;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: highlight ? Theme.of(context).colorScheme.primary : const Color(0xFF242930),
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(Space.s4),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(n.toString().padLeft(2, '0'), style: TextStyle(fontFamily: AppFonts.display, fontSize: 40, height: 1, fontWeight: FontWeight.w700, color: Colors.white.withValues(alpha: 0.9))),
-            const Spacer(),
-            Icon(icon, color: Colors.white, size: 24),
-            const SizedBox(height: 6),
-            Text(title, style: const TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 20, fontWeight: FontWeight.w700, height: 1.05)),
-            const SizedBox(height: 3),
-            Text(body, maxLines: 3, overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12.5, height: 1.3)),
-          ]),
-        ),
-      ),
-    );
-  }
-}
-
-/// Signature orange, shared with the web (.bg-gradient-brand is a solid orange there).
-const brandGradient = LinearGradient(colors: [BrandColors.blue, BrandColors.teal], begin: Alignment.topLeft, end: Alignment.bottomRight);
 
 /// White brand bar, then the full-bleed plant photo with the centred headline, two actions and the search box.
 class _Hero extends StatelessWidget {
@@ -431,14 +305,14 @@ class _Hero extends StatelessWidget {
         const Positioned.fill(child: ColoredBox(color: Color(0xB016191D))),
         Padding(
           padding: const EdgeInsets.fromLTRB(Space.s4, Space.s8, Space.s4, Space.s8),
-          child: Column(children: [
-            Text(s('home2.heroBadge', {'count': count}), textAlign: TextAlign.center, style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 13.5, fontWeight: FontWeight.w600)),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(s('home2.heroBadge', {'count': count}), style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 13.5, fontWeight: FontWeight.w600)),
             const SizedBox(height: Space.s3),
-            Text(s('home2.heroTitle'), textAlign: TextAlign.center, style: const TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 40, height: 1.02, fontWeight: FontWeight.w700)),
+            Text(s('home2.heroTitle'), style: const TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 40, height: 1.02, fontWeight: FontWeight.w700)),
             const SizedBox(height: Space.s3),
-            Text(s('home2.heroLead'), textAlign: TextAlign.center, style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 14.5, height: 1.45)),
+            Text(s('home2.heroLead'), style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 14.5, height: 1.45)),
             const SizedBox(height: Space.s4),
-            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Row(children: [
               Flexible(child: FilledButton(onPressed: () => context.go('/materials'), child: Text(s('home2.heroCta'), maxLines: 1, overflow: TextOverflow.ellipsis))),
               const SizedBox(width: 10),
               Flexible(
@@ -470,7 +344,7 @@ class _Hero extends StatelessWidget {
               ),
             ),
             const SizedBox(height: Space.s3),
-            Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
               Text('${s('home2.popular')}:', style: TextStyle(color: Colors.white.withValues(alpha: 0.75), fontSize: 13)),
               for (final p in const [('pp', 'PP'), ('pa6', 'PA6'), ('abs', 'ABS'), ('pc', 'PC'), ('peek', 'PEEK')])
                 InkWell(
