@@ -46,7 +46,7 @@ export function ControlChart({ labels }: { labels: ControlChartLabels }) {
   const statusColor = outDone ? '#F87171' : runDone ? '#FBBF24' : '#34D399';
 
   return (
-    <figure ref={ref} className="overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(130%_100%_at_50%_0%,#142235_0%,#0A0F16_75%)] p-4 text-white sm:p-6">
+    <figure ref={ref} className="overflow-hidden rounded-md border border-white/10 bg-[#16191D] p-4 text-white sm:p-6">
       <figcaption className="flex flex-wrap items-start justify-between gap-3">
         <span>
           <span className="block font-display text-xl font-bold">{labels.title}</span>

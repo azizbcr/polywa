@@ -59,18 +59,18 @@ export default async function QualityCasePage({ params }: Params) {
         <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,4fr)] lg:items-center lg:px-8 lg:py-14">
           <div>
             <Link href="/quality#cases" className="inline-block text-sm text-teal hover:underline">← {t('back')}</Link>
-            <p className="mt-6 w-fit rounded-full border border-warning/50 bg-warning/10 px-3 py-0.5 text-xs font-semibold text-warning">{t('case.fictional')}</p>
+            <p className="mt-6 w-fit rounded-sm border border-warning/50 bg-warning/10 px-3 py-0.5 text-xs font-semibold text-warning">{t('case.fictional')}</p>
             <h1 className="mt-4 font-display text-[2rem] font-bold leading-[1.1] sm:text-[2.6rem]">{pick(c.title, locale)}</h1>
             <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-[#C9D3DF]">{tt(pick(c.summary, locale), 'h')}</p>
           </div>
-          <dl className="space-y-3 rounded-2xl border border-white/10 bg-white/[0.04] p-5 text-sm">
-            <div><dt className="text-xs font-semibold uppercase tracking-wide text-[#93A3B5]">{t('case.part')}</dt><dd className="mt-0.5 text-[#E8EEF5]">{pick(c.part, locale)}</dd></div>
-            <div><dt className="text-xs font-semibold uppercase tracking-wide text-[#93A3B5]">{t('case.process')}</dt><dd className="mt-0.5 text-[#E8EEF5]">{pick(c.process, locale)}</dd></div>
+          <dl className="space-y-3 rounded-md border border-white/10 bg-white/[0.04] p-5 text-sm">
+            <div><dt className="text-xs font-semibold text-[#93A3B5]">{t('case.part')}</dt><dd className="mt-0.5 text-[#E8EEF5]">{pick(c.part, locale)}</dd></div>
+            <div><dt className="text-xs font-semibold text-[#93A3B5]">{t('case.process')}</dt><dd className="mt-0.5 text-[#E8EEF5]">{pick(c.process, locale)}</dd></div>
             <div>
-              <dt className="text-xs font-semibold uppercase tracking-wide text-[#93A3B5]">{t('case.toolsUsed')}</dt>
+              <dt className="text-xs font-semibold text-[#93A3B5]">{t('case.toolsUsed')}</dt>
               <dd className="mt-1.5 flex flex-wrap gap-1.5">
                 {c.tools.map((s) => (
-                  <Link key={s} href={`/quality/${s}`} className="rounded-full border border-white/15 px-2.5 py-0.5 text-xs font-semibold hover:border-teal hover:text-teal">{getQualityTool(s)!.abbr}</Link>
+                  <Link key={s} href={`/quality/${s}`} className="rounded-sm border border-white/15 px-2.5 py-0.5 text-xs font-semibold hover:border-teal hover:text-teal">{getQualityTool(s)!.abbr}</Link>
                 ))}
               </dd>
             </div>
@@ -81,7 +81,7 @@ export default async function QualityCasePage({ params }: Params) {
       <p className="max-w-3xl border-l-2 border-warning pl-4 text-sm text-fg-muted">{t('case.fictionalNote')}</p>
 
       {step(t('case.complaint'), (
-        <blockquote className="relative rounded-xl border border-danger/40 bg-danger/5 p-5 text-[16px] leading-relaxed text-fg">
+        <blockquote className="relative rounded-md border border-danger/40 bg-danger/5 p-5 text-[16px] leading-relaxed text-fg">
           <span aria-hidden className="absolute -top-3 left-4 rounded bg-danger px-2 py-0.5 text-xs font-bold text-white">!</span>
           {tt(pick(c.complaint, locale), 'c')}
         </blockquote>
@@ -103,7 +103,7 @@ export default async function QualityCasePage({ params }: Params) {
         </ul>
       ))}
 
-      <section className="space-y-5 rounded-xl border border-border bg-surface p-5 sm:p-6">
+      <section className="space-y-5 rounded-md border border-border bg-surface p-5 sm:p-6">
         <ChipLinks label={t('terms')} items={c.relatedTerms.flatMap((s) => { const g = GLOSSARY.find((x) => x.slug === s); return g ? [{ href: `/glossary/${s}`, text: pick(g.term, locale) }] : []; })} />
         <ChipLinks label={t('casesTitle')} items={QUALITY_CASES.filter((o) => o.slug !== c.slug).map((o) => ({ href: `/quality/cases/${o.slug}`, text: pick(o.title, locale) }))} />
       </section>

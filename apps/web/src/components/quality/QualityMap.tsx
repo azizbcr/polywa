@@ -39,7 +39,7 @@ export function QualityMap({ labels, locale }: { labels: Record<string, string>;
   const back = `M${pos(9).x + W / 2},${pos(9).y} C${pos(9).x + W / 2},${150} ${pos(2).x + W / 2},${170} ${pos(2).x + W / 2},${pos(2).y + H}`;
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(130%_100%_at_50%_0%,#142235_0%,#0A0F16_75%)] p-4 text-white sm:p-6">
+    <div className="overflow-hidden rounded-md border border-white/10 bg-[#16191D] p-4 text-white sm:p-6">
       <style>{CSS}</style>
       <svg viewBox="0 0 1000 300" className="hidden w-full md:block" role="group" aria-label={nodes.map((n) => n.label).join(' → ')}>
         <defs>
@@ -62,7 +62,7 @@ export function QualityMap({ labels, locale }: { labels: Record<string, string>;
           const p = pos(i);
           return (
             <a key={n.key} href={`/${locale}${n.href}`} className="qm-node">
-              <rect x={p.x} y={p.y} width={W} height={H} rx="12" fill="#16191D" stroke={TONE[n.tone]} strokeWidth="1.5" />
+              <rect x={p.x} y={p.y} width={W} height={H} rx="4" fill="#16191D" stroke={TONE[n.tone]} strokeWidth="1.5" />
               <text x={p.x + 14} y={p.y + 22} fill={TONE[n.tone]} fontSize="11" fontWeight="700">{String(i + 1).padStart(2, '0')}</text>
               <text x={p.x + 14} y={p.y + 45} fill="#E8EEF5" fontSize="14.5" fontWeight="600">{n.label}</text>
             </a>
@@ -88,6 +88,6 @@ const CSS = `
 .qm-flow{animation:qm-flow 1.2s linear infinite}
 @keyframes qm-flow{to{stroke-dashoffset:-12}}
 .qm-node rect{transition:fill .2s}
-.qm-node:hover rect,.qm-node:focus-visible rect{fill:#142235}
+.qm-node:hover rect,.qm-node:focus-visible rect{fill:#272C32}
 .qm-node{cursor:pointer;outline:none}
 `;

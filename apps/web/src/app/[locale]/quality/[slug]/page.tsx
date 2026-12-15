@@ -88,7 +88,7 @@ export default async function QualityTopicPage({ params }: Params) {
       <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:px-8 lg:py-14">
         <div>
           <Link href="/quality" className="inline-block text-sm text-teal hover:underline">← {t('back')}</Link>
-          <p className="mt-6 w-fit rounded-full border px-3 py-0.5 text-xs font-semibold" style={{ borderColor: `${accent}66`, color: accent, background: `${accent}14` }}>{badge}</p>
+          <p className="mt-6 w-fit rounded-sm border px-3 py-0.5 text-xs font-semibold" style={{ borderColor: `${accent}66`, color: accent, background: `${accent}14` }}>{badge}</p>
           <p className="mt-4 font-display text-5xl font-bold leading-none sm:text-6xl" style={{ color: accent }}>{big}</p>
           <h1 className="mt-3 font-display text-[1.9rem] font-bold leading-[1.1] sm:text-4xl">{title}</h1>
           <p className="mt-4 max-w-[54ch] text-[17px] leading-relaxed text-[#C9D3DF]">{tt(tagline, 'h')}</p>
@@ -152,14 +152,14 @@ export default async function QualityTopicPage({ params }: Params) {
         {row(t('outputs'), (
           <ul className="flex flex-wrap gap-2">
             {pick(x.outputs, locale).map((o) => (
-              <li key={o} className="rounded-full border border-teal/40 bg-teal/10 px-3 py-1 text-sm font-medium text-fg">✓ {o}</li>
+              <li key={o} className="rounded-sm border border-teal/40 bg-teal/10 px-3 py-1 text-sm font-medium text-fg">✓ {o}</li>
             ))}
           </ul>
         ))}
 
         {row(t('example'), (
-          <div className="relative overflow-hidden rounded-xl border border-primary/30 bg-primary/5 p-5">
-            <span className="text-xs font-semibold uppercase tracking-wide text-primary">{t('exampleNote')}</span>
+          <div className="relative overflow-hidden rounded-md border border-primary/30 bg-primary/5 p-5">
+            <span className="text-xs font-semibold text-primary">{t('exampleNote')}</span>
             <p className="mt-2 text-[16px] leading-relaxed text-fg">{tt(pick(x.plasticsExample, locale), 'e')}</p>
           </div>
         ))}
@@ -169,7 +169,7 @@ export default async function QualityTopicPage({ params }: Params) {
         )}
 
         {row(t('pitfalls'), bullets(pick(x.pitfalls, locale), 'p', '!', 'text-warning'))}
-        {row(t('sqaTips'), bullets(pick(x.sqaTips, locale), 'q', '★', 'text-accent'))}
+        {row(t('sqaTips'), bullets(pick(x.sqaTips, locale), 'q', '■', 'text-accent'))}
 
         {(x.cases ?? []).length > 0 && row(t('case.onTool'), (
           <ul className="grid gap-3 sm:grid-cols-2">
@@ -177,8 +177,8 @@ export default async function QualityTopicPage({ params }: Params) {
               const c = getQualityCase(cs)!;
               return (
                 <li key={cs}>
-                  <Link href={`/quality/cases/${cs}`} className="group block h-full rounded-xl border border-border bg-surface p-4 transition hover:-translate-y-0.5 hover:border-primary/60">
-                    <span className="text-xs font-semibold uppercase tracking-wide text-warning">{t('case.fictional')}</span>
+                  <Link href={`/quality/cases/${cs}`} className="group block h-full rounded-md border border-border bg-surface p-4 hover:border-primary/60">
+                    <span className="text-xs font-semibold text-warning">{t('case.fictional')}</span>
                     <span className="mt-1 block font-semibold text-fg group-hover:text-primary">{pick(c.title, locale)}</span>
                     <span className="mt-1 block text-sm text-fg-muted">{pick(c.part, locale)}</span>
                   </Link>
@@ -188,7 +188,7 @@ export default async function QualityTopicPage({ params }: Params) {
           </ul>
         ))}
 
-        <section className="space-y-5 rounded-xl border border-border bg-surface p-5 sm:p-6">
+        <section className="space-y-5 rounded-md border border-border bg-surface p-5 sm:p-6">
           <ChipLinks label={t('terms')} items={termItems(x.relatedTerms)} />
           <ChipLinks label={t('relatedTools')} items={QUALITY_TOOLS.filter((o) => o.group === x.group && o.slug !== x.slug).map((o) => ({ href: `/quality/${o.slug}`, text: o.abbr, title: pick(o.name, locale) }))} />
           <div>
@@ -206,10 +206,10 @@ export default async function QualityTopicPage({ params }: Params) {
     const cert = s.certifiable ? t('certYes') : s.slug === 'iso-iec-17025' ? t('certLab') : t('certNo');
     const src = getQualitySource(s.source);
     const side = (
-      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[#93A3B5]">{t('col.cert')}</p>
+      <div className="rounded-md border border-white/10 bg-white/[0.04] p-5">
+        <p className="text-xs font-semibold text-[#93A3B5]">{t('col.cert')}</p>
         <p className="mt-1 font-display text-xl font-bold" style={{ color: s.certifiable ? '#34D399' : '#E8EEF5' }}>{cert}</p>
-        <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-[#93A3B5]">{t('col.edition')}</p>
+        <p className="mt-4 text-xs font-semibold text-[#93A3B5]">{t('col.edition')}</p>
         <p className="mt-1 text-sm leading-relaxed text-[#E8EEF5]">{pick(src.note, locale)}</p>
         <a href={src.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block text-sm font-semibold text-teal hover:underline">{src.publisher} ↗</a>
       </div>
@@ -230,7 +230,7 @@ export default async function QualityTopicPage({ params }: Params) {
             ))}
           </ul>
         ))}
-        <section className="space-y-5 rounded-xl border border-border bg-surface p-5 sm:p-6">
+        <section className="space-y-5 rounded-md border border-border bg-surface p-5 sm:p-6">
           <ChipLinks label={t('relatedTools')} items={(s.relatedTopics ?? []).flatMap((r) => { const o = getQualityTool(r); return o ? [{ href: `/quality/${r}`, text: o.abbr, title: pick(o.name, locale) }] : []; })} />
           <ChipLinks label={t('terms')} items={termItems(s.relatedTerms ?? [])} />
           <div>

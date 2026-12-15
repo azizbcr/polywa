@@ -35,7 +35,7 @@ export function ParetoChart({ title, items, drill, labels, locale }: { title: st
   });
 
   return (
-    <figure ref={ref} className="overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(130%_100%_at_50%_0%,#142235_0%,#0A0F16_75%)] p-4 text-white sm:p-6">
+    <figure ref={ref} className="overflow-hidden rounded-md border border-white/10 bg-[#16191D] p-4 text-white sm:p-6">
       <figcaption className="flex flex-wrap items-center justify-between gap-3">
         <span className="font-display text-lg font-bold">{caption}</span>
         {drill && (

@@ -58,7 +58,7 @@ export function Fishbone({ data, labels }: { data: FishboneView; labels: Fishbon
   };
 
   return (
-    <figure className="overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(130%_100%_at_50%_0%,#142235_0%,#0A0F16_75%)] p-4 text-white sm:p-6">
+    <figure className="overflow-hidden rounded-md border border-white/10 bg-[#16191D] p-4 text-white sm:p-6">
       <style>{CSS}</style>
       <figcaption className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[#93A3B5]">
         <span className="font-display text-base font-bold text-white">{labels.title}</span>
@@ -81,7 +81,7 @@ export function Fishbone({ data, labels }: { data: FishboneView; labels: Fishbon
         </svg>
       </div>
 
-      <div className="mt-3 rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:p-4">
+      <div className="mt-3 rounded-md border border-white/10 bg-white/[0.03] p-3 sm:p-4">
         <p className="mb-2 text-sm font-semibold text-[#F7782A]">{bone.label}</p>
         <ul className="space-y-2">
           {bone.causes.map((c, i) => {

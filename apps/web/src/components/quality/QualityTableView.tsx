@@ -3,14 +3,14 @@ import type { ReactNode } from 'react';
 /** Dark-friendly data table with a sticky first column and horizontal scroll on phones. */
 export function QualityTableView({ caption, head, rows, cell }: { caption: string; head: string[]; rows: string[][]; cell?: (text: string, r: number, c: number) => ReactNode }) {
   return (
-    <figure className="overflow-hidden rounded-xl border border-border bg-surface">
+    <figure className="overflow-hidden rounded-md border border-border bg-surface">
       <figcaption className="border-b border-border px-4 py-3 text-sm font-semibold text-fg">{caption}</figcaption>
       <div className="overflow-x-auto">
         <table className={`w-full border-collapse text-left text-sm ${head.length > 2 ? 'min-w-[34rem]' : ''}`}>
           <thead>
             <tr className="bg-surface-muted/60">
               {head.map((h, i) => (
-                <th key={h + i} scope="col" className={`whitespace-nowrap px-4 py-2.5 text-xs font-semibold uppercase tracking-wide text-fg-muted ${i === 0 ? 'sticky left-0 bg-surface-muted' : ''}`}>
+                <th key={h + i} scope="col" className={`whitespace-nowrap px-4 py-2.5 text-xs font-semibold text-fg-muted ${i === 0 ? 'sticky left-0 bg-surface-muted' : ''}`}>
                   {h}
                 </th>
               ))}

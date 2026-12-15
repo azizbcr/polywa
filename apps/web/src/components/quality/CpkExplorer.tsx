@@ -56,7 +56,7 @@ export function CpkExplorer({ labels, locale }: { labels: CpkLabels; locale: str
   };
 
   return (
-    <figure className="overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(130%_100%_at_50%_0%,#142235_0%,#0A0F16_75%)] p-4 text-white sm:p-6">
+    <figure className="overflow-hidden rounded-md border border-white/10 bg-[#16191D] p-4 text-white sm:p-6">
       <figcaption>
         <p className="font-display text-xl font-bold">{labels.title}</p>
         <p className="mt-1 text-sm text-[#93A3B5]">{labels.lead}</p>
@@ -89,7 +89,7 @@ export function CpkExplorer({ labels, locale }: { labels: CpkLabels; locale: str
           { k: 'Cpk', v: nf.format(cpk), c: toneColor },
           { k: labels.outside, v: `${nf0.format(ppm)} ppm`, c: ppm > 63 ? '#F87171' : '#E8EEF5' },
         ].map((m) => (
-          <div key={m.k} className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
+          <div key={m.k} className="rounded-md border border-white/10 bg-white/[0.03] px-4 py-3">
             <p className="text-xs text-[#93A3B5]">{m.k}</p>
             <p className="mt-0.5 font-display text-2xl font-bold tabular-nums" style={{ color: m.c }}>{m.v}</p>
           </div>

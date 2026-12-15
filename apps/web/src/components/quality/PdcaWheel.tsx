@@ -10,7 +10,7 @@ export function PdcaWheel({ labels }: { labels: { plan: string; do: string; chec
   const quads = [
     { key: 'plan', a0: -90, label: labels.plan, color: '#8FB3D1', lx: 44, ly: -40 },
     { key: 'do', a0: 0, label: labels.do, color: '#F7782A', lx: 44, ly: 52 },
-    { key: 'check', a0: 90, label: labels.check, color: '#A78BFA', lx: -44, ly: 52 },
+    { key: 'check', a0: 90, label: labels.check, color: '#8FB3D1', lx: -44, ly: 52 },
     { key: 'act', a0: 180, label: labels.act, color: '#34D399', lx: -44, ly: -40 },
   ];
   const arc = (a0: number) => {

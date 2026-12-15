@@ -42,7 +42,7 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(22_25_29/0.97)_40%,rgb(22_25_29/0.7))]" />
         <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:px-8 lg:py-14">
           <div>
-            <p className="w-fit rounded-full border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{t('heroBadge')}</p>
+            <p className="w-fit rounded-sm border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{t('heroBadge')}</p>
             <h1 className="mt-4 font-display text-[2.4rem] font-bold leading-[1.05] sm:text-5xl">
               {t('title')}
               <span className="text-gradient">.</span>
@@ -54,7 +54,7 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
                 const label = 'code' in x ? x.code : x.abbr;
                 return (
                   <li key={s}>
-                    <Link href={`/quality/${s}`} className="inline-block rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm font-semibold hover:border-teal hover:text-teal">{label}</Link>
+                    <Link href={`/quality/${s}`} className="inline-block rounded-sm border border-white/15 bg-white/5 px-3 py-1 text-sm font-semibold hover:border-teal hover:text-teal">{label}</Link>
                   </li>
                 );
               })}
@@ -83,11 +83,11 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
           <h2 className={h2}>{t('standardsTitle')}</h2>
           <p className="mt-1 max-w-3xl text-fg-muted">{t('standardsLead')}</p>
         </div>
-        <div className="overflow-hidden rounded-xl border border-border bg-surface">
+        <div className="overflow-hidden rounded-md border border-border bg-surface">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[52rem] border-collapse text-left text-sm">
               <thead>
-                <tr className="bg-surface-muted/60 text-xs uppercase tracking-wide text-fg-muted">
+                <tr className="bg-surface-muted/60 text-xs font-semibold text-fg-muted">
                   <th scope="col" className="sticky left-0 bg-surface-muted px-4 py-2.5 font-semibold">{t('col.code')}</th>
                   <th scope="col" className="px-4 py-2.5 font-semibold">{t('col.what')}</th>
                   <th scope="col" className="px-4 py-2.5 font-semibold">{t('col.who')}</th>
@@ -108,7 +108,7 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
                       <td className="px-4 py-3 leading-relaxed text-fg">{pick(s.tagline, locale)}</td>
                       <td className="px-4 py-3 leading-relaxed text-fg-muted">{pick(s.whoNeedsIt, locale).split('. ')[0].replace(/\.$/, '')}.</td>
                       <td className="px-4 py-3">
-                        <span className={`inline-block whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold ${s.certifiable ? 'border-success/40 text-success' : 'border-border text-fg-muted'}`}>{cert}</span>
+                        <span className={`inline-block whitespace-nowrap rounded-sm border px-2.5 py-0.5 text-xs font-semibold ${s.certifiable ? 'border-success/40 text-success' : 'border-border text-fg-muted'}`}>{cert}</span>
                       </td>
                       <td className="px-4 py-3 text-xs leading-relaxed text-fg-muted">{pick(src.note, locale)}</td>
                     </tr>
@@ -133,7 +133,7 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {tools.map((x) => (
                 <li key={x.slug}>
-                  <Link href={`/quality/${x.slug}`} className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface p-5 transition hover:-translate-y-0.5 hover:border-primary/60 hover:shadow-lg hover:shadow-black/20">
+                  <Link href={`/quality/${x.slug}`} className="group relative flex h-full flex-col overflow-hidden rounded-md border border-border bg-surface p-5 hover:border-primary/60">
                     <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100" style={{ background: GROUP_ACCENT[g] }} />
                     <span className={`font-display text-[1.7rem] font-bold leading-none ${GROUP_TEXT[g]}`}>{x.abbr}</span>
                     <span className="mt-3 font-semibold text-fg">{pick(x.name, locale)}</span>
@@ -155,14 +155,14 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
         <ul className="grid gap-4 md:grid-cols-2">
           {QUALITY_CASES.map((c, i) => (
             <li key={c.slug}>
-              <Link href={`/quality/cases/${c.slug}`} className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-navy p-5 text-white transition hover:-translate-y-0.5 hover:border-teal/60 sm:p-6">
+              <Link href={`/quality/cases/${c.slug}`} className="group relative flex h-full flex-col overflow-hidden rounded-md border border-white/10 bg-navy p-5 text-white hover:border-teal/60 sm:p-6">
                 <span aria-hidden className="absolute -right-6 -top-6 font-display text-[7rem] font-bold leading-none text-white/[0.04]">{String(i + 1).padStart(2, '0')}</span>
-                <span className="w-fit rounded-full border border-[#FBBF24]/50 bg-[#FBBF24]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#FBBF24]">{t('case.fictional')}</span>
+                <span className="w-fit rounded-sm border border-[#FBBF24]/50 bg-[#FBBF24]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#FBBF24]">{t('case.fictional')}</span>
                 <span className="mt-3 font-display text-xl font-bold leading-snug group-hover:text-teal">{pick(c.title, locale)}</span>
                 <span className="mt-2 text-sm leading-relaxed text-[#C9D3DF]">{pick(c.summary, locale)}</span>
                 <span className="mt-auto flex flex-wrap gap-1.5 pt-4">
                   {c.tools.slice(0, 6).map((s) => (
-                    <span key={s} className="rounded-full border border-white/15 px-2 py-0.5 text-[11px] font-semibold text-[#93A3B5]">{getQualityTool(s)!.abbr}</span>
+                    <span key={s} className="rounded-sm border border-white/15 px-2 py-0.5 text-[11px] font-semibold text-[#93A3B5]">{getQualityTool(s)!.abbr}</span>
                   ))}
                 </span>
               </Link>
@@ -176,11 +176,11 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
           <h2 className={h2}>{t('abbrTitle')}</h2>
           <p className="mt-1 max-w-3xl text-fg-muted">{t('abbrLead')}</p>
         </div>
-        <div className="overflow-hidden rounded-xl border border-border bg-surface">
+        <div className="overflow-hidden rounded-md border border-border bg-surface">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[40rem] border-collapse text-left text-sm">
               <thead>
-                <tr className="bg-surface-muted/60 text-xs uppercase tracking-wide text-fg-muted">
+                <tr className="bg-surface-muted/60 text-xs font-semibold text-fg-muted">
                   <th scope="col" className="sticky left-0 bg-surface-muted px-4 py-2.5 font-semibold">{t('abbrCol.abbr')}</th>
                   <th scope="col" className="px-4 py-2.5 font-semibold">{t('abbrCol.expansion')}</th>
                   <th scope="col" className="px-4 py-2.5 font-semibold">{t('abbrCol.meaning')}</th>
