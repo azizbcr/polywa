@@ -14,7 +14,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMeta(locale, '/quality', { title: t('title'), description: t('lead') });
 }
 
-const GROUP_ACCENT = { 'core-tools': '#8FB3D1', 'problem-solving': '#FBBF24', prevention: '#34D399' } as const;
 /** Text versions of the group hues: darker on light surfaces so the abbreviations stay AA readable. */
 const GROUP_TEXT = { 'core-tools': 'text-[#2F5D7C] dark:text-[#8FB3D1]', 'problem-solving': 'text-[#8A5A00] dark:text-[#FBBF24]', prevention: 'text-[#047857] dark:text-[#34D399]' } as const;
 
@@ -130,15 +129,17 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
               <h2 className={h2}>{t(`groups.${g}`)}</h2>
               <p className="mt-1 max-w-3xl text-fg-muted">{lead}</p>
             </div>
-            <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid border-t border-border lg:grid-cols-2 lg:gap-x-10">
               {tools.map((x) => (
-                <li key={x.slug}>
-                  <Link href={`/quality/${x.slug}`} className="group relative flex h-full flex-col overflow-hidden rounded-md border border-border bg-surface p-5 hover:border-primary/60">
-                    <span aria-hidden className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 transition-transform duration-300 group-hover:scale-x-100" style={{ background: GROUP_ACCENT[g] }} />
-                    <span className={`font-display text-[1.7rem] font-bold leading-none ${GROUP_TEXT[g]}`}>{x.abbr}</span>
-                    <span className="mt-3 font-semibold text-fg">{pick(x.name, locale)}</span>
-                    <span className="mt-1.5 text-sm leading-relaxed text-fg-muted">{pick(x.tagline, locale)}</span>
-                    {x.widget && READY_WIDGETS.includes(x.widget) && <span className="mt-auto pt-3 text-xs font-semibold text-teal">● {t('interactive')}</span>}
+                <li key={x.slug} className="border-b border-border">
+                  <Link href={`/quality/${x.slug}`} className="group/q grid grid-cols-[5.5rem_minmax(0,1fr)_auto] items-baseline gap-x-4 py-4">
+                    <span className={`font-display text-2xl font-bold leading-none ${GROUP_TEXT[g]}`}>{x.abbr}</span>
+                    <span>
+                      <span className="block font-semibold text-fg group-hover/q:text-primary">{pick(x.name, locale)}</span>
+                      <span className="mt-1 block text-sm leading-relaxed text-fg-muted">{pick(x.tagline, locale)}</span>
+                      {x.widget && READY_WIDGETS.includes(x.widget) && <span className="mt-1.5 block text-xs font-semibold text-primary">{t('interactive')}</span>}
+                    </span>
+                    <span aria-hidden className="text-fg-muted group-hover/q:text-primary">→</span>
                   </Link>
                 </li>
               ))}
@@ -153,10 +154,9 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
           <p className="mt-1 max-w-3xl text-fg-muted">{t('casesLead')}</p>
         </div>
         <ul className="grid gap-4 md:grid-cols-2">
-          {QUALITY_CASES.map((c, i) => (
+          {QUALITY_CASES.map((c) => (
             <li key={c.slug}>
-              <Link href={`/quality/cases/${c.slug}`} className="group relative flex h-full flex-col overflow-hidden rounded-md border border-white/10 bg-navy p-5 text-white hover:border-teal/60 sm:p-6">
-                <span aria-hidden className="absolute -right-6 -top-6 font-display text-[7rem] font-bold leading-none text-white/[0.04]">{String(i + 1).padStart(2, '0')}</span>
+              <Link href={`/quality/cases/${c.slug}`} className="group flex h-full flex-col rounded-md bg-navy p-5 text-white hover:bg-[#242930] sm:p-6">
                 <span className="w-fit rounded-sm border border-[#FBBF24]/50 bg-[#FBBF24]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#FBBF24]">{t('case.fictional')}</span>
                 <span className="mt-3 font-display text-xl font-bold leading-snug group-hover:text-teal">{pick(c.title, locale)}</span>
                 <span className="mt-2 text-sm leading-relaxed text-[#C9D3DF]">{pick(c.summary, locale)}</span>
@@ -213,15 +213,15 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
           </div>
           <Link href="/glossary" className="text-sm font-semibold text-primary hover:underline">{t('openGlossary')} →</Link>
         </div>
-        <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid border-t border-border sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
           {terms.map((g) => (
             <li key={g.slug}>
-              <details className="group h-full rounded-lg border border-border bg-surface open:border-teal/50">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-semibold text-fg [&::-webkit-details-marker]:hidden">
+              <details className="group h-full border-b border-border">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-3 font-semibold text-fg [&::-webkit-details-marker]:hidden">
                   {pick(g.term, locale)}
                   <span aria-hidden className="text-teal transition-transform group-open:rotate-45">+</span>
                 </summary>
-                <p className="px-4 pb-3 text-sm leading-relaxed text-fg-muted">
+                <p className="pb-3 text-sm leading-relaxed text-fg-muted">
                   {pick(g.definition, locale)}{' '}
                   <Link href={`/glossary/${g.slug}`} className="whitespace-nowrap font-semibold text-teal hover:underline">→</Link>
                 </p>
@@ -234,9 +234,9 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
       <section id="sources" className="scroll-mt-24 space-y-3">
         <h2 className={h2}>{t('sourcesTitle')}</h2>
         <p className="max-w-3xl text-sm text-fg-muted">{t('sourcesLead', { date })}</p>
-        <ul className="grid gap-2 sm:grid-cols-2">
+        <ul className="grid border-t border-border sm:grid-cols-2 sm:gap-x-8">
           {QUALITY_SOURCES.map((s) => (
-            <li key={s.key} className="rounded-lg border border-border bg-surface p-3 text-sm">
+            <li key={s.key} className="border-b border-border py-3 text-sm">
               <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-semibold text-fg hover:text-primary">{s.name} ↗</a>
               <span className="mt-1 block text-xs text-fg-muted">{s.publisher} · {pick(s.note, locale)}</span>
             </li>
