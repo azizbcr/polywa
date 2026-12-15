@@ -39,7 +39,7 @@ export default async function ProcessesPage({ params }: { params: Promise<{ loca
             return (
               <li key={p.slug}>
                 <Link href={`/processes/${p.slug}`} className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-primary">
-                  <span className="relative block border-b border-border bg-[radial-gradient(120%_120%_at_30%_20%,#16243A_0%,#0A0F16_75%)] px-4 py-3">
+                  <span className="relative block border-b border-border bg-[#16191D] px-4 py-3">
                     <ProcessGlyph slug={p.slug} className="h-20 w-full" />
                   </span>
                   <span className="flex flex-1 flex-col p-4">
@@ -50,7 +50,7 @@ export default async function ProcessesPage({ params }: { params: Promise<{ loca
                         <span className="sr-only">{t('index.stages')}: </span>
                         <span aria-hidden className="flex items-center gap-1">
                           {stages.map((_, i) => (
-                            <span key={i} className="h-1 flex-1 rounded-full bg-[linear-gradient(90deg,#5B87AD,#F7782A)]" style={{ opacity: 0.35 + (0.65 * (i + 1)) / stages.length }} />
+                            <span key={i} className="h-1 flex-1 rounded-full bg-[#F7782A]" style={{ opacity: 0.35 + (0.65 * (i + 1)) / stages.length }} />
                           ))}
                         </span>
                         <span className="mt-1.5 flex justify-between gap-3 text-xs text-fg-muted">
@@ -85,7 +85,7 @@ export default async function ProcessesPage({ params }: { params: Promise<{ loca
                 const d = PROCESS_DEFECTS.find((x) => x.slug === slug);
                 return d ? (
                   <li key={slug}>
-                    <Link href={`/processes/troubleshooting/${slug}`} className="inline-block rounded-full border border-white/15 px-3 py-1.5 text-sm text-white/85 hover:border-teal hover:text-teal">
+                    <Link href={`/processes/troubleshooting/${slug}`} className="inline-block rounded-sm border border-white/15 px-3 py-1.5 text-sm text-white/85 hover:border-teal hover:text-teal">
                       {pick(d.name, locale)}
                     </Link>
                   </li>

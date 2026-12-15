@@ -15,7 +15,7 @@ export type DefectAnimationLabels = { title: string; steps: [string, string, str
 export function MouldingDefectAnimation({ variant, labels, className = '' }: { variant: MouldingDefect; labels: DefectAnimationLabels; className?: string }) {
   const steps = labels.steps;
   return (
-    <figure className={`fa v-${variant} overflow-hidden rounded-xl border border-white/10 bg-[radial-gradient(120%_90%_at_60%_40%,#132033_0%,#0A0F16_70%)] ${className}`}>
+    <figure className={`fa v-${variant} overflow-hidden rounded-xl border border-white/10 bg-[#16191D] ${className}`}>
       <style>{CSS}</style>
       <svg viewBox="0 0 640 300" role="img" aria-label={`${labels.title}: ${steps.join(', ')}`} className="block w-full">
         <defs>
@@ -153,11 +153,11 @@ export function MouldingDefectAnimation({ variant, labels, className = '' }: { v
       <figcaption className="relative grid min-h-12 border-t border-white/10 px-4 py-2.5 text-sm leading-snug text-white/85">
         {steps.map((s, i) => (
           <span key={s} className={`fa-cap fa-cap${i} col-start-1 row-start-1 flex items-center gap-2.5`}>
-            <span className="grid size-6 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#5B87AD,#F7782A)] text-[11px] font-bold text-[#06111F]">{i + 1}</span>
+            <span className="grid size-6 shrink-0 place-items-center rounded-sm bg-[#F7782A] text-[11px] font-bold text-[#06111F]">{i + 1}</span>
             {s}
           </span>
         ))}
-        <span aria-hidden className="fa-progress absolute bottom-0 left-0 h-0.5 w-full origin-left bg-[linear-gradient(90deg,#5B87AD,#F7782A)]" />
+        <span aria-hidden className="fa-progress absolute bottom-0 left-0 h-0.5 w-full origin-left bg-[#F7782A]" />
       </figcaption>
     </figure>
   );

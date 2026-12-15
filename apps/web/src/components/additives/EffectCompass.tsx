@@ -15,7 +15,7 @@ export function EffectCompass({ effects, names, trendNames, center, title, subti
   const r1 = 104;
   const n = effects.length;
   return (
-    <figure className="ec rounded-xl border border-white/10 bg-[radial-gradient(120%_90%_at_50%_45%,#132033_0%,#0A0F16_70%)] p-3">
+    <figure className="ec rounded-xl border border-white/10 bg-[#16191D] p-3">
       <style>{`.ec .ec-arrow{animation:ec-pulse 2.4s ease-in-out infinite}@keyframes ec-pulse{0%,100%{opacity:.75}50%{opacity:1}}html.calm-motion{.ec .ec-arrow{animation:none}}`}</style>
       <svg viewBox={`0 -40 ${W} 420`} className="block w-full" role="img" aria-label={`${title}. ${effects.map((e) => `${names[e.area]}: ${trendNames[e.trend]}`).join(', ')}`}>
         <defs>

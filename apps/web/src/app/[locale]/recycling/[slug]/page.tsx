@@ -56,7 +56,7 @@ export default async function RecycledPolymerPage({ params }: Params) {
             <Link href="/recycling" className="inline-block text-sm text-teal hover:underline">← {t('title')}</Link>
             <div className="mt-6 flex flex-wrap gap-2">
               {r.polymers.map((s) => (
-                <Link key={s} href={`/polymers/${s}`} title={name(s).name} className="rounded-full border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal hover:bg-teal/20">{name(s).abbreviation}</Link>
+                <Link key={s} href={`/polymers/${s}`} title={name(s).name} className="rounded-sm border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal hover:bg-teal/20">{name(s).abbreviation}</Link>
               ))}
             </div>
             <h1 className="mt-3 font-display text-[2.3rem] font-bold leading-[1.05] sm:text-5xl">{pick(r.name, locale)}</h1>

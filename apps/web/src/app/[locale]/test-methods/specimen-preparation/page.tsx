@@ -27,7 +27,7 @@ export default async function SpecimenPrepPage({ params }: { params: Promise<{ l
         {SPECIMEN_PREP_STEPS.map((s, i) => (
           <li key={s.key} id={s.key} className="grid scroll-mt-24 gap-6 lg:grid-cols-[14rem_1fr]">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-teal">{t('step', { n: i + 1 })}</p>
+              <p className="text-xs font-semibold text-teal">{t('step', { n: i + 1 })}</p>
               <h2 className="mt-1 font-display text-[1.6rem] font-bold leading-tight text-fg">{pick(s.title, locale)}</h2>
             </div>
             <div className="space-y-4">

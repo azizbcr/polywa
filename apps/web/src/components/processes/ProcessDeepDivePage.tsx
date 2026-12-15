@@ -61,7 +61,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
           <p className="mt-4 max-w-[54ch] text-lg leading-relaxed text-[#C9D3DF]">{deep.lead[loc]}</p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {pick(guide.goodFor, locale).map((g) => (
-              <li key={g} className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-sm text-white/80">{g}</li>
+              <li key={g} className="rounded-sm border border-white/15 bg-white/[0.04] px-3 py-1 text-sm text-white/80">{g}</li>
             ))}
           </ul>
           <nav aria-label={td('onThisPage')} className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/10 pt-4 text-sm">

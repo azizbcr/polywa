@@ -139,10 +139,10 @@ export default async function PolymerPage({ params }: Params) {
           </div>
           {summary && <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-[#C9D3DF]">{tt(summary, 'h-sum')}</p>}
           <ul className="mt-6 flex flex-wrap gap-2 text-sm">
-            {polymer.polymer_family && <li className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-white/80">{t('family')}: {polymer.polymer_family}</li>}
-            {processing && <li className={`rounded-full border bg-white/[0.04] px-3 py-1 ${dryTone[processing.drying]}`}>{t(`deep.dryingNeed.${processing.drying}` as 'deep.dryingNeed.must')}</li>}
-            <li className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-white/80">{t('sourcedValues')}: <span className="tnum">{properties.length}</span></li>
-            <li className="rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-white/80">{t('gradeCount')}: <span className="tnum">{grades.length}</span></li>
+            {polymer.polymer_family && <li className="rounded-sm border border-white/15 bg-white/[0.04] px-3 py-1 text-white/80">{t('family')}: {polymer.polymer_family}</li>}
+            {processing && <li className={`rounded-sm border bg-white/[0.04] px-3 py-1 ${dryTone[processing.drying]}`}>{t(`deep.dryingNeed.${processing.drying}` as 'deep.dryingNeed.must')}</li>}
+            <li className="rounded-sm border border-white/15 bg-white/[0.04] px-3 py-1 text-white/80">{t('sourcedValues')}: <span className="tnum">{properties.length}</span></li>
+            <li className="rounded-sm border border-white/15 bg-white/[0.04] px-3 py-1 text-white/80">{t('gradeCount')}: <span className="tnum">{grades.length}</span></li>
           </ul>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4">
             <nav aria-label={t('onThisPage')} className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
@@ -209,7 +209,7 @@ export default async function PolymerPage({ params }: Params) {
                   <ul className="mt-3 flex flex-wrap gap-2">
                     {items.map((x) => (
                       <li key={x.key}>
-                        <Link href={`/markets/${market}#p-${x.key}`} title={x.why[loc]} className="inline-block rounded-full border border-border px-3 py-1 text-sm text-fg hover:border-teal hover:text-teal">
+                        <Link href={`/markets/${market}#p-${x.key}`} title={x.why[loc]} className="inline-block rounded-sm border border-border px-3 py-1 text-sm text-fg hover:border-teal hover:text-teal">
                           {x.name[loc]}
                         </Link>
                       </li>
@@ -315,7 +315,7 @@ export default async function PolymerPage({ params }: Params) {
                       </span>
                     </div>
                     <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-border" aria-hidden="true">
-                      <div className="h-full rounded-full bg-gradient-to-r from-primary to-accent" style={{ width: `${Math.max(4, pct)}%` }} />
+                      <div className="h-full rounded-full bg-primary" style={{ width: `${Math.max(4, pct)}%` }} />
                     </div>
                     <div className="mt-1.5 text-[13px] text-fg-muted">
                       {t('profile.peers', { count: r.peers })}, {t('profile.higherThan', { pct })}

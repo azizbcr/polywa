@@ -66,7 +66,7 @@ export default async function DefectPage({ params }: Params) {
         <div className={`relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:px-8 lg:py-14 ${hasAnim ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center' : ''}`}>
           <div>
             <Link href="/processes/troubleshooting" className="inline-block text-sm text-teal hover:underline">← {t('defect.guide')}</Link>
-            <p className="mt-6 w-fit rounded-full border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{processName}</p>
+            <p className="mt-6 w-fit rounded-sm border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{processName}</p>
             <h1 className="mt-3 font-display text-[2.4rem] font-bold leading-[1.05] sm:text-6xl">{pick(d.name, locale)}</h1>
             <p className="mt-1 font-display text-lg text-[#93A3B5]" lang={other}>{d.name[other]}</p>
             <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-[#C9D3DF]">{symptoms[0]}</p>

@@ -31,7 +31,7 @@ export function MachineExplorer({
   const hl = spots[active];
 
   return (
-    <figure className={`mx overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(130%_100%_at_50%_30%,#142235_0%,#0A0F16_75%)] ${className}`}>
+    <figure className={`mx overflow-hidden rounded-2xl border border-white/10 bg-[#16191D] ${className}`}>
       <style>{CSS}</style>
       <svg viewBox={viewBox} role="group" aria-label={`${labels.title}: ${parts.map((p) => p.name).join(', ')}`} className="block w-full">
         {art}
@@ -77,7 +77,7 @@ export function MachineExplorer({
               role="tab"
               aria-selected={p.key === active}
               onClick={() => setActive(p.key)}
-              className={`shrink-0 rounded-full border px-3 py-1 text-sm transition ${p.key === active ? 'border-teal bg-teal/15 text-teal' : 'border-white/10 text-white/70 hover:border-white/30 hover:text-white'}`}
+              className={`shrink-0 rounded-sm border px-3 py-1 text-sm transition ${p.key === active ? 'border-teal bg-teal/15 text-teal' : 'border-white/10 text-white/70 hover:border-white/30 hover:text-white'}`}
             >
               <span className="mr-1.5 font-mono text-xs opacity-70">{i + 1}</span>
               {p.name}
