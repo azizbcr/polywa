@@ -153,7 +153,7 @@ export function MouldingDefectAnimation({ variant, labels, className = '' }: { v
       <figcaption className="relative grid min-h-12 border-t border-white/10 px-4 py-2.5 text-sm leading-snug text-white/85">
         {steps.map((s, i) => (
           <span key={s} className={`fa-cap fa-cap${i} col-start-1 row-start-1 flex items-center gap-2.5`}>
-            <span className="grid size-6 shrink-0 place-items-center rounded-sm bg-[#F7782A] text-[11px] font-bold text-[#06111F]">{i + 1}</span>
+            <span className="grid size-6 shrink-0 place-items-center rounded-sm bg-[#F7782A] text-xs font-bold text-[#06111F]">{i + 1}</span>
             {s}
           </span>
         ))}

@@ -39,7 +39,7 @@ export function TermText({ text, locale, seen, idPrefix, labels }: { text: strin
               ×
             </button>
           </span>
-          <span className="mt-2 block text-[15px] leading-relaxed text-fg-muted">{g.definition[loc]}</span>
+          <span className="mt-2 block text-base leading-relaxed text-fg-muted">{g.definition[loc]}</span>
           <Link href={`/glossary/${g.slug}`} className="mt-4 inline-block text-sm font-semibold text-teal hover:underline">
             {labels.open}
           </Link>

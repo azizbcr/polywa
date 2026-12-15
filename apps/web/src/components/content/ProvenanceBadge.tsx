@@ -12,8 +12,8 @@ export async function ProvenanceBadge({ status, generic }: { status: string; gen
   const t = await getTranslations('polymers');
   return (
     <span className="inline-flex gap-1">
-      <span className={`rounded-sm border px-1.5 py-0.5 text-[11px] font-medium ${TONE[status] ?? ''}`}>{t(`verification.${status}` as 'verification.verified')}</span>
-      <span className="rounded-sm border border-border px-1.5 py-0.5 text-[11px] text-fg-muted">{generic ? t('generic') : t('grade')}</span>
+      <span className={`rounded-sm border px-1.5 py-0.5 text-xs font-medium ${TONE[status] ?? ''}`}>{t(`verification.${status}` as 'verification.verified')}</span>
+      <span className="rounded-sm border border-border px-1.5 py-0.5 text-xs text-fg-muted">{generic ? t('generic') : t('grade')}</span>
     </span>
   );
 }

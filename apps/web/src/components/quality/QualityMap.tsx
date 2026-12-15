@@ -74,8 +74,8 @@ export function QualityMap({ labels, locale }: { labels: Record<string, string>;
         {nodes.map((n, i) => (
           <li key={n.key} className="relative pl-9">
             {i < nodes.length - 1 && <span aria-hidden className="absolute left-[13px] top-8 h-[calc(100%-0.5rem)] w-px border-l-2 border-dashed border-[#F7782A]/40" />}
-            <span aria-hidden className="absolute left-0 top-1.5 grid size-7 place-items-center rounded-full border text-[11px] font-bold" style={{ borderColor: TONE[n.tone], color: TONE[n.tone] }}>{i + 1}</span>
-            <Link href={n.href} className="block rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-[15px] font-semibold hover:border-[#F7782A]/60">{n.label}</Link>
+            <span aria-hidden className="absolute left-0 top-1.5 grid size-7 place-items-center rounded-full border text-xs font-bold" style={{ borderColor: TONE[n.tone], color: TONE[n.tone] }}>{i + 1}</span>
+            <Link href={n.href} className="block rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2 text-base font-semibold hover:border-[#F7782A]/60">{n.label}</Link>
           </li>
         ))}
         <li className="pl-9 text-sm font-semibold text-[#FBBF24]">↺ {labels.loopBack}</li>

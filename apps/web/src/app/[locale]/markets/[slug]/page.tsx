@@ -61,15 +61,15 @@ export default async function MarketPage({ params }: Params) {
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgb(22_25_29/0.95)_30%,rgb(22_25_29/0.4))]" />
         <div className="relative mx-auto max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
           <Link href="/markets" className="text-sm text-teal hover:underline">← {t('back')}</Link>
-          <h1 className="mt-3 font-display text-[2.2rem] font-bold leading-tight sm:text-5xl">{pick(m.name, locale)}</h1>
-          <p className="mt-3 max-w-[52ch] text-[17px] text-[#B8C4D3]">{pick(m.blurb, locale)}</p>
+          <h1 className="mt-3 font-display text-title font-bold">{pick(m.name, locale)}</h1>
+          <p className="mt-3 max-w-[52ch] text-lead text-[#B8C4D3]">{pick(m.blurb, locale)}</p>
           <p className="mt-4 text-sm font-medium text-teal">{t('count', { count: list.length })}</p>
         </div>
       </header>
       {scene && Scene && (
         <section className="space-y-4">
           <div className="max-w-3xl">
-            <h2 className="font-display text-[1.75rem] font-bold leading-tight text-fg sm:text-[2rem]">{pick(scene.title, locale)}</h2>
+            <h2 className="font-display text-section font-bold text-fg">{pick(scene.title, locale)}</h2>
             <p className="mt-2 text-fg-muted">{pick(scene.lead, locale)}</p>
           </div>
           <Scene

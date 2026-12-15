@@ -96,9 +96,9 @@ export default async function GlossaryTermPage({ params }: Params) {
         <div className="relative mx-auto max-w-6xl px-4 py-10 lg:px-8 lg:py-14">
           <Link href="/glossary" className="inline-block text-sm text-teal hover:underline">← {t('title')}</Link>
           <p className="mt-6 w-fit rounded-sm border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{t(`categories.${g.category}` as 'categories.testing')}</p>
-          <h1 className="mt-3 font-display text-[2.4rem] font-bold leading-[1.05] sm:text-6xl">{g.term[l]}</h1>
+          <h1 className="mt-3 font-display text-title font-bold">{g.term[l]}</h1>
           {g.term[o].toLocaleLowerCase(l) !== g.term[l].toLocaleLowerCase(l) && (
-            <p className="mt-1 font-display text-lg text-[#93A3B5]">
+            <p className="mt-1 font-display text-lg font-semibold text-[#93A3B5]">
               {t('otherLanguage')}: <span lang={o}>{g.term[o]}</span>
             </p>
           )}
@@ -110,7 +110,7 @@ export default async function GlossaryTermPage({ params }: Params) {
 
       {hasAction && (
         <section className="space-y-4">
-          <h2 className="font-display text-[1.75rem] font-bold leading-tight text-fg">{t('inAction')}</h2>
+          <h2 className="font-display text-section font-bold text-fg">{t('inAction')}</h2>
           <div className="max-w-3xl">
             {defectAnim && dLabels && (
               <Link href={`/processes/troubleshooting/${defectAnim}`} className="block">

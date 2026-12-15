@@ -39,13 +39,13 @@ export default async function QualityTopicPage({ params }: Params) {
   const seen = new Set<string>();
   const termLabels = { open: tp('defect.termOpen'), close: tp('defect.termClose') };
   const tt = (text: string, id: string) => <TermText text={text} locale={locale} seen={seen} idPrefix={id} labels={termLabels} />;
-  const heading = 'font-display text-[1.6rem] font-bold leading-tight text-fg';
+  const heading = 'font-display text-section font-bold text-fg';
   const date = new Intl.DateTimeFormat(locale === 'tr' ? 'tr-TR' : 'en-GB', { dateStyle: 'long' }).format(new Date(QUALITY_CHECKED_ON));
 
   const bullets = (items: string[], id: string, mark: string, tone: string) => (
     <ul className="grid gap-3 sm:grid-cols-2">
       {items.map((x, i) => (
-        <li key={x} className="q-in flex gap-3 rounded-lg border border-border bg-surface p-4 text-[15px] leading-relaxed text-fg" style={{ animationDelay: `${i * 60}ms` }}>
+        <li key={x} className="q-in flex gap-3 rounded-lg border border-border bg-surface p-4 text-base leading-relaxed text-fg" style={{ animationDelay: `${i * 60}ms` }}>
           <span aria-hidden className={`mt-0.5 w-4 shrink-0 text-center font-display font-bold ${tone}`}>{mark}</span>
           <span>{tt(x, `${id}${i}`)}</span>
         </li>
@@ -90,8 +90,8 @@ export default async function QualityTopicPage({ params }: Params) {
           <Link href="/quality" className="inline-block text-sm text-teal hover:underline">← {t('back')}</Link>
           <p className="mt-6 w-fit rounded-sm border px-3 py-0.5 text-xs font-semibold" style={{ borderColor: `${accent}66`, color: accent, background: `${accent}14` }}>{badge}</p>
           <p className="mt-4 font-display text-5xl font-bold leading-none sm:text-6xl" style={{ color: accent }}>{big}</p>
-          <h1 className="mt-3 font-display text-[1.9rem] font-bold leading-[1.1] sm:text-4xl">{title}</h1>
-          <p className="mt-4 max-w-[54ch] text-[17px] leading-relaxed text-[#C9D3DF]">{tt(tagline, 'h')}</p>
+          <h1 className="mt-3 font-display text-title font-bold">{title}</h1>
+          <p className="mt-4 max-w-[54ch] text-lead leading-relaxed text-[#C9D3DF]">{tt(tagline, 'h')}</p>
           <p className="mt-4 text-sm text-[#93A3B5]"><span aria-hidden className="mr-1.5 underline decoration-teal decoration-dotted decoration-2 underline-offset-4">Aa</span>{t('termHint')}</p>
         </div>
         <div>{side}</div>
@@ -121,7 +121,7 @@ export default async function QualityTopicPage({ params }: Params) {
         <style>{CSS}</style>
         {hero(t(`groups.${x.group}`), x.abbr, pick(x.name, locale), pick(x.tagline, locale), accent, heroWidget)}
 
-        {row(t('what'), <p className="max-w-[70ch] text-[17px] leading-relaxed text-fg">{tt(pick(x.what, locale), 'w')}</p>)}
+        {row(t('what'), <p className="max-w-[56ch] text-lead leading-relaxed text-fg">{tt(pick(x.what, locale), 'w')}</p>)}
         {row(t('whenToUse'), bullets(pick(x.whenToUse, locale), 'u', '→', 'text-primary'))}
 
         {row(t('steps'), (
@@ -135,10 +135,10 @@ export default async function QualityTopicPage({ params }: Params) {
                     {body ? (
                       <>
                         <p className="font-semibold text-fg">{head}</p>
-                        <p className="mt-1 text-[15px] leading-relaxed text-fg-muted">{tt(body, `s${i}`)}</p>
+                        <p className="mt-1 text-base leading-relaxed text-fg-muted">{tt(body, `s${i}`)}</p>
                       </>
                     ) : (
-                      <p className="text-[15px] leading-relaxed text-fg">{tt(head, `s${i}`)}</p>
+                      <p className="text-base leading-relaxed text-fg">{tt(head, `s${i}`)}</p>
                     )}
                   </div>
                 </li>
@@ -160,7 +160,7 @@ export default async function QualityTopicPage({ params }: Params) {
         {row(t('example'), (
           <div className="relative overflow-hidden rounded-md border border-primary/30 bg-primary/5 p-5">
             <span className="text-xs font-semibold text-primary">{t('exampleNote')}</span>
-            <p className="mt-2 text-[16px] leading-relaxed text-fg">{tt(pick(x.plasticsExample, locale), 'e')}</p>
+            <p className="mt-2 text-base leading-relaxed text-fg">{tt(pick(x.plasticsExample, locale), 'e')}</p>
           </div>
         ))}
 
@@ -218,12 +218,12 @@ export default async function QualityTopicPage({ params }: Params) {
       <article className="space-y-12">
         <style>{CSS}</style>
         {hero(t(`families.${s.family}`), s.code, pick(s.name, locale), pick(s.tagline, locale), accent, side)}
-        {row(t('whoNeedsIt'), <p className="max-w-[70ch] text-[17px] leading-relaxed text-fg">{tt(pick(s.whoNeedsIt, locale), 'w')}</p>)}
+        {row(t('whoNeedsIt'), <p className="max-w-[56ch] text-lead leading-relaxed text-fg">{tt(pick(s.whoNeedsIt, locale), 'w')}</p>)}
         {row(t('keyIdeas'), bullets(pick(s.keyIdeas, locale), 'k', '◆', 'text-primary'))}
         {row(t('auditorAsks'), (
           <ul className="space-y-2">
             {pick(s.auditorAsks, locale).map((a, i) => (
-              <li key={a} className="q-in flex gap-3 rounded-lg border border-border bg-surface px-4 py-3 text-[15px] text-fg" style={{ animationDelay: `${i * 60}ms` }}>
+              <li key={a} className="q-in flex gap-3 rounded-lg border border-border bg-surface px-4 py-3 text-base text-fg" style={{ animationDelay: `${i * 60}ms` }}>
                 <span aria-hidden className="mt-0.5 grid size-5 shrink-0 place-items-center rounded border border-success/60 text-xs text-success">✓</span>
                 <span>{tt(a, `a${i}`)}</span>
               </li>

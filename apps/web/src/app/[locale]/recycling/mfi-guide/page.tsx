@@ -25,11 +25,11 @@ export default async function MfiGuidePage({ params }: { params: Promise<{ local
     <div className="space-y-8">
       <Link href="/recycling/troubleshooting" className="text-sm text-primary hover:underline">← {tr('troubleshooting')}</Link>
       <header className="max-w-3xl">
-        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
+        <h1 className="font-display text-title font-bold text-fg">{t('title')}</h1>
         <p className="mt-1 text-fg-muted">{t('lead')}</p>
       </header>
       <DraftNote />
-      <p className="max-w-3xl text-sm text-fg-muted">{t('noNumbers')}</p>
+      <p className="max-w-[60ch] text-sm text-fg-muted">{t('noNumbers')}</p>
 
       <section aria-labelledby="rules-h" className="max-w-4xl border-t border-border pt-4">
         <h2 id="rules-h" className="mb-2 font-display text-lg font-semibold text-fg">{t('rules')}</h2>

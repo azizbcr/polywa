@@ -23,9 +23,9 @@ export function PageHero({ photo, title, lead, position = '50% 50%', back }: { p
         {back && (
           <Link href={back.href} className="mb-4 w-fit text-sm font-semibold text-teal hover:underline">← {back.label}</Link>
         )}
-        <h1 className="max-w-[22ch] font-display text-[2.4rem] font-bold leading-[1.02] sm:text-[3.4rem]">{title}</h1>
+        <h1 className="max-w-[22ch] font-display text-title font-bold">{title}</h1>
         <span aria-hidden className="mt-4 block h-1 w-16 bg-orange" />
-        {lead && <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-white/85">{lead}</p>}
+        {lead && <p className="mt-4 max-w-[60ch] text-lead leading-relaxed text-white/85">{lead}</p>}
       </div>
     </header>
   );

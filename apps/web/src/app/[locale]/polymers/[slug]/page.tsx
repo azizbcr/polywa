@@ -113,7 +113,7 @@ export default async function PolymerPage({ params }: Params) {
     ...(related.length ? [{ id: 'related', label: t('related') }] : []),
   ];
   const morph = polymer.morphology !== 'not_applicable' ? t(`morphologyValues.${polymer.morphology}` as 'morphologyValues.amorphous') : null;
-  const heading = 'font-display text-[1.75rem] font-bold leading-tight text-fg sm:text-[2rem]';
+  const heading = 'font-display text-section font-bold text-fg';
   const summary = translation?.summary ?? (overview && pick(overview.summary, locale));
   const dryTone = { must: 'border-[#FF7A3C] text-[#FF9A62]', recommended: 'border-[#F0A030] text-[#F5B544]', 'usually-not': 'border-[#34D399] text-[#34D399]' } as const;
 
@@ -130,7 +130,7 @@ export default async function PolymerPage({ params }: Params) {
           <div className="mt-6 flex flex-wrap items-end gap-5">
             <Plaque abbreviation={polymer.abbreviation} structureClass={polymer.structure_class} size="lg" />
             <div className="min-w-0">
-              <h1 className="font-display text-[2.4rem] font-bold leading-[1.02] sm:text-6xl">{translation?.name}</h1>
+              <h1 className="font-display text-title font-bold">{translation?.name}</h1>
               <p className="mt-2 text-white/70">
                 {polymer.abbreviation}, {t(`structureClass.${polymer.structure_class}` as 'structureClass.thermoplastic').toLocaleLowerCase(locale)}
                 {morph && <>, {morph.toLocaleLowerCase(locale)}</>}
@@ -166,7 +166,7 @@ export default async function PolymerPage({ params }: Params) {
               <div key={key} className="rounded-md border border-border bg-surface p-5">
                 <span aria-hidden className={`block h-1 w-8 ${tone}`} />
                 <h3 className="mt-3 font-display text-lg font-bold text-fg">{tx(key)}</h3>
-                <ul className="mt-3 space-y-2 text-[15px] leading-snug text-fg">
+                <ul className="mt-3 space-y-2 text-base leading-snug text-fg">
                   {pick(list, locale).map((x, i) => <li key={x}>{tt(x, `o${key}-${i}`)}</li>)}
                 </ul>
               </div>
@@ -250,14 +250,14 @@ export default async function PolymerPage({ params }: Params) {
             <div className={`rounded-xl border-2 ${dryTone[processing.drying]} bg-surface p-5`}>
               <p className="text-xs font-semibold">{t('deep.drying')}</p>
               <p className="mt-1 font-display text-xl font-bold text-fg">{t(`deep.dryingNeed.${processing.drying}` as 'deep.dryingNeed.must')}</p>
-              <p className="mt-2 text-[15px] leading-relaxed text-fg">{tt(processing.dryingNote[loc], 'd-0')}</p>
+              <p className="mt-2 text-base leading-relaxed text-fg">{tt(processing.dryingNote[loc], 'd-0')}</p>
               <p className="mt-3 text-xs text-fg-muted">{t('deep.datasheet')}</p>
             </div>
             <div className="rounded-xl border border-border bg-surface p-5">
               <p className="font-display text-lg font-bold text-fg">{t('deep.tips')}</p>
               <ul className="mt-3 space-y-3">
                 {processing.tips[loc].map((x, i) => (
-                  <li key={x} className="flex gap-3 text-[15px] leading-relaxed text-fg">
+                  <li key={x} className="flex gap-3 text-base leading-relaxed text-fg">
                     <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-teal" />
                     <span>{tt(x, `t-${i}`)}</span>
                   </li>
@@ -291,7 +291,7 @@ export default async function PolymerPage({ params }: Params) {
         <section id="profile" aria-labelledby="profile-h" className="scroll-mt-24 space-y-5">
           <div>
             <h2 id="profile-h" className={heading}>{t('profile.title')}</h2>
-            <p className="mt-1 max-w-[62ch] text-[15px] leading-relaxed text-fg-muted">{t('profile.lead')}</p>
+            <p className="mt-1 max-w-[62ch] text-base leading-relaxed text-fg-muted">{t('profile.lead')}</p>
           </div>
           <div className="grid items-center gap-6 rounded-xl border border-border bg-surface p-5 lg:grid-cols-2">
             <div className="px-4 sm:px-8">
@@ -308,7 +308,7 @@ export default async function PolymerPage({ params }: Params) {
                 return (
                   <li key={r.key} className="py-3 first:pt-0 last:pb-0">
                     <div className="flex items-baseline justify-between gap-3">
-                      <span className="text-[15px] font-medium text-fg">{r.name}</span>
+                      <span className="text-base font-medium text-fg">{r.name}</span>
                       <span className="tnum shrink-0 font-display text-lg font-bold text-fg">
                         {fmt(r.value)}
                         {r.unit && <span className="ml-1 font-sans text-sm font-normal text-fg-muted">{r.unit}</span>}
@@ -317,7 +317,7 @@ export default async function PolymerPage({ params }: Params) {
                     <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-border" aria-hidden="true">
                       <div className="h-full rounded-full bg-primary" style={{ width: `${Math.max(4, pct)}%` }} />
                     </div>
-                    <div className="mt-1.5 text-[13px] text-fg-muted">
+                    <div className="mt-1.5 text-label text-fg-muted">
                       {t('profile.peers', { count: r.peers })}, {t('profile.higherThan', { pct })}
                       {r.grade && <>; {t('profile.grade', { grade: r.grade })}</>}
                     </div>
@@ -326,7 +326,7 @@ export default async function PolymerPage({ params }: Params) {
               })}
             </ul>
           </div>
-          <p className="max-w-[70ch] text-[13px] leading-relaxed text-fg-muted">{t('profile.note')}</p>
+          <p className="max-w-[56ch] text-label leading-relaxed text-fg-muted">{t('profile.note')}</p>
         </section>
       )}
 
@@ -348,7 +348,7 @@ export default async function PolymerPage({ params }: Params) {
               <dl>
                 {g.items.map((vals) => (
                   <div key={vals[0]!.key} className="grid gap-x-6 gap-y-2 border-b border-border py-4 last:border-b-0 sm:grid-cols-[13rem_minmax(0,1fr)]">
-                    <dt className="text-[15px] font-medium text-fg">{vals[0]!.name}</dt>
+                    <dt className="text-base font-medium text-fg">{vals[0]!.name}</dt>
                     <dd>
                       <ul className="space-y-3">
                         {vals.map((p) => {
@@ -360,7 +360,7 @@ export default async function PolymerPage({ params }: Params) {
                               </div>
                               <div className="min-w-0">
                                 <div className="text-sm font-medium text-fg">{p.grade_id ? gradeName.get(p.grade_id) ?? t('grade') : t('generic')}</div>
-                                {cond && <div className="mt-0.5 text-[13px] leading-snug text-fg-muted">{cond}</div>}
+                                {cond && <div className="mt-0.5 text-label leading-snug text-fg-muted">{cond}</div>}
                                 <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
                                   <ProvenanceBadge status={p.verification_status} generic={p.is_generic} />
                                   {p.source && (p.source.url ? (

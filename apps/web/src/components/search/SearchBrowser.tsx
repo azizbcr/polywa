@@ -37,7 +37,7 @@ export function SearchBrowser({ entries, initialQuery }: { entries: SearchEntry[
       <label className="flex items-center gap-2 rounded-md border border-fg/30 bg-surface px-4 py-3 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary">
         <IconSearch className="size-5 shrink-0 text-fg-muted" />
         <span className="sr-only">{t('label')}</span>
-        <input ref={input} type="search" value={q} onChange={(e) => onChange(e.target.value)} placeholder={t('placeholder')} className="min-w-0 flex-1 bg-transparent text-[16px] text-fg placeholder:text-fg-muted focus:outline-none" />
+        <input ref={input} type="search" value={q} onChange={(e) => onChange(e.target.value)} placeholder={t('placeholder')} className="min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-fg-muted focus:outline-none" />
       </label>
       {!foldSearch(q) && <p className="text-sm text-fg-muted">{t('hint')}</p>}
       {foldSearch(q) && groups.length === 0 && <p className="text-fg-muted">{t('none', { q })}</p>}

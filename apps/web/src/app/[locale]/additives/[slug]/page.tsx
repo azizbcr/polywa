@@ -45,11 +45,11 @@ export default async function AdditivePage({ params }: Params) {
   const areaNames = Object.fromEntries(a.effects.map((e) => [e.area, t(`areas.${e.area}` as 'areas.heat')]));
   const trendNames = { up: t('trends.up'), down: t('trends.down'), mixed: t('trends.mixed'), little: t('trends.little') };
   const photo: PhotoKey = GROUP_PHOTO[a.group] ?? 'masterbatch';
-  const heading = 'font-display text-[1.75rem] font-bold leading-tight text-fg';
+  const heading = 'font-display text-section font-bold text-fg';
   const cards = (items: string[], id: string, mark: string, tone: string) => (
     <ul className="grid gap-3 sm:grid-cols-2">
       {items.map((x, i) => (
-        <li key={x} className="flex gap-3 rounded-lg border border-border bg-surface p-4 text-[15px] leading-relaxed text-fg">
+        <li key={x} className="flex gap-3 rounded-lg border border-border bg-surface p-4 text-base leading-relaxed text-fg">
           <span aria-hidden className={`mt-0.5 w-3 shrink-0 font-display font-bold ${tone}`}>{mark}</span>
           <span>{tt(x, `${id}${i}`)}</span>
         </li>
@@ -66,8 +66,8 @@ export default async function AdditivePage({ params }: Params) {
           <div>
             <Link href="/additives" className="inline-block text-sm text-teal hover:underline">← {t('title')}</Link>
             <p className="mt-6 w-fit rounded-sm border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{t(`groups.${a.group}` as 'groups.filler')}</p>
-            <h1 className="mt-3 font-display text-[2.3rem] font-bold leading-[1.05] sm:text-5xl">{pick(a.name, locale)}</h1>
-            <p className="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-[#C9D3DF]">{tt(pick(a.summary, locale), 'h')}</p>
+            <h1 className="mt-3 font-display text-title font-bold">{pick(a.name, locale)}</h1>
+            <p className="mt-5 max-w-[52ch] text-lead leading-relaxed text-[#C9D3DF]">{tt(pick(a.summary, locale), 'h')}</p>
             <p className="mt-4 text-sm text-[#93A3B5]"><span aria-hidden className="mr-1.5 underline decoration-teal decoration-dotted decoration-2 underline-offset-4">Aa</span>{tp('defect.termHint')}</p>
           </div>
           <div>
@@ -92,7 +92,7 @@ export default async function AdditivePage({ params }: Params) {
               <TrendMark trend={e.trend} label={trendNames[e.trend]} />
               <span className="min-w-0">
                 <span className="block font-semibold text-fg">{areaNames[e.area]} <span className="text-xs font-normal text-fg-muted">· {trendNames[e.trend]}</span></span>
-                <span className="mt-1 block text-[15px] leading-relaxed text-fg">{tt(pick(e.note, locale), `e${e.area}`)}</span>
+                <span className="mt-1 block text-base leading-relaxed text-fg">{tt(pick(e.note, locale), `e${e.area}`)}</span>
               </span>
             </li>
           ))}

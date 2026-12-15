@@ -59,8 +59,8 @@ export default async function RecycledPolymerPage({ params }: Params) {
                 <Link key={s} href={`/polymers/${s}`} title={name(s).name} className="rounded-sm border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal hover:bg-teal/20">{name(s).abbreviation}</Link>
               ))}
             </div>
-            <h1 className="mt-3 font-display text-[2.3rem] font-bold leading-[1.05] sm:text-5xl">{pick(r.name, locale)}</h1>
-            <p className="mt-5 max-w-[52ch] text-[17px] leading-relaxed text-[#C9D3DF]">{tt(pick(r.summary, locale), 'h')}</p>
+            <h1 className="mt-3 font-display text-title font-bold">{pick(r.name, locale)}</h1>
+            <p className="mt-5 max-w-[52ch] text-lead leading-relaxed text-[#C9D3DF]">{tt(pick(r.summary, locale), 'h')}</p>
             <p className="mt-4 text-sm text-[#93A3B5]"><span aria-hidden className="mr-1.5 underline decoration-teal decoration-dotted decoration-2 underline-offset-4">Aa</span>{tp('defect.termHint')}</p>
           </div>
           <RecycleLoop center={short} stations={[t('loop.s0'), t('loop.s1'), t('loop.s2'), t('loop.s3'), t('loop.s4')]} note={t('loopNote')} />
@@ -73,7 +73,7 @@ export default async function RecycledPolymerPage({ params }: Params) {
             <h2 className="mb-3 font-display text-xl font-bold text-fg">{t(key)}</h2>
             <ul className="space-y-2.5">
               {pick(list, locale).map((x, i) => (
-                <li key={x} className="flex gap-2.5 text-[15px] leading-relaxed text-fg">
+                <li key={x} className="flex gap-2.5 text-base leading-relaxed text-fg">
                   <span aria-hidden className={`w-3 shrink-0 font-display font-bold ${tone}`}>{mark}</span>
                   <span>{tt(x, `${key}${i}`)}</span>
                 </li>
