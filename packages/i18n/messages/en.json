@@ -1083,7 +1083,7 @@
     "stats": "{polymers} polymers · {tests} test methods · {defects} defect guides",
     "heroBadge": "{count} polymers · English and Turkish",
     "searchLabel": "Search Polywa",
-    "searchHint": "Search a polymer, property or defect: PA6, flash, MFI",
+    "searchHint": "e.g. PA6, flash, MFI",
     "searchButton": "Search",
     "popular": "Often viewed",
     "previewFrom": "From the defect guide",
@@ -2132,5 +2132,14 @@
         "body": "{count} polymer terms in Turkish and English"
       }
     }
+  },
+  "home4": {
+    "valueKicker": "How every value is shown",
+    "valueBody": "A value sits next to the grade it was measured on, the test standard and the condition. A value without a source stays empty; nothing is guessed.",
+    "indexTitle": "Sections",
+    "indexLead": "Everything on Polywa, from choosing a material to quality control, and what each section holds. All in Turkish and English.",
+    "procTitle": "Processes",
+    "procLead": "{count} methods from injection moulding to composites: how the line works, which setting changes what, which products are made this way.",
+    "procAll": "All processes"
   }
 }

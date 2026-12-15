@@ -5,7 +5,7 @@ import { ThemeToggle } from './ThemeToggle';
 import { AccountMenu } from './AccountMenu';
 import { Logo } from './Logo';
 import { BottomTab, TopTab } from './TabLink';
-import { IconMore, IconRecommend, IconSearch } from './Icons';
+import { IconMore, IconSearch } from './Icons';
 import { SectionIndex } from './SectionIndex';
 import { SearchHotkey } from '@/components/search/SearchHotkey';
 import { SECTION_GROUPS, STRIP, TABS } from './nav';
@@ -13,7 +13,7 @@ import { MoreMenu } from './MoreMenu';
 
 /**
  * App frame. Phones: compact top bar + fixed bottom tab bar (app style).
- * Desktop: white corporate bar + orange sticky menu strip, plus a "More" menu. Dark footer with an orange CTA band.
+ * Desktop: white bar with search + orange sticky menu strip with an All sections panel. Dark footer listing every section.
  */
 export async function AppShell({ children }: { children: React.ReactNode }) {
   const t = await getTranslations('nav');
@@ -126,17 +126,6 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       <footer className="print:hidden bg-ink pb-24 text-white md:pb-0">
-        {/* Orange call-to-action band on the footer's top edge. */}
-        <div className="bg-primary">
-          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-7 sm:flex-row sm:items-center lg:px-8">
-            <IconRecommend className="hidden size-11 shrink-0 sm:block" />
-            <div className="flex-1">
-              <p className="font-display text-2xl font-bold leading-tight lg:text-[28px]">{ts('footerCta')}</p>
-              <p className="mt-1 text-[15px] text-white">{ts('footerCtaSub')}</p>
-            </div>
-            <Link href="/recommend" className="inline-flex self-start rounded-sm bg-ink px-6 py-3 font-display text-[17px] font-semibold text-white transition-colors duration-200 ease-in-out hover:bg-black sm:self-auto">{ts('cta')}</Link>
-          </div>
-        </div>
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8 lg:py-16">
           <div className="max-w-sm">
             <p className="flex items-center gap-2.5 font-display text-[26px] font-bold leading-none">
