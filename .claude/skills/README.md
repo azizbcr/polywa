@@ -9,7 +9,7 @@ replace it unless asked).
 | --- | --- | --- |
 | impeccable | github.com/pbakaus/impeccable (ce049d2) | Apache-2.0 |
 | hallmark | github.com/nutlope/hallmark (04977e1) | MIT |
-| web-design-guidelines | github.com/vercel-labs/agent-skills (18e8440) | see upstream |
+| web-design-guidelines | github.com/vercel-labs/agent-skills (18e8440) | MIT (per upstream README) |
 | unslop | github.com/heydamir/unslop (896748a), by Damir Sokolovsky | CC BY 4.0 |
 | ui-ux-pro-max | github.com/nextlevelbuilder/ui-ux-pro-max-skill (527fd5e), tests removed | MIT |
 | hairline-create, hairline-adopt | github.com/lucasmarkes/hairline (034f4bf) | MIT |
