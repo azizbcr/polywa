@@ -93,7 +93,12 @@ repeating-radial-gradient(ellipse at 50% 140%,rgba(255,255,255,.05) 0 2px,transp
 <style>
 #dockwrap{position:fixed;left:0;right:0;bottom:8px;display:flex;justify-content:center;z-index:9000;pointer-events:none}
 #dock{pointer-events:auto;display:flex;align-items:flex-end;gap:6px;padding:6px 8px;height:72px;border-radius:20px;background:rgba(255,255,255,.2);backdrop-filter:blur(30px) saturate(1.7);-webkit-backdrop-filter:blur(30px) saturate(1.7);border:1px solid rgba(255,255,255,.3);max-width:calc(100% - 16px);overflow-x:auto;overflow-y:visible;scrollbar-width:none}
-.dk{position:relative;flex:none;width:54px;height:54px;border:0;padding:0;background:none;transition:width .12s,height .12s;display:flex;align-items:flex-end}
+.dk{position:relative;flex:none;width:54px;height:54px;border:0;padding:0;background:none;transition:width .18s cubic-bezier(.2,.8,.3,1),height .18s cubic-bezier(.2,.8,.3,1);display:flex;align-items:flex-end;-webkit-touch-callout:none}
+#dock.mag .dk{transition:width .06s linear,height .06s linear}
+.dk.bounce .ic{animation:bounce .9s cubic-bezier(.3,.6,.4,1) 2}
+@keyframes bounce{0%,100%{transform:translateY(0)}35%{transform:translateY(-22px)}60%{transform:translateY(0)}78%{transform:translateY(-6px)}}
+.dk:active .ic{filter:brightness(.75)}
+@media(min-width:701px){#dock{overflow:visible}}
 .dk .ic{width:100%;height:100%;border-radius:23%;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 0 0 .5px rgba(255,255,255,.3)}
 .dk .ic svg{width:58%;height:58%}
 .dk.on::after{content:"";position:absolute;bottom:-5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:rgba(255,255,255,.9)}
@@ -101,7 +106,15 @@ repeating-radial-gradient(ellipse at 50% 140%,rgba(255,255,255,.05) 0 2px,transp
 .dk:hover .tip{opacity:1}
 .sep{flex:none;width:1px;height:46px;margin:0 4px 4px;background:rgba(255,255,255,.35)}
 .dk:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:12px}
-@media(max-width:700px){#dock{height:62px;gap:5px}.dk{width:46px;height:46px}.dk .tip{display:none}}
+@media(max-width:700px){#dock{height:62px;gap:5px}.dk{width:46px;height:46px}.dk .tip{display:none}.dk.press .ic{transform:scale(1.18) translateY(-4px)}.dk .ic{transition:transform .15s}}
+#ctx{position:fixed;z-index:9500;min-width:220px;padding:5px;border-radius:10px;background:light-dark(rgba(246,246,248,.82),rgba(40,40,44,.82));backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 12px 34px rgba(0,0,0,.35);color:var(--ink);font-size:13.5px;animation:ctxin .12s ease-out;user-select:none;-webkit-user-select:none}
+@keyframes ctxin{from{opacity:0;transform:scale(.96)}}
+#ctx button{display:block;width:100%;text-align:left;background:none;border:0;padding:5px 12px;border-radius:5px}
+#ctx button:hover:not(:disabled),#ctx button:focus-visible{background:var(--acc);color:#fff;outline:0}
+#ctx button:disabled{opacity:.4;cursor:default}
+#ctx hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+#wall.w2{background:radial-gradient(100% 70% at 20% 110%,#1fa38a 0,transparent 55%),radial-gradient(80% 60% at 80% 0%,#2a6df4 0,transparent 60%),linear-gradient(170deg,#06213a 0%,#0c3b5e 50%,#1d7a7a 100%)}
+#wall.w3{background:radial-gradient(110% 70% at 80% 110%,#ff9a52 0,transparent 50%),radial-gradient(90% 60% at 10% 0%,#5b5b66 0,transparent 60%),linear-gradient(165deg,#16191d 0%,#2a2d33 55%,#6b3a1d 100%)}
 </style>
 <div id="dockwrap"><div id="dock"></div></div>
 
@@ -149,6 +162,7 @@ repeating-radial-gradient(ellipse at 50% 140%,rgba(255,255,255,.05) 0 2px,transp
 .sbar{display:flex;align-items:center;gap:10px;padding:7px 12px;background:var(--bar);border-bottom:1px solid var(--line)}
 .sbar .nav{color:var(--mute);letter-spacing:4px}.sbar .url{flex:1;text-align:center;padding:4px 10px;border-radius:7px;background:light-dark(#fff,#1f1f22);font-size:13px;color:var(--ink)}
 .sbar .ext{text-decoration:none;color:var(--acc);font-weight:600}
+.pdfv{flex:1;width:100%;border:0;background:#525659}
 .saf iframe{flex:1;width:100%;border:0;background:#fff}
 @page{margin:14mm}@media print{body.printing>*:not(#desk){display:none!important}body.printing{background:#fff!important;overflow:visible}
 body.printing #desk{position:static}body.printing .win{display:none!important}body.printing #w-cv{display:block!important;position:static!important;width:auto!important;height:auto!important;box-shadow:none!important;overflow:visible}
@@ -177,7 +191,7 @@ body.printing #w-cv .wb{overflow:visible}body.printing .dlg{display:none!importa
 <script>
 {
 const C={email:"azizbicer1@gmail.com",phone:"+90 543 545 65 11",tel:"+905435456511",linkedin:"https://www.linkedin.com/in/azizbicer",medium:"https://medium.com/@azizbicer1",web:"https://polywa.vercel.app",age:25,
-pdf:{tr:"/cv/Aziz-Ahmet-Bicer-CV-TR.pdf",en:"/cv/Aziz-Ahmet-Bicer-CV-EN.pdf"}};
+pdf:{tr:"/cv/Aziz-Ahmet-Bicer-CV-TR.pdf",en:"/cv/Aziz_Bicer_CV_Quality_Engineer_EN.pdf"}};
 const bare=u=>u.replace(/^https?:\/\/(www\.)?/,'');
 const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -210,6 +224,7 @@ note:'<b>Merhaba, ben Aziz.</b>Bu benim masaüstüm. Klasörlere çift tıkla ya
 t:{about:'Hakkımda',cv:'Özgeçmiş.pdf',projects:'Projeler',exp:'Deneyim',edu:'Eğitim',skills:'Yetenekler',polywa:'Polywa',safari:'Safari',contact:'İletişim',sys:'Bu Profil Hakkında',help:'Yardım',trash:'Çöp Sepeti'},
 icons:{cv:'Özgeçmiş.pdf',about:'Hakkımda.txt',projects:'Projeler',exp:'Deneyim',edu:'Eğitim',skills:'Yetenekler',polywa:'Polywa.app'},
 close:'Kapat',min:'Küçült',max:'Büyüt',
+ctx:{newFolder:'Yeni Klasör',open:'Aç',info:'Bilgi Al',dl:'PDF indir',wall:'Masaüstü arka planını değiştir',lang:'English',sort:'Simgeleri düzenle',closeAll:'Tüm pencereleri kapat',showDesk:'Masaüstünü göster',keep:'Dock’ta Tut',quit:'Çık'},
 role:'Polimer Malzeme Mühendisi · Kalite Mühendisi @ Burpol',
 chips:['Bursa','Plastik sektörü','Malzeme & Ar-Ge'],
 facts:[['Konum','Bursa, Türkiye'],['Yaş',C.age],['Şu an','Kalite Mühendisi · Burpol Polimer Plastik A.Ş.'],['Eğitim','Polimer Malzeme Mühendisliği, BTÜ (2025)']],
@@ -226,7 +241,7 @@ li:['TÜBİTAK 2209-B projesinin yürütücüsü: keten yağının PC/ABS kompoz
 eduTitle:'Eğitim',eduSub:'Polimer bilimi, malzeme ve İngilizce.',
 edus:[{h:'Bursa Teknik Üniversitesi',w:'Polimer Malzeme Mühendisliği, Lisans · Eylül 2020 – Şubat 2025',li:['%30 İngilizce eğitim veren bölüm','Bitirme projesi: TÜBİTAK 2209-B kapsamında PC/ABS kompozitlerle keten yağı çalışmasının devamı','Kalıp tasarımı dersleri ve projeleri (SolidWorks, akademik düzeyde)']},
 {h:'Lisans dönemindeki araştırma ve staj',w:'Bursa Teknik Üniversitesi · Demo Plastik',li:['TÜBİTAK 2209-B Üniversite Öğrencileri Sanayiye Yönelik Araştırma Projesi: proje yürütücüsü','SEM, DSC, TGA, FTIR, çekme ve darbe testleriyle malzeme karakterizasyonu','Demo Plastik’te uzun dönem Ar-Ge stajı (Ağustos 2023 – Ocak 2024)']},
-{h:'İngilizce Hazırlık Programı',w:'Bursa Teknik Üniversitesi',li:['98/100 ile tamamlandı']}],
+{h:'İngilizce Hazırlık Programı',w:'Bursa Teknik Üniversitesi · Eylül 2019 – Haziran 2020',li:['98/100 ile tamamlandı']}],
 skTitle:'Yetenekler',skSub:'Laboratuvarda ve üretimde her gün kullandıklarım.',
 sk:[['Malzemeler',['Geri dönüştürülmüş PP','PP','ABS kompoundları','PA kompoundları','PC/ABS','Cam elyaf takviyeli sistemler','Talk / mineral dolgulu sistemler']],
 ['Test ve analiz',['MFI','DSC','TGA','FTIR','SEM','Çekme','Üç nokta eğme','Izod darbe','Shore D','Yoğunluk','Kül / dolgu tayini','Renk spektrofotometresi','Yanmazlık']],
@@ -282,6 +297,7 @@ note:'<b>Hi, I’m Aziz.</b>This is my desktop. Double-click a folder or open an
 t:{about:'About Me',cv:'Resume.pdf',projects:'Projects',exp:'Experience',edu:'Education',skills:'Skills',polywa:'Polywa',safari:'Safari',contact:'Contact',sys:'About This Profile',help:'Help',trash:'Trash'},
 icons:{cv:'Resume.pdf',about:'About.txt',projects:'Projects',exp:'Experience',edu:'Education',skills:'Skills',polywa:'Polywa.app'},
 close:'Close',min:'Minimize',max:'Zoom',
+ctx:{newFolder:'New Folder',open:'Open',info:'Get Info',dl:'Download PDF',wall:'Change Desktop Background',lang:'Türkçe',sort:'Clean Up',closeAll:'Close All Windows',showDesk:'Show Desktop',keep:'Keep in Dock',quit:'Quit'},
 role:'Polymer Materials Engineer · Quality Engineer @ Burpol',
 chips:['Bursa, Türkiye','Plastics industry','Materials & R&D'],
 facts:[['Location','Bursa, Türkiye'],['Age',C.age],['Now','Quality Engineer · Burpol Polimer Plastik A.Ş.'],['Education','B.Sc. Polymer Materials Engineering, BTU (2025)']],
@@ -298,7 +314,7 @@ li:['Project lead of a TÜBİTAK 2209-B project: the effect of linseed oil on PC
 eduTitle:'Education',eduSub:'Polymer science, materials and English.',
 edus:[{h:'Bursa Technical University',w:'B.Sc. in Polymer Materials Engineering · Sep 2020 – Feb 2025',li:['Department taught 30% in English','Graduation project: continuation of the TÜBİTAK 2209-B study on linseed oil in PC/ABS composites','Mold design courses and projects (SolidWorks, academic level)']},
 {h:'Research and internship during the degree',w:'Bursa Technical University · Demo Plastik',li:['TÜBİTAK 2209-B Industry-Oriented Research Project for University Students: project lead','Material characterization by SEM, DSC, TGA, FTIR, tensile and impact testing','Long-term R&D internship at Demo Plastik (Aug 2023 – Jan 2024)']},
-{h:'English Preparatory Program',w:'Bursa Technical University',li:['Completed with 98/100']}],
+{h:'English Preparatory Program',w:'Bursa Technical University · Sep 2019 – Jun 2020',li:['Completed with 98/100']}],
 skTitle:'Skills',skSub:'What I use every day in the lab and in production.',
 sk:[['Materials',['Recycled PP','PP','ABS compounds','PA compounds','PC/ABS','Glass-fiber-reinforced grades','Talc / mineral-filled grades']],
 ['Testing and analysis',['MFI','DSC','TGA','FTIR','SEM','Tensile','Three-point bending','Izod impact','Shore D','Density','Ash / filler content','Color spectrophotometry','Flammability']],
@@ -379,7 +395,10 @@ trash:()=>`<div class="pad" style="text-align:center;padding-top:50px"><p style=
 
 function cvDoc(){const c=T.cv,sec=(t,h)=>`<h3>${t}</h3>${h}`,ent=(b,s)=>`<div class="ent"><b>${b}</b>${s?`<span>${s}</span>`:''}</div>`;
 const xp=w=>sec(w[0],ent(w[1],w[2])+`<p class="org">${w[3]}</p>`+ul(w[4]));
-return `<div class="prev"><div class="ptool"><span>${T.t.cv}</span><button class="btn pri" data-dl>${T.dl.btn}</button></div><div class="paper"><article id="cvdoc">
+const tool=`<div class="ptool"><span>${T.t.cv}</span><button class="btn pri" data-dl>${T.dl.btn}</button></div>`;
+if(!document.body.classList.contains('printing')&&matchMedia('(min-width:701px) and (pointer:fine)').matches)
+return `<div class="prev">${tool}<iframe class="pdfv" src="${C.pdf[L]}#view=FitH&toolbar=0&navpanes=0" title="${T.t.cv}"></iframe></div>`;
+return `<div class="prev">${tool}<div class="paper"><article id="cvdoc">
 <header><h2>Aziz Ahmet Biçer</h2><p class="role">${c.role}</p>
 <p class="ct">${c.loc} · ${c.age} · <a href="tel:${C.tel}">${C.phone}</a> · <a href="mailto:${C.email}">${C.email}</a> · <a href="${C.linkedin}" target="_blank" rel="noopener">${bare(C.linkedin)}</a> · <a href="${C.medium}" target="_blank" rel="noopener">${bare(C.medium)}</a></p></header>
 ${sec(c.summary[0],`<p>${c.summary[1]}</p>`)}
@@ -413,7 +432,7 @@ el.style.cssText=`width:${w}px;height:${h}px;left:${Math.max(10,(W-w)/2-120+n*28
 el.innerHTML=`<div class="bar"><div class="lights"><button class="l r" aria-label="${T.close}"></button><button class="l y" aria-label="${T.min}"></button><button class="l g" aria-label="${T.max}"></button></div><div class="ttl">${T.t[id]}</div></div><div class="wb">${body[id]()}</div>`;
 desk.appendChild(el);open[id]=el;
 el.addEventListener('pointerdown',()=>focus(id));
-el.querySelector('.r').onclick=e=>{e.stopPropagation();el.remove();delete open[id];name.innerHTML='<b>'+T.desk+'</b>';dockState()};
+el.querySelector('.r').onclick=e=>{e.stopPropagation();el.remove();delete open[id];name.innerHTML='<b>'+T.desk+'</b>';dockState();if(!Object.keys(open).length)try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}};
 el.querySelector('.y').onclick=e=>{e.stopPropagation();el.classList.add('gone');dockState()};
 el.querySelector('.g').onclick=e=>{e.stopPropagation();el.classList.toggle('max')};
 el.querySelector('.bar').ondblclick=()=>el.classList.toggle('max');
@@ -445,17 +464,22 @@ document.getElementById('logo').setAttribute('aria-label',T.t.sys);
 document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===L));
 name.innerHTML='<b>'+T.desk+'</b>';
 dock.innerHTML=dockIds.map(dk).join('')+'<span class="sep"></span>'+['sys','trash'].map(dk).join('');
-dock.querySelectorAll('.dk').forEach(b=>b.onclick=()=>openApp(b.dataset.id));
+dock.querySelectorAll('.dk').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(!open[id]&&!matchMedia('(prefers-reduced-motion:reduce)').matches){b.classList.remove('bounce');void b.offsetWidth;b.classList.add('bounce');setTimeout(()=>{b.classList.remove('bounce');openApp(id)},450)}else openApp(id)});
 ib.innerHTML=icons.map(([id,k])=>`<button class="di" data-id="${id}">${ico[k]}<span>${T.icons[id]}</span></button>`).join('');
 ib.querySelectorAll('.di').forEach(b=>{b.onclick=e=>{ib.querySelectorAll('.di').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(innerWidth<=700||e.detail===0)openApp(b.dataset.id)};b.ondblclick=()=>openApp(b.dataset.id)});
-if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
 const items=[...dock.querySelectorAll('.dk')];
-dock.onmousemove=e=>items.forEach(b=>{const r=b.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2)),s=54+30*Math.max(0,1-d/130);b.style.width=b.style.height=s+'px'});
-dock.onmouseleave=()=>items.forEach(b=>b.style.width=b.style.height='')}}
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+let raf=0,mx=0;const BASE=54,MAX=96,RANGE=160;
+const centers=()=>items.map(b=>b.offsetLeft+BASE/2);let cs=centers();
+const step=()=>{raf=0;const x=mx-dock.getBoundingClientRect().left;items.forEach((b,i)=>{const d=Math.abs(x-cs[i]),k=Math.max(0,Math.cos(Math.min(1,d/RANGE)*Math.PI/2)),s=BASE+(MAX-BASE)*k*k;b.style.width=b.style.height=s.toFixed(1)+'px'})};
+dock.onmouseenter=()=>{items.forEach(b=>b.style.width=b.style.height='');cs=centers();dock.classList.add('mag')};
+dock.onmousemove=e=>{mx=e.clientX;if(!raf)raf=requestAnimationFrame(step)};
+dock.onmouseleave=()=>{cancelAnimationFrame(raf);raf=0;dock.classList.remove('mag');items.forEach(b=>b.style.width=b.style.height='')}}
+items.forEach(b=>{b.addEventListener('touchstart',()=>b.classList.add('press'),{passive:true});['touchend','touchcancel'].forEach(ev=>b.addEventListener(ev,()=>setTimeout(()=>b.classList.remove('press'),150)))})}
 function setLang(l){if(l===L)return;const was=Object.keys(open).filter(k=>!open[k].classList.contains('gone')).sort((a,b)=>open[a].style.zIndex-open[b].style.zIndex);
 L=l;T=L==='en'?EN:TR;try{localStorage.setItem('azizbicer-lang',L)}catch(e){}
 try{const u=new URL(location.href);u.searchParams.set('lang',L);history.replaceState(null,'',u)}catch(e){}
-desk.innerHTML='';open={};n=0;render();tick();(was.length?was:['about']).forEach(openApp)}
+desk.innerHTML='';open={};n=0;render();tick();was.forEach(openApp)}
 document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 document.getElementById('wall').onclick=()=>ib.querySelectorAll('.di').forEach(x=>x.classList.remove('sel'));
 document.getElementById('logo').onclick=()=>openApp('sys');
@@ -463,8 +487,35 @@ document.getElementById('logo').onclick=()=>openApp('sys');
 const ck=document.getElementById('clock');
 const tick=()=>{ck.textContent=new Date().toLocaleString(L==='en'?'en-GB':'tr-TR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};setInterval(tick,15000);
 
+/* ---------- Context menu (right click / long press) ---------- */
+let ctx=null;const closeCtx=()=>{if(ctx){ctx.remove();ctx=null}};
+function showCtx(x,y,items){closeCtx();ctx=document.createElement('div');ctx.id='ctx';ctx.setAttribute('role','menu');
+ctx.innerHTML=items.map(it=>it==='-'?'<hr>':`<button role="menuitem"${it[1]?'':' disabled'}>${it[0]}</button>`).join('');
+document.body.appendChild(ctx);const bs=[...ctx.querySelectorAll('button')],acts=items.filter(i=>i!=='-');
+bs.forEach((b,i)=>b.onclick=e=>{e.stopPropagation();closeCtx();acts[i][1]&&acts[i][1]()});
+const r=ctx.getBoundingClientRect();ctx.style.left=Math.max(6,Math.min(x,innerWidth-r.width-6))+'px';ctx.style.top=Math.max(30,Math.min(y,innerHeight-r.height-6))+'px';
+(bs.find(b=>!b.disabled)||bs[0]).focus({preventScroll:true})}
+let wallN=0;try{wallN=+localStorage.getItem('azizbicer-wall')||0}catch(e){}
+const setWall=k=>{const w=document.getElementById('wall');w.classList.remove('w2','w3');if(k)w.classList.add('w'+(k+1));try{localStorage.setItem('azizbicer-wall',k)}catch(e){}};setWall(wallN%3);
+function menuFor(t){const c=T.ctx,di=t.closest('.di'),dk=t.closest('.dk');
+if(di||dk){const id=(di||dk).dataset.id,m=[[c.open,()=>openApp(id)]];
+if(id==='cv')m.push([c.dl,()=>{openApp('cv');askDownload(open.cv)}]);
+m.push('-',[c.info,()=>openApp('sys')]);if(dk){m.push([c.keep,null]);if(open[id])m.push('-',[c.quit,()=>open[id].querySelector('.r').click()])}return m}
+if(t.closest('.win'))return null;
+return [[c.newFolder,null],'-',[T.t.cv,()=>openApp('cv')],[T.t.about,()=>openApp('about')],[T.t.contact,()=>openApp('contact')],'-',
+[c.wall,()=>{wallN=(wallN+1)%3;setWall(wallN)}],[c.sort,null],[c.closeAll,()=>Object.values(open).forEach(w=>w.querySelector('.r').click())],'-',[c.lang,()=>setLang(L==='en'?'tr':'en')]]}
+addEventListener('contextmenu',e=>{if(e.target.closest('#ctx,input,textarea,a,iframe,#menubar'))return;const m=menuFor(e.target);if(!m)return;e.preventDefault();showCtx(e.clientX,e.clientY,m)});
+let lp=0,lpXY=null;
+addEventListener('touchstart',e=>{const t=e.target;if(e.touches.length!==1||t.closest('#ctx,.win,#menubar'))return;const m=menuFor(t);if(!m)return;const p=e.touches[0];lpXY=[p.clientX,p.clientY];
+clearTimeout(lp);lp=setTimeout(()=>{lpXY=null;showCtx(p.clientX,p.clientY,m);t.closest('.dk')?.classList.remove('press');if(navigator.vibrate)navigator.vibrate(10)},520)},{passive:true});
+addEventListener('touchmove',e=>{if(!lpXY)return;const p=e.touches[0];if(Math.hypot(p.clientX-lpXY[0],p.clientY-lpXY[1])>10){clearTimeout(lp);lpXY=null}},{passive:true});
+addEventListener('touchend',e=>{clearTimeout(lp);if(ctx&&!lpXY&&e.target.closest('.dk,.di'))e.preventDefault();lpXY=null});
+addEventListener('pointerdown',e=>{if(ctx&&!e.target.closest('#ctx'))closeCtx()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeCtx()});
+addEventListener('blur',closeCtx);addEventListener('resize',closeCtx);
+
 render();tick();
-const h=location.hash.slice(1);if(body[h])openApp(h);else{if(innerWidth>1100)openApp('cv');openApp('about')}
+const h=location.hash.slice(1);if(body[h])openApp(h);
 addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(body[k])openApp(k)});
 }
 </script>
