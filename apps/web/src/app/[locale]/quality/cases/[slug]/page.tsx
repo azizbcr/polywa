@@ -78,7 +78,7 @@ export default async function QualityCasePage({ params }: Params) {
         </div>
       </header>
 
-      <p className="max-w-3xl border-l-2 border-warning pl-4 text-sm text-fg-muted">{t('case.fictionalNote')}</p>
+      <p className="max-w-3xl rounded-sm border border-warning/45 bg-warning/8 px-4 py-3 text-sm text-fg">{t('case.fictionalNote')}</p>
 
       {step(t('case.complaint'), (
         <blockquote className="relative rounded-md border border-danger/40 bg-danger/5 p-5 text-[16px] leading-relaxed text-fg">
