@@ -736,7 +736,7 @@
     "usedInTests": "Laboratuvar testleri"
   },
   "processes": {
-    "title": "Üretim prosesleri",
+    "title": "Üretim yöntemleri",
     "subtitle": "Plastik parçalar nasıl üretilir: çevrim, her prosesin uygun olduğu işler ve sık görülen hatalar.",
     "steps": "Nasıl çalışır",
     "goodFor": "Uygun olduğu işler",
@@ -791,7 +791,7 @@
       "polymers": "Sık kullanılan polimerler"
     },
     "index": {
-      "pick": "Bir proses seç",
+      "pick": "Bir yöntem seç",
       "pickLead": "Her sayfa makineyi bölüm bölüm anlatır: önemli ayarlar, tipik ürünler ve neyin ters gidebileceği.",
       "stages": "Aşamalar",
       "parts": "{count} makine bölümü",

@@ -32,41 +32,22 @@ export default async function ProcessesPage({ params }: { params: Promise<{ loca
           <h2 id="pi-pick" className="font-display text-2xl font-bold">{t('index.pick')}</h2>
           <p className="mt-1 text-fg-muted">{t('index.pickLead')}</p>
         </div>
-        <ul className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+        <ul className="border-t-2 border-ink dark:border-white">
           {PROCESSES.map((p) => {
             const deep = getProcessDeepDive(p.slug);
-            const stages = deep?.stages.map((s) => pick(s.name, locale)) ?? [];
             return (
-              <li key={p.slug}>
-                <Link href={`/processes/${p.slug}`} className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface transition-colors hover:border-primary/60 focus-visible:outline-2 focus-visible:outline-primary">
-                  <span className="relative block border-b border-border bg-[#16191D] px-4 py-3">
-                    <ProcessGlyph slug={p.slug} className="h-20 w-full" />
+              <li key={p.slug} className="border-b border-border">
+                <Link href={`/processes/${p.slug}`} className="group/p grid grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-x-5 gap-y-2 py-5 sm:grid-cols-[9rem_minmax(0,1fr)_auto] sm:gap-x-8">
+                  <span className="row-span-2 grid h-20 place-items-center bg-[#16191D] px-2 sm:row-span-1 sm:h-24">
+                    <ProcessGlyph slug={p.slug} className="h-14 w-full" />
                   </span>
-                  <span className="flex flex-1 flex-col p-4">
-                    <span className="font-display text-lg font-semibold leading-tight text-fg group-hover:text-primary">{pick(p.name, locale)}</span>
-                    <span className="mt-1.5 line-clamp-3 text-sm leading-snug text-fg-muted">{pick(p.summary, locale)}</span>
-                    {stages.length > 0 && (
-                      <span className="mt-3 block">
-                        <span className="sr-only">{t('index.stages')}: </span>
-                        <span aria-hidden className="flex items-center gap-1">
-                          {stages.map((_, i) => (
-                            <span key={i} className="h-1 flex-1 rounded-full bg-[#F7782A]" style={{ opacity: 0.35 + (0.65 * (i + 1)) / stages.length }} />
-                          ))}
-                        </span>
-                        <span className="mt-1.5 flex justify-between gap-3 text-xs text-fg-muted">
-                          <span className="truncate">{stages[0]}</span>
-                          <span className="truncate text-right">{stages[stages.length - 1]}</span>
-                        </span>
-                      </span>
-                    )}
-                    <span className="mt-auto flex items-end justify-between gap-3 pt-4 text-sm">
-                      {deep ? (
-                        <span className="text-fg-muted">
-                          {t('index.parts', { count: deep.parts.length })}, {t('index.products', { count: deep.products.length })}
-                        </span>
-                      ) : <span />}
-                      <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0 text-teal transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                    </span>
+                  <span className="min-w-0">
+                    <span className="block font-display text-2xl font-bold leading-tight text-fg transition-colors group-hover/p:text-primary">{pick(p.name, locale)}</span>
+                    <span className="mt-1.5 line-clamp-2 max-w-[70ch] text-[15px] leading-relaxed text-fg-muted">{pick(p.summary, locale)}</span>
+                  </span>
+                  <span className="flex items-center gap-4 text-sm text-fg-muted sm:justify-end">
+                    {deep && <span className="tnum">{t('index.parts', { count: deep.parts.length })} · {t('index.products', { count: deep.products.length })}</span>}
+                    <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0 text-primary transition-transform duration-200 group-hover/p:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
                   </span>
                 </Link>
               </li>
@@ -75,7 +56,7 @@ export default async function ProcessesPage({ params }: { params: Promise<{ loca
         </ul>
       </section>
 
-      <section aria-labelledby="pi-trouble" className="overflow-hidden rounded-2xl border border-white/10 bg-[#16191D] text-white">
+      <section aria-labelledby="pi-trouble" className="overflow-hidden rounded-md bg-[#16191D] text-white">
         <div className="grid gap-6 p-5 sm:p-7 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center lg:gap-10">
           <div>
             <h2 id="pi-trouble" className="font-display text-2xl font-bold">{t('troubleshootingCta')}</h2>
