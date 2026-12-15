@@ -6,7 +6,7 @@ export function MarketTile({ slug, name, count, blurb, badge, large = false }: {
   return (
     <Link
       href={`/markets/${slug}`}
-      className={`group relative flex overflow-hidden rounded-xl border border-white/10 bg-navy text-white ${large ? 'min-h-[15rem] lg:min-h-[18rem]' : 'min-h-[11rem] lg:min-h-[13rem]'}`}
+      className={`group relative flex h-full overflow-hidden rounded-xl border border-white/10 bg-navy text-white ${large ? 'min-h-[15rem] lg:min-h-[18rem]' : 'min-h-[11rem] lg:min-h-[13rem]'}`}
     >
       <img src={photoUrl(MARKET_PHOTOS[slug as keyof typeof MARKET_PHOTOS], large ? 1200 : 700)} alt="" loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none" />
       <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(22_25_29/0.05)_20%,rgb(22_25_29/0.92))]" />

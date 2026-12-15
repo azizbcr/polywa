@@ -183,10 +183,10 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
               )}
             </div>
             {unknown.length > 0 && (
-              <p className="rounded-sm border border-border bg-surface-muted/60 px-3.5 py-2.5 text-sm text-fg-muted">{t('unknownWords', { words: unknown.join(', ') })}</p>
+              <p className="rounded-sm border border-border bg-surface-muted/60 px-4 py-3 text-sm text-fg-muted">{t('unknownWords', { words: unknown.join(', ') })}</p>
             )}
             {caveats.map((n) => (
-              <p key={n.key} className="rounded-sm border border-warning/40 bg-warning/[0.09] px-3.5 py-2.5 text-sm text-fg">
+              <p key={n.key} className="rounded-sm border border-warning/45 bg-warning/8 px-4 py-3 text-sm text-fg">
                 <span className="font-semibold">{pick(n.label, locale)}: </span>
                 {pick(n.caveat!, locale)}
               </p>

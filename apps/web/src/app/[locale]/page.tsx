@@ -206,12 +206,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section aria-labelledby="mk-h">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <div>
-            <h2 id="mk-h" className="font-display text-4xl font-bold text-fg lg:text-5xl">{tm('homeTitle')}</h2>
-            <p className="mt-2 max-w-[56ch] text-[17px] text-fg-muted">{tm('homeLead')}</p>
+            <h2 id="mk-h" className="font-display text-4xl font-bold leading-tight text-fg lg:text-5xl">{tm('homeTitle')}</h2>
+            <p className="mt-3 max-w-[56ch] text-[17px] leading-relaxed text-fg-muted">{tm('homeLead')}</p>
           </div>
           <Link href="/markets" className="font-semibold text-primary hover:underline">{tm('back')}</Link>
         </div>
-        <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+        <ul className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
           {MARKETS.map((m, i) => (
             <li key={m.slug} className={i === 0 ? 'col-span-2 lg:row-span-2' : i === MARKETS.length - 1 ? 'col-span-2' : ''}>
               <MarketTile slug={m.slug} name={pick(m.name, locale)} blurb={i === 0 ? pick(m.blurb, locale) : undefined} count={tm('count', { count: polymersForMarket(m.slug).length })} large={i === 0} />
@@ -223,7 +223,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* Notes: short facts and tips as a reading list, plus the term of the day. */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
         <section aria-labelledby="tips-h">
-          <h2 id="tips-h" className="font-display text-4xl font-bold text-fg lg:text-5xl">{t('insightsTitle')}</h2>
+          <h2 id="tips-h" className="font-display text-4xl font-bold leading-tight text-fg lg:text-5xl">{t('insightsTitle')}</h2>
           <ul className="mt-8 grid grid-cols-[minmax(0,1fr)] border-t border-border md:grid-cols-2 md:gap-x-10">
             {tips.map((tip) => (
               <li key={tip.slug} className="border-b border-border py-6">
