@@ -24,5 +24,5 @@ export default async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!api|auth/callback|auth/sign-out|_next|_vercel|.*\\..*).*)'],
+  matcher: ['/((?!api|auth/callback|auth/sign-out|_next|_vercel|azizbicer|.*\\..*).*)'],
 };
