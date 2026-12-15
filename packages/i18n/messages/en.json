@@ -2062,5 +2062,75 @@
     "quickFormTitle": "What does your part need?",
     "quickTextLabel": "Or describe it in your own words",
     "quickSubmit": "Show candidates"
+  },
+  "sections": {
+    "all": "All sections",
+    "allTitle": "Everything on Polywa",
+    "menu": "Menu",
+    "searchPlaceholder": "Search a polymer, test or defect…",
+    "search": "Search",
+    "groups": {
+      "materials": "Materials",
+      "production": "Production, testing and quality",
+      "tools": "Tools and reference"
+    },
+    "items": {
+      "polymers": {
+        "title": "Materials",
+        "body": "{count} polymers with properties, sources and standards"
+      },
+      "markets": {
+        "title": "Applications",
+        "body": "Which plastic goes where in automotive, packaging, electrical and more"
+      },
+      "tradeNames": {
+        "title": "Trade names",
+        "body": "Which polymer a brand such as Ultramid or Makrolon is"
+      },
+      "additives": {
+        "title": "Additives",
+        "body": "Fillers, stabilisers, flame retardants: what they do and what they change"
+      },
+      "recycling": {
+        "title": "Recycling",
+        "body": "Quality control, MFI shift and common problems with recycled polymer"
+      },
+      "processes": {
+        "title": "Processes",
+        "body": "Injection moulding, extrusion, blow moulding and more: line, settings, products"
+      },
+      "troubleshooting": {
+        "title": "Defect guide",
+        "body": "{count} production defects: symptom, likely cause, first setting to try"
+      },
+      "testing": {
+        "title": "Test methods",
+        "body": "{count} tests: instrument, standard, specimen and conditioning"
+      },
+      "quality": {
+        "title": "Quality",
+        "body": "ISO 9001, IATF 16949, 8D, FMEA and SPC with worked cases"
+      },
+      "compare": {
+        "title": "Compare",
+        "body": "Put 2–4 polymers side by side in one table"
+      },
+      "recommend": {
+        "title": "Material recommender",
+        "body": "Describe the part, see candidate polymers with reasons"
+      },
+      "calculators": {
+        "title": "Calculators",
+        "body": "Density, part weight, scrap rate, moisture and shrinkage"
+      },
+      "formulations": {
+        "title": "Formulations",
+        "body": "Write a recipe, get phr and percentages, print it"
+      },
+      "glossary": {
+        "title": "Glossary",
+        "body": "{count} polymer terms in Turkish and English"
+      }
+    }
   }
 }

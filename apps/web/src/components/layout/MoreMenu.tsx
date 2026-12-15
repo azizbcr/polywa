@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react';
 import { usePathname } from '@/i18n/navigation';
 
 /** <details> dropdown that closes itself on navigation, outside click and Escape. */
-export function MoreMenu({ summary, children }: { summary: React.ReactNode; children: React.ReactNode }) {
+export function MoreMenu({ summary, children, className = 'relative' }: { summary: React.ReactNode; children: React.ReactNode; className?: string }) {
   const ref = useRef<HTMLDetailsElement>(null);
   const pathname = usePathname();
   useEffect(() => {
@@ -28,7 +28,7 @@ export function MoreMenu({ summary, children }: { summary: React.ReactNode; chil
     };
   }, []);
   return (
-    <details ref={ref} className="group relative">
+    <details ref={ref} className={`group ${className}`}>
       {summary}
       {children}
     </details>

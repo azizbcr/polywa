@@ -2062,5 +2062,75 @@
     "quickFormTitle": "Parçanız neye ihtiyaç duyuyor?",
     "quickTextLabel": "Ya da kendi cümlenizle yazın",
     "quickSubmit": "Adayları göster"
+  },
+  "sections": {
+    "all": "Tüm bölümler",
+    "allTitle": "Polywa’daki her şey",
+    "menu": "Menü",
+    "searchPlaceholder": "Polimer, test veya hata ara…",
+    "search": "Ara",
+    "groups": {
+      "materials": "Malzeme",
+      "production": "Üretim, test ve kalite",
+      "tools": "Araçlar ve başvuru"
+    },
+    "items": {
+      "polymers": {
+        "title": "Malzemeler",
+        "body": "{count} polimer: özellikler, kaynak ve standartlarıyla"
+      },
+      "markets": {
+        "title": "Uygulama alanları",
+        "body": "Otomotiv, ambalaj, elektrik gibi sektörlerde hangi plastik nerede"
+      },
+      "tradeNames": {
+        "title": "Ticari adlar",
+        "body": "Ultramid, Makrolon gibi marka adlarının hangi polimer olduğu"
+      },
+      "additives": {
+        "title": "Katkı maddeleri",
+        "body": "Dolgu, stabilizör, alev geciktirici: ne işe yarar, neyi değiştirir"
+      },
+      "recycling": {
+        "title": "Geri dönüşüm",
+        "body": "Geri dönüştürülmüş polimerde kalite kontrol, MFI kayması ve sorunlar"
+      },
+      "processes": {
+        "title": "Üretim yöntemleri",
+        "body": "Enjeksiyon, ekstrüzyon, şişirme ve diğerleri: hat, ayarlar, ürünler"
+      },
+      "troubleshooting": {
+        "title": "Hata rehberi",
+        "body": "{count} üretim hatası: belirti, olası neden, ilk denenecek ayar"
+      },
+      "testing": {
+        "title": "Test cihazları",
+        "body": "{count} test: cihaz, standart, numune ve koşullandırma"
+      },
+      "quality": {
+        "title": "Kalite",
+        "body": "ISO 9001, IATF 16949, 8D, FMEA ve SPC örnek vakalarla"
+      },
+      "compare": {
+        "title": "Karşılaştır",
+        "body": "2–4 polimeri aynı tabloda yan yana gör"
+      },
+      "recommend": {
+        "title": "Malzeme önerici",
+        "body": "İhtiyacını yaz, aday polimerleri gerekçeleriyle gör"
+      },
+      "calculators": {
+        "title": "Hesaplayıcılar",
+        "body": "Yoğunluk, parça ağırlığı, hurda oranı, nem ve çekme payı"
+      },
+      "formulations": {
+        "title": "Formülasyonlar",
+        "body": "Reçete yaz, phr ve yüzdeleri hesapla, yazdır"
+      },
+      "glossary": {
+        "title": "Sözlük",
+        "body": "{count} polimer terimi, Türkçe ve İngilizce"
+      }
+    }
   }
 }
