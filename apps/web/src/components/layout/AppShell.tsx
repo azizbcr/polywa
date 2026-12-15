@@ -1,13 +1,14 @@
-import { getTranslations } from 'next-intl/server';
+import { getLocale, getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import { LocaleSwitcher, LocaleToggle } from './LocaleSwitcher';
 import { ThemeToggle } from './ThemeToggle';
 import { AccountMenu } from './AccountMenu';
 import { Logo } from './Logo';
 import { BottomTab, TopTab } from './TabLink';
-import { IconBook, IconMore, IconQuality, IconRecommend, IconSearch } from './Icons';
+import { IconMore, IconRecommend, IconSearch } from './Icons';
+import { SectionIndex } from './SectionIndex';
 import { SearchHotkey } from '@/components/search/SearchHotkey';
-import { MORE, TABS } from './nav';
+import { SECTION_GROUPS, STRIP, TABS } from './nav';
 import { MoreMenu } from './MoreMenu';
 
 /**
@@ -17,40 +18,53 @@ import { MoreMenu } from './MoreMenu';
 export async function AppShell({ children }: { children: React.ReactNode }) {
   const t = await getTranslations('nav');
   const tt = await getTranslations('tabs');
-  const th = await getTranslations('home2');
   const tf = await getTranslations('footer');
   const ts = await getTranslations('shell');
+  const tsec = await getTranslations('sections');
+  const locale = await getLocale();
 
-  const moreMenu = (tone: 'light' | 'dark') => (
+  // Desktop: "All sections" opens a full-width panel under the orange strip with every section, described.
+  const allMenu = (
     <MoreMenu
+      className="static"
       summary={
-        <summary className={`flex cursor-pointer list-none items-center gap-1.5 min-h-11 min-w-11 justify-center rounded-sm px-2.5 text-[15px] font-semibold transition-colors duration-200 ease-in-out [&::-webkit-details-marker]:hidden ${tone === 'light' ? 'text-white hover:bg-black/15 hover:text-white' : 'text-fg-muted hover:bg-surface-muted hover:text-fg'}`}>
-          <IconMore className="size-5" />
-          <span className="sr-only lg:not-sr-only">{tt('more')}</span>
+        <summary className="flex h-full cursor-pointer list-none items-center gap-2 whitespace-nowrap px-4 font-display text-[17px] font-semibold text-white transition-colors duration-200 ease-in-out hover:bg-black/15 group-open:bg-ink [&::-webkit-details-marker]:hidden">
+          {tsec('all')}
+          <svg aria-hidden viewBox="0 0 24 24" className="size-4 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
         </summary>
       }
     >
-      <div className="menu-pop absolute right-0 z-40 mt-2 w-64 overflow-hidden rounded-lg border border-border bg-surface py-1.5 text-fg shadow-lg shadow-black/10">
-        <p className="px-4 pb-1 pt-2 text-xs font-semibold text-fg-muted">{tt('moreTitle')}</p>
-        {MORE.map(({ key, href, Icon }) => (
-          <Link key={key} href={href} className="flex min-h-11 items-center gap-3 px-4 py-2.5 text-sm transition-colors duration-150 ease-in-out hover:bg-surface-muted focus-visible:bg-surface-muted">
-            <Icon className="size-[18px] text-fg-muted" />
-            {th(`tools.${key}`)}
-          </Link>
-        ))}
-        <div className="mt-1.5 flex flex-wrap items-center gap-2 border-t border-border px-4 pb-1.5 pt-3">
+      <div className="menu-pop absolute inset-x-0 top-full z-40 border-b border-border bg-surface text-fg shadow-[0_24px_48px_-24px_rgb(0_0_0/0.35)]">
+        <div className="mx-auto max-w-6xl px-4 py-8 lg:px-8">
+          <SectionIndex variant="menu" />
+          <div className="mt-6 flex items-center justify-end border-t border-border pt-4">
+            <ThemeToggle />
+          </div>
+        </div>
+      </div>
+    </MoreMenu>
+  );
+
+  // Phones: the menu button opens a full-height sheet with every section, described, plus language and theme.
+  const phoneMenu = (
+    <MoreMenu
+      className="static"
+      summary={
+        <summary className="flex min-h-11 min-w-11 cursor-pointer list-none items-center justify-center rounded-sm text-fg transition-colors duration-200 ease-in-out hover:bg-surface-muted [&::-webkit-details-marker]:hidden">
+          <IconMore className="size-5" />
+          <span className="sr-only">{tsec('menu')}</span>
+        </summary>
+      }
+    >
+      <div className="menu-pop fixed inset-x-0 bottom-0 top-16 z-40 overflow-y-auto overscroll-contain border-t border-border bg-surface px-4 pb-28 pt-5 text-fg">
+        <SectionIndex variant="menu" />
+        <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-border pt-4">
           <LocaleSwitcher />
           <ThemeToggle />
         </div>
       </div>
     </MoreMenu>
   );
-
-  const footerCols = [
-    { title: tf('reference'), links: [TABS[1], TABS[2], ...MORE.filter((m) => ['quality', 'markets', 'tradeNames', 'processes', 'additives', 'recycling', 'glossary'].includes(m.key))] },
-    { title: tf('tools'), links: [TABS[3], TABS[4], ...MORE.filter((m) => ['calculators', 'formulations'].includes(m.key))] },
-  ];
-  const label = (key: string) => (TABS.some((x) => x.key === key) ? tt(key as 'home') : th(`tools.${key}` as 'tools.calculators'));
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip">
@@ -67,20 +81,12 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             </span>
             <span className="font-display text-[26px] font-bold leading-none tracking-[-0.01em] lg:text-[30px]">polywa<span className="text-orange">.</span></span>
           </Link>
-          <div className="ml-auto hidden items-center gap-8 lg:flex">
-            {[
-              { Icon: IconQuality, title: ts('info1'), sub: ts('info1Sub') },
-              { Icon: IconBook, title: ts('info2'), sub: ts('info2Sub') },
-            ].map(({ Icon, title, sub }) => (
-              <div key={title} className="flex items-center gap-3">
-                <Icon className="size-8 text-orange" />
-                <span className="leading-tight">
-                  <span className="block text-[15px] font-semibold text-fg">{title}</span>
-                  <span className="block text-sm text-fg-muted">{sub}</span>
-                </span>
-              </div>
-            ))}
-          </div>
+          <form action={`/${locale}/search`} method="get" role="search" className="ml-auto hidden w-full max-w-sm items-center gap-2 rounded-sm border border-border bg-bg px-3 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary lg:flex">
+            <IconSearch className="size-[18px] shrink-0 text-fg-muted" />
+            <label htmlFor="hdr-q" className="sr-only">{tsec('search')}</label>
+            <input id="hdr-q" name="q" type="search" autoComplete="off" placeholder={tsec('searchPlaceholder')} className="h-11 min-w-0 flex-1 bg-transparent text-[15px] text-fg placeholder:text-fg-muted focus:outline-none" />
+            <kbd className="hidden rounded-sm border border-border px-1.5 py-0.5 font-mono text-[11px] text-fg-muted xl:block">Ctrl K</kbd>
+          </form>
           <div className="ml-auto flex items-center gap-2 lg:ml-6">
             <Link href="/search" aria-label={t('search')} title={`${t('search')} (Ctrl+K)`} className="flex size-11 items-center justify-center rounded-sm text-fg-muted transition-colors duration-200 ease-in-out hover:bg-surface-muted hover:text-fg md:hidden">
               <IconSearch className="size-5" />
@@ -88,29 +94,29 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             <Link href="/recommend" className="hidden items-center rounded-sm bg-ink px-5 py-3 font-display text-[17px] font-semibold text-white transition-colors duration-200 ease-in-out hover:bg-primary sm:inline-flex dark:bg-primary dark:text-on-primary">
               {ts('cta')}
             </Link>
-            <span className="md:hidden">{moreMenu('dark')}</span>
+            <span className="md:hidden">{phoneMenu}</span>
           </div>
         </div>
       </header>
       {/* Orange menu strip: the section tabs. Sticks to the top while scrolling (desktop and tablet). */}
       <nav aria-label={tt('mainNav')} className="print:hidden sticky top-0 z-30 hidden bg-primary text-white shadow-[0_2px_0_rgba(0,0,0,0.08)] md:block">
         <div className="mx-auto flex h-14 max-w-6xl items-stretch px-4 lg:px-8">
-          <div className="-ml-3 flex h-full items-stretch">
-            {TABS.map(({ key, href }) => (
-              <TopTab key={key} href={href} label={tt(key)} />
+          <div className="-ml-4 flex h-full items-stretch">
+            {STRIP.map(({ key, href, from }) => (
+              <span key={key} className={`h-full ${from === 'md' ? 'flex' : from === 'lg' ? 'hidden lg:flex' : 'hidden xl:flex'}`}>
+                <TopTab href={href} label={tsec(`items.${key}.title`)} />
+              </span>
             ))}
+            {allMenu}
           </div>
           <div className="ml-auto flex items-center gap-1">
-            <Link href="/search" aria-label={t('search')} title={`${t('search')} (Ctrl+K)`} className="flex size-11 items-center justify-center rounded-sm text-white transition-colors duration-200 ease-in-out hover:bg-black/15">
+            <Link href="/search" aria-label={t('search')} title={`${t('search')} (Ctrl+K)`} className="flex size-11 items-center justify-center rounded-sm text-white transition-colors duration-200 ease-in-out hover:bg-black/15 lg:hidden">
               <IconSearch className="size-5" />
             </Link>
-            <span className="hidden lg:block">
-              <LocaleToggle />
-            </span>
-            <span className="mx-1 hidden sm:block">
+            <LocaleToggle />
+            <span className="ml-1 hidden sm:block">
               <AccountMenu />
             </span>
-            {moreMenu('light')}
           </div>
         </div>
       </nav>
@@ -131,7 +137,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             <Link href="/recommend" className="inline-flex self-start rounded-sm bg-ink px-6 py-3 font-display text-[17px] font-semibold text-white transition-colors duration-200 ease-in-out hover:bg-black sm:self-auto">{ts('cta')}</Link>
           </div>
         </div>
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-[1.5fr_1fr_1fr] lg:px-8 lg:py-16">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-8 lg:py-16">
           <div className="max-w-sm">
             <p className="flex items-center gap-2.5 font-display text-[26px] font-bold leading-none">
               <span className="flex size-9 items-center justify-center rounded-sm bg-white/10"><Logo /></span>
@@ -143,15 +149,15 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
               <Link href="/editorial#faq" className="inline-block py-1.5 font-semibold text-[#F7782A] hover:underline">{tf('faq')}</Link>
             </p>
           </div>
-          {footerCols.map((col) => (
-            <nav key={col.title} aria-label={col.title}>
-              <p className="font-display text-xl font-bold">{col.title}</p>
+          {SECTION_GROUPS.map((g) => (
+            <nav key={g.key} aria-label={tsec(`groups.${g.key}`)}>
+              <p className="font-display text-xl font-bold">{tsec(`groups.${g.key}`)}</p>
               <span aria-hidden className="mt-2 block h-[3px] w-10 bg-orange" />
               <ul className="mt-5 space-y-1 text-[15px]">
-                {col.links.map((l) => (
+                {g.items.map((l) => (
                   <li key={l.key}>
                     <Link href={l.href} className="inline-block py-1.5 text-white/75 transition-colors duration-150 ease-in-out hover:text-white">
-                      {label(l.key)}
+                      {tsec(`items.${l.key}.title`)}
                     </Link>
                   </li>
                 ))}
