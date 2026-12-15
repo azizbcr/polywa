@@ -65,7 +65,7 @@ export default async function EditorialPage({ params }: { params: Promise<{ loca
       </div>
       <section id="faq" aria-labelledby="faq-h" className="scroll-mt-24 pt-4">
         <JsonLd data={faqLd} />
-        <h2 id="faq-h" className="font-display text-3xl font-bold text-fg">{t('faqTitle')}</h2>
+        <h2 id="faq-h" className="font-display text-section font-bold text-fg">{t('faqTitle')}</h2>
         <span aria-hidden className="mt-2 block h-1 w-12 bg-orange" />
         <div className="mt-5 divide-y divide-border rounded-lg border border-border bg-surface">
           {faq.map(([q, a]) => (
@@ -74,7 +74,7 @@ export default async function EditorialPage({ params }: { params: Promise<{ loca
                 {q}
                 <span aria-hidden className="grid size-6 shrink-0 place-items-center rounded-sm bg-primary text-lg leading-none text-white dark:bg-band"><span className="transition-transform group-open:rotate-45">+</span></span>
               </summary>
-              <p className="max-w-[70ch] px-5 pb-5 text-[15px] leading-relaxed text-fg-muted">{a}</p>
+              <p className="max-w-[56ch] px-5 pb-5 text-base leading-relaxed text-fg-muted">{a}</p>
             </details>
           ))}
         </div>

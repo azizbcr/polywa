@@ -24,10 +24,10 @@ export default async function QcFormPage({ params }: { params: Promise<{ locale:
     <div className="space-y-6">
       <Link href="/recycling/troubleshooting" className="text-sm text-primary hover:underline print:hidden">← {tr('troubleshooting')}</Link>
       <header className="max-w-3xl">
-        <h1 className="font-display text-[2rem] font-bold leading-tight text-fg sm:text-[2.6rem]">{t('title')}</h1>
+        <h1 className="font-display text-title font-bold text-fg">{t('title')}</h1>
         <p className="mt-1 text-fg-muted">{t('lead')}</p>
       </header>
-      <p className="max-w-3xl rounded-md border border-warning/40 bg-warning/5 px-3 py-2 text-sm text-fg">{t('limitsNote')}</p>
+      <p className="max-w-[60ch] rounded-md border border-warning/40 bg-warning/5 px-3 py-2 text-sm text-fg">{t('limitsNote')}</p>
       <QcForm checks={checks} locale={locale} />
     </div>
   );

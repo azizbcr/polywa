@@ -43,7 +43,7 @@ export default async function ProcessesPage({ params }: { params: Promise<{ loca
                   </span>
                   <span className="min-w-0">
                     <span className="block font-display text-2xl font-bold leading-tight text-fg transition-colors group-hover/p:text-primary">{pick(p.name, locale)}</span>
-                    <span className="mt-1.5 line-clamp-2 max-w-[70ch] text-[15px] leading-relaxed text-fg-muted">{pick(p.summary, locale)}</span>
+                    <span className="mt-1.5 line-clamp-2 max-w-[56ch] text-base leading-relaxed text-fg-muted">{pick(p.summary, locale)}</span>
                   </span>
                   <span className="flex items-center gap-4 text-sm text-fg-muted sm:justify-end">
                     {deep && <span className="tnum">{t('index.parts', { count: deep.parts.length })} · {t('index.products', { count: deep.products.length })}</span>}

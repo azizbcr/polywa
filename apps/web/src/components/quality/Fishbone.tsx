@@ -76,7 +76,7 @@ export function Fishbone({ data, labels }: { data: FishboneView; labels: Fishbon
           {/* head */}
           <path d={`M${X1},${SPINE_Y - 70} Q${X1 + 230},${SPINE_Y} ${X1},${SPINE_Y + 70} Z`} fill="#F87171" fillOpacity="0.14" stroke="#F87171" strokeWidth="2" className="fb-head" />
           <foreignObject x={X1 + 8} y={SPINE_Y - 56} width="190" height="112">
-            <div className="flex h-full items-center pr-6 text-[15px] font-bold leading-snug text-[#FCA5A5]">{data.problem}</div>
+            <div className="flex h-full items-center pr-6 text-base font-bold leading-snug text-[#FCA5A5]">{data.problem}</div>
           </foreignObject>
         </svg>
       </div>
@@ -96,7 +96,7 @@ export function Fishbone({ data, labels }: { data: FishboneView; labels: Fishbon
                 >
                   <span className="mt-1.5 inline-block size-2.5 shrink-0 rounded-full" style={{ background: STATUS[c.status] }} />
                   <span className="min-w-0 flex-1">
-                    <span className={`block text-[15px] ${c.status === 'ruled-out' ? 'text-[#93A3B5] line-through decoration-[#64748B]' : 'text-white'}`}>{c.text}</span>
+                    <span className={`block text-base ${c.status === 'ruled-out' ? 'text-[#93A3B5] line-through decoration-[#64748B]' : 'text-white'}`}>{c.text}</span>
                     <span className="mt-0.5 block text-xs font-semibold" style={{ color: STATUS[c.status] }}>{labels.status[c.status]}</span>
                   </span>
                   <span aria-hidden className="text-[#93A3B5]">{isOpen ? '−' : '+'}</span>

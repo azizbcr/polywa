@@ -28,7 +28,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
     <MoreMenu
       className="static"
       summary={
-        <summary className="flex h-full cursor-pointer list-none items-center gap-2 whitespace-nowrap px-4 font-display text-[17px] font-semibold text-white transition-colors duration-200 ease-in-out hover:bg-black/15 group-open:bg-ink [&::-webkit-details-marker]:hidden">
+        <summary className="flex h-full cursor-pointer list-none items-center gap-2 whitespace-nowrap px-4 font-display text-ui font-semibold text-white transition-colors duration-200 ease-in-out hover:bg-black/15 group-open:bg-ink [&::-webkit-details-marker]:hidden">
           {tsec('all')}
           <svg aria-hidden viewBox="0 0 24 24" className="size-4 transition-transform duration-200 group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg>
         </summary>
@@ -84,14 +84,14 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
           <form action={`/${locale}/search`} method="get" role="search" className="ml-auto hidden w-full max-w-sm items-center gap-2 rounded-sm border border-border bg-bg px-3 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary lg:flex">
             <IconSearch className="size-[18px] shrink-0 text-fg-muted" />
             <label htmlFor="hdr-q" className="sr-only">{tsec('search')}</label>
-            <input id="hdr-q" name="q" type="search" autoComplete="off" placeholder={tsec('searchPlaceholder')} className="h-11 min-w-0 flex-1 bg-transparent text-[15px] text-fg placeholder:text-fg-muted focus:outline-none" />
-            <kbd className="hidden rounded-sm border border-border px-1.5 py-0.5 font-mono text-[11px] text-fg-muted xl:block">Ctrl K</kbd>
+            <input id="hdr-q" name="q" type="search" autoComplete="off" placeholder={tsec('searchPlaceholder')} className="h-11 min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-fg-muted focus:outline-none" />
+            <kbd className="hidden rounded-sm border border-border px-1.5 py-0.5 font-mono text-xs text-fg-muted xl:block">Ctrl K</kbd>
           </form>
           <div className="ml-auto flex items-center gap-2 lg:ml-6">
             <Link href="/search" aria-label={t('search')} title={`${t('search')} (Ctrl+K)`} className="flex size-11 items-center justify-center rounded-sm text-fg-muted transition-colors duration-200 ease-in-out hover:bg-surface-muted hover:text-fg md:hidden">
               <IconSearch className="size-5" />
             </Link>
-            <Link href="/recommend" className="hidden items-center rounded-sm bg-ink px-5 py-3 font-display text-[17px] font-semibold text-white transition-colors duration-200 ease-in-out hover:bg-primary sm:inline-flex dark:bg-primary dark:text-on-primary">
+            <Link href="/recommend" className="hidden items-center rounded-sm bg-ink px-5 py-3 font-display text-ui font-semibold text-white transition-colors duration-200 ease-in-out hover:bg-primary sm:inline-flex dark:bg-primary dark:text-on-primary">
               {ts('cta')}
             </Link>
             <span className="md:hidden">{phoneMenu}</span>
@@ -132,7 +132,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
               <span className="flex size-9 items-center justify-center rounded-sm bg-white/10"><Logo /></span>
               <span>polywa<span className="text-orange">.</span></span>
             </p>
-            <p className="mt-5 text-[15px] leading-relaxed text-white/70">{tf('principles')}</p>
+            <p className="mt-5 text-base leading-relaxed text-white/70">{tf('principles')}</p>
             <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
               <Link href="/editorial" className="inline-block py-1.5 font-semibold text-[#F7782A] hover:underline">{tf('editorial')}</Link>
               <Link href="/editorial#faq" className="inline-block py-1.5 font-semibold text-[#F7782A] hover:underline">{tf('faq')}</Link>
@@ -142,7 +142,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             <nav key={g.key} aria-label={tsec(`groups.${g.key}`)}>
               <p className="font-display text-xl font-bold">{tsec(`groups.${g.key}`)}</p>
               <span aria-hidden className="mt-2 block h-[3px] w-10 bg-orange" />
-              <ul className="mt-5 space-y-1 text-[15px]">
+              <ul className="mt-5 space-y-1 text-base">
                 {g.items.map((l) => (
                   <li key={l.key}>
                     <Link href={l.href} className="inline-block py-1.5 text-white/75 transition-colors duration-150 ease-in-out hover:text-white">

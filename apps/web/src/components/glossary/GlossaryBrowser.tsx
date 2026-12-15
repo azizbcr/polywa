@@ -75,7 +75,7 @@ export function GlossaryBrowser({ entries, locale }: { entries: GlossaryEntry[];
                       )}
                       <span className="ml-auto text-xs text-fg-muted">{e.categoryLabel}</span>
                     </dt>
-                    <dd className="mt-1 max-w-[70ch] text-fg">{e.definition}</dd>
+                    <dd className="mt-1 max-w-[56ch] text-fg">{e.definition}</dd>
                     {e.related.length > 0 && (
                       <dd className="mt-2 text-sm text-fg-muted">
                         {t('related')}:{' '}

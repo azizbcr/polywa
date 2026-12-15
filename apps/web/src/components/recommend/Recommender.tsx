@@ -109,7 +109,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
             value={text}
             onChange={(e) => onText(e.target.value)}
             placeholder={t('placeholder')}
-            className="mt-2 w-full resize-none rounded-lg bg-white/5 px-3.5 py-2.5 text-[15px] text-white ring-1 ring-inset ring-white/15 placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-teal"
+            className="mt-2 w-full resize-none rounded-lg bg-white/5 px-3.5 py-2.5 text-base text-white ring-1 ring-inset ring-white/15 placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-teal"
           />
           {readAs.length > 0 && (
             <div className="mt-3">
@@ -117,7 +117,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
               <ul className="mt-1.5 space-y-1 text-xs text-white/85">
                 {readAs.map((r) => (
                   <li key={r.term} className="break-words">
-                    <span className="rounded-sm bg-white/10 px-1.5 py-0.5 font-mono text-[11px] text-teal">{r.term}</span>
+                    <span className="rounded-sm bg-white/10 px-1.5 py-0.5 font-mono text-xs text-teal">{r.term}</span>
                     {r.app && <span className="text-white/60"> ({pick(presetLabel(r.app)!, locale)})</span>}
                     <span aria-hidden className="text-white/50"> → </span>
                     {r.needs.map((n) => `${needLabel(n)}${nice.includes(n) ? ` (${t('niceLabel')})` : ''}`).join(', ')}
@@ -154,7 +154,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
                   }`}
                 >
                   {pick(n.label, locale)}
-                  {on && <span className="ml-1 text-[10px] font-normal opacity-75">{isNice ? t('niceLabel') : t('mustLabel')}</span>}
+                  {on && <span className="ml-1 text-xs font-normal opacity-75">{isNice ? t('niceLabel') : t('mustLabel')}</span>}
                 </button>
               );
             })}
@@ -237,8 +237,8 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
         )}
         <section className="rounded-lg bg-surface-muted p-5 text-sm">
           <h3 className="font-display font-bold text-fg">{t('how')}</h3>
-          <p className="mt-1 max-w-[72ch] text-fg-muted">{t('howBody')}</p>
-          <p className="mt-2 max-w-[72ch] font-medium text-fg">{t('numericNote')}</p>
+          <p className="mt-1 max-w-[56ch] text-fg-muted">{t('howBody')}</p>
+          <p className="mt-2 max-w-[56ch] font-medium text-fg">{t('numericNote')}</p>
           <p className="mt-2 text-xs text-fg-muted">{t('draft')}</p>
         </section>
       </div>
@@ -289,14 +289,14 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
         </Link>
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline justify-between gap-2">
-            <Link href={`/polymers/${r.slug}`} className="font-display text-[17px] font-bold leading-tight text-fg hover:text-primary">{p.name}</Link>
+            <Link href={`/polymers/${r.slug}`} className="font-display text-ui font-bold leading-tight text-fg hover:text-primary">{p.name}</Link>
             <span className="shrink-0 text-xs text-fg-muted">{t('metOf', { met: r.met, total: needs.length })}</span>
           </div>
           <div className="mt-2 flex flex-wrap gap-1">
             {needs.map((k) => {
               const lv = r.fits[k] ?? 'none';
               return (
-                <span key={k} title={t(`fit.${lv}`)} className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium ${FIT_STYLE[lv]} ${nice.includes(k) ? 'opacity-70' : ''}`}>
+                <span key={k} title={t(`fit.${lv}`)} className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ${FIT_STYLE[lv]} ${nice.includes(k) ? 'opacity-70' : ''}`}>
                   <span aria-hidden>{FIT_MARK[lv]}</span>
                   {needLabel(k)}
                   <span className="sr-only">: {t(`fit.${lv}`)}</span>
@@ -305,7 +305,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
             })}
           </div>
           <details open={openWhy} className="group/w mt-2.5">
-            <summary className="cursor-pointer list-none text-[11px] font-semibold text-fg-muted hover:text-fg [&::-webkit-details-marker]:hidden">
+            <summary className="cursor-pointer list-none text-xs font-semibold text-fg-muted hover:text-fg [&::-webkit-details-marker]:hidden">
               <span aria-hidden className="mr-1 inline-block transition-transform group-open/w:rotate-90">›</span>
               {t('why')}
             </summary>
@@ -319,7 +319,7 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
           </details>
           {evidence.length > 0 && (
             <div className="mt-2.5 border-t border-border pt-2">
-              <span className="block text-[11px] font-semibold text-fg-muted">{t('evidenceTitle')}</span>
+              <span className="block text-xs font-semibold text-fg-muted">{t('evidenceTitle')}</span>
               <span className="mt-1 block space-y-1">
                 {evidence.map((e, i) => (
                   <span key={i} className="block break-words text-xs leading-snug text-fg">

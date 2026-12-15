@@ -30,6 +30,23 @@
   --color-cls-thermoset: var(--pw-cls-thermoset);
   --color-cls-elastomer: var(--pw-cls-elastomer);
   --color-cls-tpe: var(--pw-cls-tpe);
+  /* Type roles (DESIGN.md > Typography). Name by job, not size:
+     meta 12 (text-xs) · label 13 · small 14 (text-sm) · body 16 (text-base) · ui 17 condensed controls
+     · lead 18 · item 20 (text-xl) · group 24 (text-2xl) · section 26-32 · title 36-56 · display 44-72. */
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.35;
+  --text-ui: 1.0625rem;
+  --text-ui--line-height: 1.25;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+  --text-section: clamp(1.625rem, 1.35rem + 0.9vw, 2rem);
+  --text-section--line-height: 1.1;
+  --text-title: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem);
+  --text-title--line-height: 1.04;
+  --text-title--letter-spacing: -0.01em;
+  --text-display: clamp(2.75rem, 1.6rem + 4vw, 4.5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.015em;
   --radius-sm: 2px;
   --radius-md: 3px;
   --radius-lg: 4px;
@@ -64,9 +81,6 @@ td, th { font-variant-numeric: tabular-nums; }
 /* Headings break into even lines; body copy avoids a lone last word (Turkish words run long). */
 h1, h2, h3, h4 { text-wrap: balance; }
 p, li, dd, figcaption { text-wrap: pretty; }
-/* Barlow Condensed is the heavy industrial display face; headings run tight but not squeezed. */
-.font-display { letter-spacing: 0; }
-h1.font-display, .display-xl { letter-spacing: -0.01em; line-height: 1.02; }
 /* "teal" is the highlight colour. On light surfaces it is the deep orange (AA on white);
    inside ink bands (bg-navy) it switches to the bright signal orange (AA on ink). */
 :root { --pw-teal: var(--pw-accent); }

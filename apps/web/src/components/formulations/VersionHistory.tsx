@@ -48,7 +48,7 @@ export function VersionHistory({ record, draft, onLoad }: { record: FormulationR
           {versions.map((v) => (
             <li key={v.version} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2">
               <span className="tnum font-medium">{t('history.version', { version: v.version })}</span>
-              {v.version === record.currentVersion && <span className="rounded-sm border border-border px-1.5 text-[11px] text-fg-muted">{t('history.current')}</span>}
+              {v.version === record.currentVersion && <span className="rounded-sm border border-border px-1.5 text-xs text-fg-muted">{t('history.current')}</span>}
               <span className="text-fg-muted">{format.dateTime(new Date(v.savedAt), { dateStyle: 'medium', timeStyle: 'short' })}</span>
               {v.note && <span className="min-w-0 flex-1 truncate">{v.note}</span>}
               <button type="button" onClick={() => onLoad(v)} className="ml-auto rounded-sm border border-border px-2 py-1 text-xs text-fg hover:bg-surface-muted">
@@ -101,7 +101,7 @@ export function VersionHistory({ record, draft, onLoad }: { record: FormulationR
                           {r.pctA !== null && r.pctB !== null && r.change === 'changed' ? `${r.pctB - r.pctA > 0 ? '+' : ''}${num(r.pctB - r.pctA)}` : ''}
                         </td>
                         <td className="py-1">
-                          <span className={`inline-block rounded-sm border px-1.5 py-0.5 text-[11px] ${TONE[r.change]}`}>{t(`history.${r.change}`)}</span>
+                          <span className={`inline-block rounded-sm border px-1.5 py-0.5 text-xs ${TONE[r.change]}`}>{t(`history.${r.change}`)}</span>
                         </td>
                       </tr>
                     ))}

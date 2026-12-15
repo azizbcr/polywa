@@ -38,7 +38,7 @@ export function FiveWhy({ chains, labels }: { chains: FiveWhyChain[]; labels: Fi
         {c.whys.slice(0, shown).map((w, i) => (
           <li key={`${tab}-${i}`} className="fw-in flex items-start gap-3" style={{ marginLeft: `${Math.min(i, 4) * 14}px` }}>
             <span className="mt-0.5 grid size-8 shrink-0 place-items-center rounded-full border text-xs font-bold" style={{ borderColor: tone, color: tone }}>{i + 1}</span>
-            <span className="flex-1 rounded-lg border border-white/10 bg-[#16191D] px-3 py-2 text-[15px] leading-relaxed">
+            <span className="flex-1 rounded-lg border border-white/10 bg-[#16191D] px-3 py-2 text-base leading-relaxed">
               <span className="mr-1 text-xs font-semibold text-[#93A3B5]">{labels.askWhy}</span> {w}
             </span>
           </li>
@@ -47,7 +47,7 @@ export function FiveWhy({ chains, labels }: { chains: FiveWhyChain[]; labels: Fi
       {done && (
         <div className="fw-in mt-4 rounded-md border border-[#34D399]/50 bg-[#34D399]/10 px-4 py-3">
           <p className="text-xs font-semibold text-[#34D399]">{labels.action}</p>
-          <p className="mt-1 text-[15px] leading-relaxed text-white">{c.action}</p>
+          <p className="mt-1 text-base leading-relaxed text-white">{c.action}</p>
         </div>
       )}
       <div className="mt-4 flex flex-wrap gap-2">

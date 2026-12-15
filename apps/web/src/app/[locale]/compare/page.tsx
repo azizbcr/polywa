@@ -227,9 +227,9 @@ export default async function ComparePage({ params, searchParams }: Props) {
                               <td key={i} className="px-3 py-2">
                                 <div className="tnum"><Val value={c.value} unit={c.value.unit} locale={locale} showUnit={c.value.unit !== r.def.unit} /></div>
                                 <div className="mt-1"><ProvenanceBadge status={c.value.verification_status} generic={c.value.is_generic} /></div>
-                                {c.value.test_conditions && <div className="mt-1 text-[11px] leading-snug text-fg-muted">{c.value.test_conditions}</div>}
+                                {c.value.test_conditions && <div className="mt-1 text-xs leading-snug text-fg-muted">{c.value.test_conditions}</div>}
                                 {c.value.source && (
-                                  <div className="mt-0.5 text-[11px] leading-snug">
+                                  <div className="mt-0.5 text-xs leading-snug">
                                     {c.value.source.url ? (
                                       <a href={c.value.source.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">{c.value.source.title}</a>
                                     ) : (
@@ -242,7 +242,7 @@ export default async function ComparePage({ params, searchParams }: Props) {
                           )}
                           <td className="px-3 py-2">
                             {r.status !== 'no_data' && (
-                              <span className={`inline-block rounded-sm border px-1.5 py-0.5 text-[11px] ${STATUS_TONE[r.status]}`}>{t(`status.${r.status}`)}</span>
+                              <span className={`inline-block rounded-sm border px-1.5 py-0.5 text-xs ${STATUS_TONE[r.status]}`}>{t(`status.${r.status}`)}</span>
                             )}
                           </td>
                         </tr>

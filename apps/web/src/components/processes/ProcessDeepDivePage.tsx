@@ -48,7 +48,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
     ['compare', h('compare')],
     ...(defects.length > 0 ? ([['defects', h('defects')]] as const) : []),
   ] as const;
-  const heading = 'font-display text-[1.75rem] font-bold leading-tight text-fg sm:text-[2rem]';
+  const heading = 'font-display text-section font-bold text-fg';
 
   return (
     <article className="space-y-16">
@@ -57,7 +57,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(95deg,rgb(22_25_29/0.97)_30%,rgb(22_25_29/0.6))]" />
         <div className="relative mx-auto max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
           <Link href="/processes" className="text-sm text-teal hover:underline">← {t('title')}</Link>
-          <h1 className="mt-4 font-display text-[2.6rem] font-bold leading-[1.02] sm:text-7xl">{pick(guide.name, locale)}</h1>
+          <h1 className="mt-4 font-display text-title font-bold">{pick(guide.name, locale)}</h1>
           <p className="mt-4 max-w-[54ch] text-lg leading-relaxed text-[#C9D3DF]">{deep.lead[loc]}</p>
           <ul className="mt-6 flex flex-wrap gap-2">
             {pick(guide.goodFor, locale).map((g) => (
@@ -106,7 +106,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
             <li key={z.key} className="rounded-md border border-border bg-surface p-5">
               <p className="flex items-center gap-2 font-mono text-xs text-fg-muted"><span aria-hidden className={`h-1 w-8 ${ZONE_TONES[i]}`} />{i + 1} / {deep.stages.length}</p>
               <h3 className="mt-1 font-display text-lg font-bold text-fg">{z.name[loc]}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-fg">{tt(z.does[loc], `z-${i}`)}</p>
+              <p className="mt-2 text-base leading-relaxed text-fg">{tt(z.does[loc], `z-${i}`)}</p>
             </li>
           ))}
         </ol>
@@ -127,7 +127,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
           {deep.settings.map((s, i) => (
             <div key={s.key} className="grid gap-3 border-b border-border px-5 py-4 last:border-b-0 lg:grid-cols-[13rem_1.2fr_1fr_1fr] lg:gap-4">
               <h3 className="font-display text-base font-bold text-fg">{s.name[loc]}</h3>
-              <p className="text-[15px] leading-relaxed text-fg">{tt(s.affects[loc], `s${i}-a`)}</p>
+              <p className="text-base leading-relaxed text-fg">{tt(s.affects[loc], `s${i}-a`)}</p>
               <p className="text-sm leading-relaxed text-fg-muted">
                 <span className="mr-1 font-semibold text-[#F5B544] lg:hidden">↑ {td('tooHigh')}:</span>
                 {tt(s.tooHigh[loc], `s${i}-h`)}
@@ -158,7 +158,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
                 )}
                 <div className="flex flex-1 flex-col p-5">
                   <h3 className="font-display text-lg font-bold text-fg">{p.name[loc]}</h3>
-                  <p className="mt-2 flex-1 text-[15px] leading-relaxed text-fg-muted">{p.how[loc]}</p>
+                  <p className="mt-2 flex-1 text-base leading-relaxed text-fg-muted">{p.how[loc]}</p>
                   <ul className="mt-4 flex flex-wrap gap-1.5">
                     {p.polymers.map((s) => (
                       <li key={s}>
@@ -184,8 +184,8 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
           {deep.startup[loc].map((s, i, all) => (
             <li key={s} className="relative flex gap-4 pb-5 last:pb-0">
               {i < all.length - 1 && <span aria-hidden className="absolute bottom-0 left-[15px] top-8 w-px bg-border" />}
-              <span className="relative z-10 grid size-8 shrink-0 place-items-center rounded-full border border-teal/50 bg-teal/10 font-mono text-sm font-semibold text-teal">{i + 1}</span>
-              <span className="pt-1 text-[15px] leading-relaxed text-fg">{tt(s, `u${i}`)}</span>
+              <span className="relative z-10 grid size-8 shrink-0 place-items-center rounded-full border border-teal/50 bg-teal/10 font-mono text-sm font-medium text-teal">{i + 1}</span>
+              <span className="pt-1 text-base leading-relaxed text-fg">{tt(s, `u${i}`)}</span>
             </li>
           ))}
         </ol>
@@ -194,7 +194,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
       <section id="compare" className="scroll-mt-24 space-y-5">
         <h2 className={heading}>{h('compare')}</h2>
         <div className="overflow-x-auto rounded-xl border border-border">
-          <table className="w-full min-w-[36rem] text-left text-[15px]">
+          <table className="w-full min-w-[36rem] text-left text-base">
             <thead className="bg-surface text-sm">
               <tr>
                 <th scope="col" className="px-5 py-3 font-semibold text-fg-muted">{td('aspect')}</th>

@@ -37,14 +37,14 @@ export default async function QualityCasePage({ params }: Params) {
   const seen = new Set<string>();
   const termLabels = { open: tp('defect.termOpen'), close: tp('defect.termClose') };
   const tt = (text: string, id: string) => <TermText text={text} locale={locale} seen={seen} idPrefix={id} labels={termLabels} />;
-  const h2 = 'font-display text-[1.6rem] font-bold leading-tight text-fg';
+  const h2 = 'font-display text-section font-bold text-fg';
   let n = 0;
   const step = (title: string, node: React.ReactNode) => {
     n += 1;
     return (
       <section className="space-y-4">
         <h2 className={h2}>
-          <span className="mr-3 inline-grid size-9 place-items-center rounded-full bg-gradient-brand align-middle font-display text-base text-white">{n}</span>
+          <span className="mr-3 inline-grid size-9 place-items-center rounded-full bg-gradient-brand align-middle font-display text-base font-semibold text-white">{n}</span>
           {title}
         </h2>
         {node}
@@ -61,8 +61,8 @@ export default async function QualityCasePage({ params }: Params) {
           <div>
             <Link href="/quality#cases" className="inline-block text-sm text-teal hover:underline">← {t('back')}</Link>
             <p className="mt-6 w-fit rounded-sm border border-warning/50 bg-warning/10 px-3 py-0.5 text-xs font-semibold text-warning">{t('case.fictional')}</p>
-            <h1 className="mt-4 font-display text-[2rem] font-bold leading-[1.1] sm:text-[2.6rem]">{pick(c.title, locale)}</h1>
-            <p className="mt-4 max-w-[60ch] text-[17px] leading-relaxed text-[#C9D3DF]">{tt(pick(c.summary, locale), 'h')}</p>
+            <h1 className="mt-4 font-display text-title font-bold">{pick(c.title, locale)}</h1>
+            <p className="mt-4 max-w-[60ch] text-lead leading-relaxed text-[#C9D3DF]">{tt(pick(c.summary, locale), 'h')}</p>
           </div>
           <dl className="space-y-3 rounded-md border border-white/10 bg-white/[0.04] p-5 text-sm">
             <div><dt className="text-xs font-semibold text-[#93A3B5]">{t('case.part')}</dt><dd className="mt-0.5 text-[#E8EEF5]">{pick(c.part, locale)}</dd></div>
@@ -79,10 +79,10 @@ export default async function QualityCasePage({ params }: Params) {
         </div>
       </header>
 
-      <div className="max-w-3xl"><Notice tone="warning">{t('case.fictionalNote')}</Notice></div>
+      <div className="max-w-[60ch]"><Notice tone="warning">{t('case.fictionalNote')}</Notice></div>
 
       {step(t('case.complaint'), (
-        <blockquote className="relative rounded-md border border-danger/40 bg-danger/5 p-5 text-[16px] leading-relaxed text-fg">
+        <blockquote className="relative rounded-md border border-danger/40 bg-danger/5 p-5 text-base leading-relaxed text-fg">
           <span aria-hidden className="absolute -top-3 left-4 rounded bg-danger px-2 py-0.5 text-xs font-bold text-white">!</span>
           {tt(pick(c.complaint, locale), 'c')}
         </blockquote>
@@ -96,7 +96,7 @@ export default async function QualityCasePage({ params }: Params) {
       {step(t('case.lessons'), (
         <ul className="grid gap-3 sm:grid-cols-2">
           {pick(c.lessons, locale).map((l, i) => (
-            <li key={l} className="flex gap-3 rounded-lg border border-success/30 bg-success/5 p-4 text-[15px] leading-relaxed text-fg">
+            <li key={l} className="flex gap-3 rounded-lg border border-success/30 bg-success/5 p-4 text-base leading-relaxed text-fg">
               <span aria-hidden className="font-display font-bold text-success">{i + 1}</span>
               <span>{tt(l, `l${i}`)}</span>
             </li>

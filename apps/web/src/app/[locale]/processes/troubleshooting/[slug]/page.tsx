@@ -67,9 +67,9 @@ export default async function DefectPage({ params }: Params) {
           <div>
             <Link href="/processes/troubleshooting" className="inline-block text-sm text-teal hover:underline">← {t('defect.guide')}</Link>
             <p className="mt-6 w-fit rounded-sm border border-teal/40 bg-teal/10 px-3 py-0.5 text-xs font-semibold text-teal">{processName}</p>
-            <h1 className="mt-3 font-display text-[2.4rem] font-bold leading-[1.05] sm:text-6xl">{pick(d.name, locale)}</h1>
-            <p className="mt-1 font-display text-lg text-[#93A3B5]" lang={other}>{d.name[other]}</p>
-            <p className="mt-5 max-w-[46ch] text-[17px] leading-relaxed text-[#C9D3DF]">{symptoms[0]}</p>
+            <h1 className="mt-3 font-display text-title font-bold">{pick(d.name, locale)}</h1>
+            <p className="mt-1 font-display text-lg font-semibold text-[#93A3B5]" lang={other}>{d.name[other]}</p>
+            <p className="mt-5 max-w-[46ch] text-lead leading-relaxed text-[#C9D3DF]">{symptoms[0]}</p>
             <p className="mt-4 text-sm text-[#93A3B5]"><span aria-hidden className="mr-1.5 underline decoration-teal decoration-dotted decoration-2 underline-offset-4">Aa</span>{t('defect.termHint')}</p>
           </div>
           {hasAnim && (
@@ -86,7 +86,7 @@ export default async function DefectPage({ params }: Params) {
         <h2 id="symptoms" className="font-display text-2xl font-bold text-fg">{t('symptoms')}</h2>
         <ul className={`grid gap-3 ${symptoms.length > 1 ? 'sm:grid-cols-2' : ''}`}>
           {symptoms.map((s) => (
-            <li key={s} className="flex gap-3 rounded-md border border-border bg-surface p-5 text-[17px] leading-relaxed text-fg"><span aria-hidden className="mt-2.5 size-2 shrink-0 bg-primary" /><span>{tt(s, `s${symptoms.indexOf(s)}`)}</span></li>
+            <li key={s} className="flex gap-3 rounded-md border border-border bg-surface p-5 text-lead leading-relaxed text-fg"><span aria-hidden className="mt-2.5 size-2 shrink-0 bg-primary" /><span>{tt(s, `s${symptoms.indexOf(s)}`)}</span></li>
           ))}
         </ul>
       </section>
@@ -98,7 +98,7 @@ export default async function DefectPage({ params }: Params) {
         </div>
         <ul className="grid gap-3 sm:grid-cols-2">
           {causes.map((c) => (
-            <li key={c} className="flex gap-3 rounded-lg border border-border bg-surface p-4 text-[15px] leading-relaxed text-fg">
+            <li key={c} className="flex gap-3 rounded-lg border border-border bg-surface p-4 text-base leading-relaxed text-fg">
               <span aria-hidden className="mt-1 size-2.5 shrink-0 rotate-45 bg-warning" />
               <span>{tt(c, `c${causes.indexOf(c)}`)}</span>
             </li>
@@ -116,8 +116,8 @@ export default async function DefectPage({ params }: Params) {
             {actions.map((a, i) => (
               <li key={a} className="relative flex gap-4 pb-5 last:pb-0">
                 {i < actions.length - 1 && <span aria-hidden className="absolute left-[15px] top-8 bottom-0 w-px bg-border" />}
-                <span className="relative z-10 grid size-8 shrink-0 place-items-center rounded-full border border-success/50 bg-success/15 font-mono text-sm font-semibold text-success">{i + 1}</span>
-                <span className="pt-1 text-[15px] leading-relaxed text-fg">{tt(a, `a${i}`)}</span>
+                <span className="relative z-10 grid size-8 shrink-0 place-items-center rounded-full border border-success/50 bg-success/15 font-mono text-sm font-medium text-success">{i + 1}</span>
+                <span className="pt-1 text-base leading-relaxed text-fg">{tt(a, `a${i}`)}</span>
               </li>
             ))}
           </ol>

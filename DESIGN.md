@@ -60,8 +60,28 @@ Karşılaştır, Malzeme öner, Hatayı çöz) are a real sequence and may be nu
   (`AppFonts.text = 'Barlow'`, `AppFonts.display = 'BarlowCondensed'`).
 
 ### Hierarchy
-Scale (px): 12, 14, 16, 18, 20, 24, 32, 40. Section titles = condensed heading plus a
-short orange rule underneath.
+Roles are Tailwind tokens in `apps/web/src/app/globals.css` (`@theme`). Use the role, not a
+pixel value; arbitrary `text-[NNpx]` sizes are not allowed (logo and SVG labels excepted).
+
+| Role | Class | Size | Use |
+|---|---|---|---|
+| display | `text-display` | 44-72 px fluid | Home hero h1 only |
+| title | `text-title` | 36-56 px fluid | Every page h1 (photo banner or plain) |
+| section | `text-section` | 26-32 px fluid | h2 on detail pages |
+| group | `text-2xl` | 24 px | Ruled list headers on index pages |
+| item | `text-xl` / `text-lg` | 20 / 18 px | Card and row titles (condensed) |
+| lead | `text-lead` | 18 px | Intro paragraph under a title, key prose |
+| ui | `text-ui` | 17 px | Condensed nav tabs, buttons, list item names |
+| body | `text-base` | 16 px | Running text (floor for prose) |
+| small | `text-sm` | 14 px | Secondary text, table cells, notes |
+| label | `text-label` | 13 px | Standard codes, captions, row meta |
+| meta | `text-xs` | 12 px | Badges, tab-bar labels (floor, nothing smaller) |
+
+- Section titles = condensed heading plus a short orange rule underneath.
+- Measure: Barlow runs narrow, so `ch` undercounts; prose max is `max-w-[56ch]` (~75
+  characters), small notes `max-w-[60ch]`.
+- JetBrains Mono is loaded at 400/500 only: use `font-mono font-medium` at most, never bold.
+- Barlow Condensed is loaded at 600-800: always give `font-display` a weight.
 
 ### Principles
 - Turkish and English strings differ in length; never fix a heading width to one language.

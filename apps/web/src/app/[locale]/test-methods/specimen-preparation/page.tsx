@@ -28,12 +28,12 @@ export default async function SpecimenPrepPage({ params }: { params: Promise<{ l
           <li key={s.key} id={s.key} className="grid scroll-mt-24 gap-6 lg:grid-cols-[14rem_1fr]">
             <div>
               <p className="text-xs font-semibold text-teal">{t('step', { n: i + 1 })}</p>
-              <h2 className="mt-1 font-display text-[1.6rem] font-bold leading-tight text-fg">{pick(s.title, locale)}</h2>
+              <h2 className="mt-1 font-display text-section font-bold text-fg">{pick(s.title, locale)}</h2>
             </div>
             <div className="space-y-4">
               <ul className="space-y-2.5">
                 {pick(s.body, locale).map((x) => (
-                  <li key={x} className="flex max-w-[70ch] gap-3 text-[16px] leading-relaxed text-fg"><span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 bg-primary" /><span>{x}</span></li>
+                  <li key={x} className="flex max-w-[56ch] gap-3 text-base leading-relaxed text-fg"><span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 bg-primary" /><span>{x}</span></li>
                 ))}
               </ul>
               {s.standards.length > 0 && (
@@ -49,7 +49,7 @@ export default async function SpecimenPrepPage({ params }: { params: Promise<{ l
 
       <section aria-labelledby="map-h" className="rounded-xl border border-border bg-surface p-5 sm:p-6">
         <h2 id="map-h" className="font-display text-xl font-bold text-fg sm:text-2xl">{t('mapTitle')}</h2>
-        <table className="mt-4 w-full text-left text-[15px]">
+        <table className="mt-4 w-full text-left text-base">
           <thead>
             <tr className="border-b border-border text-sm text-fg-muted">
               <th className="py-2 pr-4 font-semibold">{t('mapSpecimen')}</th>
@@ -76,7 +76,7 @@ export default async function SpecimenPrepPage({ params }: { params: Promise<{ l
         </table>
       </section>
 
-      <p className="max-w-3xl text-sm text-fg-muted">{tm('standardsNote')}</p>
+      <p className="max-w-[60ch] text-sm text-fg-muted">{tm('standardsNote')}</p>
     </div>
   );
 }
