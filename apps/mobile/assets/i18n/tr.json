@@ -1083,7 +1083,7 @@
     "stats": "{polymers} polimer · {tests} test yöntemi · {defects} üretim hatası rehberi",
     "heroBadge": "{count} polimer · Türkçe ve İngilizce",
     "searchLabel": "Polywa'da ara",
-    "searchHint": "Polimer, özellik veya hata ara: PA6, çapak, MFI",
+    "searchHint": "ör. PA6, çapak, MFI",
     "searchButton": "Ara",
     "popular": "Sık bakılanlar",
     "previewFrom": "Hata rehberinden",
@@ -2132,5 +2132,14 @@
         "body": "{count} polimer terimi, Türkçe ve İngilizce"
       }
     }
+  },
+  "home4": {
+    "valueKicker": "Her değer böyle gösterilir",
+    "valueBody": "Değer; ölçüldüğü grade, test standardı ve koşuluyla yan yana durur. Kaynağı bulunmayan değer boş kalır, tahmin yazılmaz.",
+    "indexTitle": "Bölümler",
+    "indexLead": "Malzeme seçiminden kalite kontrole kadar Polywa’daki her bölüm ve içinde ne olduğu. Hepsi Türkçe ve İngilizce.",
+    "procTitle": "Üretim yöntemleri",
+    "procLead": "Enjeksiyondan kompozite {count} yöntem: hat nasıl çalışır, hangi ayar neyi değiştirir, hangi ürünler bu yöntemle yapılır.",
+    "procAll": "Tüm üretim yöntemleri"
   }
 }
