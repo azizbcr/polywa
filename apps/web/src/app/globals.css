@@ -68,9 +68,20 @@
   .bg-primary:is(a, button):active, .bg-ink:is(a, button):active { transform: translateY(1px); }
 }
 
-/* The More menu drops in (opacity + 4 px) so the eye can follow where it came from. */
-details[open] > .menu-pop { animation: menu-pop 180ms cubic-bezier(0.45, 0, 0.55, 1); }
-@keyframes menu-pop { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+/* Menus grow out of the button that opened them (MoreMenu sets --pop-x/--pop-y), so the eye
+   can follow where they came from. Entry only: closing is instant. */
+details[open] > .menu-pop {
+  transform-origin: var(--pop-x, 50%) var(--pop-y, 0);
+  animation: menu-pop 200ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes menu-pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+
+/* Header search: the field widens when focused, giving room to type a long term. */
+.search-grow { transition: max-width 200ms cubic-bezier(0.23, 1, 0.32, 1), border-color 200ms, box-shadow 200ms; }
+.search-grow:focus-within { max-width: 32rem; }
+/* Phone search: grows out of the magnifier across the header (clip from the right edge). */
+.search-pop { animation: search-pop 220ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes search-pop { from { clip-path: inset(0 0 0 calc(100% - 3rem)); opacity: 0.6; } to { clip-path: inset(0); opacity: 1; } }
 
 html { color-scheme: light; }
 html.dark { color-scheme: dark; }
@@ -99,7 +110,7 @@ p, li, dd, figcaption { text-wrap: pretty; }
    override in this block: it froze every animation on phones with Reduce Motion / battery saver. */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  details[open] > .menu-pop { animation: none; }
+  details[open] > .menu-pop, .search-pop { animation: none; }
 }
 
 /* Structure-class hues used by the polymer chart (thermoplastic / thermoset / elastomer / TPE). */

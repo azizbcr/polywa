@@ -10,6 +10,7 @@ import { SectionIndex } from './SectionIndex';
 import { SearchHotkey } from '@/components/search/SearchHotkey';
 import { SECTION_GROUPS, STRIP, TABS } from './nav';
 import { MoreMenu } from './MoreMenu';
+import { PhoneSearch } from './PhoneSearch';
 
 /**
  * App frame. Phones: compact top bar + fixed bottom tab bar (app style).
@@ -21,6 +22,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
   const tf = await getTranslations('footer');
   const ts = await getTranslations('shell');
   const tsec = await getTranslations('sections');
+  const tcm = await getTranslations('common');
   const locale = await getLocale();
 
   // Desktop: "All sections" opens a full-width panel under the orange strip with every section, described.
@@ -74,23 +76,23 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
       </a>
       {/* White corporate bar: logo, two plain promises, the main call to action. Scrolls away. */}
       <header className="print:hidden border-b border-border bg-surface">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 lg:h-[88px] lg:px-8">
+        <div className="relative mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 lg:h-[88px] lg:px-8">
           <Link href="/" className="flex items-center gap-2.5 text-ink dark:text-white" aria-label="Polywa">
             <span className="flex size-9 items-center justify-center rounded-sm bg-ink text-white lg:size-11">
               <Logo />
             </span>
             <span className="font-display text-[26px] font-bold leading-none tracking-[-0.01em] lg:text-[30px]">polywa<span className="text-orange">.</span></span>
           </Link>
-          <form action={`/${locale}/search`} method="get" role="search" className="ml-auto hidden w-full max-w-sm items-center gap-2 rounded-sm border border-border bg-bg px-3 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary lg:flex">
+          <form action={`/${locale}/search`} method="get" role="search" className="search-grow ml-auto hidden w-full max-w-sm items-center gap-2 rounded-sm border border-border bg-bg px-3 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary lg:flex">
             <IconSearch className="size-[18px] shrink-0 text-fg-muted" />
             <label htmlFor="hdr-q" className="sr-only">{tsec('search')}</label>
             <input id="hdr-q" name="q" type="search" autoComplete="off" placeholder={tsec('searchPlaceholder')} className="h-11 min-w-0 flex-1 bg-transparent text-base text-fg placeholder:text-fg-muted focus:outline-none" />
             <kbd className="hidden rounded-sm border border-border px-1.5 py-0.5 font-mono text-xs text-fg-muted xl:block">Ctrl K</kbd>
           </form>
           <div className="ml-auto flex items-center gap-2 lg:ml-6">
-            <Link href="/search" aria-label={t('search')} title={`${t('search')} (Ctrl+K)`} className="flex size-11 items-center justify-center rounded-sm text-fg-muted transition-colors duration-200 ease-in-out hover:bg-surface-muted hover:text-fg md:hidden">
-              <IconSearch className="size-5" />
-            </Link>
+            <span className="md:hidden">
+              <PhoneSearch label={tsec('search')} placeholder={tsec('searchPlaceholder')} closeLabel={tcm('close')} />
+            </span>
             <Link href="/recommend" className="hidden items-center rounded-sm bg-ink px-5 py-3 font-display text-ui font-semibold text-white transition-colors duration-200 ease-in-out hover:bg-primary sm:inline-flex dark:bg-primary dark:text-on-primary">
               {ts('cta')}
             </Link>

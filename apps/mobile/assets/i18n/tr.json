@@ -27,6 +27,7 @@
     "search": "Ara"
   },
   "common": {
+    "close": "Kapat",
     "demoBanner": "Polimer kimlik kayıtları (ad, sınıf, aile) henüz editör onayından geçmedi. Özellik değerleri her satırda kaynağı ve doğrulama durumuyla gösterilir.",
     "noVerifiedData": "Henüz doğrulanmış veri yok",
     "copy": "Sonucu kopyala",
