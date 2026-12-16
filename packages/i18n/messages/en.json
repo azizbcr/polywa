@@ -27,6 +27,7 @@
     "search": "Search"
   },
   "common": {
+    "close": "Close",
     "demoBanner": "Polymer identity records (name, class, family) have not been editor-approved yet. Property values show their own source and verification status on each row.",
     "noVerifiedData": "No verified data yet",
     "copy": "Copy result",
