@@ -51,6 +51,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const quickNeeds = ['impact', 'heat', 'chemical', 'transparency', 'flexibility', 'weathering', 'food_contact', 'low_cost'];
   const btn = 'inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3.5 font-display text-ui font-semibold transition-colors';
   const bleed = 'mx-[calc(50%-50vw)]';
+  const h2 = 'font-display text-4xl font-bold leading-tight lg:text-5xl';
   const inner = 'mx-auto max-w-6xl px-4 lg:px-8';
   const defectsBy = (proc: string) => PROCESS_DEFECTS.filter((d) => d.process === proc);
 
@@ -74,18 +75,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div>
             <h1 className="max-w-[16ch] font-display text-display font-bold">{t('heroTitle')}</h1>
             <p className="mt-6 max-w-[52ch] text-lead text-white/85">{t('heroLead')}</p>
-            <form action={`/${locale}/search`} method="get" role="search" className="mt-8 flex w-full max-w-xl items-center gap-2 rounded-sm bg-white p-1.5 pl-4 text-fg ring-[#F7782A] focus-within:ring-2">
+            <form action={`/${locale}/search`} method="get" role="search" className="mt-8 flex w-full max-w-xl items-center gap-2 rounded-sm bg-white p-1.5 pl-4 text-fg ring-teal focus-within:ring-2">
               <label htmlFor="home-q" className="sr-only">{t('searchLabel')}</label>
               <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0 text-[#6B7480]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
               <input id="home-q" name="q" type="search" autoComplete="off" placeholder={t('searchHint')} className="min-w-0 flex-1 bg-transparent py-2.5 text-base text-[#16191D] placeholder:text-[#5A626D] focus:outline-none" />
-              <button type="submit" className="rounded-sm bg-primary px-5 py-3 font-display text-base font-semibold text-white hover:bg-[#9A3605] dark:bg-band">{t('searchButton')}</button>
+              <button type="submit" className="rounded-sm bg-primary px-5 py-3 font-display text-base font-semibold text-white hover:bg-accent dark:bg-band">{t('searchButton')}</button>
             </form>
             <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-base">
               <span className="text-white/70">{t('popular')}:</span>
               {POPULAR.map((slug) => {
                 const p = POLYMER_INDEX.find((x) => x.slug === slug);
                 return p ? (
-                  <Link key={slug} href={`/polymers/${slug}`} className="font-mono text-sm font-medium text-white underline decoration-white/30 underline-offset-4 hover:decoration-[#F7782A]">
+                  <Link key={slug} href={`/polymers/${slug}`} className="font-mono text-sm font-medium text-white underline decoration-white/30 underline-offset-4 hover:decoration-teal">
                     {p.abbreviation}
                   </Link>
                 ) : null;
@@ -103,7 +104,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* Index: every section of the site with what it holds. */}
       <section aria-labelledby="idx-h">
         <div className="max-w-3xl">
-          <h2 id="idx-h" className="font-display text-4xl font-bold leading-tight text-fg lg:text-5xl">{k('indexTitle')}</h2>
+          <h2 id="idx-h" className={`${h2} text-fg`}>{k('indexTitle')}</h2>
           <p className="mt-3 text-lead leading-relaxed text-fg-muted">{k('indexLead')}</p>
         </div>
         <div className="mt-10">
@@ -115,10 +116,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section aria-labelledby="proc-h" className={`${bleed} bg-ink text-white`}>
         <div className={`${inner} py-16 lg:py-24`}>
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
-            <h2 id="proc-h" className="font-display text-4xl font-bold leading-tight lg:text-5xl">{k('procTitle')}</h2>
+            <h2 id="proc-h" className={h2}>{k('procTitle')}</h2>
             <div>
               <p className="max-w-[52ch] text-lead leading-relaxed text-white/80">{k('procLead', { count: PROCESSES.length })}</p>
-              <Link href="/processes" className="mt-4 inline-flex font-semibold text-[#F7782A] hover:underline">{k('procAll')}</Link>
+              <Link href="/processes" className="mt-4 inline-flex font-semibold text-teal hover:underline">{k('procAll')}</Link>
             </div>
           </div>
           <ul className="mt-12 grid grid-cols-[minmax(0,1fr)] border-t border-white/15 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
@@ -127,7 +128,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 <Link href={`/processes/${p.slug}`} className="group/p flex items-center gap-5 py-5">
                   <ProcessGlyph slug={p.slug} className="h-12 w-28 shrink-0 transition-transform duration-200 group-hover/p:translate-x-0.5" />
                   <span className="min-w-0">
-                    <span className="block font-display text-xl font-bold leading-tight transition-colors group-hover/p:text-[#F7782A]">{pick(p.name, locale)}</span>
+                    <span className="block font-display text-xl font-semibold leading-tight transition-colors group-hover/p:text-teal">{pick(p.name, locale)}</span>
                     <span className="mt-1 line-clamp-2 text-sm leading-snug text-white/65">{pick(p.summary, locale)}</span>
                   </span>
                 </Link>
@@ -140,7 +141,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* Defects: the animation of one defect beside the full list, by process. */}
       <section aria-labelledby="fx-h" className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
         <div>
-          <h2 id="fx-h" className="font-display text-4xl font-bold leading-tight text-fg lg:text-5xl">{t('featureFix.title')}</h2>
+          <h2 id="fx-h" className={`${h2} text-fg`}>{t('featureFix.title')}</h2>
           <p className="mt-4 max-w-[56ch] text-lead leading-relaxed text-fg-muted">{t('featureFix.body', { count: PROCESS_DEFECTS.length })}</p>
           <div className="mt-8">
             <MouldingDefectAnimation variant="short-shot" labels={shortAnim} />
@@ -153,13 +154,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               <ul className="grid grid-cols-2 gap-x-6">
                 {defectsBy(proc).map((d) => (
                   <li key={d.slug} className="border-b border-border">
-                    <Link href={`/processes/troubleshooting/${d.slug}`} className="block py-2.5 text-base font-medium text-fg hover:text-primary">{pick(d.name, locale)}</Link>
+                    <Link href={`/processes/troubleshooting/${d.slug}`} className="block py-3 text-base font-medium text-fg transition-colors hover:text-primary">{pick(d.name, locale)}</Link>
                   </li>
                 ))}
               </ul>
             </div>
           ))}
-          <Link href="/processes/troubleshooting" className={`${btn} w-fit bg-primary text-on-primary hover:bg-[#9A3605]`}>{t('featureFix.cta')}</Link>
+          <Link href="/processes/troubleshooting" className={`${btn} w-fit bg-primary text-on-primary hover:bg-accent`}>{t('featureFix.cta')}</Link>
         </div>
       </section>
 
@@ -167,7 +168,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section aria-labelledby="qr-h" className={`${bleed} bg-primary text-white dark:bg-band`}>
         <div className={`${inner} grid grid-cols-[minmax(0,1fr)] gap-10 py-14 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16 lg:py-20`}>
           <div>
-            <h2 id="qr-h" className="font-display text-4xl font-bold leading-tight lg:text-5xl">{h('quickTitle')}</h2>
+            <h2 id="qr-h" className={h2}>{h('quickTitle')}</h2>
             <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-white">{h('quickLead')}</p>
             <ul className="mt-7 space-y-3">
               {(['needs', 'reasons', 'values'] as const).map((k) => (
@@ -206,7 +207,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section aria-labelledby="mk-h">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
           <div>
-            <h2 id="mk-h" className="font-display text-4xl font-bold leading-tight text-fg lg:text-5xl">{tm('homeTitle')}</h2>
+            <h2 id="mk-h" className={`${h2} text-fg`}>{tm('homeTitle')}</h2>
             <p className="mt-3 max-w-[56ch] text-lead text-fg-muted">{tm('homeLead')}</p>
           </div>
           <Link href="/markets" className="font-semibold text-primary hover:underline">{tm('back')}</Link>
@@ -223,12 +224,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* Notes: short facts and tips as a reading list, plus the term of the day. */}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
         <section aria-labelledby="tips-h">
-          <h2 id="tips-h" className="font-display text-4xl font-bold leading-tight text-fg lg:text-5xl">{t('insightsTitle')}</h2>
+          <h2 id="tips-h" className={`${h2} text-fg`}>{t('insightsTitle')}</h2>
           <ul className="mt-8 grid grid-cols-[minmax(0,1fr)] border-t border-border md:grid-cols-2 md:gap-x-10">
             {tips.map((tip) => (
               <li key={tip.slug} className="border-b border-border py-6">
                 <p className="text-sm font-semibold text-accent">{t(`tipKind.${tip.kind}`)}</p>
-                <h3 className="mt-1 font-display text-xl font-bold leading-snug text-fg">{pick(tip.title, locale)}</h3>
+                <h3 className="mt-1 font-display text-xl font-semibold leading-snug text-fg">{pick(tip.title, locale)}</h3>
                 <p className="mt-2 text-base leading-relaxed text-fg-muted">{pick(tip.body, locale)}</p>
                 {tip.link && (
                   <Link href={tipHref(tip.link)} className="mt-3 inline-block font-semibold text-primary hover:underline">
@@ -239,12 +240,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             ))}
           </ul>
         </section>
-        <section aria-labelledby="term-h" className="self-start bg-ink p-7 text-white lg:mt-[4.5rem]">
-          <h2 id="term-h" className="text-sm font-semibold text-[#F7782A]">{t('termTitle')}</h2>
+        <section aria-labelledby="term-h" className="self-start bg-ink p-8 text-white lg:mt-[4.5rem]">
+          <h2 id="term-h" className="text-sm font-semibold text-teal">{t('termTitle')}</h2>
           <p className="mt-3 font-display text-3xl font-bold">{pick(term.term, locale)}</p>
           <p className="text-sm text-white/65" lang={locale === 'tr' ? 'en' : 'tr'}>{pick(term.term, locale === 'tr' ? 'en' : 'tr')}</p>
           <p className="mt-4 text-base leading-relaxed text-white/85">{pick(term.definition, locale)}</p>
-          <Link href={`/glossary/${term.slug}`} className="mt-5 inline-block font-semibold text-[#F7782A] hover:underline">
+          <Link href={`/glossary/${term.slug}`} className="mt-5 inline-block font-semibold text-teal hover:underline">
             {t('readMore')}
           </Link>
         </section>

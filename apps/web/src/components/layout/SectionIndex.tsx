@@ -35,7 +35,7 @@ export async function SectionIndex({ variant, headingLevel = 'h3' }: { variant: 
               return (
                 <li key={it.key} className="border-b border-border">
                   <Link href={it.href} className={`group/row grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 ${page ? 'py-4' : 'min-h-11 py-2.5'}`}>
-                    <span className={`font-display font-bold text-fg transition-colors group-hover/row:text-primary ${page ? 'text-xl leading-tight' : 'text-ui leading-snug'}`}>{t(`items.${it.key}.title`)}</span>
+                    <span className={`font-display text-fg transition-colors group-hover/row:text-primary ${page ? 'text-xl font-semibold leading-tight' : 'text-ui font-bold leading-snug'}`}>{t(`items.${it.key}.title`)}</span>
                     {n !== undefined ? <span className="font-mono text-sm text-fg-muted tnum">{n}</span> : <span />}
                     <span className={`col-span-2 text-fg-muted ${page ? 'mt-1 text-base leading-snug' : 'text-label leading-snug'}`}>{t(`items.${it.key}.body`, { count: n ?? 0 })}</span>
                   </Link>
