@@ -11,6 +11,7 @@ import { SearchHotkey } from '@/components/search/SearchHotkey';
 import { SECTION_GROUPS, STRIP, TABS } from './nav';
 import { MoreMenu } from './MoreMenu';
 import { PhoneSearch } from './PhoneSearch';
+import { Glide } from '@/components/motion/Glide';
 
 /**
  * App frame. Phones: compact top bar + fixed bottom tab bar (app style).
@@ -104,11 +105,13 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
       <nav aria-label={tt('mainNav')} className="print:hidden sticky top-0 z-30 hidden bg-primary text-white dark:bg-band shadow-[0_2px_0_rgba(0,0,0,0.08)] md:block">
         <div className="mx-auto flex h-14 max-w-6xl items-stretch px-4 lg:px-8">
           <div className="-ml-4 flex h-full items-stretch">
-            {STRIP.map(({ key, href, from }) => (
-              <span key={key} className={`h-full ${from === 'md' ? 'flex' : from === 'lg' ? 'hidden lg:flex' : 'hidden xl:flex'}`}>
-                <TopTab href={href} label={tsec(`items.${key}.title`)} />
-              </span>
-            ))}
+            <Glide className="flex h-full items-stretch" indicator="bg-ink">
+              {STRIP.map(({ key, href, from }) => (
+                <span key={key} className={`h-full ${from === 'md' ? 'flex' : from === 'lg' ? 'hidden lg:flex' : 'hidden xl:flex'}`}>
+                  <TopTab href={href} label={tsec(`items.${key}.title`)} />
+                </span>
+              ))}
+            </Glide>
             {allMenu}
           </div>
           <div className="ml-auto flex items-center gap-1">
@@ -168,13 +171,13 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
         aria-label={tt('tabNav')}
         className="print:hidden fixed inset-x-0 bottom-0 z-30 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
       >
-        <div className="mx-auto flex max-w-lg">
+        <Glide className="mx-auto flex max-w-lg" indicator="rounded-md bg-primary/12">
           {TABS.map(({ key, href, Icon }) => (
             <BottomTab key={key} href={href} label={tt(key)}>
               <Icon className="size-[22px]" />
             </BottomTab>
           ))}
-        </div>
+        </Glide>
       </nav>
     </div>
   );

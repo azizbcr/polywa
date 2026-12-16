@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type ReactNode } from 'react';
+import { Glide } from '@/components/motion/Glide';
 
 export type MachinePart = { key: string; name: string; does: string; watch: string; points?: string[] };
 export type MachineSpot = { box: [number, number, number, number]; dot: [number, number] };
@@ -69,7 +70,7 @@ export function MachineExplorer({
       </svg>
 
       <figcaption className="border-t border-white/10 bg-[#16191D]/80 p-4 sm:p-5">
-        <div className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-3" role="tablist" aria-label={labels.title}>
+        <Glide className="-mx-1 flex gap-1.5 overflow-x-auto px-1 pb-3" role="tablist" aria-label={labels.title} indicator="rounded-sm border border-teal bg-teal/15">
           {parts.map((p, i) => (
             <button
               key={p.key}
@@ -77,13 +78,13 @@ export function MachineExplorer({
               role="tab"
               aria-selected={p.key === active}
               onClick={() => setActive(p.key)}
-              className={`shrink-0 rounded-sm border px-3 py-1 text-sm transition ${p.key === active ? 'border-teal bg-teal/15 text-teal' : 'border-white/10 text-white/70 hover:border-white/30 hover:text-white'}`}
+              className={`glide-bg shrink-0 rounded-sm border px-3 py-1 text-sm transition ${p.key === active ? 'border-teal bg-teal/15 text-teal' : 'border-white/10 text-white/70 hover:border-white/30 hover:text-white'}`}
             >
               <span className="mr-1.5 font-mono text-xs opacity-70">{i + 1}</span>
               {p.name}
             </button>
           ))}
-        </div>
+        </Glide>
         {part && (
           <div key={part.key} className="mx-card grid gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]" role="tabpanel">
             <div>
