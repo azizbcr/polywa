@@ -14,7 +14,7 @@
 html,body{height:100%}
 body{margin:0;color:var(--ink);font:15px/1.5 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;background:#0e1a3a}
 button{font:inherit;color:inherit;cursor:pointer}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html.calm-motion *,html.calm-motion *::before,html.calm-motion *::after{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -423,8 +423,9 @@ try{const ac=new AbortController();setTimeout(()=>ac.abort(),4000);await fetch('
 const a=document.createElement('a');a.href=C.pdf[L];a.download=C.pdf[L].split('/').pop();document.body.appendChild(a);a.click();a.remove();shut()}}
 
 /* ---------- Motion ---------- */
-/* WAAPI ignores the global reduced-motion CSS rule, so every call checks RM() first. */
-const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Motion plays even when the OS asks for reduced motion: Windows turns that on with "Animation effects" off,
+   which hid every animation here. Opt out only with html.calm-motion (same switch as the main site). */
+const RM=()=>document.documentElement.classList.contains('calm-motion');
 const OUT='cubic-bezier(.2,.85,.25,1)',IN='cubic-bezier(.5,0,.75,0)';
 function anim(el,k,o){el._a&&el._a.cancel();const a=el.animate(k,o);el._a=a;return a}
 function done(a,f){a.finished.then(f,()=>{})}
@@ -495,11 +496,11 @@ document.getElementById('logo').setAttribute('aria-label',T.t.sys);
 document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===L));
 name.innerHTML='<b>'+T.desk+'</b>';
 dock.innerHTML=dockIds.map(dk).join('')+'<span class="sep"></span>'+['sys','trash'].map(dk).join('');
-dock.querySelectorAll('.dk').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(!open[id]&&!matchMedia('(prefers-reduced-motion:reduce)').matches){b.classList.remove('bounce');void b.offsetWidth;b.classList.add('bounce');setTimeout(()=>{b.classList.remove('bounce');openApp(id,b)},450)}else openApp(id,b)});
+dock.querySelectorAll('.dk').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(!open[id]&&!RM()){b.classList.remove('bounce');void b.offsetWidth;b.classList.add('bounce');setTimeout(()=>{b.classList.remove('bounce');openApp(id,b)},450)}else openApp(id,b)});
 ib.innerHTML=icons.map(([id,k])=>`<button class="di" data-id="${id}">${ico[k]}<span>${T.icons[id]}</span></button>`).join('');
 ib.querySelectorAll('.di').forEach(b=>{b.onclick=e=>{ib.querySelectorAll('.di').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(innerWidth<=700||e.detail===0)openApp(b.dataset.id,b)};b.ondblclick=()=>openApp(b.dataset.id,b)});
 const items=[...dock.querySelectorAll('.dk')];
-if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM()){
 let raf=0,mx=0;const BASE=54,MAX=96,RANGE=160;
 const centers=()=>items.map(b=>b.offsetLeft+BASE/2);let cs=centers();
 const step=()=>{raf=0;const x=mx-dock.getBoundingClientRect().left;items.forEach((b,i)=>{const d=Math.abs(x-cs[i]),k=Math.max(0,Math.cos(Math.min(1,d/RANGE)*Math.PI/2)),s=BASE+(MAX-BASE)*k*k;b.style.width=b.style.height=s.toFixed(1)+'px'})};
