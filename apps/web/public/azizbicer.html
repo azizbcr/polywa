@@ -73,11 +73,10 @@ repeating-radial-gradient(ellipse at 50% 140%,rgba(255,255,255,.05) 0 2px,transp
 
 <style>
 #desk{position:fixed;inset:28px 0 0 0;z-index:5;pointer-events:none}
-.win{position:absolute;pointer-events:auto;display:flex;flex-direction:column;background:var(--win);border-radius:12px;box-shadow:0 0 0 .5px rgba(0,0,0,.35),0 22px 60px rgba(0,0,0,.45);overflow:hidden;animation:pop .22s cubic-bezier(.2,.9,.3,1.2);user-select:text;-webkit-user-select:text}
+.win{position:absolute;pointer-events:auto;display:flex;flex-direction:column;background:var(--win);border-radius:12px;box-shadow:0 0 0 .5px rgba(0,0,0,.35),0 22px 60px rgba(0,0,0,.45);overflow:hidden;user-select:text;-webkit-user-select:text}
 .win.blur .bar{opacity:.85}.win.blur .l{background:light-dark(#d2d2d6,#55555b)!important}
 .win.max{left:0!important;top:0!important;width:100%!important;height:calc(100% - 86px)!important;border-radius:0}
 .win.gone{display:none}
-@keyframes pop{from{transform:scale(.9);opacity:0}}
 .bar{height:40px;flex:none;display:flex;align-items:center;padding:0 12px;background:var(--bar);border-bottom:1px solid var(--line);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
 .bar:active{cursor:grabbing}
 .lights{display:flex;gap:8px}
@@ -107,8 +106,8 @@ repeating-radial-gradient(ellipse at 50% 140%,rgba(255,255,255,.05) 0 2px,transp
 .sep{flex:none;width:1px;height:46px;margin:0 4px 4px;background:rgba(255,255,255,.35)}
 .dk:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:12px}
 @media(max-width:700px){#dock{height:62px;gap:5px}.dk{width:46px;height:46px}.dk .tip{display:none}.dk.press .ic{transform:scale(1.18) translateY(-4px)}.dk .ic{transition:transform .15s}}
-#ctx{position:fixed;z-index:9500;min-width:220px;padding:5px;border-radius:10px;background:light-dark(rgba(246,246,248,.82),rgba(40,40,44,.82));backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 12px 34px rgba(0,0,0,.35);color:var(--ink);font-size:13.5px;animation:ctxin .12s ease-out;user-select:none;-webkit-user-select:none}
-@keyframes ctxin{from{opacity:0;transform:scale(.96)}}
+#ctx{position:fixed;z-index:9500;min-width:220px;padding:5px;border-radius:10px;background:light-dark(rgba(246,246,248,.82),rgba(40,40,44,.82));backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 12px 34px rgba(0,0,0,.35);color:var(--ink);font-size:13.5px;animation:ctxin .14s cubic-bezier(.2,.9,.3,1);user-select:none;-webkit-user-select:none}
+@keyframes ctxin{from{opacity:0;transform:scale(.92)}}
 #ctx button{display:block;width:100%;text-align:left;background:none;border:0;padding:5px 12px;border-radius:5px}
 #ctx button:hover:not(:disabled),#ctx button:focus-visible{background:var(--acc);color:#fff;outline:0}
 #ctx button:disabled{opacity:.4;cursor:default}
@@ -415,39 +414,71 @@ function askDownload(win){if(win.querySelector('.dlg'))return;const d=T.dl;let s
 const w=document.createElement('div');w.className='dlg';
 w.innerHTML=`<form><h4>${d.title}</h4><p>${d.intro}</p><label>${d.name}<input name="name" required minlength="2" maxlength="120" autocomplete="name" value="${esc(saved)}"></label><label>${d.company}<input name="company" maxlength="160" autocomplete="organization"></label><p class="kvkk">${d.kvkk}</p><div class="acts"><button type="button" class="btn" data-x>${d.cancel}</button><button class="btn pri">${d.go}</button></div></form>`;
 win.querySelector('.wb').appendChild(w);const f=w.querySelector('form');setTimeout(()=>f.name.focus(),30);
-w.querySelector('[data-x]').onclick=()=>w.remove();
+if(!RM()){w.animate([{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'});f.animate([{transform:'translateY(-24px)',opacity:0},{transform:'none',opacity:1}],{duration:220,easing:OUT})}
+const shut=()=>{w.style.pointerEvents='none';if(RM()){w.remove();return}f.animate([{transform:'none'},{transform:'translateY(-16px)'}],{duration:140,easing:'ease-in'});done(w.animate([{opacity:1},{opacity:0}],{duration:140,easing:'ease-in'}),()=>w.remove())};
+w.querySelector('[data-x]').onclick=shut;
 f.onsubmit=async e=>{e.preventDefault();const name=f.name.value.trim(),company=f.company.value.trim();if(name.length<2)return;
 const b=f.querySelector('.pri');b.disabled=true;b.textContent=d.busy;try{localStorage.setItem('azizbicer-dl-name',name)}catch(e){}
 try{const ac=new AbortController();setTimeout(()=>ac.abort(),4000);await fetch('/api/cv-download',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,company,lang:L}),signal:ac.signal})}catch(e){}
-const a=document.createElement('a');a.href=C.pdf[L];a.download=C.pdf[L].split('/').pop();document.body.appendChild(a);a.click();a.remove();w.remove()}}
+const a=document.createElement('a');a.href=C.pdf[L];a.download=C.pdf[L].split('/').pop();document.body.appendChild(a);a.click();a.remove();shut()}}
+
+/* ---------- Motion ---------- */
+/* WAAPI ignores the global reduced-motion CSS rule, so every call checks RM() first. */
+const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const OUT='cubic-bezier(.2,.85,.25,1)',IN='cubic-bezier(.5,0,.75,0)';
+function anim(el,k,o){el._a&&el._a.cancel();const a=el.animate(k,o);el._a=a;return a}
+function done(a,f){a.finished.then(f,()=>{})}
+function centerOf(t){const r=t.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+function launcher(id){const d=dock.querySelector(`.dk[data-id="${id}"]`);return d&&d.offsetParent?d:null}
 
 /* ---------- Window manager ---------- */
-const desk=document.getElementById('desk');let open={},z=10,n=0;
+const desk=document.getElementById('desk');let open={},z=10,n=0,quiet=false;
 const name=document.getElementById('appname');
-function focus(id){for(const k in open)open[k].classList.add('blur');const w=open[id];if(!w)return;w.classList.remove('blur','gone');w.style.zIndex=++z;name.innerHTML='<b>'+T.t[id]+'</b>';dockState();try{history.replaceState(null,'',location.pathname+location.search+'#'+id)}catch(e){}}
-function openApp(id){if(!body[id])return;if(open[id]){focus(id);return}
+function focus(id){for(const k in open)open[k].classList.add('blur');const w=open[id];if(!w)return;const was=w.classList.contains('gone')||w._min;w._min=false;w.classList.remove('blur','gone');if(was)unminimize(w,id);w.style.zIndex=++z;name.innerHTML='<b>'+T.t[id]+'</b>';dockState();try{history.replaceState(null,'',location.pathname+location.search+'#'+id)}catch(e){}}
+function openApp(id,src){if(!body[id])return;if(open[id]){focus(id);return}
 const [aw,ah]=SIZE[id],W=desk.clientWidth,H=desk.clientHeight-90,w=Math.min(aw,W-40),h=Math.min(ah,H-20);
 const el=document.createElement('div');el.className='win';el.id='w-'+id;
 el.style.cssText=`width:${w}px;height:${h}px;left:${Math.max(10,(W-w)/2-120+n*28)}px;top:${Math.max(8,(H-h)/2-20+n*24)}px`;n=(n+1)%6;
 el.innerHTML=`<div class="bar"><div class="lights"><button class="l r" aria-label="${T.close}"></button><button class="l y" aria-label="${T.min}"></button><button class="l g" aria-label="${T.max}"></button></div><div class="ttl">${T.t[id]}</div></div><div class="wb">${body[id]()}</div>`;
 desk.appendChild(el);open[id]=el;
 el.addEventListener('pointerdown',()=>focus(id));
-el.querySelector('.r').onclick=e=>{e.stopPropagation();el.remove();delete open[id];name.innerHTML='<b>'+T.desk+'</b>';dockState();if(!Object.keys(open).length)try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}};
-el.querySelector('.y').onclick=e=>{e.stopPropagation();el.classList.add('gone');dockState()};
-el.querySelector('.g').onclick=e=>{e.stopPropagation();el.classList.toggle('max')};
-el.querySelector('.bar').ondblclick=()=>el.classList.toggle('max');
+el.querySelector('.r').onclick=e=>{e.stopPropagation();closeWin(el,id);delete open[id];name.innerHTML='<b>'+T.desk+'</b>';dockState();if(!Object.keys(open).length)try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}};
+el.querySelector('.y').onclick=e=>{e.stopPropagation();minimize(el,id)};
+el.querySelector('.g').onclick=e=>{e.stopPropagation();toggleMax(el)};
+el.querySelector('.bar').ondblclick=e=>{if(!e.target.closest('.l'))toggleMax(el)};
 drag(el);
 if(id==='projects')projInit(el);
-focus(id)}
+focus(id);if(!quiet)zoomIn(el,src||launcher(id))}
+/* Open: the window grows out of the icon that launched it (macOS / iOS app launch). */
+function zoomIn(el,src){if(RM())return;const r=el.getBoundingClientRect();let ox='50%',oy='50%';
+if(src){const [x,y]=centerOf(src);ox=(x-r.left)+'px';oy=(y-r.top)+'px'}
+el.style.transformOrigin=`${ox} ${oy}`;
+el._kind='open';done(anim(el,[{transform:'scale(.12)',opacity:0},{opacity:1,offset:.35},{transform:'none',opacity:1}],{duration:300,easing:OUT}),()=>el.style.transformOrigin='')}
+/* Close: quick shrink + fade, then removed. Faster than open, as exits should be. */
+function closeWin(el){el.style.pointerEvents='none';if(RM()||el.classList.contains('gone')){el.remove();return}
+el._kind='close';done(anim(el,[{transform:'none',opacity:1},{transform:'scale(.94)',opacity:0}],{duration:150,easing:'ease-in'}),()=>el.remove())}
+/* Minimise: the window drops into its Dock icon, so it's clear where it went. */
+function minimize(el,id){el._min=true;dockState();const d=launcher(id);
+if(RM()||!d){el.classList.add('gone');return}
+const [x,y]=centerOf(d),[cx,cy]=centerOf(el);el.style.transformOrigin='50% 50%';
+el._kind='min';const a=anim(el,[{transform:'none',opacity:1},{transform:`translate(${x-cx}px,${y-cy}px) scale(.06)`,opacity:.3}],{duration:320,easing:IN,fill:'forwards'});
+done(a,()=>{if(el._min){el.classList.add('gone');a.cancel();el.style.transformOrigin=''}})}
+function unminimize(el,id){const d=launcher(id);if(RM()||!d)return;const run=el._a&&el._kind==='min'&&el._a.playState==='running';
+if(run){el._kind='open';el._a.reverse();done(el._a,()=>{el._a.cancel();el.style.transformOrigin=''});return}
+const [x,y]=centerOf(d),[cx,cy]=centerOf(el);el.style.transformOrigin='50% 50%';el._kind='open';
+done(anim(el,[{transform:`translate(${x-cx}px,${y-cy}px) scale(.06)`,opacity:.3},{transform:'none',opacity:1}],{duration:300,easing:OUT}),()=>el.style.transformOrigin='')}
+/* Zoom (green light): animate between the two frames with one transform (FLIP), no layout animation. */
+function toggleMax(el){const a=el.getBoundingClientRect();el.classList.toggle('max');if(RM()||innerWidth<=700)return;const b=el.getBoundingClientRect();
+el._kind='max';anim(el,[{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`},{transformOrigin:'0 0',transform:'none'}],{duration:240,easing:OUT})}
 function drag(el){const b=el.querySelector('.bar');let sx,sy,ox,oy,on=false;
 b.addEventListener('pointerdown',e=>{if(e.target.closest('.l')||innerWidth<=700||el.classList.contains('max'))return;on=true;sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;b.setPointerCapture(e.pointerId)});
 b.addEventListener('pointermove',e=>{if(!on)return;el.style.left=Math.min(desk.clientWidth-80,Math.max(-el.offsetWidth+120,ox+e.clientX-sx))+'px';el.style.top=Math.min(desk.clientHeight-120,Math.max(0,oy+e.clientY-sy))+'px'});
 b.addEventListener('pointerup',()=>on=false)}
 function projInit(el){const m=el.querySelector('.fmain');
-const show=pid=>{m.innerHTML=projView(T.projects.find(x=>x.id===pid));m.scrollTop=0;el.querySelectorAll('.fi').forEach(b=>b.classList.toggle('act',b.dataset.p===pid))};
-el.querySelectorAll('.fi').forEach(b=>b.onclick=()=>show(b.dataset.p));show(T.projects[0].id)}
+const show=(pid,a)=>{m.innerHTML=projView(T.projects.find(x=>x.id===pid));m.scrollTop=0;if(a&&!RM())anim(m,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:180,easing:OUT});el.querySelectorAll('.fi').forEach(b=>b.classList.toggle('act',b.dataset.p===pid))};
+el.querySelectorAll('.fi').forEach(b=>b.onclick=()=>{if(!b.classList.contains('act'))show(b.dataset.p,1)});show(T.projects[0].id)}
 
-document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){openApp(t.dataset.go);return}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){openApp(t.dataset.go,t);return}
 const d=e.target.closest('[data-dl]');if(d)askDownload(d.closest('.win'))});
 
 /* ---------- Dock, icons, menus ---------- */
@@ -464,9 +495,9 @@ document.getElementById('logo').setAttribute('aria-label',T.t.sys);
 document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===L));
 name.innerHTML='<b>'+T.desk+'</b>';
 dock.innerHTML=dockIds.map(dk).join('')+'<span class="sep"></span>'+['sys','trash'].map(dk).join('');
-dock.querySelectorAll('.dk').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(!open[id]&&!matchMedia('(prefers-reduced-motion:reduce)').matches){b.classList.remove('bounce');void b.offsetWidth;b.classList.add('bounce');setTimeout(()=>{b.classList.remove('bounce');openApp(id)},450)}else openApp(id)});
+dock.querySelectorAll('.dk').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(!open[id]&&!matchMedia('(prefers-reduced-motion:reduce)').matches){b.classList.remove('bounce');void b.offsetWidth;b.classList.add('bounce');setTimeout(()=>{b.classList.remove('bounce');openApp(id,b)},450)}else openApp(id,b)});
 ib.innerHTML=icons.map(([id,k])=>`<button class="di" data-id="${id}">${ico[k]}<span>${T.icons[id]}</span></button>`).join('');
-ib.querySelectorAll('.di').forEach(b=>{b.onclick=e=>{ib.querySelectorAll('.di').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(innerWidth<=700||e.detail===0)openApp(b.dataset.id)};b.ondblclick=()=>openApp(b.dataset.id)});
+ib.querySelectorAll('.di').forEach(b=>{b.onclick=e=>{ib.querySelectorAll('.di').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(innerWidth<=700||e.detail===0)openApp(b.dataset.id,b)};b.ondblclick=()=>openApp(b.dataset.id,b)});
 const items=[...dock.querySelectorAll('.dk')];
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
 let raf=0,mx=0;const BASE=54,MAX=96,RANGE=160;
@@ -479,7 +510,7 @@ items.forEach(b=>{b.addEventListener('touchstart',()=>b.classList.add('press'),{
 function setLang(l){if(l===L)return;const was=Object.keys(open).filter(k=>!open[k].classList.contains('gone')).sort((a,b)=>open[a].style.zIndex-open[b].style.zIndex);
 L=l;T=L==='en'?EN:TR;try{localStorage.setItem('azizbicer-lang',L)}catch(e){}
 try{const u=new URL(location.href);u.searchParams.set('lang',L);history.replaceState(null,'',u)}catch(e){}
-desk.innerHTML='';open={};n=0;render();tick();was.forEach(openApp)}
+desk.innerHTML='';open={};n=0;render();tick();quiet=true;was.forEach(k=>openApp(k));quiet=false}
 document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 document.getElementById('wall').onclick=()=>ib.querySelectorAll('.di').forEach(x=>x.classList.remove('sel'));
 document.getElementById('logo').onclick=()=>openApp('sys');
@@ -488,22 +519,22 @@ const ck=document.getElementById('clock');
 const tick=()=>{ck.textContent=new Date().toLocaleString(L==='en'?'en-GB':'tr-TR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};setInterval(tick,15000);
 
 /* ---------- Context menu (right click / long press) ---------- */
-let ctx=null;const closeCtx=()=>{if(ctx){ctx.remove();ctx=null}};
+let ctx=null;const closeCtx=()=>{if(!ctx)return;const c=ctx;ctx=null;c.style.pointerEvents='none';if(RM()){c.remove();return}done(c.animate([{opacity:1},{opacity:0}],{duration:100,easing:'ease-in'}),()=>c.remove())};
 function showCtx(x,y,items){closeCtx();ctx=document.createElement('div');ctx.id='ctx';ctx.setAttribute('role','menu');
 ctx.innerHTML=items.map(it=>it==='-'?'<hr>':`<button role="menuitem"${it[1]?'':' disabled'}>${it[0]}</button>`).join('');
 document.body.appendChild(ctx);const bs=[...ctx.querySelectorAll('button')],acts=items.filter(i=>i!=='-');
 bs.forEach((b,i)=>b.onclick=e=>{e.stopPropagation();closeCtx();acts[i][1]&&acts[i][1]()});
-const r=ctx.getBoundingClientRect();ctx.style.left=Math.max(6,Math.min(x,innerWidth-r.width-6))+'px';ctx.style.top=Math.max(30,Math.min(y,innerHeight-r.height-6))+'px';
+const r=ctx.getBoundingClientRect(),L0=Math.max(6,Math.min(x,innerWidth-r.width-6)),T0=Math.max(30,Math.min(y,innerHeight-r.height-6));ctx.style.left=L0+'px';ctx.style.top=T0+'px';ctx.style.transformOrigin=`${x-L0}px ${y-T0}px`;
 (bs.find(b=>!b.disabled)||bs[0]).focus({preventScroll:true})}
 let wallN=0;try{wallN=+localStorage.getItem('azizbicer-wall')||0}catch(e){}
-const setWall=k=>{const w=document.getElementById('wall');w.classList.remove('w2','w3');if(k)w.classList.add('w'+(k+1));try{localStorage.setItem('azizbicer-wall',k)}catch(e){}};setWall(wallN%3);
+const setWall=(k,fade)=>{const w=document.getElementById('wall');if(fade&&!RM()){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;pointer-events:none;background-image:'+getComputedStyle(w).backgroundImage;w.after(o);done(o.animate([{opacity:1},{opacity:0}],{duration:600,easing:'ease-out'}),()=>o.remove())}w.classList.remove('w2','w3');if(k)w.classList.add('w'+(k+1));try{localStorage.setItem('azizbicer-wall',k)}catch(e){}};setWall(wallN%3);
 function menuFor(t){const c=T.ctx,di=t.closest('.di'),dk=t.closest('.dk');
-if(di||dk){const id=(di||dk).dataset.id,m=[[c.open,()=>openApp(id)]];
+if(di||dk){const id=(di||dk).dataset.id,m=[[c.open,()=>openApp(id,di||dk)]];
 if(id==='cv')m.push([c.dl,()=>{openApp('cv');askDownload(open.cv)}]);
 m.push('-',[c.info,()=>openApp('sys')]);if(dk){m.push([c.keep,null]);if(open[id])m.push('-',[c.quit,()=>open[id].querySelector('.r').click()])}return m}
 if(t.closest('.win'))return null;
 return [[c.newFolder,null],'-',[T.t.cv,()=>openApp('cv')],[T.t.about,()=>openApp('about')],[T.t.contact,()=>openApp('contact')],'-',
-[c.wall,()=>{wallN=(wallN+1)%3;setWall(wallN)}],[c.sort,null],[c.closeAll,()=>Object.values(open).forEach(w=>w.querySelector('.r').click())],'-',[c.lang,()=>setLang(L==='en'?'tr':'en')]]}
+[c.wall,()=>{wallN=(wallN+1)%3;setWall(wallN,1)}],[c.sort,null],[c.closeAll,()=>Object.values(open).forEach(w=>w.querySelector('.r').click())],'-',[c.lang,()=>setLang(L==='en'?'tr':'en')]]}
 addEventListener('contextmenu',e=>{if(e.target.closest('#ctx,input,textarea,a,iframe,#menubar'))return;const m=menuFor(e.target);if(!m)return;e.preventDefault();showCtx(e.clientX,e.clientY,m)});
 let lp=0,lpXY=null;
 addEventListener('touchstart',e=>{const t=e.target;if(e.touches.length!==1||t.closest('#ctx,.win,#menubar'))return;const m=menuFor(t);if(!m)return;const p=e.touches[0];lpXY=[p.clientX,p.clientY];
