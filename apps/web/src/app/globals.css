@@ -76,6 +76,13 @@ details[open] > .menu-pop {
 }
 @keyframes menu-pop { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
 
+/* Tap pill glide (components/motion/Glide): the indicator slides; items drop their own active fill. */
+.glide-pill { transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), width 220ms cubic-bezier(0.23, 1, 0.32, 1), height 220ms cubic-bezier(0.23, 1, 0.32, 1), opacity 150ms; }
+[data-glide='on'] :is([aria-current='page'], [aria-pressed='true'], [aria-selected='true']):is(.glide-bg),
+[data-glide='on'] :is([aria-current='page'], [aria-pressed='true'], [aria-selected='true']) .glide-bg { background-color: transparent; border-color: transparent; }
+/* Items sit above the sliding indicator. */
+.glide-row > :not(.glide-pill) { position: relative; }
+
 /* Header search: the field widens when focused, giving room to type a long term. */
 .search-grow { transition: max-width 200ms cubic-bezier(0.23, 1, 0.32, 1), border-color 200ms, box-shadow 200ms; }
 .search-grow:focus-within { max-width: 32rem; }

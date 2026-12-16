@@ -12,7 +12,7 @@ export function BottomTab({ href, label, children }: { href: string; label: stri
       aria-current={active ? 'page' : undefined}
       className={`group flex min-w-0 flex-1 flex-col items-center gap-0.5 pb-1 pt-2 text-xs font-medium leading-tight transition-colors ${active ? 'text-primary' : 'text-fg-muted hover:text-fg'}`}
     >
-      <span className={`flex h-7 w-12 items-center justify-center rounded-md transition-colors ${active ? 'bg-primary/12' : 'group-hover:bg-surface-muted'}`}>{children}</span>
+      <span className={`glide-bg flex h-7 w-12 items-center justify-center rounded-md transition-colors ${active ? 'bg-primary/12' : 'group-hover:bg-surface-muted'}`}>{children}</span>
       <span className="max-w-full truncate px-0.5">{label}</span>
     </Link>
   );
@@ -25,7 +25,7 @@ export function TopTab({ href, label }: { href: string; label: string }) {
     <Link
       href={href}
       aria-current={active ? 'page' : undefined}
-      className={`flex h-full items-center whitespace-nowrap px-4 font-display text-ui font-semibold text-white transition-colors ${active ? 'bg-ink' : 'hover:bg-black/15'}`}
+      className={`glide-bg flex h-full items-center whitespace-nowrap px-4 font-display text-ui font-semibold text-white transition-colors ${active ? 'bg-ink' : 'hover:bg-black/15'}`}
     >
       {label}
     </Link>
