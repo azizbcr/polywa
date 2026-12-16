@@ -913,6 +913,7 @@
     "duplicate": "Duplicate",
     "delete": "Delete",
     "confirmDelete": "Delete permanently?",
+    "holdToDelete": "Press and hold to delete",
     "cancel": "Cancel",
     "copySuffix": "copy",
     "deleted": "Deleted.",

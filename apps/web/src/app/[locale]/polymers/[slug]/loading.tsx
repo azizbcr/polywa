@@ -1,7 +1,7 @@
 /** Shown instantly when a material is tapped, while the detail page loads. */
 export default function Loading() {
   return (
-    <div className="animate-pulse space-y-6" aria-busy="true" aria-live="polite">
+    <div className="space-y-6 motion-safe:animate-pulse" aria-busy="true" aria-live="polite">
       <div className="h-4 w-32 rounded bg-surface-muted" />
       <div className="flex items-start gap-4">
         <div className="size-20 shrink-0 rounded-sm bg-surface-muted" />
