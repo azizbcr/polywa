@@ -157,6 +157,7 @@ repeating-radial-gradient(ellipse at 50% 140%,rgba(255,255,255,.05) 0 2px,transp
 #cvdoc .ent{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}#cvdoc .ent span{color:#555;font-size:12.5px}
 #cvdoc .org{color:#555;font-style:italic}
 @media(max-width:700px){.paper{padding:8px}#cvdoc{padding:22px 18px}}
+.pages{display:flex;flex-direction:column;align-items:center;gap:12px}.pages img{display:block;width:100%;max-width:720px;height:auto;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25)}
 .saf{display:flex;flex-direction:column;height:100%}
 .sbar{display:flex;align-items:center;gap:10px;padding:7px 12px;background:var(--bar);border-bottom:1px solid var(--line)}
 .sbar .nav{color:var(--mute);letter-spacing:4px}.sbar .url{flex:1;text-align:center;padding:4px 10px;border-radius:7px;background:light-dark(#fff,#1f1f22);font-size:13px;color:var(--ink)}
@@ -190,7 +191,9 @@ body.printing #w-cv .wb{overflow:visible}body.printing .dlg{display:none!importa
 <script>
 {
 const C={email:"azizbicer1@gmail.com",phone:"+90 543 545 65 11",tel:"+905435456511",linkedin:"https://www.linkedin.com/in/azizbicer",medium:"https://medium.com/@azizbicer1",web:"https://polywa.vercel.app",age:25,
-pdf:{tr:"/cv/Aziz-Ahmet-Bicer-CV-TR.pdf",en:"/cv/Aziz_Bicer_CV_Quality_Engineer_EN.pdf"}};
+pdf:{tr:"/cv/Aziz_Bicer_CV_Kalite_Muhendisi.pdf",en:"/cv/Aziz_Bicer_CV_Quality_Engineer_EN.pdf"},
+/* Page images of the same PDFs (pdftoppm -r 110), for phones whose browsers can't show a PDF inside a page. */
+pages:{tr:["/cv/cv-tr-1.jpg","/cv/cv-tr-2.jpg"],en:["/cv/cv-en-1.jpg","/cv/cv-en-2.jpg"]}};
 const bare=u=>u.replace(/^https?:\/\/(www\.)?/,'');
 const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -397,6 +400,8 @@ const xp=w=>sec(w[0],ent(w[1],w[2])+`<p class="org">${w[3]}</p>`+ul(w[4]));
 const tool=`<div class="ptool"><span>${T.t.cv}</span><button class="btn pri" data-dl>${T.dl.btn}</button></div>`;
 if(!document.body.classList.contains('printing')&&matchMedia('(min-width:701px) and (pointer:fine)').matches)
 return `<div class="prev">${tool}<iframe class="pdfv" src="${C.pdf[L]}#view=FitH&toolbar=0&navpanes=0" title="${T.t.cv}"></iframe></div>`;
+if(!document.body.classList.contains('printing'))
+return `<div class="prev">${tool}<div class="paper pages">${C.pages[L].map((src,i)=>`<img src="${src}" width="910" height="1287" alt="${T.t.cv} ${i+1}/${C.pages[L].length}"${i?' loading="lazy"':''}>`).join('')}</div></div>`;
 return `<div class="prev">${tool}<div class="paper"><article id="cvdoc">
 <header><h2>Aziz Ahmet Biçer</h2><p class="role">${c.role}</p>
 <p class="ct">${c.loc} · ${c.age} · <a href="tel:${C.tel}">${C.phone}</a> · <a href="mailto:${C.email}">${C.email}</a> · <a href="${C.linkedin}" target="_blank" rel="noopener">${bare(C.linkedin)}</a> · <a href="${C.medium}" target="_blank" rel="noopener">${bare(C.medium)}</a></p></header>
