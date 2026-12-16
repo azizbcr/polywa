@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ProgressButton } from '@/components/motion/ProgressButton';
 import { useFormatter, useLocale, useTranslations } from 'next-intl';
 import type { CalcError, CalcStep, PercentBasis } from '@polywa/calc';
 import { Link, useRouter } from '@/i18n/navigation';
@@ -417,9 +418,9 @@ function Editor({ id, store, signedIn }: { id?: string; store: FormulationStore;
               <label htmlFor="v-note" className={labelCls}>{t('versionNote')}</label>
               <input id="v-note" value={note} maxLength={200} placeholder={t('versionNotePlaceholder')} onChange={(e) => setNote(e.target.value)} className={inputCls} />
             </div>
-            <button type="button" onClick={save} disabled={saving || issues.length > 0 || (!!record && !dirty)} className="rounded-sm bg-primary px-4 py-1.5 text-sm font-medium text-on-primary disabled:opacity-50">
+            <ProgressButton type="button" onClick={save} busy={saving} disabled={issues.length > 0 || (!!record && !dirty)} className="rounded-sm bg-primary px-4 py-1.5 text-sm font-medium text-on-primary disabled:opacity-50">
               {saving ? t('saving') : t('save')}
-            </button>
+            </ProgressButton>
             <button type="button" className={btn} onClick={exportCsv} disabled={!comp.ok}>{t('exportCsv')}</button>
             <button type="button" className={btn} onClick={() => window.print()} disabled={!comp.ok} title={t('printHint')}>{t('printPdf')}</button>
           </div>

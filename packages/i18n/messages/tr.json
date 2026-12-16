@@ -913,6 +913,7 @@
     "duplicate": "Çoğalt",
     "delete": "Sil",
     "confirmDelete": "Kalıcı olarak silinsin mi?",
+    "holdToDelete": "Silmek için basılı tutun",
     "cancel": "Vazgeç",
     "copySuffix": "kopya",
     "deleted": "Silindi.",

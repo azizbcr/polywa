@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { ProgressButton } from '@/components/motion/ProgressButton';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, useRouter } from '@/i18n/navigation';
 import { supabaseBrowser } from '@/lib/supabase/client';
@@ -53,11 +54,11 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
         {mode === 'sign-up' && <span className="text-xs text-fg-muted">{t('passwordHint')}</span>}
       </label>
       {message && <p role="status" className={`text-sm ${message.tone === 'ok' ? 'text-success' : 'text-danger'}`}>{message.text}</p>}
-      <button disabled={busy} className="w-full rounded-sm bg-primary px-4 py-2 text-sm font-medium text-on-primary disabled:opacity-50">{mode === 'sign-in' ? t('signIn') : t('signUp')}</button>
+      <ProgressButton busy={busy} className="w-full rounded-sm bg-primary px-4 py-2 text-sm font-medium text-on-primary disabled:opacity-50">{mode === 'sign-in' ? t('signIn') : t('signUp')}</ProgressButton>
       {mode === 'sign-in' && (
         <>
           <p className="text-center text-xs text-fg-muted">{t('or')}</p>
-          <button type="button" disabled={busy || !email} onClick={magicLink} className="w-full rounded-sm border border-border px-4 py-2 text-sm disabled:opacity-50">{t('sendMagicLink')}</button>
+          <ProgressButton type="button" busy={busy} disabled={!email} onClick={magicLink} className="w-full rounded-sm border border-border px-4 py-2 text-sm disabled:opacity-50">{t('sendMagicLink')}</ProgressButton>
         </>
       )}
       <p className="text-center text-sm text-fg-muted">

@@ -118,7 +118,7 @@ export default async function PolymerPage({ params }: Params) {
   const dryTone = { must: 'border-[#FF7A3C] text-[#FF9A62]', recommended: 'border-[#F0A030] text-[#F5B544]', 'usually-not': 'border-[#34D399] text-[#34D399]' } as const;
 
   return (
-    <article className="space-y-16">
+    <article className="handoff space-y-16">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
         <img {...heroImg(FAMILY_PHOTOS[entry?.category ?? ''] ?? 'granules')} alt="" className="absolute inset-0 size-full object-cover opacity-30" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(95deg,rgb(22_25_29/0.97)_35%,rgb(22_25_29/0.62))]" />

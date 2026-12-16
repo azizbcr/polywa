@@ -21,7 +21,7 @@ export default async function SearchPage({ params, searchParams }: { params: Pro
   }));
   const initial = ((Array.isArray(q) ? q[0] : q) ?? '').slice(0, 100);
   return (
-    <div className="mx-auto max-w-2xl space-y-4">
+    <div className="handoff mx-auto max-w-2xl space-y-4">
       <h1 className="font-display text-title font-bold text-fg">{t('title')}</h1>
       <SearchBrowser key={initial} entries={entries} initialQuery={initial} />
     </div>

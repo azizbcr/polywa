@@ -72,7 +72,7 @@ export default async function ComparePage({ params, searchParams }: Props) {
   const failed = [defs, ...details].find((r) => r && r.status !== 'ok');
 
   return (
-    <div className="space-y-6">
+    <div className="handoff space-y-6">
       {header}
       {chosen.some((p) => p.isDemo) && <Notice tone="info">{tc('demoBanner')}</Notice>}
       <CompareSelector options={options} selected={selected} />
