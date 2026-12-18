@@ -3,209 +3,292 @@ import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-/** three.js scene behind HomeIntro. Returns a cleanup function. */
+/**
+ * three.js scene behind HomeIntro: a sunny meadow. Sky with drifting clouds, rolling hills covered
+ * in grass that moves in the wind, a large white "polywa." standing behind the first hill (its
+ * full stop is an orange pellet), and a few big glossy plastic pellets resting in the grass in
+ * front. Returns a cleanup function.
+ */
 export function startIntroScene(host: HTMLElement, opts: { progress: () => number; onReady: () => void }) {
   const calm = () => document.documentElement.classList.contains('calm-motion');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = Math.min(window.innerWidth, window.innerHeight) < 640;
-  // Phones in portrait: the word spans the width, so the heap runs down towards the camera to fill
-  // the screen and the pellets are drawn larger.
   const portrait = window.innerWidth / window.innerHeight < 0.8;
-  const PS = portrait ? 1.8 : 1;
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 2 : 1.75));
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 2 : 1.6));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const canvas = renderer.domElement;
-  canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s ease';
+  canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1s ease';
   host.prepend(canvas);
 
   const scene = new THREE.Scene();
+  const HAZE = new THREE.Color('#cfe0ee');
+  scene.fog = new THREE.Fog(HAZE, 40, 190);
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTex;
-  scene.environmentIntensity = 0.55;
+  scene.environmentIntensity = 0.45;
 
-  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 200);
+  const camera = new THREE.PerspectiveCamera(portrait ? 42 : 34, 1, 0.1, 600);
 
-  // Soft studio light: a big key from the upper left with soft shadows, sky fill, warm rim.
-  scene.add(new THREE.HemisphereLight('#ffffff', '#d8d0c4', 0.9));
-  const key = new THREE.DirectionalLight('#fff6ec', 2.4);
-  key.position.set(-4, 16, 7);
-  key.castShadow = true;
-  key.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
-  Object.assign(key.shadow.camera, { left: -10, right: 10, top: 9, bottom: portrait ? -10 : -6, near: 1, far: 40 });
-  key.shadow.bias = -0.0004;
-  key.shadow.normalBias = 0.02;
-  scene.add(key);
-  const rim = new THREE.DirectionalLight('#ffd2b0', 0.9);
-  rim.position.set(8, 5, -6);
-  scene.add(rim);
+  // Light: high warm sun from the front left, blue sky fill, green bounce.
+  const sunDir = new THREE.Vector3(-0.75, 0.6, 0.4).normalize();
+  scene.add(new THREE.HemisphereLight('#bcd8f5', '#5f7f3a', 1.1));
+  const sun = new THREE.DirectionalLight('#fff1dc', 2.6);
+  sun.position.copy(sunDir).multiplyScalar(40);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048);
+  Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 100 });
+  sun.shadow.bias = -0.0005;
+  sun.shadow.normalBias = 0.04;
+  scene.add(sun);
 
-  const floorMat = new THREE.ShadowMaterial({ opacity: 0.2 });
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), floorMat);
-  floor.rotation.x = -Math.PI / 2;
-  floor.receiveShadow = true;
-  scene.add(floor);
+  // ---- Sky -----------------------------------------------------------------------------------
+  const skyMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    depthWrite: false,
+    fog: false,
+    uniforms: { time: { value: 0 }, sunDir: { value: sunDir } },
+    vertexShader: /* glsl */ `
+      varying vec3 vDir;
+      void main() {
+        vDir = normalize(position);
+        vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        gl_Position = p.xyww;
+      }`,
+    fragmentShader: /* glsl */ `
+      uniform float time; uniform vec3 sunDir; varying vec3 vDir;
+      float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
+        return mix(mix(hash(i), hash(i+vec2(1,0)), u.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), u.x), u.y); }
+      float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 6; i++){ v += a*noise(p); p = p*2.03 + 1.7; a *= 0.5; } return v; }
+      void main() {
+        vec3 d = normalize(vDir);
+        float h = clamp(d.y, -0.2, 1.0);
+        vec3 zenith = vec3(0.04, 0.24, 0.66);
+        vec3 horizon = vec3(0.62, 0.78, 0.94);
+        vec3 col = mix(horizon, zenith, pow(max(h, 0.0), 0.55));
+        float s = max(dot(d, normalize(sunDir)), 0.0);
+        col += vec3(1.0, 0.92, 0.78) * (pow(s, 600.0) * 2.0 + pow(s, 12.0) * 0.18);
+        if (d.y > 0.0) {
+          vec2 uv = d.xz / (d.y + 0.18) * 0.9;
+          uv += vec2(time * 0.012, time * 0.004);
+          float c = fbm(uv * 1.3);
+          float detail = fbm(uv * 4.0 + 3.0);
+          float cover = smoothstep(0.53, 0.68, c + detail * 0.1);
+          cover *= smoothstep(0.0, 0.16, d.y);
+          float lit = smoothstep(0.35, 0.9, fbm(uv * 1.3 + vec2(0.06, 0.09)));
+          vec3 cloud = mix(vec3(1.08, 1.06, 1.02), vec3(0.66, 0.72, 0.84), lit * 0.75);
+          col = mix(col, cloud, cover * 0.95);
+        }
+        gl_FragColor = vec4(col, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+  });
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(400, 48, 24), skyMat);
+  sky.frustumCulled = false;
+  scene.add(sky);
 
-  // ---- Pellet heap --------------------------------------------------------------------------
-  const WORD_W = 10;
-  const heapH = (x: number, z: number) =>
-    0.85 * Math.exp(-(((x - 1.6) / 2.2) ** 2) - (((z - 1.0) / 1.0) ** 2)) +
-    0.6 * Math.exp(-(((x + 3.6) / 2.0) ** 2) - (((z - 0.8) / 1.0) ** 2)) +
-    0.22 * Math.exp(-(((z - 0.9) / 1.2) ** 2)) * Math.exp(-((x / 7.5) ** 6)) +
-    (portrait ? 1.0 * Math.exp(-(((z - 3.5) / 3.2) ** 2) - ((x / 5) ** 2)) : 0);
-
-  let seed = 11;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-
-  const kinds = [
-    new THREE.MeshPhysicalMaterial({ color: '#F26B1D', roughness: 0.26, clearcoat: 1, clearcoatRoughness: 0.12 }),
-    new THREE.MeshPhysicalMaterial({ color: '#C9480A', roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.15 }),
-    new THREE.MeshPhysicalMaterial({ color: '#F1ECE1', roughness: 0.38, clearcoat: 0.6, clearcoatRoughness: 0.2, sheen: 0.4, sheenColor: new THREE.Color('#ffffff') }),
-    new THREE.MeshPhysicalMaterial({ color: '#1B1D21', roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.1 }),
-  ];
-  const kindWeights = [0.34, 0.14, 0.28, 0.24];
-  const pickKind = () => {
-    let r = rnd();
-    for (let k = 0; k < kindWeights.length; k++) if ((r -= kindWeights[k]!) <= 0) return k;
-    return 0;
+  // ---- Terrain -------------------------------------------------------------------------------
+  const WORD_Z = -9;
+  const ridge = (x: number) => 1.5 + 0.35 * Math.sin(x * 0.23 + 0.8) + 0.2 * Math.sin(x * 0.61);
+  const height = (x: number, z: number) => {
+    // First hill: a crest just in front of the word, falling away towards the camera.
+    const crestZ = WORD_Z + 3.2;
+    const front = ridge(x) * Math.exp(-(((z - crestZ) / (z > crestZ ? 6.5 : 3.2)) ** 2));
+    // Gentle swells in the foreground and distant hills behind.
+    const swell = 0.35 * Math.sin(x * 0.18 + z * 0.12) * Math.exp(-(((z - 4) / 8) ** 2));
+    const far = z < WORD_Z - 4 ? (2.2 + 1.6 * Math.sin(x * 0.05 + 1.3) + 0.8 * Math.sin(x * 0.13)) * (1 - Math.exp(-((WORD_Z - 4 - z) / 14))) : 0;
+    return front + swell + far - 0.4;
   };
-  // A pellet: a short rounded cylinder (lentil-like when seen from the side).
+  const groundGeo = new THREE.PlaneGeometry(260, 220, small ? 160 : 260, small ? 140 : 220);
+  groundGeo.rotateX(-Math.PI / 2);
+  groundGeo.translate(0, 0, -80);
+  {
+    const pos = groundGeo.attributes.position as THREE.BufferAttribute;
+    const col = new Float32Array(pos.count * 3);
+    const c = new THREE.Color();
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), z = pos.getZ(i);
+      pos.setY(i, height(x, z));
+      const n = 0.5 + 0.5 * Math.sin(x * 0.7 + z * 0.4) * Math.sin(x * 0.23 - z * 0.9);
+      c.setHSL(0.26 + n * 0.03, 0.6, 0.16 + n * 0.06);
+      col.set([c.r, c.g, c.b], i * 3);
+    }
+    groundGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    groundGeo.computeVertexNormals();
+  }
+  const groundMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 });
+  const ground = new THREE.Mesh(groundGeo, groundMat);
+  ground.receiveShadow = true;
+  scene.add(ground);
+
+  // ---- Grass ---------------------------------------------------------------------------------
+  let seed = 9;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const BLADES = reduce ? 30000 : small ? 45000 : 110000;
+  const bladeGeo = new THREE.PlaneGeometry(0.05, 1, 1, 4);
+  bladeGeo.translate(0, 0.5, 0);
+  {
+    const p = bladeGeo.attributes.position as THREE.BufferAttribute;
+    for (let i = 0; i < p.count; i++) p.setX(i, p.getX(i) * (1 - p.getY(i) * 0.92));
+  }
+  const grassGeo = new THREE.InstancedBufferGeometry();
+  grassGeo.index = bladeGeo.index;
+  grassGeo.setAttribute('position', bladeGeo.attributes.position!);
+  grassGeo.setAttribute('uv', bladeGeo.attributes.uv!);
+  const offsets = new Float32Array(BLADES * 3);
+  const extra = new Float32Array(BLADES * 3); // angle, height, shade
+  for (let i = 0; i < BLADES; i++) {
+    // Denser near the camera's view: a wedge widening with distance.
+    const z = WORD_Z + 1 + Math.pow(rnd(), 0.8) * 22;
+    const spread = portrait ? 3 + (14 - z) * 0.3 : 12 + (14 - z) * 0.55;
+    const x = (rnd() * 2 - 1) * spread;
+    offsets.set([x, height(x, z) - 0.02, z], i * 3);
+    extra.set([rnd() * Math.PI, 0.13 + rnd() * 0.17, rnd()], i * 3);
+  }
+  grassGeo.setAttribute('offset', new THREE.InstancedBufferAttribute(offsets, 3));
+  grassGeo.setAttribute('extra', new THREE.InstancedBufferAttribute(extra, 3));
+  grassGeo.instanceCount = BLADES;
+  const grassMat = new THREE.ShaderMaterial({
+    side: THREE.DoubleSide,
+    fog: true,
+    uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, { time: { value: 0 }, sunDir: { value: sunDir } }]),
+    vertexShader: /* glsl */ `
+      #include <fog_pars_vertex>
+      attribute vec3 offset; attribute vec3 extra;
+      uniform float time;
+      varying float vH; varying float vShade; varying vec3 vN;
+      void main() {
+        vec3 p = position;
+        p.y *= extra.y;
+        float k = position.y * position.y;
+        float w = sin(time * 1.3 + offset.x * 0.25 + offset.z * 0.35) * 0.6 + sin(time * 2.9 + offset.x * 1.7 + offset.z) * 0.25;
+        float c = cos(extra.x), s = sin(extra.x);
+        p = vec3(c * p.x, p.y, s * p.x);
+        p.x += (0.12 + w * 0.22) * k * extra.y * 2.0;
+        p.z += (0.06 + w * 0.08) * k * extra.y * 2.0;
+        vec3 wp = p + offset;
+        vH = position.y; vShade = extra.z;
+        vN = normalize(vec3(-s, 0.6, c));
+        vec4 mvPosition = modelViewMatrix * vec4(wp, 1.0);
+        gl_Position = projectionMatrix * mvPosition;
+        #include <fog_vertex>
+      }`,
+    fragmentShader: /* glsl */ `
+      #include <fog_pars_fragment>
+      uniform vec3 sunDir;
+      varying float vH; varying float vShade; varying vec3 vN;
+      void main() {
+        vec3 base = mix(vec3(0.03, 0.12, 0.02), vec3(0.08, 0.22, 0.03), vShade);
+        vec3 tip = mix(vec3(0.24, 0.50, 0.07), vec3(0.45, 0.62, 0.12), vShade);
+        vec3 col = mix(base, tip, smoothstep(0.0, 1.0, vH));
+        float l = 0.55 + 0.6 * abs(dot(normalize(vN), normalize(sunDir)));
+        col *= l * (0.55 + 0.65 * vH);
+        gl_FragColor = vec4(col, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        #include <fog_fragment>
+      }`,
+  });
+  const grass = new THREE.Mesh(grassGeo, grassMat);
+  grass.frustumCulled = false;
+  scene.add(grass);
+
+  // ---- Pellets in the grass -----------------------------------------------------------------
   const pelletGeo = (() => {
-    const R = 0.078, H = 0.05, E = 0.026; // radius, half height, edge rounding
+    const R = 0.5, H = 0.32, E = 0.16;
     const pts: THREE.Vector2[] = [new THREE.Vector2(0, -H)];
-    for (let i = 0; i <= 6; i++) {
-      const a = -Math.PI / 2 + (i / 6) * Math.PI;
+    for (let i = 0; i <= 10; i++) {
+      const a = -Math.PI / 2 + (i / 10) * Math.PI;
       pts.push(new THREE.Vector2(R - E + Math.cos(a) * E, (a < 0 ? -H + E : H - E) + Math.sin(a) * E));
-      if (i === 3) pts.push(new THREE.Vector2(R, H - E));
+      if (i === 5) pts.push(new THREE.Vector2(R, H - E));
     }
     pts.push(new THREE.Vector2(0, H));
-    const g = new THREE.LatheGeometry(pts, 18);
+    const g = new THREE.LatheGeometry(pts, 48);
     g.computeVertexNormals();
     return g;
   })();
-
-  type P = { kind: number; idx: number; pos: THREE.Vector3; rot: THREE.Euler; scale: number; delay: number; burst: THREE.Vector3; spin: THREE.Vector3 };
-  const HEAP = portrait ? 3200 : small ? 2400 : 4200;
-  const STREAM = reduce ? 0 : small ? 50 : 90;
-  const heap: P[] = [];
-  const counts = [0, 0, 0, 0];
-  for (let i = 0; i < HEAP; i++) {
-    // Sample the footprint, keeping most pellets where the heap is.
-    let x = 0, z = 0, h = 0;
-    for (let tries = 0; tries < 6; tries++) {
-      x = (rnd() * 2 - 1) * 7.6;
-      z = -0.9 + rnd() * (portrait ? 11 : 3.9);
-      h = heapH(x, z);
-      if (rnd() < 0.08 + h) break;
-    }
-    const y = Math.max(0.06, h - rnd() * 0.1);
-    const kind = pickKind();
-    const pos = new THREE.Vector3(x, y, z);
-    const out = pos.clone().sub(new THREE.Vector3(0, -2, -1.5)).normalize();
-    heap.push({
-      kind, idx: counts[kind]!++, pos,
-      rot: new THREE.Euler(rnd() * Math.PI, rnd() * Math.PI, rnd() * Math.PI),
-      scale: (0.85 + rnd() * 0.35) * PS,
-      delay: (y / 1.4) * 0.8 + rnd() * 0.55,
-      burst: out.multiplyScalar(5 + rnd() * 7).add(new THREE.Vector3(0, 2 + rnd() * 4, 2 + rnd() * 3)),
-      spin: new THREE.Vector3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).multiplyScalar(8),
-    });
-  }
-  type S = { kind: number; idx: number; pos: THREE.Vector3; vy: number; rot: THREE.Euler; spin: THREE.Vector3; land: number; wait: number };
-  const stream: S[] = [];
-  const spawn = (s: S, first: boolean) => {
-    const x = 1.6 + (rnd() + rnd() + rnd() - 1.5) * 0.7;
-    const z = 0.9 + (rnd() - 0.5) * 0.6;
-    s.pos.set(x, first ? 4 + rnd() * 10 : 9 + rnd() * 3, z);
-    s.vy = 0;
-    s.land = heapH(x, z);
-    s.wait = first ? 0 : rnd() * 0.4;
-  };
-  for (let i = 0; i < STREAM; i++) {
-    const kind = pickKind();
-    const s: S = { kind, idx: counts[kind]!++, pos: new THREE.Vector3(), vy: 0, rot: new THREE.Euler(rnd() * 6, rnd() * 6, rnd() * 6), spin: new THREE.Vector3(rnd() - 0.5, rnd() - 0.5, rnd() - 0.5).multiplyScalar(10), land: 0, wait: 0 };
-    spawn(s, true);
-    stream.push(s);
-  }
-  const meshes = kinds.map((m, k) => {
-    const mesh = new THREE.InstancedMesh(pelletGeo, m, Math.max(1, counts[k]!));
+  const orange = new THREE.MeshPhysicalMaterial({ color: '#F26B1D', roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.06, sheen: 0.3, sheenColor: new THREE.Color('#ffb27a') });
+  const natural = new THREE.MeshPhysicalMaterial({ color: '#F4EEE2', roughness: 0.12, transmission: 0.55, thickness: 0.6, ior: 1.49, clearcoat: 1, clearcoatRoughness: 0.05, attenuationColor: new THREE.Color('#f3e3c4'), attenuationDistance: 1.2 });
+  const ink = new THREE.MeshPhysicalMaterial({ color: '#1A1C20', roughness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05 });
+  // [x, z, size, material, tilt]
+  const placed: [number, number, number, THREE.Material, number][] = portrait
+    ? [[-1.5, 6.4, 0.7, orange, 0.5], [1.6, 4.6, 0.5, natural, -0.4], [-0.6, 2.4, 0.36, ink, 0.9]]
+    : [[-4.2, 6.2, 1.1, orange, 0.45], [4.0, 5.4, 0.9, natural, -0.35], [-0.9, 3.4, 0.5, ink, 0.9], [2.1, 1.6, 0.42, orange, -0.8], [-2.8, 0.6, 0.36, natural, 0.3]];
+  const pellets: THREE.Mesh[] = [];
+  for (const [x, z, s, m, tilt] of placed) {
+    const mesh = new THREE.Mesh(pelletGeo, m);
+    mesh.scale.setScalar(s);
+    mesh.position.set(x, height(x, z) + 0.22 * s + 0.12, z);
+    mesh.rotation.set(tilt, rnd() * 3, tilt * 0.4);
     mesh.castShadow = true;
     mesh.receiveShadow = true;
-    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    mesh.frustumCulled = false;
     scene.add(mesh);
-    return mesh;
-  });
+    pellets.push(mesh);
+  }
 
-  // ---- Wordmark -----------------------------------------------------------------------------
+  // ---- Wordmark ------------------------------------------------------------------------------
   const word = new THREE.Group();
   scene.add(word);
-  const inkMat = new THREE.MeshPhysicalMaterial({ color: '#16191D', roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.3 });
-  const dotMat = new THREE.MeshPhysicalMaterial({ color: '#F26B1D', roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.15 });
+  const wordMat = new THREE.MeshPhysicalMaterial({ color: '#FBFAF6', roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.4 });
+  const wordW = 16;
   let wordReady = false;
+  let disposed = false;
+  let start = performance.now();
   fetch('/fonts/polywa-wordmark.typeface.json')
     .then((r) => r.json())
     .then((json) => {
       if (disposed) return;
       const font = new FontLoader().parse(json);
-      const opts = { font, size: 1, depth: 0.32, curveSegments: 10, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.018, bevelSegments: 4 };
-      const body = new TextGeometry('polywa', opts);
-      const dot = new TextGeometry('.', opts);
+      const o = { font, size: 1, depth: 0.45, curveSegments: 12, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.022, bevelSegments: 5 };
+      const body = new TextGeometry('polywa', o);
+      const dot = new TextGeometry('.', o);
       body.computeBoundingBox();
       dot.computeBoundingBox();
       const db = dot.boundingBox!;
       const adv = body.boundingBox!.max.x + 0.06;
       const total = adv + db.max.x;
-      const s = WORD_W / total;
-      body.translate(-total / 2, 0, -0.16);
+      const s = wordW / total;
+      body.translate(-total / 2, 0, -0.22);
       body.scale(s, s, s);
-      const a = new THREE.Mesh(body, inkMat);
-      // The full stop is one big pellet, standing face to the camera.
-      const d = (db.max.x - db.min.x) * s * 1.0;
-      const b = new THREE.Mesh(pelletGeo, dotMat);
-      b.scale.setScalar(d / 0.156);
-      b.rotation.set(Math.PI / 2 - 0.25, 0.35, 0);
-      b.position.set((adv + (db.min.x + db.max.x) / 2 - total / 2) * s, ((db.min.y + db.max.y) / 2) * s + d * 0.12, 0.1);
       dot.dispose();
+      const a = new THREE.Mesh(body, wordMat);
+      const d = (db.max.x - db.min.x) * s * 1.1;
+      const b = new THREE.Mesh(pelletGeo, orange);
+      b.scale.setScalar(d);
+      b.rotation.set(Math.PI / 2 - 0.2, 0.3, 0);
+      b.position.set((adv + (db.min.x + db.max.x) / 2 - total / 2) * s, ((db.min.y + db.max.y) / 2) * s + d * 0.1, 0);
       for (const m of [a, b]) {
         m.castShadow = true;
         m.receiveShadow = true;
         word.add(m);
       }
-      // Sit the word a little into the heap.
-      word.position.set(0, 0.42, 0);
       wordReady = true;
       start = performance.now();
       canvas.style.opacity = '1';
-      onReadyOnce();
+      opts.onReady();
     })
     .catch(() => {});
-  let readyFired = false;
-  const onReadyOnce = () => {
-    if (!readyFired) {
-      readyFired = true;
-      opts.onReady();
-    }
-  };
+  word.position.set(0, 0.2, WORD_Z);
 
-  // ---- Camera framing -----------------------------------------------------------------------
-  const target = new THREE.Vector3(0, 1.3, 0);
-  let baseDist = 14;
-  let pitch = 0.12;
+  // ---- Camera framing ------------------------------------------------------------------------
+  const CAM_Z = 12;
   const resize = () => {
     const w = host.clientWidth, h = host.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const fit = camera.aspect < 1 ? 0.96 : 0.84;
-    baseDist = WORD_W / (fit * 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect);
-    pitch = camera.aspect < 0.8 ? 0.5 : 0.13;
     camera.updateProjectionMatrix();
+    // The word fills most of the width at its distance (built 16 wide, then scaled).
+    const dist = CAM_Z - WORD_Z;
+    const visW = 2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
+    word.scale.setScalar((visW * (portrait ? 0.92 : 0.9)) / wordW);
   };
   resize();
   window.addEventListener('resize', resize);
@@ -217,81 +300,41 @@ export function startIntroScene(host: HTMLElement, opts: { progress: () => numbe
   };
   window.addEventListener('pointermove', onPointer, { passive: true });
 
-  // ---- Loop ---------------------------------------------------------------------------------
-  const m4 = new THREE.Matrix4();
-  const q = new THREE.Quaternion();
-  const v = new THREE.Vector3();
-  const sc = new THREE.Vector3();
-  const e = new THREE.Euler();
-  let start = performance.now();
-  let last = performance.now();
-  let disposed = false;
+  // ---- Loop ----------------------------------------------------------------------------------
   let raf = 0;
   let running = false;
+  let clock = 0;
+  let last = performance.now();
+  const look = new THREE.Vector3();
 
   const frame = (now: number) => {
     raf = 0;
     if (disposed) return;
+    const still = calm();
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    const still = calm();
+    if (!still) clock += dt;
     const t = (now - start) / 1000;
-    const p = opts.progress();
-    const pe = p * p;
+    const ps = smooth(opts.progress());
 
-    // Camera: slow sway + pointer parallax, then a dolly in and down as the page scrolls.
-    pointer.sx += (pointer.x - pointer.sx) * 0.05;
-    pointer.sy += (pointer.y - pointer.sy) * 0.05;
-    const sway = still ? 0 : Math.sin(t * 0.25) * 0.25;
-    const dist = baseDist * (1 - 0.5 * smooth(p));
-    const ph = pitch + 0.35 * smooth(p);
-    camera.position.set(sway + pointer.sx * 0.9, target.y + Math.sin(ph) * dist - pointer.sy * 0.4, Math.cos(ph) * dist);
-    camera.lookAt(target.x, target.y - 0.4 * smooth(p), target.z);
+    skyMat.uniforms.time!.value = clock;
+    grassMat.uniforms.time!.value = clock;
 
-    word.rotation.x = -0.5 * pe;
-    word.position.y = 0.42 + 1.2 * pe;
-    word.position.z = -2.5 * pe;
+    // Entrance: the word rises from behind the hill.
+    const rise = !wordReady ? 0 : reduce || still ? 1 : easeOut(Math.min(1, t / 1.8));
+    word.position.y = -4.5 + (portrait ? 5.7 : 5.3) * rise;
 
-    // Heap: pellets drop in once, then burst apart with the scroll.
-    for (const pl of heap) {
-      const local = reduce || still ? 1 : Math.min(1, Math.max(0, (t - pl.delay) / 0.7));
-      if (local <= 0) {
-        m4.makeScale(0, 0, 0);
-      } else {
-        const fall = (1 - local) * (1 - local);
-        v.copy(pl.pos);
-        v.y += fall * 6;
-        if (pe > 0 && !reduce) v.addScaledVector(pl.burst, pe);
-        e.set(pl.rot.x + pl.spin.x * pe, pl.rot.y + pl.spin.y * pe + fall * 3, pl.rot.z + pl.spin.z * pe);
-        q.setFromEuler(e);
-        sc.setScalar(pl.scale);
-        m4.compose(v, q, sc);
-      }
-      meshes[pl.kind]!.setMatrixAt(pl.idx, m4);
+    pointer.sx += (pointer.x - pointer.sx) * 0.04;
+    pointer.sy += (pointer.y - pointer.sy) * 0.04;
+    const sway = still ? 0 : Math.sin(clock * 0.2) * 0.15;
+    // Scroll: fly forward over the hill and up towards the clouds.
+    camera.position.set(sway + pointer.sx * 0.6, (portrait ? 3.4 : 2.0) + ps * 6 - pointer.sy * 0.25, CAM_Z - ps * 14);
+    look.set(0, (portrait ? 2.9 : 2.6) + ps * 7, WORD_Z - ps * 4);
+    camera.lookAt(look);
+
+    for (const [i, m] of pellets.entries()) {
+      if (!still) m.rotation.y += dt * 0.08 * (i % 2 ? 1 : -1);
     }
-    // Pour: a thin stream keeps falling onto the heap.
-    for (const s of stream) {
-      if (still || !wordReady) {
-        m4.makeScale(0, 0, 0);
-      } else {
-        if (s.wait > 0) {
-          s.wait -= dt;
-        } else {
-          s.vy -= 9.8 * 0.55 * dt;
-          s.pos.y += s.vy * dt;
-          s.rot.x += s.spin.x * dt;
-          s.rot.y += s.spin.y * dt;
-        }
-        if (s.pos.y <= s.land) spawn(s, false);
-        q.setFromEuler(s.rot);
-        v.copy(s.pos);
-        if (pe > 0) v.y += pe * 6;
-        sc.setScalar(s.wait > 0 ? 0 : PS);
-        m4.compose(v, q, sc);
-      }
-      meshes[s.kind]!.setMatrixAt(s.idx, m4);
-    }
-    for (const m of meshes) m.instanceMatrix.needsUpdate = true;
 
     renderer.render(scene, camera);
     schedule();
@@ -323,12 +366,12 @@ export function startIntroScene(host: HTMLElement, opts: { progress: () => numbe
     window.removeEventListener('pointermove', onPointer);
     window.removeEventListener('scroll', wake);
     document.removeEventListener('visibilitychange', wake);
-    const geos = new Set<THREE.BufferGeometry>();
+    const geos = new Set<THREE.BufferGeometry>([bladeGeo, grassGeo]);
     scene.traverse((o) => {
       if (o instanceof THREE.Mesh) geos.add(o.geometry);
     });
     for (const g of geos) g.dispose();
-    for (const m of [...kinds, inkMat, dotMat, floorMat]) m.dispose();
+    for (const m of [skyMat, groundMat, grassMat, orange, natural, ink, wordMat]) m.dispose();
     envTex.dispose();
     pmrem.dispose();
     renderer.dispose();
@@ -339,4 +382,7 @@ export function startIntroScene(host: HTMLElement, opts: { progress: () => numbe
 function smooth(x: number) {
   const t = Math.min(1, Math.max(0, x));
   return t * t * (3 - 2 * t);
+}
+function easeOut(x: number) {
+  return 1 - Math.pow(1 - x, 3);
 }
