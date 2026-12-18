@@ -2142,6 +2142,12 @@
     "indexLead": "Everything on Polywa, from choosing a material to quality control, and what each section holds. All in Turkish and English.",
     "procTitle": "Processes",
     "procLead": "{count} methods from injection moulding to composites: how the line works, which setting changes what, which products are made this way.",
-    "procAll": "All processes"
+    "procAll": "All processes",
+    "heroLeadShort": "Sourced material data, test methods and fixes for production defects. In English and Turkish.",
+    "quickNav": "Quick start",
+    "qMaterials": "Materials",
+    "qRecommend": "Recommend a material",
+    "qCompare": "Compare",
+    "qTests": "Test equipment"
   }
 }

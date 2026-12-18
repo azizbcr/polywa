@@ -12,6 +12,7 @@ import '../common/anim/scene_card.dart';
 import '../common/anim/test_scene.dart';
 import '../common/ui.dart';
 import '../learn/markets_screen.dart';
+import 'pellet_pile.dart';
 
 /// Home: search, every section grouped, the production methods, animations, markets, quick recommend, tips, term of the day.
 class HomeScreen extends StatelessWidget {
@@ -66,7 +67,7 @@ class HomeScreen extends StatelessWidget {
         return ListView(
           padding: EdgeInsets.zero,
           children: [
-            _Hero(count: c.polymers.length),
+            const _Hero(),
             SectionTitle(s('home4.indexTitle')),
             Padding(
               padding: const EdgeInsets.fromLTRB(Space.s4, Space.s2, Space.s4, 0),
@@ -261,17 +262,17 @@ class _Processes extends StatelessWidget {
   }
 }
 
-/// White brand bar, then the full-bleed plant photo with the centred headline, two actions and the search box.
+/// White brand bar, then headline, search and popular polymers, then the "polywa." wordmark with its pellet heap.
 class _Hero extends StatelessWidget {
-  const _Hero({required this.count});
-  final int count;
+  const _Hero();
 
   @override
   Widget build(BuildContext context) {
     final s = context.s;
     final theme = Theme.of(context);
     final fg = theme.colorScheme.onSurface;
-    return Column(children: [
+    final muted = theme.colorScheme.onSurfaceVariant;
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Container(
         color: theme.colorScheme.surface,
         padding: EdgeInsets.fromLTRB(Space.s4, MediaQuery.paddingOf(context).top + 6, Space.s2, 6),
@@ -292,73 +293,50 @@ class _Hero extends StatelessWidget {
         ]),
       ),
       Container(height: 6, color: theme.colorScheme.primary),
-      Stack(children: [
-        // Chemical plant at night by waa towaw (Unsplash License); falls back to the bundled image offline.
-        Positioned.fill(
-          child: Image.network(
-            'https://images.unsplash.com/photo-1768128834332-7d3479c8d634?w=1400&q=80&fm=jpg&fit=crop',
-            fit: BoxFit.cover,
-            alignment: const Alignment(0.3, 0.1),
-            errorBuilder: (_, _, _) => Image.asset('assets/img/hero-pellets.jpg', fit: BoxFit.cover, alignment: const Alignment(0.6, 0)),
-          ),
-        ),
-        const Positioned.fill(child: ColoredBox(color: Color(0xB016191D))),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(Space.s4, Space.s8, Space.s4, Space.s8),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(s('home2.heroBadge', {'count': count}), style: TextStyle(color: Colors.white.withValues(alpha: 0.8), fontSize: 13.5, fontWeight: FontWeight.w600)),
-            const SizedBox(height: Space.s3),
-            Text(s('home2.heroTitle'), style: const TextStyle(fontFamily: AppFonts.display, color: Colors.white, fontSize: 40, height: 1.02, fontWeight: FontWeight.w700)),
-            const SizedBox(height: Space.s3),
-            Text(s('home2.heroLead'), style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 14.5, height: 1.45)),
-            const SizedBox(height: Space.s4),
-            Row(children: [
-              Flexible(child: FilledButton(onPressed: () => context.go('/materials'), child: Text(s('home2.heroCta'), maxLines: 1, overflow: TextOverflow.ellipsis))),
-              const SizedBox(width: 10),
-              Flexible(
-                child: FilledButton(
-                  style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: BrandColors.navy),
-                  onPressed: () => context.push('/processes/troubleshooting'),
-                  child: Text(s('home3.heroCtaFix'), maxLines: 1, overflow: TextOverflow.ellipsis),
-                ),
-              ),
-            ]),
-            const SizedBox(height: Space.s4),
-            Material(
-              color: Colors.white,
-              child: InkWell(
-                onTap: () => context.push('/search'),
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(Space.s3, 6, 6, 6),
-                  child: Row(children: [
-                    const Icon(Icons.search, color: Color(0xFF6B7480), size: 20),
-                    const SizedBox(width: Space.s2),
-                    Expanded(child: Text(s('home2.searchHint'), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Color(0xFF6B7480), fontSize: 14))),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                      color: BrandColors.navy,
-                      child: Text(s('home2.searchButton'), style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13.5)),
-                    ),
-                  ]),
-                ),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(Space.s4, Space.s6, Space.s4, 0),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text(s('home2.heroTitle'), style: TextStyle(fontFamily: AppFonts.display, color: fg, fontSize: 36, height: 1.0, fontWeight: FontWeight.w700)),
+          const SizedBox(height: Space.s3),
+          Text(s('home4.heroLeadShort'), style: TextStyle(color: muted, fontSize: 15, height: 1.45)),
+          const SizedBox(height: Space.s4),
+          Material(
+            color: theme.colorScheme.surface,
+            elevation: 6,
+            shadowColor: const Color(0x55000000),
+            child: InkWell(
+              onTap: () => context.push('/search'),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(Space.s3, 6, 6, 6),
+                child: Row(children: [
+                  Icon(Icons.search, color: muted, size: 20),
+                  const SizedBox(width: Space.s2),
+                  Expanded(child: Text(s('home2.searchHint'), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: muted, fontSize: 14))),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+                    color: theme.colorScheme.primary,
+                    child: Text(s('home2.searchButton'), style: TextStyle(color: theme.colorScheme.onPrimary, fontWeight: FontWeight.w700, fontSize: 13.5)),
+                  ),
+                ]),
               ),
             ),
-            const SizedBox(height: Space.s3),
-            Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-              Text('${s('home2.popular')}:', style: TextStyle(color: Colors.white.withValues(alpha: 0.75), fontSize: 13)),
-              for (final p in const [('pp', 'PP'), ('pa6', 'PA6'), ('abs', 'ABS'), ('pc', 'PC'), ('peek', 'PEEK')])
-                InkWell(
-                  onTap: () => context.go('/materials/${p.$1}'),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                    decoration: BoxDecoration(border: Border.all(color: const Color(0x55FFFFFF))),
-                    child: Text(p.$2, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600, fontSize: 13)),
-                  ),
+          ),
+          const SizedBox(height: Space.s3),
+          Wrap(spacing: 14, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            Text('${s('home2.popular')}:', style: TextStyle(color: muted, fontSize: 13)),
+            for (final p in const [('pp', 'PP'), ('pa6', 'PA6'), ('abs', 'ABS'), ('pc', 'PC'), ('peek', 'PEEK')])
+              InkWell(
+                onTap: () => context.go('/materials/${p.$1}'),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 6),
+                  child: Text(p.$2, style: TextStyle(color: fg, fontWeight: FontWeight.w600, fontSize: 13.5, decoration: TextDecoration.underline, decorationColor: fg.withValues(alpha: 0.35))),
                 ),
-            ]),
+              ),
           ]),
-        ),
-      ]),
+        ]),
+      ),
+      const SizedBox(height: Space.s2),
+      const PelletWordmark(),
     ]);
   }
 }

@@ -2142,6 +2142,12 @@
     "indexLead": "Malzeme seçiminden kalite kontrole kadar Polywa’daki her bölüm ve içinde ne olduğu. Hepsi Türkçe ve İngilizce.",
     "procTitle": "Üretim yöntemleri",
     "procLead": "Enjeksiyondan kompozite {count} yöntem: hat nasıl çalışır, hangi ayar neyi değiştirir, hangi ürünler bu yöntemle yapılır.",
-    "procAll": "Tüm üretim yöntemleri"
+    "procAll": "Tüm üretim yöntemleri",
+    "heroLeadShort": "Kaynağı belli malzeme verisi, test yöntemleri ve üretim hatası çözümleri. Türkçe ve İngilizce.",
+    "quickNav": "Hızlı giriş",
+    "qMaterials": "Malzemeler",
+    "qRecommend": "Malzeme öner",
+    "qCompare": "Karşılaştır",
+    "qTests": "Test cihazları"
   }
 }
