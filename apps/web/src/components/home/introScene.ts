@@ -27,8 +27,10 @@ export function startIntroScene(host: HTMLElement, opts: { progress: () => numbe
   host.prepend(canvas);
 
   const scene = new THREE.Scene();
-  const HAZE = new THREE.Color('#cfe0ee');
-  scene.fog = new THREE.Fog(HAZE, 40, 190);
+  // Haze is the page background, so the scene can dissolve into the page on scroll.
+  const PAGE = new THREE.Color('#F3F4F6');
+  const fog = new THREE.Fog(PAGE, 30, 160);
+  scene.fog = fog;
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTex;
@@ -53,7 +55,7 @@ export function startIntroScene(host: HTMLElement, opts: { progress: () => numbe
     side: THREE.BackSide,
     depthWrite: false,
     fog: false,
-    uniforms: { time: { value: 0 }, sunDir: { value: sunDir } },
+    uniforms: { time: { value: 0 }, sunDir: { value: sunDir }, fade: { value: 0 }, page: { value: PAGE }, pageOut: { value: PAGE.clone().convertLinearToSRGB() } },
     vertexShader: /* glsl */ `
       varying vec3 vDir;
       void main() {
@@ -62,7 +64,7 @@ export function startIntroScene(host: HTMLElement, opts: { progress: () => numbe
         gl_Position = p.xyww;
       }`,
     fragmentShader: /* glsl */ `
-      uniform float time; uniform vec3 sunDir; varying vec3 vDir;
+      uniform float time; uniform vec3 sunDir; uniform float fade; uniform vec3 page; uniform vec3 pageOut; varying vec3 vDir;
       float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float noise(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f*f*(3.0-2.0*f);
         return mix(mix(hash(i), hash(i+vec2(1,0)), u.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), u.x), u.y); }
@@ -70,25 +72,26 @@ export function startIntroScene(host: HTMLElement, opts: { progress: () => numbe
       void main() {
         vec3 d = normalize(vDir);
         float h = clamp(d.y, -0.2, 1.0);
-        vec3 zenith = vec3(0.04, 0.24, 0.66);
-        vec3 horizon = vec3(0.62, 0.78, 0.94);
-        vec3 col = mix(horizon, zenith, pow(max(h, 0.0), 0.55));
+        vec3 zenith = vec3(0.16, 0.36, 0.66);
+        vec3 horizon = page;
+        vec3 col = mix(horizon * 0.9, zenith, pow(max(h, 0.0), 0.35));
         float s = max(dot(d, normalize(sunDir)), 0.0);
-        col += vec3(1.0, 0.92, 0.78) * (pow(s, 600.0) * 2.0 + pow(s, 12.0) * 0.18);
+        col += vec3(1.0, 0.9, 0.78) * (pow(s, 600.0) * 1.5 + pow(s, 12.0) * 0.12);
         if (d.y > 0.0) {
           vec2 uv = d.xz / (d.y + 0.18) * 0.9;
           uv += vec2(time * 0.012, time * 0.004);
           float c = fbm(uv * 1.3);
           float detail = fbm(uv * 4.0 + 3.0);
-          float cover = smoothstep(0.53, 0.68, c + detail * 0.1);
+          float cover = smoothstep(0.58, 0.72, c + detail * 0.1);
           cover *= smoothstep(0.0, 0.16, d.y);
           float lit = smoothstep(0.35, 0.9, fbm(uv * 1.3 + vec2(0.06, 0.09)));
-          vec3 cloud = mix(vec3(1.08, 1.06, 1.02), vec3(0.66, 0.72, 0.84), lit * 0.75);
+          vec3 cloud = mix(vec3(1.04, 1.04, 1.03), vec3(0.74, 0.77, 0.83), lit * 0.7);
           col = mix(col, cloud, cover * 0.95);
         }
         gl_FragColor = vec4(col, 1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, pageOut, fade);
       }`,
   });
   const sky = new THREE.Mesh(new THREE.SphereGeometry(400, 48, 24), skyMat);
@@ -96,7 +99,7 @@ export function startIntroScene(host: HTMLElement, opts: { progress: () => numbe
   scene.add(sky);
 
   // ---- Terrain -------------------------------------------------------------------------------
-  const WORD_Z = -9;
+  const WORD_Z = -22;
   const ridge = (x: number) => 1.5 + 0.35 * Math.sin(x * 0.23 + 0.8) + 0.2 * Math.sin(x * 0.61);
   const height = (x: number, z: number) => {
     // First hill: a crest just in front of the word, falling away towards the camera.
@@ -118,7 +121,7 @@ export function startIntroScene(host: HTMLElement, opts: { progress: () => numbe
       const x = pos.getX(i), z = pos.getZ(i);
       pos.setY(i, height(x, z));
       const n = 0.5 + 0.5 * Math.sin(x * 0.7 + z * 0.4) * Math.sin(x * 0.23 - z * 0.9);
-      c.setHSL(0.26 + n * 0.03, 0.6, 0.16 + n * 0.06);
+      c.setHSL(0.25 + n * 0.03, 0.38, 0.2 + n * 0.06);
       col.set([c.r, c.g, c.b], i * 3);
     }
     groundGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
@@ -132,7 +135,7 @@ export function startIntroScene(host: HTMLElement, opts: { progress: () => numbe
   // ---- Grass ---------------------------------------------------------------------------------
   let seed = 9;
   const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const BLADES = reduce ? 30000 : small ? 45000 : 110000;
+  const BLADES = reduce ? 40000 : small ? 60000 : 170000;
   const bladeGeo = new THREE.PlaneGeometry(0.05, 1, 1, 4);
   bladeGeo.translate(0, 0.5, 0);
   {
@@ -147,8 +150,8 @@ export function startIntroScene(host: HTMLElement, opts: { progress: () => numbe
   const extra = new Float32Array(BLADES * 3); // angle, height, shade
   for (let i = 0; i < BLADES; i++) {
     // Denser near the camera's view: a wedge widening with distance.
-    const z = WORD_Z + 1 + Math.pow(rnd(), 0.8) * 22;
-    const spread = portrait ? 3 + (14 - z) * 0.3 : 12 + (14 - z) * 0.55;
+    const z = -20 + Math.pow(rnd(), 0.7) * 32;
+    const spread = portrait ? 2 + (13 - z) * 0.3 : 3 + (13 - z) * 0.52;
     const x = (rnd() * 2 - 1) * spread;
     offsets.set([x, height(x, z) - 0.02, z], i * 3);
     extra.set([rnd() * Math.PI, 0.13 + rnd() * 0.17, rnd()], i * 3);
@@ -186,8 +189,8 @@ export function startIntroScene(host: HTMLElement, opts: { progress: () => numbe
       uniform vec3 sunDir;
       varying float vH; varying float vShade; varying vec3 vN;
       void main() {
-        vec3 base = mix(vec3(0.03, 0.12, 0.02), vec3(0.08, 0.22, 0.03), vShade);
-        vec3 tip = mix(vec3(0.24, 0.50, 0.07), vec3(0.45, 0.62, 0.12), vShade);
+        vec3 base = mix(vec3(0.05, 0.12, 0.04), vec3(0.10, 0.20, 0.07), vShade);
+        vec3 tip = mix(vec3(0.30, 0.46, 0.18), vec3(0.50, 0.60, 0.30), vShade);
         vec3 col = mix(base, tip, smoothstep(0.0, 1.0, vH));
         float l = 0.55 + 0.6 * abs(dot(normalize(vN), normalize(sunDir)));
         col *= l * (0.55 + 0.65 * vH);
@@ -237,7 +240,7 @@ export function startIntroScene(host: HTMLElement, opts: { progress: () => numbe
   // ---- Wordmark ------------------------------------------------------------------------------
   const word = new THREE.Group();
   scene.add(word);
-  const wordMat = new THREE.MeshPhysicalMaterial({ color: '#FBFAF6', roughness: 0.5, clearcoat: 0.3, clearcoatRoughness: 0.4 });
+  const wordMat = new THREE.MeshPhysicalMaterial({ color: '#1B1E23', roughness: 0.38, clearcoat: 0.5, clearcoatRoughness: 0.25 });
   const wordW = 16;
   let wordReady = false;
   let disposed = false;
@@ -288,7 +291,7 @@ export function startIntroScene(host: HTMLElement, opts: { progress: () => numbe
     // The word fills most of the width at its distance (built 16 wide, then scaled).
     const dist = CAM_Z - WORD_Z;
     const visW = 2 * dist * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
-    word.scale.setScalar((visW * (portrait ? 0.92 : 0.9)) / wordW);
+    word.scale.setScalar((visW * (portrait ? 0.7 : 0.52)) / wordW);
   };
   resize();
   window.addEventListener('resize', resize);
@@ -322,14 +325,18 @@ export function startIntroScene(host: HTMLElement, opts: { progress: () => numbe
 
     // Entrance: the word rises from behind the hill.
     const rise = !wordReady ? 0 : reduce || still ? 1 : easeOut(Math.min(1, t / 1.8));
-    word.position.y = -4.5 + (portrait ? 5.7 : 5.3) * rise;
+    word.position.y = -7 + (portrait ? 8.6 : 8.3) * rise;
 
     pointer.sx += (pointer.x - pointer.sx) * 0.04;
     pointer.sy += (pointer.y - pointer.sy) * 0.04;
     const sway = still ? 0 : Math.sin(clock * 0.2) * 0.15;
-    // Scroll: fly forward over the hill and up towards the clouds.
-    camera.position.set(sway + pointer.sx * 0.6, (portrait ? 3.4 : 2.0) + ps * 6 - pointer.sy * 0.25, CAM_Z - ps * 14);
-    look.set(0, (portrait ? 2.9 : 2.6) + ps * 7, WORD_Z - ps * 4);
+    // Scroll: a slow rise and drift forward while the haze thickens to the page colour.
+    camera.position.set(sway + pointer.sx * 0.6, (portrait ? 3.4 : 2.0) + ps * 3 - pointer.sy * 0.25, CAM_Z - ps * 8);
+    look.set(0, (portrait ? 3.2 : 2.6) + ps * 2.5, WORD_Z);
+    const haze = smooth(opts.progress() * 1.25);
+    fog.near = 30 * (1 - haze) + 0.1;
+    fog.far = 160 * (1 - haze) + 2;
+    skyMat.uniforms.fade!.value = haze;
     camera.lookAt(look);
 
     for (const [i, m] of pellets.entries()) {
