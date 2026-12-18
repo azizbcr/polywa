@@ -9,6 +9,7 @@ import { defectAnimLabels } from '@/components/defects/labels';
 import { ProcessGlyph } from '@/components/processes/ProcessGlyph';
 import { SectionIndex } from '@/components/layout/SectionIndex';
 import { pageMeta } from '@/lib/seo';
+import { PelletPile } from '@/components/home/PelletPile';
 
 export const revalidate = 3600;
 
@@ -21,15 +22,6 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 /** Quick links under the search box: polymers people open most. */
 const POPULAR = ['pp', 'pa6', 'abs', 'pc', 'peek'];
-
-// Hero photo: chemical plant at night by waa towaw, Unsplash License (free commercial use).
-// Hotlinked from Unsplash's CDN, which resizes per request.
-const HERO_PHOTO = {
-  id: 'photo-1768128834332-7d3479c8d634',
-  page: 'https://unsplash.com/photos/M2PPBz3p5a8',
-  credit: 'Photo: waa towaw / Unsplash',
-};
-const heroPhoto = (w: number) => `https://images.unsplash.com/${HERO_PHOTO.id}?w=${w}&q=80&fm=jpg&fit=crop&auto=format`;
 
 /**
  * Home. One idea per band: find (hero search + a real value row), the site's index, processes,
@@ -57,47 +49,51 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <div className="space-y-20 lg:space-y-28">
-      {/* Hero: plant photo, headline and search on the left, a real sourced value row on the right. */}
-      <section className={`relative -mt-5 ${bleed} overflow-hidden bg-navy text-white lg:-mt-10`}>
-        <img
-          src={heroPhoto(1920)}
-          srcSet={[960, 1600, 2400, 3200].map((w) => `${heroPhoto(w)} ${w}w`).join(', ')}
-          sizes="100vw"
-          alt=""
-          fetchPriority="high"
-          className="absolute inset-0 size-full object-cover object-[60%_55%]"
-        />
-        <div aria-hidden className="absolute inset-0 bg-[linear-gradient(95deg,rgb(22_25_29/0.94)_30%,rgb(22_25_29/0.55))]" />
-        <a href={HERO_PHOTO.page} target="_blank" rel="noopener" className="absolute bottom-2 right-3 z-10 text-xs text-white/45 hover:text-white/80">
-          {HERO_PHOTO.credit}
-        </a>
-        <div className={`relative ${inner} grid min-h-[34rem] grid-cols-[minmax(0,1fr)] items-center gap-12 py-16 lg:min-h-[40rem] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:py-20`}>
+      {/* Hero: short headline and search top left, quick entries top right, and the brand word with a
+          heap of pellets (granül, the form plastic arrives in) across the bottom. */}
+      <section className={`relative -mt-5 ${bleed} overflow-hidden bg-bg lg:-mt-10`}>
+        <div className={`relative z-10 ${inner} grid grid-cols-[minmax(0,1fr)] gap-8 pt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:pt-14`}>
           <div>
-            <h1 className="max-w-[16ch] font-display text-display font-bold">{t('heroTitle')}</h1>
-            <p className="mt-6 max-w-[52ch] text-lead text-white/85">{t('heroLead')}</p>
-            <form action={`/${locale}/search`} method="get" role="search" className="mt-8 flex w-full max-w-xl items-center gap-2 rounded-sm bg-white p-1.5 pl-4 text-fg ring-teal focus-within:ring-2">
+            <h1 className="max-w-[20ch] font-display text-4xl font-bold leading-[0.98] text-fg sm:text-5xl lg:text-6xl">{t('heroTitle')}</h1>
+            <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-fg-muted">{k('heroLeadShort')}</p>
+            <form action={`/${locale}/search`} method="get" role="search" className="mt-7 flex w-full max-w-xl items-center gap-2 rounded-sm bg-surface p-1.5 pl-4 text-fg shadow-[0_14px_34px_-22px_rgb(0_0_0/0.55)] ring-primary focus-within:ring-2">
               <label htmlFor="home-q" className="sr-only">{t('searchLabel')}</label>
-              <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0 text-[#6B7480]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-              <input id="home-q" name="q" type="search" autoComplete="off" placeholder={t('searchHint')} className="min-w-0 flex-1 bg-transparent py-2.5 text-base text-[#16191D] placeholder:text-[#5A626D] focus:outline-none" />
-              <button type="submit" className="rounded-sm bg-primary px-5 py-3 font-display text-base font-semibold text-white hover:bg-accent dark:bg-band">{t('searchButton')}</button>
+              <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0 text-fg-muted" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+              <input id="home-q" name="q" type="search" autoComplete="off" placeholder={t('searchHint')} className="min-w-0 flex-1 bg-transparent py-2.5 text-base text-fg placeholder:text-fg-muted focus:outline-none" />
+              <button type="submit" className="rounded-sm bg-primary px-5 py-3 font-display text-base font-semibold text-on-primary hover:bg-accent">{t('searchButton')}</button>
             </form>
             <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-base">
-              <span className="text-white/70">{t('popular')}:</span>
+              <span className="text-fg-muted">{t('popular')}:</span>
               {POPULAR.map((slug) => {
                 const p = POLYMER_INDEX.find((x) => x.slug === slug);
                 return p ? (
-                  <Link key={slug} href={`/polymers/${slug}`} className="font-mono text-sm font-medium text-white underline decoration-white/30 underline-offset-4 hover:decoration-teal">
+                  <Link key={slug} href={`/polymers/${slug}`} className="font-mono text-sm font-medium text-fg underline decoration-fg/30 underline-offset-4 hover:decoration-primary">
                     {p.abbreviation}
                   </Link>
                 ) : null;
               })}
             </p>
           </div>
-          <div className="max-w-md lg:justify-self-end">
-            <p className="mb-3 text-sm font-semibold text-white/75">{k('valueKicker')}</p>
-            <SampleValueRow labels={{ property: t('sampleProperty'), verified: t('sampleVerified'), source: t('sampleSource') }} />
-            <p className="mt-4 max-w-[44ch] text-base leading-relaxed text-white/80">{k('valueBody')}</p>
-          </div>
+          <nav aria-label={k('quickNav')} className="hidden lg:block">
+            <ul className="grid grid-cols-2 gap-x-10 pt-3">
+              {([['/polymers', 'qMaterials'], ['/recommend', 'qRecommend'], ['/compare', 'qCompare'], ['/test-methods', 'qTests']] as const).map(([href, key]) => (
+                <li key={key}>
+                  <Link href={href} className="flex min-h-11 items-center gap-3 text-base font-medium text-fg transition-colors hover:text-primary">
+                    <span aria-hidden className="size-2 shrink-0 bg-orange" />
+                    {k(key)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        {/* Brand word with the pellet heap in front of its lower half. */}
+        <div aria-hidden className="relative -mt-4 h-[46vw] max-h-[26rem] min-h-[12rem] select-none lg:-mt-6 lg:h-[23vw]">
+          <p className="absolute inset-x-0 bottom-[22%] text-center lg:bottom-[16%] font-display text-[31vw] font-extrabold leading-[0.75] tracking-[-0.03em] text-fg lg:text-[22vw] 2xl:text-[20rem]">
+            polywa<span className="text-orange">.</span>
+          </p>
+          <PelletPile className="absolute -bottom-8 left-1/2 h-auto w-[250%] max-w-none -translate-x-[56%] sm:w-[160%] lg:bottom-0 lg:h-[55%] lg:w-full lg:-translate-x-1/2" />
+          <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-b from-transparent to-bg" />
         </div>
       </section>
 
@@ -249,40 +245,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {t('readMore')}
           </Link>
         </section>
-      </div>
-    </div>
-  );
-}
-
-/**
- * A real verified row (batch 005: PA12, Ensinger TECAMID 12 natural product page) shown as a picture of how
- * every value is presented. Keep it in sync with the database row if that value is ever corrected.
- */
-function SampleValueRow({ labels }: { labels: { property: string; verified: string; source: string } }) {
-  return (
-    <div className="bg-surface p-6 text-fg shadow-[0_24px_60px_-30px_rgb(0_0_0/0.7)]">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <span className="text-base text-fg-muted">{labels.property}</span>
-        <span className="font-display text-4xl font-bold tnum">53 <span className="text-xl font-semibold text-fg-muted">MPa</span></span>
-      </div>
-      <dl className="mt-5 grid gap-x-4 gap-y-3 border-t border-border pt-4 text-sm sm:grid-cols-2">
-        <div>
-          <dt className="sr-only">Grade</dt>
-          <dd>PA12 · TECAMID 12 natural <span className="text-fg-muted">(Ensinger)</span></dd>
-        </div>
-        <div>
-          <dt className="sr-only">Standard</dt>
-          <dd className="font-mono text-label">DIN EN ISO 527-2 · 50 mm/min</dd>
-        </div>
-      </dl>
-      <div className="mt-4 flex items-center gap-4 text-sm">
-        <span className="inline-flex items-center gap-1.5 font-semibold text-[#03664A] dark:text-success">
-          <span aria-hidden className="size-2 bg-success" />
-          {labels.verified}
-        </span>
-        <a href="https://www.ensingerplastics.com/en/shapes/products/pa12-tecamid-12-natural" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">
-          {labels.source}
-        </a>
       </div>
     </div>
   );
