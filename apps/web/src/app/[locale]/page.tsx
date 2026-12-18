@@ -9,7 +9,7 @@ import { defectAnimLabels } from '@/components/defects/labels';
 import { ProcessGlyph } from '@/components/processes/ProcessGlyph';
 import { SectionIndex } from '@/components/layout/SectionIndex';
 import { pageMeta } from '@/lib/seo';
-import { PelletPile } from '@/components/home/PelletPile';
+import { HomeIntro } from '@/components/home/HomeIntro';
 
 export const revalidate = 3600;
 
@@ -49,9 +49,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <div className="space-y-20 lg:space-y-28">
-      {/* Hero: short headline and search top left, quick entries top right, and the brand word with a
-          heap of pellets (granül, the form plastic arrives in) across the bottom. */}
-      <section className={`relative -mt-5 ${bleed} overflow-hidden bg-bg lg:-mt-10`}>
+      {/* Opening scene: full-screen 3D "polywa." in a pellet heap; scrolling moves into the page. */}
+      <div className="-mt-5 lg:-mt-10">
+        <HomeIntro scrollLabel={k('introScroll')} />
+      </div>
+
+      {/* Hero: short headline and search top left, quick entries top right. */}
+      <section className={`relative -mt-20 ${bleed} overflow-hidden bg-bg pb-6 lg:-mt-28`}>
         <div className={`relative z-10 ${inner} grid grid-cols-[minmax(0,1fr)] gap-8 pt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:pt-14`}>
           <div>
             <h1 className="max-w-[20ch] font-display text-4xl font-bold leading-[0.98] text-fg sm:text-5xl lg:text-6xl">{t('heroTitle')}</h1>
@@ -86,14 +90,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
               ))}
             </ul>
           </nav>
-        </div>
-        {/* Brand word with the pellet heap in front of its lower half. */}
-        <div aria-hidden className="relative -mt-4 h-[46vw] max-h-[26rem] min-h-[12rem] select-none lg:-mt-6 lg:h-[23vw]">
-          <p className="absolute inset-x-0 bottom-[22%] text-center lg:bottom-[16%] font-display text-[31vw] font-extrabold leading-[0.75] tracking-[-0.03em] text-fg lg:text-[22vw] 2xl:text-[20rem]">
-            polywa<span className="text-orange">.</span>
-          </p>
-          <PelletPile className="absolute -bottom-8 left-1/2 h-auto w-[250%] max-w-none -translate-x-[56%] sm:w-[160%] lg:bottom-0 lg:h-[55%] lg:w-full lg:-translate-x-1/2" />
-          <div className="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-b from-transparent to-bg" />
         </div>
       </section>
 
