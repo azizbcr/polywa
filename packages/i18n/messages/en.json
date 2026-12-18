@@ -2148,6 +2148,7 @@
     "qMaterials": "Materials",
     "qRecommend": "Recommend a material",
     "qCompare": "Compare",
-    "qTests": "Test equipment"
+    "qTests": "Test equipment",
+    "introScroll": "Scroll"
   }
 }

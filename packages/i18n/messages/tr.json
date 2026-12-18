@@ -2148,6 +2148,7 @@
     "qMaterials": "Malzemeler",
     "qRecommend": "Malzeme öner",
     "qCompare": "Karşılaştır",
-    "qTests": "Test cihazları"
+    "qTests": "Test cihazları",
+    "introScroll": "Kaydır"
   }
 }
