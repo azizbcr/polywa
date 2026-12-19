@@ -31,8 +31,9 @@ describe('seo', () => {
     expect(paths).toContain('/quality/8d');
     expect(paths.some((p) => /admin|auth|\/edit(\/|$)/.test(p))).toBe(false);
     const entries = sitemap();
-    expect(entries.length).toBe(paths.length * 2);
-    expect(entries.every((e) => /^https?:\/\/[^/]+\/(en|tr)(\/|$)/.test(e.url))).toBe(true);
+    // every locale page twice, plus the personal site (/azizbicer, /azizbicer/klasik, /azizbicer/classic)
+    expect(entries.length).toBe(paths.length * 2 + 3);
+    expect(entries.every((e) => /^https?:\/\/[^/]+\/((en|tr)(\/|$)|azizbicer)/.test(e.url))).toBe(true);
   });
 
   it('robots blocks admin and auth and links the sitemap', () => {

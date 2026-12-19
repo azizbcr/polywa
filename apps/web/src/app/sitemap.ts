@@ -49,7 +49,7 @@ export function sitemapPaths(): PagePath[] {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = publicEnv.siteUrl.replace(/\/$/, '');
-  return sitemapPaths().flatMap((path) =>
+  const site = sitemapPaths().flatMap((path) =>
     routing.locales.map((locale) => ({
       url: `${base}/${locale}${path}`,
       changeFrequency: 'weekly' as const,
@@ -57,4 +57,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: Object.fromEntries(routing.locales.map((l) => [l, `${base}/${l}${path}`])) },
     })),
   );
+  // aziz's personal site lives outside the locale tree; the classic views are the indexable pages.
+  const cvAlt = { languages: { tr: `${base}/azizbicer/klasik`, en: `${base}/azizbicer/classic` } };
+  const cv = [
+    { url: `${base}/azizbicer`, changeFrequency: 'monthly' as const, priority: 0.5 },
+    { url: `${base}/azizbicer/klasik`, changeFrequency: 'monthly' as const, priority: 0.5, alternates: cvAlt },
+    { url: `${base}/azizbicer/classic`, changeFrequency: 'monthly' as const, priority: 0.5, alternates: cvAlt },
+  ];
+  return [...site, ...cv];
 }
