@@ -16,6 +16,10 @@ const config: NextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
+  // aziz's personal CV page: static file in public/, served without a locale prefix.
+  async rewrites() {
+    return [{ source: '/azizbicer', destination: '/azizbicer.html' }];
+  },
 };
 
 export default withNextIntl(config);

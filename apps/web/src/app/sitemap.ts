@@ -49,22 +49,12 @@ export function sitemapPaths(): PagePath[] {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = publicEnv.siteUrl.replace(/\/$/, '');
-  // aziz's personal site lives outside the locale tree: the desktop plus its indexable classic view (TR + EN).
-  const cvLangs = { tr: `${base}/azizbicer/klasik`, en: `${base}/azizbicer/classic` };
-  const personal: MetadataRoute.Sitemap = [
-    { url: `${base}/azizbicer`, changeFrequency: 'monthly', priority: 0.5 },
-    { url: cvLangs.tr, changeFrequency: 'monthly', priority: 0.5, alternates: { languages: cvLangs } },
-    { url: cvLangs.en, changeFrequency: 'monthly', priority: 0.5, alternates: { languages: cvLangs } },
-  ];
-  return [
-    ...sitemapPaths().flatMap((path) =>
-      routing.locales.map((locale) => ({
-        url: `${base}/${locale}${path}`,
-        changeFrequency: 'weekly' as const,
-        priority: path === '' ? 1 : path.split('/').length === 2 ? 0.8 : 0.6,
-        alternates: { languages: Object.fromEntries(routing.locales.map((l) => [l, `${base}/${l}${path}`])) },
-      })),
-    ),
-    ...personal,
-  ];
+  return sitemapPaths().flatMap((path) =>
+    routing.locales.map((locale) => ({
+      url: `${base}/${locale}${path}`,
+      changeFrequency: 'weekly' as const,
+      priority: path === '' ? 1 : path.split('/').length === 2 ? 0.8 : 0.6,
+      alternates: { languages: Object.fromEntries(routing.locales.map((l) => [l, `${base}/${l}${path}`])) },
+    })),
+  );
 }

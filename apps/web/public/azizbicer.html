@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aziz Ahmet Biçer</title>
+<meta name="claude:search" content="Bir polimer malzeme mühendisinin kişisel portfolyo sitesi; macOS masaüstüne benzeyen arayüzde menü çubuğu, Dock ve sürüklenebilir pencereler var. Ziyaretçi klasörlere çift tıklayarak hakkında, deneyim, projeler, eğitim ve yetenek pencerelerini açar, terminalde komut yazabilir. Masaüstü işletim sistemi temalı portfolyo, desktop OS portfolio.">
+<style>@view-transition{navigation:auto}#wall{view-transition-name:cv-window}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--win:light-dark(#f6f6f7,#1f1f22);--side:light-dark(#e9e8ec,#29292d);--bar:light-dark(#ececef,#2c2c30);--ink:light-dark(#1d1d1f,#f2f2f4);--mute:light-dark(#6b6b72,#a0a0a8);--line:light-dark(#d6d6db,#3a3a40);--acc:#0a84ff;--card:light-dark(#fff,#2a2a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:15px/1.5 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;background:#0e1a3a}
+button{font:inherit;color:inherit;cursor:pointer}
+html.calm-motion *,html.calm-motion *::before,html.calm-motion *::after{animation:none!important;transition:none!important}
+</style>
+</head>
+<body>
+
+<style>
+#wall{position:fixed;inset:0;background:
+radial-gradient(120% 80% at 85% 110%,#ff8a3d 0,#ff5e62 18%,transparent 48%),
+radial-gradient(90% 70% at 10% 100%,#7b2ff7 0,transparent 55%),
+radial-gradient(80% 60% at 70% 10%,#1e6bff 0,transparent 60%),
+linear-gradient(160deg,#0b1a4a 0%,#2b1a6b 45%,#c2417a 80%,#ff9a52 100%)}
+#wall::after{content:"";position:absolute;inset:0;background:
+repeating-radial-gradient(ellipse at 50% 140%,rgba(255,255,255,.05) 0 2px,transparent 2px 46px);mix-blend-mode:screen}
+#menubar{position:fixed;top:0;left:0;right:0;height:28px;display:flex;align-items:center;gap:4px;padding:0 10px;background:rgba(20,20,30,.28);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);color:#fff;font-size:13.5px;z-index:9000}
+#menubar .m{padding:2px 9px;border-radius:5px;background:none;border:0}
+#menubar .m:hover{background:rgba(255,255,255,.18)}
+#menubar b{font-weight:700}
+#menubar .r{margin-left:auto;display:flex;align-items:center;gap:14px}
+#menubar svg{display:block}
+@media(max-width:700px){#menubar .hide{display:none}}
+#lang{display:flex;border:1px solid rgba(255,255,255,.45);border-radius:6px;overflow:hidden}
+#lang button{background:none;border:0;color:#fff;font-size:12px;font-weight:600;padding:1px 8px}
+#lang button.on{background:rgba(255,255,255,.9);color:#1d1d1f}
+.dlg{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(0,0,0,.35);padding:16px}
+.dlg form{width:min(420px,100%);background:var(--win);color:var(--ink);border-radius:14px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.4);display:flex;flex-direction:column;gap:10px}
+.dlg h4{margin:0;font-size:17px}.dlg p{margin:0;font-size:13.5px;color:var(--mute)}
+.dlg label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+.dlg input{font:inherit;font-weight:400;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.dlg .kvkk{font-size:12px}.dlg .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+</style>
+<div id="wall"></div>
+<div id="menubar">
+  <button class="m" id="logo" aria-label="Profil hakkında"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/><circle cx="12" cy="12" r="3" fill="#fff" stroke="none"/></svg></button>
+  <button class="m" id="appname"><b>Masaüstü</b></button>
+  <span id="menus"></span>
+  <div class="r">
+    <div id="lang" role="group" aria-label="Dil / Language"><button data-lang="tr">TR</button><button data-lang="en">EN</button></div>
+    <span class="hide">%86</span><svg class="hide" width="24" height="12" viewBox="0 0 24 12"><rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="#fff" opacity=".7"/><rect x="2" y="2" width="15" height="8" rx="1.5" fill="#fff"/><rect x="21.5" y="4" width="1.6" height="4" rx=".8" fill="#fff" opacity=".7"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="#fff"><path d="M8 12l2.3-2.8a3.6 3.6 0 0 0-4.6 0z"/><path d="M3.4 6.4a7.2 7.2 0 0 1 9.2 0l-1.2 1.5a5.3 5.3 0 0 0-6.8 0z"/><path d="M1 3.4a11 11 0 0 1 14 0l-1.2 1.5a9.1 9.1 0 0 0-11.6 0z"/></svg>
+    <span id="clock"></span>
+  </div>
+</div>
+
+<style>
+#icons{position:fixed;top:44px;right:18px;display:grid;grid-auto-flow:column;grid-template-rows:repeat(auto-fill,96px);height:calc(100% - 150px);gap:6px 10px;direction:rtl;z-index:1}
+.di{direction:ltr;width:86px;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:6px 2px;border-radius:8px;color:#fff;font-size:12.5px;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.di svg{width:56px;height:48px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
+.di span{padding:1px 5px;border-radius:4px;line-height:1.25}
+.di.sel span{background:var(--acc)}
+.di.sel svg{filter:brightness(.8) drop-shadow(0 3px 6px rgba(0,0,0,.3))}
+#note{position:fixed;left:28px;top:52px;width:230px;padding:16px 16px 18px;background:#ffe680;color:#3b3100;border-radius:3px;box-shadow:0 12px 30px rgba(0,0,0,.35);transform:rotate(-2deg);font-size:14px;z-index:1}
+#note b{display:block;font-size:17px;margin-bottom:4px}
+@media(max-width:700px){#icons{left:0;right:0;top:40px;height:auto;grid-auto-flow:row;grid-template-rows:none;grid-template-columns:repeat(4,1fr);direction:ltr;justify-items:center}#note{display:none}}
+</style>
+<div id="note"></div>
+<div id="icons"></div>
+
+<style>
+#desk{position:fixed;inset:28px 0 0 0;z-index:5;pointer-events:none}
+.win{position:absolute;pointer-events:auto;display:flex;flex-direction:column;background:var(--win);border-radius:12px;box-shadow:0 0 0 .5px rgba(0,0,0,.35),0 22px 60px rgba(0,0,0,.45);overflow:hidden;user-select:text;-webkit-user-select:text}
+.win.blur .bar{opacity:.85}.win.blur .l{background:light-dark(#d2d2d6,#55555b)!important}
+.win.max{left:0!important;top:0!important;width:100%!important;height:calc(100% - 86px)!important;border-radius:0}
+.win.gone{display:none}
+.bar{height:40px;flex:none;display:flex;align-items:center;padding:0 12px;background:var(--bar);border-bottom:1px solid var(--line);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.bar:active{cursor:grabbing}
+.lights{display:flex;gap:8px}
+.l{width:13px;height:13px;border-radius:50%;border:0;padding:0;position:relative}
+.l.r{background:#ff5f57}.l.y{background:#febc2e}.l.g{background:#28c840}
+.l::after{content:"";position:absolute;inset:-8px}
+.ttl{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:13.5px;pointer-events:none;color:var(--mute)}
+.wb{flex:1;overflow:auto;position:relative}
+@media(max-width:700px){.win{left:6px!important;top:6px!important;width:calc(100% - 12px)!important;height:calc(100% - 100px)!important}}
+</style>
+<div id="desk"></div>
+
+<style>
+#dockwrap{position:fixed;left:0;right:0;bottom:8px;display:flex;justify-content:center;z-index:9000;pointer-events:none}
+#dock{pointer-events:auto;display:flex;align-items:flex-end;gap:6px;padding:6px 8px;height:72px;border-radius:20px;background:rgba(255,255,255,.2);backdrop-filter:blur(30px) saturate(1.7);-webkit-backdrop-filter:blur(30px) saturate(1.7);border:1px solid rgba(255,255,255,.3);max-width:calc(100% - 16px);overflow-x:auto;overflow-y:visible;scrollbar-width:none}
+.dk{position:relative;flex:none;width:54px;height:54px;border:0;padding:0;background:none;transition:width .18s cubic-bezier(.2,.8,.3,1),height .18s cubic-bezier(.2,.8,.3,1);display:flex;align-items:flex-end;-webkit-touch-callout:none}
+#dock.mag .dk{transition:width .06s linear,height .06s linear}
+.dk.bounce .ic{animation:bounce .9s cubic-bezier(.3,.6,.4,1) 2}
+@keyframes bounce{0%,100%{transform:translateY(0)}35%{transform:translateY(-22px)}60%{transform:translateY(0)}78%{transform:translateY(-6px)}}
+.dk:active .ic{filter:brightness(.75)}
+@media(min-width:701px){#dock{overflow:visible}}
+.dk .ic{width:100%;height:100%;border-radius:23%;display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.25),inset 0 0 0 .5px rgba(255,255,255,.3)}
+.dk .ic svg{width:58%;height:58%}
+.dk.on::after{content:"";position:absolute;bottom:-5px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:rgba(255,255,255,.9)}
+.dk .tip{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);padding:3px 10px;border-radius:6px;background:rgba(40,40,45,.85);color:#fff;font-size:12.5px;white-space:nowrap;opacity:0;pointer-events:none}
+.dk:hover .tip{opacity:1}
+.sep{flex:none;width:1px;height:46px;margin:0 4px 4px;background:rgba(255,255,255,.35)}
+.dk:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:12px}
+@media(max-width:700px){#dock{height:62px;gap:5px}.dk{width:46px;height:46px}.dk .tip{display:none}.dk.press .ic{transform:scale(1.18) translateY(-4px)}.dk .ic{transition:transform .15s}}
+#ctx{position:fixed;z-index:9500;min-width:220px;padding:5px;border-radius:10px;background:light-dark(rgba(246,246,248,.82),rgba(40,40,44,.82));backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 12px 34px rgba(0,0,0,.35);color:var(--ink);font-size:13.5px;animation:ctxin .14s cubic-bezier(.2,.9,.3,1);user-select:none;-webkit-user-select:none}
+@keyframes ctxin{from{opacity:0;transform:scale(.92)}}
+#ctx button{display:block;width:100%;text-align:left;background:none;border:0;padding:5px 12px;border-radius:5px}
+#ctx button:hover:not(:disabled),#ctx button:focus-visible{background:var(--acc);color:#fff;outline:0}
+#ctx button:disabled{opacity:.4;cursor:default}
+#ctx hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+#wall.w2{background:radial-gradient(100% 70% at 20% 110%,#1fa38a 0,transparent 55%),radial-gradient(80% 60% at 80% 0%,#2a6df4 0,transparent 60%),linear-gradient(170deg,#06213a 0%,#0c3b5e 50%,#1d7a7a 100%)}
+#wall.w3{background:radial-gradient(110% 70% at 80% 110%,#ff9a52 0,transparent 50%),radial-gradient(90% 60% at 10% 0%,#5b5b66 0,transparent 60%),linear-gradient(165deg,#16191d 0%,#2a2d33 55%,#6b3a1d 100%)}
+</style>
+<div id="dockwrap"><div id="dock"></div></div>
+
+<style>
+.pad{padding:22px 26px 30px}
+.pad h1{font-size:30px;line-height:1.08;margin:0 0 4px;letter-spacing:-.02em}
+.pad h2{font-size:17px;margin:24px 0 8px}
+.pad p{margin:0 0 10px;max-width:64ch}
+.sub{color:var(--mute);margin-bottom:14px!important}
+.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.avatar{width:92px;height:92px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:700;color:#fff;background:linear-gradient(140deg,#1e6bff,#7b2ff7 60%,#ff5e62)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:4px 11px;border-radius:999px;background:light-dark(#e4ecfb,#23324d);color:light-dark(#0b4fb3,#9cc3ff);font-size:13px;font-weight:500}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:20px}
+.job{position:relative;padding-bottom:20px}
+.job::before{content:"";position:absolute;left:-27px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px var(--win)}
+.job h3{margin:0;font-size:17px}.job .when{color:var(--mute);font-size:13.5px;margin-bottom:6px}
+.job ul,.pj ul{margin:6px 0 0;padding-left:18px}.job li,.pj li{margin:3px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h3{margin:0 0 8px;font-size:15px}
+.meter{height:6px;border-radius:3px;background:var(--line);margin:3px 0 9px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#1e6bff,#7b2ff7)}
+.row{display:flex;justify-content:space-between;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 16px;margin:6px 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px}
+.facts div{display:flex;flex-direction:column}.facts span{color:var(--mute);font-size:12px}.facts b{font-weight:600}
+.facts a,.pad a,.paper a{color:var(--acc);text-decoration:none}
+.co{color:var(--mute);font-size:14px;margin:0 0 4px!important}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.prev{display:flex;flex-direction:column;height:100%;background:light-dark(#d9d9de,#3a3a40)}
+.ptool{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;font-size:13px;color:var(--mute);background:var(--bar);border-bottom:1px solid var(--line)}
+.ptool .btn{padding:5px 12px;font-size:13px}
+.paper{flex:1;overflow:auto;padding:22px}
+#cvdoc{max-width:720px;margin:0 auto;background:#fff;color:#1d1d1f;padding:40px 46px;box-shadow:0 4px 18px rgba(0,0,0,.25);font-size:13.5px;line-height:1.5}
+#cvdoc h2{font-size:26px;margin:0;letter-spacing:-.01em}#cvdoc .role{margin:2px 0 6px;color:#444;font-weight:600}
+#cvdoc .ct{margin:0;color:#555;font-size:12.5px}#cvdoc a{color:#0a5fd0}
+#cvdoc header{border-bottom:2px solid #1d1d1f;padding-bottom:12px;margin-bottom:6px}
+#cvdoc h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin:16px 0 6px;color:#0a4fb3}
+#cvdoc p{margin:0 0 6px}#cvdoc ul{margin:4px 0 8px;padding-left:18px}#cvdoc li{margin:2px 0}
+#cvdoc .ent{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:6px}#cvdoc .ent span{color:#555;font-size:12.5px}
+#cvdoc .org{color:#555;font-style:italic}
+@media(max-width:700px){.paper{padding:8px}#cvdoc{padding:22px 18px}}
+.pages{display:flex;flex-direction:column;align-items:center;gap:12px}.pages img{display:block;width:100%;max-width:720px;height:auto;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.saf{display:flex;flex-direction:column;height:100%}
+.sbar{display:flex;align-items:center;gap:10px;padding:7px 12px;background:var(--bar);border-bottom:1px solid var(--line)}
+.sbar .nav{color:var(--mute);letter-spacing:4px}.sbar .url{flex:1;text-align:center;padding:4px 10px;border-radius:7px;background:light-dark(#fff,#1f1f22);font-size:13px;color:var(--ink)}
+.sbar .ext{text-decoration:none;color:var(--acc);font-weight:600}
+.pdfv{flex:1;width:100%;border:0;background:#525659}
+.saf iframe{flex:1;width:100%;border:0;background:#fff}
+@page{margin:14mm}@media print{body.printing>*:not(#desk){display:none!important}body.printing{background:#fff!important;overflow:visible}
+body.printing #desk{position:static}body.printing .win{display:none!important}body.printing #w-cv{display:block!important;position:static!important;width:auto!important;height:auto!important;box-shadow:none!important;overflow:visible}
+body.printing #w-cv .wb{overflow:visible}body.printing .dlg{display:none!important}body.printing #w-cv .bar,body.printing .ptool{display:none!important}body.printing .prev,body.printing .paper{display:block;height:auto;overflow:visible;background:#fff;padding:0}body.printing #cvdoc{box-shadow:none;padding:0;max-width:none}}
+</style>
+<style>
+.finder{display:flex;height:100%}
+.fside{width:200px;flex:none;background:var(--side);border-right:1px solid var(--line);padding:12px 8px;overflow:auto}
+.fside small{display:block;color:var(--mute);font-size:11.5px;font-weight:600;padding:8px 10px 4px}
+.fi{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:7px;font-size:14px}
+.fi:hover{background:light-dark(#dcdce2,#36363c)}
+.fi.act{background:light-dark(#d2d4dc,#3f4046)}
+.fi i{width:10px;height:10px;border-radius:50%;flex:none}
+.fmain{flex:1;overflow:auto}
+.pj .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:light-dark(#fde7d6,#4a2b17);color:light-dark(#a24a00,#ffb37a);margin-bottom:8px}
+.pj .big{width:100%;aspect-ratio:16/6;border-radius:12px;margin:4px 0 16px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:clamp(22px,4vw,34px);letter-spacing:-.02em}
+@media(max-width:700px){.finder{flex-direction:column}.fside{width:auto;display:flex;gap:4px;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--line)}.fside small{display:none}.fi{width:auto;flex:none;white-space:nowrap}}
+@media(max-width:700px){.fside{flex-wrap:wrap;overflow-x:visible}}
+</style>
+<style>
+.aboutm{text-align:center;padding:26px 22px}
+.aboutm .avatar{margin:0 auto 12px;width:110px;height:110px}
+.aboutm dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;text-align:left;max-width:380px;margin:16px auto 0;font-size:14px}
+.aboutm dt{color:var(--mute);text-align:right}.aboutm dd{margin:0}
+</style>
+
+<script>
+{
+const C={email:"azizbicer1@gmail.com",phone:"+90 543 545 65 11",tel:"+905435456511",linkedin:"https://www.linkedin.com/in/azizbicer",medium:"https://medium.com/@azizbicer1",web:"https://polywa.vercel.app",age:25,
+pdf:{tr:"/cv/Aziz_Bicer_CV_Kalite_Muhendisi.pdf",en:"/cv/Aziz_Bicer_CV_Quality_Engineer_EN.pdf"},
+/* Page images of the same PDFs (pdftoppm -r 110), for phones whose browsers can't show a PDF inside a page. */
+pages:{tr:["/cv/cv-tr-1.jpg","/cv/cv-tr-2.jpg"],en:["/cv/cv-en-1.jpg","/cv/cv-en-2.jpg"]}};
+const bare=u=>u.replace(/^https?:\/\/(www\.)?/,'');
+const ul=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const ico={
+folder:'<svg viewBox="0 0 64 52"><path d="M2 8a6 6 0 0 1 6-6h14l6 6h28a6 6 0 0 1 6 6v30a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6z" fill="#3d8ee6"/><path d="M2 16a6 6 0 0 1 6-6h48a6 6 0 0 1 6 6v28a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6z" fill="#6cb6fb"/></svg>',
+doc:'<svg viewBox="0 0 64 52"><path d="M16 1h24l12 12v37a1 1 0 0 1-1 1H16a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="#fff"/><path d="M40 1v12h12" fill="#dcdce2"/><g stroke="#b5b5bd" stroke-width="2"><path d="M21 22h24M21 28h24M21 34h24M21 40h16"/></g></svg>',
+pdf:'<svg viewBox="0 0 64 52"><path d="M16 1h24l12 12v37a1 1 0 0 1-1 1H16a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="#fff"/><path d="M40 1v12h12" fill="#dcdce2"/><rect x="18" y="28" width="28" height="12" rx="3" fill="#e5383b"/><text x="32" y="37.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif">APP</text></svg>',
+cvpdf:'<svg viewBox="0 0 64 52"><path d="M16 1h24l12 12v37a1 1 0 0 1-1 1H16a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1z" fill="#fff"/><path d="M40 1v12h12" fill="#dcdce2"/><g stroke="#c9c9d0" stroke-width="2"><path d="M21 14h14M21 19h22"/></g><rect x="18" y="28" width="28" height="12" rx="3" fill="#e5383b"/><text x="32" y="37.5" font-size="9" font-weight="700" fill="#fff" text-anchor="middle" font-family="Inter,sans-serif">PDF</text></svg>'};
+const g=(bg,path)=>`<span class="ic" style="background:${bg}"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${path}</svg></span>`;
+const IC={
+about:g('linear-gradient(160deg,#5ac8fa,#0a63d8)','<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),
+cv:g('linear-gradient(160deg,#ff6b6b,#c81d25)','<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/>'),
+projects:g('linear-gradient(160deg,#6cb6fb,#2f7fe0)','<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'),
+exp:g('linear-gradient(160deg,#ffb347,#e2640e)','<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/>'),
+edu:g('linear-gradient(160deg,#8e7bff,#4b2bd6)','<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>'),
+skills:g('linear-gradient(160deg,#34d3b0,#0b8f7a)','<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/>'),
+polywa:g('linear-gradient(160deg,#ff8a3d,#c2417a 60%,#7b2ff7)','<path d="M12 2l8.66 5v10L12 22l-8.66-5V7z"/><circle cx="12" cy="12" r="2.5"/>'),
+safari:g('linear-gradient(160deg,#5ac8fa,#0a63d8)','<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'),
+contact:g('linear-gradient(160deg,#5ac8fa,#1a73e8)','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),
+sys:g('linear-gradient(160deg,#9aa0a6,#4b5056)','<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),
+help:g('linear-gradient(160deg,#9aa0a6,#4b5056)','<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.5"/>'),
+trash:g('linear-gradient(160deg,#e6e6ea,#a8a8b0)','<path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13"/>')};
+/* Widths only matter on desktop. Height is fitted to the content in openApp (fitWin), so readers don't have to scroll;
+   windows that hold a viewer (cv, safari, projects) take the full desk height instead. */
+const SIZE={about:[780,560],cv:[820,660],projects:[980,580],exp:[860,580],edu:[700,540],skills:[900,580],polywa:[760,560],safari:[1100,640],contact:[560,420],sys:[440,480],help:[440,300],trash:[420,260]};
+const TALL=new Set(['cv','safari','projects']);
+
+/* ---------- Content: TR ---------- */
+const TR={
+desk:'Masaüstü',menus:['Dosya','Düzen','Görünüm','Git','Pencere','Yardım'],
+note:'<b>Merhaba, ben Aziz.</b>Bu benim masaüstüm. Klasörlere çift tıkla ya da Dock’tan bir uygulama aç. CV’mi <b style="display:inline;font-size:inherit">Özgeçmiş.pdf</b>’ten indirebilirsin.',
+t:{about:'Hakkımda',cv:'Özgeçmiş.pdf',projects:'Projeler',exp:'Deneyim',edu:'Eğitim',skills:'Yetenekler',polywa:'Polywa',safari:'Safari',contact:'İletişim',sys:'Bu Profil Hakkında',help:'Yardım',trash:'Çöp Sepeti'},
+icons:{cv:'Özgeçmiş.pdf',about:'Hakkımda.txt',projects:'Projeler',exp:'Deneyim',edu:'Eğitim',skills:'Yetenekler',polywa:'Polywa.app'},
+close:'Kapat',min:'Küçült',max:'Büyüt',
+ctx:{newFolder:'Yeni Klasör',open:'Aç',info:'Bilgi Al',dl:'PDF indir',wall:'Masaüstü arka planını değiştir',lang:'English',sort:'Simgeleri düzenle',closeAll:'Tüm pencereleri kapat',showDesk:'Masaüstünü göster',keep:'Dock’ta Tut',quit:'Çık'},
+role:'Polimer Malzeme Mühendisi · Kalite Mühendisi @ Burpol',
+chips:['Bursa','Plastik sektörü','Malzeme & Ar-Ge'],
+facts:[['Konum','Bursa, Türkiye'],['Yaş',C.age],['Şu an','Kalite Mühendisi · Burpol Polimer Plastik A.Ş.'],['Eğitim','Polimer Malzeme Mühendisliği, BTÜ (2025)']],
+lPhone:'Telefon',lMail:'E-posta',
+aboutP:['Bursa Teknik Üniversitesi Polimer Malzeme Mühendisliği mezunuyum. Ekim 2025’ten beri PP ve mühendislik plastikleri üreten Burpol Polimer Plastik’te dört ekstrüzyon hattının kalitesinden sorumlu Kalite Mühendisi olarak çalışıyorum.',
+'Günlük işim geri dönüştürülmüş PP başta olmak üzere hammadde kalifikasyonu, laboratuvar testleri ve proses takibi. Katkı kararlarında ve gerektiğinde reçete değişikliklerinde yer alıyorum. Fabrikada elle yürüyen işleri küçük uygulamalarla dijitale taşımayı seviyorum.',
+'Uzun vadede malzeme geliştirme, Ar-Ge ve kompozit malzemeler üzerine çalışmak istiyorum; otomotiv ve savunma sanayii ilgimi en çok çeken alanlar. Boş zamanlarımda Medium’da teknik yazılar yazıyor ve Polywa adlı polimer mühendisliği platformumu geliştiriyorum.'],
+openCv:'Özgeçmişi aç',goContact:'İletişime geç',learning:'Şu an öğreniyorum',learn:['İngilizce · C1 / IELTS','CATIA','İşaret dili'],
+expTitle:'Deneyim',expSub:'Sahadan laboratuvara, üretimden Ar-Ge’ye.',
+jobs:[{h:'Kalite Mühendisi · Burpol',w:'Ekim 2025 – Günümüz · Burpol Polimer Plastik San. Tic. A.Ş., Bursa',co:'PP ve mühendislik plastikleri üreten bir fabrika. Geri dönüştürülmüş PP, PA, ABS ile talk ve cam elyaf takviyeli kaliteler üretiliyor.',
+li:['Dört ekstrüzyon hattında üretilen malzemelerin kalitesini ve proses kararlılığını laboratuvar test sonuçlarıyla takip ediyorum','MFI (ISO 1133), yoğunluk (ISO 1183), kül tayini (ISO 3451), Shore D sertlik (ISO 868), Izod darbe (ISO 180), çekme (ISO 527) ve üç nokta eğme (ISO 178) testleri; renk spektrofotometresi ölçümleri','Test numunelerini ilgili standartlara uygun olarak enjeksiyon yöntemiyle üretip hazırlıyorum','Test sonuçlarına göre katkı ilavesi veya çıkarılmasına karar veriyor, gerektiğinde reçeteyi değiştirerek ürünü müşteri gereksinimlerine uygun hale getiriyorum','Gelen PP hammaddelerinde PE, PA gibi yabancı polimer ve metal kontaminasyonu için giriş kalite kontrolü','Üretim onayından önce gelen malzemelerin bileşimini DSC ile doğruluyorum','ISO 14001 / ISO 45001 süreçleri ve QDMS üzerinden kalite sürekliliği; IATF 16949 ile bağlantılı müşteri gereklilikleri','Laboratuvar ve sevkiyat için fabrika içi takip uygulamaları geliştirme']},
+{h:'Ar-Ge Stajyeri (Uzun Dönem) · Demo Plastik',w:'Ağustos 2023 – Ocak 2024 · Demo Plastik Ürünleri San. Tic. A.Ş., Bursa',
+li:['TÜBİTAK 2209-B projesinin yürütücüsü: keten yağının PC/ABS kompozitlere etkisi','Enjeksiyon kalıplama ve ekstrüzyon süreçlerini analiz ederek iyileştirme fırsatlarını belirledim','Gelen malzemelerde MFI, yanmazlık, kül oranı ve yoğunluk testleri yaptım','Kaplama yapışmasını artırmak için plazma yüzey işlemi deneyleri tasarlayıp uyguladım','Kaplamaların yüzey enerjisini laboratuvar testleriyle ölçüp sonuçları süreç iyileştirmelerinde kullandım','Devam eden projeler için patent araştırması ve literatür taraması yaptım']}],
+eduTitle:'Eğitim',eduSub:'Polimer bilimi, malzeme ve İngilizce.',
+edus:[{h:'Bursa Teknik Üniversitesi',w:'Polimer Malzeme Mühendisliği, Lisans · Eylül 2020 – Şubat 2025',li:['%30 İngilizce eğitim veren bölüm','Bitirme projesi: TÜBİTAK 2209-B kapsamında PC/ABS kompozitlerle keten yağı çalışmasının devamı','Kalıp tasarımı dersleri ve projeleri (SolidWorks, akademik düzeyde)']},
+{h:'Lisans dönemindeki araştırma ve staj',w:'Bursa Teknik Üniversitesi · Demo Plastik',li:['TÜBİTAK 2209-B Üniversite Öğrencileri Sanayiye Yönelik Araştırma Projesi: proje yürütücüsü','SEM, DSC, TGA, FTIR, çekme ve darbe testleriyle malzeme karakterizasyonu','Demo Plastik’te uzun dönem Ar-Ge stajı (Ağustos 2023 – Ocak 2024)']},
+{h:'İngilizce Hazırlık Programı',w:'Bursa Teknik Üniversitesi · Eylül 2019 – Haziran 2020',li:['98/100 ile tamamlandı']}],
+skTitle:'Yetenekler',skSub:'Laboratuvarda ve üretimde her gün kullandıklarım.',
+sk:[['Malzemeler',['Geri dönüştürülmüş PP','PP','ABS kompoundları','PA kompoundları','PC/ABS','Cam elyaf takviyeli sistemler','Talk / mineral dolgulu sistemler']],
+['Test ve analiz',['MFI','DSC','TGA','FTIR','SEM','Çekme','Üç nokta eğme','Izod darbe','Shore D','Yoğunluk','Kül / dolgu tayini','Renk spektrofotometresi','Yanmazlık']],
+['Proses',['Ekstrüzyon','Enjeksiyon kalıplama (test numunesi)','Plazma yüzey işlemi','Hammadde kalifikasyonu','Proses kontrol','Üretim kalite yönetimi']],
+['Kalite sistemleri',['ISO 14001','ISO 45001','QDMS']],
+['Araçlar',['SolidWorks (akademik düzeyde kalıp tasarımı)','Excel otomasyonu','Microsoft Office','Fabrika içi uygulamalar','3D baskı']]],
+langs:['Diller','Türkçe','Ana dil','İngilizce','Hazırlık 98/100','Hedef: C1 · IELTS hazırlığı sürüyor'],
+openSafari:'Safari’de aç',
+projects:[
+{id:'polywa',n:'Polywa',c:'#ff8a3d',tag:'Web + mobil uygulama · geliştiriliyor',bg:'linear-gradient(120deg,#ff8a3d,#c2417a,#7b2ff7)',link:C.web,
+d:'Polimerlerle çalışan mühendisler ve teknisyenler için Türkçe ve İngilizce bir polimer mühendisliği platformu. Polimerlerin Tg, Tm ve kalıp sıcaklığı gibi zor bulunan verilerine hızlı erişim sağlıyor, istenen özelliklere göre malzeme öneriyor ve test cihazlarını anlatıyor. Web sürümü yayında; mobil uygulama geliştiriliyor.',
+li:['Malzeme kütüphanesi: polimer sayfaları, ticari isimler, malzeme karşılaştırma','Malzeme Önerici: kullanım koşuluna ve istenen özelliklere göre öneri','Test yöntemleri: ISO/ASTM standartları, numune hazırlama ve koşullandırma','Üretim yöntemleri, katkı maddeleri, geri dönüşüm ve kalite (QMS) bölümleri','Hata çözümü için animasyonlu anlatımlar, sözlük ve hesaplayıcılar','Kaynaksız veri yok kuralı: özellik değerleri yalnızca doğrulanmış kaynaklardan','Teknoloji: Next.js (web), Flutter (mobil), Supabase (veritabanı)']},
+{id:'tubitak',n:'TÜBİTAK 2209-B',c:'#e5383b',tag:'Ar-Ge projesi · proje yürütücüsü',bg:'linear-gradient(120deg,#e5383b,#8f1d2c)',
+d:'“Keten Yağının Polikarbonat/Akrilonitril Bütadien Stiren (PC/ABS) Kompozitlerin Özelliklerine Etkisinin Araştırılması”. Demo Plastik’te staj döneminde yürütüldü, ardından bitirme projesi olarak sürdürüldü. Amaç, PC/ABS parçalarının işlenebilirliğini ve enerji verimliliğini artırmaktı.',
+li:['Proje yürütücüsü olarak planlama ve deney tasarımı','SEM ile yüzey morfolojisi incelemesi','DSC ve TGA ile termal karakterizasyon','FTIR ile kimyasal yapı değişimlerinin belirlenmesi','Çekme ve darbe testleriyle mekanik performans değerlendirmesi','Endüstri ile üniversite arasında ortak çalışma']},
+{id:'dsc',n:'Burpol DSC Analyzer',c:'#1e6bff',tag:'Fabrika içi uygulama',bg:'linear-gradient(120deg,#0b1f4b,#1e6bff)',
+d:'Shimadzu DSC-60 Plus’tan alınan pik sıcaklığı ve entalpi değerleriyle polimer bileşimini hızlıca hesaplayan sade bir laboratuvar aracı.',
+li:['Girdi: malzeme adı, pik sıcaklığı, entalpi','Sonuç doğrudan bileşim olarak, ör. %98 PP · %2 PE','Sıcaklık aralığı → malzeme eşleşmeleri ayarlardan değiştirilebilir','Analiz geçmişi ve rapor çıktısı']},
+{id:'kul',n:'Kül / Dolgu Takip',c:'#34c759',tag:'Fabrika içi uygulama',bg:'linear-gradient(120deg,#0b8f7a,#34d3b0)',
+d:'Kalite laboratuvarında defterle tutulan kül/dolgu ölçümlerini bilgisayara taşıyan, çevrimdışı çalışan tek dosyalık uygulama.',
+li:['Kül % = (yakma sonrası − boş kroze) / malzeme × 100','Vardiyalar satır rengiyle ayrılıyor','Fırın süresi uyarısı: 35–40 dk sarı, 40 dk üstü kırmızı','Makine filtresi (M1, M2 katkıları vb.)']},
+{id:'palet',n:'Palet Takip',c:'#ffb347',tag:'Fabrika içi uygulama',bg:'linear-gradient(120deg,#e2640e,#ffb347)',
+d:'PP sevkiyatlarında son giden palet numarasının Not Defteri’nde elle tutulmasına son veren, ortak klasörden çalışan takip aracı.',
+li:['Tarih bazlı lot kuralı, yeni lotta sayaç 1’den başlar','Fabrikadaki tüm bilgisayarlarda aynı liste','Küçük, kendi penceresinde açılan sade arayüz']},
+{id:'karisim',n:'Karışım İş Emri Otomasyonu',c:'#8e7bff',tag:'Excel otomasyonu',bg:'linear-gradient(120deg,#4b2bd6,#8e7bff)',
+d:'Üretim Excel’inden seçilip kopyalanan satırlarla karışım iş emri formunu otomatik dolduran çalışma; elle kopyala-yapıştırı ortadan kaldırıyor.',
+li:['Müşteri, lot ve palet numaraları otomatik yazılır','Kg, yapıştırılan palet sayısına göre hesaplanır','Siyah-beyaz yazdırmaya uygun form düzeni']},
+{id:'3d',n:'3D Baskı',c:'#9aa0a6',tag:'Kişisel',bg:'linear-gradient(120deg,#3a3a40,#9aa0a6)',
+d:'Kendi 3D yazıcımla parça ve prototip basıyorum; malzeme davranışını işin pratik tarafında da görmeyi seviyorum. Kalıp tasarımı deneyimim üniversite derslerinden.',
+li:['Kişisel yazıcıda prototip baskılar','Üniversitede kalıp tasarımı çalışmaları']}],
+contactSub:'Kalite, proses, Ar-Ge veya kompozit malzeme pozisyonları için konuşmaya açığım.',
+sys:[['Sürüm','2026 · Kalite Mühendisi'],['İşlemci','4 ekstrüzyon hattı @ Burpol'],['Bellek','PP, ABS, PA, cam elyaf, mineral dolgu'],['Sensörler','MFI · DSC · FTIR'],['Seri no','BTÜ 2020–2025'],['Konum','Bursa, Türkiye'],['Güncelleme','Kompozit malzemeler, indiriliyor…']],
+sysRole:'Polimer Malzeme Mühendisi',
+help:'<h1 style="font-size:24px">Nasıl gezilir?</h1><p>Masaüstündeki klasör ve dosyalara çift tıkla (telefonda tek dokunuş yeter) ya da alttaki Dock’u kullan.</p><p>Pencereleri başlık çubuğundan sürükleyebilir; kırmızı ile kapatır, sarı ile küçültür, yeşil ile büyütürsün. Sağ üstten dili değiştirebilirsin.</p>',
+trash:['Çöp Sepeti boş.','Yarım kalan iş yok.'],
+dl:{btn:'PDF indir',title:'CV’yi indir',intro:'İndirmeden önce adını yazar mısın? Kimlerin indirdiğini görmek istiyorum.',name:'Ad Soyad',company:'Şirket (isteğe bağlı)',kvkk:'Adın ve şirket bilgin yalnızca CV’mi kimlerin indirdiğini görmem için saklanır; başka amaçla kullanılmaz ve kimseyle paylaşılmaz (KVKK).',go:'İndir',cancel:'Vazgeç',busy:'Hazırlanıyor…'},
+cv:{role:'Kalite Mühendisi · Polimer Malzeme Mühendisi',loc:'Bursa, Türkiye',age:C.age+' yaş',
+summary:['Özet','Polimer Malzeme Mühendisliği mezunu kalite mühendisi. Ekim 2025’ten beri PP ve mühendislik plastikleri üreten bir fabrikada dört ekstrüzyon hattının laboratuvar testlerini, giriş kalite kontrolünü ve reçete düzeltmelerini yürütüyorum. Geri dönüştürülmüş PP, PA, ABS ile talk ve cam elyaf takviyeli malzemelerle çalışıyorum. Lisans döneminde TÜBİTAK 2209-B projesinin yürütücüsü olarak termal, mekanik ve kimyasal karakterizasyon çalışmaları yaptım.'],
+work:['İş Deneyimi','Kalite Mühendisi','Ekim 2025 – Halen','Burpol Polimer Plastik San. Tic. A.Ş., Bursa',['Dört ekstrüzyon hattında üretilen malzemelerin kalitesini laboratuvar test sonuçlarıyla takip ediyorum. Çalıştığım malzemeler arasında geri dönüştürülmüş PP, PA, ABS, talk ve cam elyaf takviyeli kaliteler bulunuyor.','MFI (ISO 1133), yoğunluk (ISO 1183), kül tayini (ISO 3451), Shore D sertlik (ISO 868), Izod darbe (ISO 180), çekme (ISO 527) ve üç nokta eğme (ISO 178) testlerini ve renk spektrofotometresi ölçümlerini yapıyorum.','Test numunelerini ilgili standartlara uygun olarak enjeksiyon yöntemiyle üretip hazırlıyorum.','Test sonuçlarına göre katkı ilavesi veya çıkarılmasına karar veriyor, gerektiğinde reçeteyi değiştirerek ürünü müşteri gereksinimlerine uygun hale getiriyorum.','Gelen PP hammaddelerinde PE, PA gibi yabancı polimer ve metal kontaminasyonunu tespit etmek için giriş kalite kontrolü yapıyorum.','Üretim onayından önce gelen malzemelerin bileşimini DSC ile doğruluyorum.']],
+intern:['Staj','Uzun Dönem Ar-Ge Stajyeri','Ağustos 2023 – Ocak 2024','Demo Plastik Ürünleri San. Tic. A.Ş., Bursa',['Enjeksiyon kalıplama ve ekstrüzyon süreçlerini analiz ederek iyileştirme fırsatlarını belirledim.','Gelen malzemelerde MFI, yanmazlık, kül oranı ve yoğunluk testleri yaptım.','Kaplama yapışmasını artırmak için plazma yüzey işlemi deneyleri tasarlayıp uyguladım.','Kaplamaların yüzey enerjisini laboratuvar testleriyle ölçtüm ve sonuçları süreç iyileştirmelerinde kullandım.','Devam eden projeler için patent araştırması ve literatür taraması yaptım.']],
+proj:['Projeler',[['TÜBİTAK 2209-B Araştırma Projesi – Yürütücü','','“Keten Yağının Polikarbonat/Akrilonitril Bütadien Stiren (PC/ABS) Kompozitlerin Özelliklerine Etkisinin Araştırılması”. Demo Plastik’te staj döneminde yürütüldü, bitirme projesi olarak sürdürüldü. Amaç, PC/ABS parçalarının işlenebilirliğini ve enerji verimliliğini artırmaktı. SEM ile yüzey morfolojisi, DSC ve TGA ile termal karakterizasyon, FTIR ile kimyasal yapı, çekme ve darbe testleriyle mekanik performans.'],
+['Polywa – Polimer mühendisliği platformu (geliştiriliyor)',C.web,'Polimer malzemelerin Tg, Tm ve kalıp sıcaklığı gibi zor bulunan verilerine hızlı erişim sağlayan, istenen özelliklere göre malzeme önerisi yapan ve test cihazlarını anlatan Türkçe/İngilizce web ve mobil uygulama.'],
+['Fabrika içi uygulamalar','','Burpol DSC Analyzer, Kül / Dolgu Takip, Palet Takip ve Karışım İş Emri Otomasyonu.']],'<b>Medium:</b> Mühendislik ve teknoloji üzerine teknik yazılar yazıyorum.'],
+skills:['Teknik Yetkinlikler',['<b>Malzemeler:</b> Geri dönüştürülmüş PP, PP, PA, ABS, PC/ABS, talk/mineral dolgulu ve cam elyaf takviyeli polimerler','<b>Test ve analiz:</b> MFI, yoğunluk, kül tayini, renk spektrofotometresi, Shore D, Izod, çekme, üç nokta eğme, DSC, TGA, FTIR, SEM','<b>Prosesler:</b> Ekstrüzyon, enjeksiyon kalıplama (test numunesi), plazma yüzey işlemi','<b>Yazılım ve diğer:</b> SolidWorks (akademik düzeyde kalıp tasarımı), 3D baskı (kişisel yazıcıyla), Microsoft Office']],
+edu:['Eğitim','Polimer Malzeme Mühendisliği, Lisans','Eylül 2020 – Şubat 2025','Bursa Teknik Üniversitesi, Bursa'],
+langs:['Diller',['Türkçe – Ana dil','İngilizce – Profesyonel çalışma yetkinliği (BTÜ İngilizce Hazırlık Programı, 98/100)']]}
+};
+
+/* ---------- Content: EN ---------- */
+const EN={
+desk:'Desktop',menus:['File','Edit','View','Go','Window','Help'],
+note:'<b>Hi, I’m Aziz.</b>This is my desktop. Double-click a folder or open an app from the Dock. You can download my CV from <b style="display:inline;font-size:inherit">Resume.pdf</b>.',
+t:{about:'About Me',cv:'Resume.pdf',projects:'Projects',exp:'Experience',edu:'Education',skills:'Skills',polywa:'Polywa',safari:'Safari',contact:'Contact',sys:'About This Profile',help:'Help',trash:'Trash'},
+icons:{cv:'Resume.pdf',about:'About.txt',projects:'Projects',exp:'Experience',edu:'Education',skills:'Skills',polywa:'Polywa.app'},
+close:'Close',min:'Minimize',max:'Zoom',
+ctx:{newFolder:'New Folder',open:'Open',info:'Get Info',dl:'Download PDF',wall:'Change Desktop Background',lang:'Türkçe',sort:'Clean Up',closeAll:'Close All Windows',showDesk:'Show Desktop',keep:'Keep in Dock',quit:'Quit'},
+role:'Polymer Materials Engineer · Quality Engineer @ Burpol',
+chips:['Bursa, Türkiye','Plastics industry','Materials & R&D'],
+facts:[['Location','Bursa, Türkiye'],['Age',C.age],['Now','Quality Engineer · Burpol Polimer Plastik A.Ş.'],['Education','B.Sc. Polymer Materials Engineering, BTU (2025)']],
+lPhone:'Phone',lMail:'Email',
+aboutP:['I graduated in Polymer Materials Engineering from Bursa Technical University. Since October 2025 I have worked as a Quality Engineer at Burpol Polimer Plastik, a plant that produces PP and engineering plastics, responsible for the quality of four extrusion lines.',
+'My daily work is raw-material qualification (recycled PP above all), laboratory testing and process monitoring. I take part in additive decisions and, when needed, recipe changes. I like moving manual work on the shop floor into small digital tools.',
+'In the long run I want to work in materials development, R&D and composite materials; automotive and defence are the fields that interest me most. In my spare time I write technical articles on Medium and build Polywa, my polymer engineering platform.'],
+openCv:'Open resume',goContact:'Get in touch',learning:'Currently learning',learn:['English · C1 / IELTS','CATIA','Sign language'],
+expTitle:'Experience',expSub:'From the shop floor to the lab, from production to R&D.',
+jobs:[{h:'Quality Engineer · Burpol',w:'Oct 2025 – Present · Burpol Polimer Plastik San. Tic. A.Ş., Bursa, Türkiye',co:'A plant producing PP and engineering plastics, including recycled PP, PA, ABS, and talc-filled and glass-fiber-reinforced grades.',
+li:['Monitor the quality and process stability of materials produced on four extrusion lines through laboratory testing','Run MFI (ISO 1133), density (ISO 1183), ash content (ISO 3451), Shore D hardness (ISO 868), Izod impact (ISO 180), tensile (ISO 527) and three-point bending (ISO 178) tests, and color measurements by spectrophotometer','Mold test specimens by injection molding in line with the relevant standards and prepare them for mechanical and physical testing','Decide which additives to add or remove based on test results and, when needed, revise the recipe so the product meets customer requirements','Inspect incoming PP feedstock for foreign polymers (PE, PA) and metallic contamination','Verify the composition of incoming materials by DSC before production approval','Quality continuity through ISO 14001 / ISO 45001 processes and QDMS; customer requirements linked to IATF 16949','Build in-house tracking tools for the lab and for shipping']},
+{h:'Long-Term R&D Intern · Demo Plastik',w:'Aug 2023 – Jan 2024 · Demo Plastik Ürünleri San. Tic. A.Ş., Bursa, Türkiye',
+li:['Project lead of a TÜBİTAK 2209-B project: the effect of linseed oil on PC/ABS composites','Analyzed injection molding and extrusion processes to identify improvement opportunities','Tested incoming materials for MFI, flammability, ash content and density','Designed and ran plasma surface-treatment experiments to improve coating adhesion','Measured the surface energy of coatings in the laboratory and used the results to improve the process','Carried out patent searches and literature reviews for ongoing projects']}],
+eduTitle:'Education',eduSub:'Polymer science, materials and English.',
+edus:[{h:'Bursa Technical University',w:'B.Sc. in Polymer Materials Engineering · Sep 2020 – Feb 2025',li:['Department taught 30% in English','Graduation project: continuation of the TÜBİTAK 2209-B study on linseed oil in PC/ABS composites','Mold design courses and projects (SolidWorks, academic level)']},
+{h:'Research and internship during the degree',w:'Bursa Technical University · Demo Plastik',li:['TÜBİTAK 2209-B Industry-Oriented Research Project for University Students: project lead','Material characterization by SEM, DSC, TGA, FTIR, tensile and impact testing','Long-term R&D internship at Demo Plastik (Aug 2023 – Jan 2024)']},
+{h:'English Preparatory Program',w:'Bursa Technical University · Sep 2019 – Jun 2020',li:['Completed with 98/100']}],
+skTitle:'Skills',skSub:'What I use every day in the lab and in production.',
+sk:[['Materials',['Recycled PP','PP','ABS compounds','PA compounds','PC/ABS','Glass-fiber-reinforced grades','Talc / mineral-filled grades']],
+['Testing and analysis',['MFI','DSC','TGA','FTIR','SEM','Tensile','Three-point bending','Izod impact','Shore D','Density','Ash / filler content','Color spectrophotometry','Flammability']],
+['Process',['Extrusion','Injection molding (test specimens)','Plasma surface treatment','Raw-material qualification','Process control','Production quality management']],
+['Quality systems',['ISO 14001','ISO 45001','QDMS']],
+['Tools',['SolidWorks (mold design, academic level)','Excel automation','Microsoft Office','In-house plant tools','3D printing']]],
+langs:['Languages','Turkish','Native','English','Prep program 98/100','Goal: C1 · preparing for IELTS'],
+openSafari:'Open in Safari',
+projects:[
+{id:'polywa',n:'Polywa',c:'#ff8a3d',tag:'Web + mobile app · in development',bg:'linear-gradient(120deg,#ff8a3d,#c2417a,#7b2ff7)',link:C.web,
+d:'A Turkish/English polymer engineering platform for engineers and technicians who work with plastics. It gives quick access to hard-to-find polymer data such as Tg, Tm and mold temperatures, recommends materials based on required properties, and explains test equipment. The web version is live; the mobile app is in development.',
+li:['Materials library: polymer pages, trade names, material comparison','Material recommender based on service conditions and required properties','Test methods: ISO/ASTM standards, specimen preparation and conditioning','Sections on processing methods, additives, recycling and quality (QMS)','Animated defect troubleshooting, glossary and calculators','No unsourced data: property values only from verified sources','Stack: Next.js (web), Flutter (mobile), Supabase (database)']},
+{id:'tubitak',n:'TÜBİTAK 2209-B',c:'#e5383b',tag:'R&D project · project lead',bg:'linear-gradient(120deg,#e5383b,#8f1d2c)',
+d:'“Investigation of the Effect of Linseed Oil on the Properties of Polycarbonate/Acrylonitrile Butadiene Styrene (PC/ABS) Composites.” Carried out during the internship at Demo Plastik and continued as my graduation project. The aim was to improve the processability and energy efficiency of PC/ABS parts.',
+li:['Planning and experimental design as project lead','Surface morphology by SEM','Thermal characterization by DSC and TGA','Chemical structure changes by FTIR','Mechanical performance by tensile and impact tests','Joint work between industry and university']},
+{id:'dsc',n:'Burpol DSC Analyzer',c:'#1e6bff',tag:'In-house plant tool',bg:'linear-gradient(120deg,#0b1f4b,#1e6bff)',
+d:'A simple lab tool that quickly works out polymer composition from the peak temperature and enthalpy values measured on a Shimadzu DSC-60 Plus.',
+li:['Input: material name, peak temperature, enthalpy','Result shown directly as composition, e.g. 98% PP · 2% PE','Temperature range → material matches editable in settings','Analysis history and report output']},
+{id:'kul',n:'Ash / Filler Tracker',c:'#34c759',tag:'In-house plant tool',bg:'linear-gradient(120deg,#0b8f7a,#34d3b0)',
+d:'A single-file offline app that moves the quality lab’s ash/filler measurements from a paper notebook to the computer.',
+li:['Ash % = (after burning − empty crucible) / sample × 100','Shifts shown by row color','Furnace time warning: yellow at 35–40 min, red above 40 min','Machine filter (M1, M2 additives, etc.)']},
+{id:'palet',n:'Pallet Tracker',c:'#ffb347',tag:'In-house plant tool',bg:'linear-gradient(120deg,#e2640e,#ffb347)',
+d:'A tracking tool running from a shared folder that replaced keeping the last shipped pallet number for PP shipments by hand in Notepad.',
+li:['Date-based lot rule; the counter restarts at 1 for a new lot','The same list on every computer in the plant','Small, plain interface in its own window']},
+{id:'karisim',n:'Blend Work Order Automation',c:'#8e7bff',tag:'Excel automation',bg:'linear-gradient(120deg,#4b2bd6,#8e7bff)',
+d:'Fills in the blend work order form automatically from rows copied out of the production Excel file, removing manual copy-paste.',
+li:['Customer, lot and pallet numbers filled in automatically','Kg calculated from the number of pasted pallets','Form layout suited to black-and-white printing']},
+{id:'3d',n:'3D Printing',c:'#9aa0a6',tag:'Personal',bg:'linear-gradient(120deg,#3a3a40,#9aa0a6)',
+d:'I print parts and prototypes on my own 3D printer; I like seeing material behaviour on the practical side too. My mold design experience comes from university courses.',
+li:['Prototype prints on a personal printer','Mold design work at university']}],
+contactSub:'Open to conversations about quality, process, R&D or composite materials roles.',
+sys:[['Version','2026 · Quality Engineer'],['Processor','4 extrusion lines @ Burpol'],['Memory','PP, ABS, PA, glass fiber, mineral fill'],['Sensors','MFI · DSC · FTIR'],['Serial no','BTU 2020–2025'],['Location','Bursa, Türkiye'],['Update','Composite materials, downloading…']],
+sysRole:'Polymer Materials Engineer',
+help:'<h1 style="font-size:24px">How to get around</h1><p>Double-click the folders and files on the desktop (a single tap on a phone) or use the Dock at the bottom.</p><p>Drag windows by the title bar; red closes, yellow minimizes, green zooms. Switch language at the top right.</p>',
+trash:['Trash is empty.','No unfinished work.'],
+dl:{btn:'Download PDF',title:'Download my CV',intro:'Before you download, could you tell me your name? I’d like to know who downloads it.',name:'Full name',company:'Company (optional)',kvkk:'Your name and company are stored only so I can see who downloaded my CV. They are not used for anything else or shared with anyone (KVKK / GDPR).',go:'Download',cancel:'Cancel',busy:'Preparing…'},
+cv:{role:'Quality Engineer · Polymer Materials Engineer',loc:'Bursa, Türkiye',age:'Age '+C.age,
+summary:['Professional Summary','Polymer materials engineer working as a quality engineer at a plant that produces PP and engineering plastics. Since October 2025, I have carried out laboratory testing, incoming raw-material inspection and recipe adjustments across four extrusion lines, working with recycled PP, PA, ABS, and talc-filled and glass-fiber-reinforced grades. As an undergraduate, I led a TÜBİTAK 2209-B research project on PC/ABS and completed a long-term R&amp;D internship.'],
+work:['Work Experience','Quality Engineer','Oct 2025 – Present','Burpol Polimer Plastik San. Tic. A.Ş., Bursa, Türkiye',['Monitor the quality of materials produced on four extrusion lines through laboratory testing. Materials include recycled PP, PA, ABS, and talc-filled and glass-fiber-reinforced grades.','Run MFI (ISO 1133), density (ISO 1183), ash content (ISO 3451), Shore D hardness (ISO 868), Izod impact (ISO 180), tensile (ISO 527) and three-point bending (ISO 178) tests, and color measurements by spectrophotometer.','Mold test specimens by injection molding in line with the relevant standards and prepare them for mechanical and physical testing.','Decide which additives to add or remove based on test results and, when needed, revise the recipe so the product meets customer requirements.','Inspect incoming PP feedstock for foreign polymers (PE, PA) and metallic contamination.','Verify the composition of incoming materials by DSC before production approval.']],
+intern:['Internship','Long-Term R&amp;D Intern','Aug 2023 – Jan 2024','Demo Plastik Ürünleri San. Tic. A.Ş., Bursa, Türkiye',['Analyzed injection molding and extrusion processes to identify improvement opportunities.','Tested incoming materials for MFI, flammability, ash content and density.','Designed and ran plasma surface-treatment experiments to improve coating adhesion.','Measured the surface energy of coatings in the laboratory and used the results to improve the process.','Carried out patent searches and literature reviews for ongoing projects.']],
+proj:['Projects',[['TÜBİTAK 2209-B Research Project – Project Lead','','Carried out during the internship at Demo Plastik and continued as my graduation project. Title: “Investigation of the Effect of Linseed Oil on the Properties of Polycarbonate/Acrylonitrile Butadiene Styrene (PC/ABS) Composites.” The aim was to improve the processability and energy efficiency of PC/ABS parts. Examined surface morphology by SEM, characterized thermal behavior by DSC and TGA, identified chemical structure changes by FTIR, and evaluated mechanical performance with tensile and impact tests.'],
+['Polywa – Polymer engineering platform (in development)',C.web,'I am developing a Turkish/English web and mobile app that gives quick access to hard-to-find polymer data such as Tg, Tm and mold temperatures, recommends materials based on required properties, and explains test equipment.'],
+['In-house plant tools','','Burpol DSC Analyzer, Ash / Filler Tracker, Pallet Tracker and Blend Work Order Automation.']],'<b>Medium:</b> I write technical articles on engineering and technology.'],
+skills:['Technical Skills',['<b>Materials:</b> Recycled PP, PP, PA, ABS, PC/ABS, talc- and mineral-filled and glass-fiber-reinforced polymers','<b>Testing and analysis:</b> MFI, density, ash content, color spectrophotometry, Shore D, Izod, tensile, three-point bending, DSC, TGA, FTIR, SEM','<b>Processes:</b> Extrusion, injection molding (test specimens), plasma surface treatment','<b>Software and other:</b> SolidWorks (mold design at academic level), 3D printing (personal printer), Microsoft Office']],
+edu:['Education','B.Sc. in Polymer Materials Engineering','Sep 2020 – Feb 2025','Bursa Technical University, Bursa'],
+langs:['Languages',['Turkish – Native','English – Professional working proficiency (Bursa Technical University English Preparatory Program, 98/100)']]}
+};
+
+let L=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en')return q;
+try{const s=localStorage.getItem('azizbicer-lang');if(s==='tr'||s==='en')return s}catch(e){}
+return (navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en'})();
+let T=L==='en'?EN:TR;
+
+/* ---------- Window bodies ---------- */
+const job=j=>`<div class="job"><h3>${j.h}</h3><div class="when">${j.w}</div>${j.co?`<p class="co">${j.co}</p>`:''}${ul(j.li)}</div>`;
+const projView=p=>`<div class="pad pj"><span class="tag">${p.tag}</span><div class="big" style="background:${p.bg}">${p.n}</div><p>${p.d}</p>${ul(p.li)}${p.link?`<div class="btns"><button class="btn pri" data-go="safari">${T.openSafari}</button><a class="btn" href="${p.link}" target="_blank" rel="noopener">${bare(p.link)} ↗</a></div>`:''}</div>`;
+const body={
+about:()=>`<div class="pad"><div class="hero"><div class="avatar">AB</div><div><h1>Aziz Ahmet Biçer</h1><p class="sub">${T.role}</p><div class="chips">${T.chips.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div></div>
+<div class="facts">${[...T.facts,[T.lPhone,`<a href="tel:${C.tel}">${C.phone}</a>`],[T.lMail,`<a href="mailto:${C.email}">${C.email}</a>`]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>
+${T.aboutP.map(x=>`<p>${x}</p>`).join('')}
+<div class="btns"><button class="btn pri" data-go="cv">${T.openCv}</button><button class="btn" data-go="contact">${T.goContact}</button></div>
+<h2>${T.learning}</h2><div class="chips">${T.learn.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`,
+exp:()=>`<div class="pad"><h1>${T.expTitle}</h1><p class="sub">${T.expSub}</p><div class="tl">${T.jobs.map(job).join('')}</div></div>`,
+edu:()=>`<div class="pad"><h1>${T.eduTitle}</h1><p class="sub">${T.eduSub}</p><div class="tl">${T.edus.map(job).join('')}</div></div>`,
+skills:()=>{const s=(t,a)=>`<div class="card"><h3>${t}</h3><div class="chips">${a.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`,l=T.langs;
+return `<div class="pad"><h1>${T.skTitle}</h1><p class="sub">${T.skSub}</p><div class="grid2">${T.sk.map(x=>s(x[0],x[1])).join('')}
+<div class="card"><h3>${l[0]}</h3><div class="row"><span>${l[1]}</span><span>${l[2]}</span></div><div class="meter"><i style="width:100%"></i></div><div class="row"><span>${l[3]}</span><span>${l[4]}</span></div><div class="meter"><i style="width:72%"></i></div><p style="font-size:13px;color:var(--mute);margin:0">${l[5]}</p></div>
+</div></div>`},
+projects:()=>`<div class="finder"><nav class="fside"><small>${T.t.projects}</small>${T.projects.map((p,i)=>`<button class="fi${i?'':' act'}" data-p="${p.id}"><i style="background:${p.c}"></i>${p.n}</button>`).join('')}</nav><div class="fmain"></div></div>`,
+polywa:()=>projView(T.projects[0]),
+cv:()=>cvDoc(),
+safari:()=>`<div class="saf"><div class="sbar"><span class="nav">‹ ›</span><div class="url">🔒 polywa.vercel.app</div><a class="ext" href="${C.web}" target="_blank" rel="noopener" aria-label="↗">↗</a></div><iframe src="/${L}" title="Polywa" loading="lazy"></iframe></div>`,
+contact:()=>{const R=[[T.lPhone,C.phone,'tel:'+C.tel],[T.lMail,C.email,'mailto:'+C.email],['LinkedIn',bare(C.linkedin),C.linkedin],['Medium',bare(C.medium),C.medium],['Polywa',bare(C.web),C.web]];
+return `<div class="pad"><h1>${T.t.contact}</h1><p class="sub">${T.contactSub}</p>${R.map(x=>`<div class="card" style="margin-bottom:8px"><div style="color:var(--mute);font-size:13px">${x[0]}</div><a href="${x[2]}"${x[2].startsWith('http')?' target="_blank" rel="noopener"':''}>${x[1]}</a></div>`).join('')}</div>`},
+sys:()=>`<div class="aboutm"><div class="avatar">AB</div><h2 style="margin:0;font-size:22px">Aziz Ahmet Biçer</h2><div style="color:var(--mute)">${T.sysRole}</div><dl>${T.sys.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div>`,
+help:()=>`<div class="pad">${T.help}</div>`,
+trash:()=>`<div class="pad" style="text-align:center;padding-top:50px"><p style="margin:0 auto">${T.trash[0]}</p><p class="sub" style="margin:0 auto">${T.trash[1]}</p></div>`};
+
+function cvDoc(){const c=T.cv,sec=(t,h)=>`<h3>${t}</h3>${h}`,ent=(b,s)=>`<div class="ent"><b>${b}</b>${s?`<span>${s}</span>`:''}</div>`;
+const xp=w=>sec(w[0],ent(w[1],w[2])+`<p class="org">${w[3]}</p>`+ul(w[4]));
+const tool=`<div class="ptool"><span>${T.t.cv}</span><button class="btn pri" data-dl>${T.dl.btn}</button></div>`;
+if(!document.body.classList.contains('printing')&&matchMedia('(min-width:701px) and (pointer:fine)').matches)
+return `<div class="prev">${tool}<iframe class="pdfv" src="${C.pdf[L]}#view=FitH&toolbar=0&navpanes=0" title="${T.t.cv}"></iframe></div>`;
+if(!document.body.classList.contains('printing'))
+return `<div class="prev">${tool}<div class="paper pages">${C.pages[L].map((src,i)=>`<img src="${src}" width="910" height="1287" alt="${T.t.cv} ${i+1}/${C.pages[L].length}"${i?' loading="lazy"':''}>`).join('')}</div></div>`;
+return `<div class="prev">${tool}<div class="paper"><article id="cvdoc">
+<header><h2>Aziz Ahmet Biçer</h2><p class="role">${c.role}</p>
+<p class="ct">${c.loc} · ${c.age} · <a href="tel:${C.tel}">${C.phone}</a> · <a href="mailto:${C.email}">${C.email}</a> · <a href="${C.linkedin}" target="_blank" rel="noopener">${bare(C.linkedin)}</a> · <a href="${C.medium}" target="_blank" rel="noopener">${bare(C.medium)}</a></p></header>
+${sec(c.summary[0],`<p>${c.summary[1]}</p>`)}
+${xp(c.work)}
+${xp(c.intern)}
+${sec(c.proj[0],c.proj[1].map(p=>ent(p[0],p[1]?`<a href="${p[1]}" target="_blank" rel="noopener">${bare(p[1])}</a>`:'')+`<p>${p[2]}</p>`).join('')+`<p>${c.proj[2]}</p>`)}
+${sec(c.skills[0],ul(c.skills[1]))}
+${sec(c.edu[0],ent(c.edu[1],c.edu[2])+`<p class="org">${c.edu[3]}</p>`)}
+${sec(c.langs[0],ul(c.langs[1]))}
+</article></div></div>`}
+
+/* ---------- CV download with name ---------- */
+function askDownload(win){if(win.querySelector('.dlg'))return;const d=T.dl;let saved='';try{saved=localStorage.getItem('azizbicer-dl-name')||''}catch(e){}
+const w=document.createElement('div');w.className='dlg';
+w.innerHTML=`<form><h4>${d.title}</h4><p>${d.intro}</p><label>${d.name}<input name="name" required minlength="2" maxlength="120" autocomplete="name" value="${esc(saved)}"></label><label>${d.company}<input name="company" maxlength="160" autocomplete="organization"></label><p class="kvkk">${d.kvkk}</p><div class="acts"><button type="button" class="btn" data-x>${d.cancel}</button><button class="btn pri">${d.go}</button></div></form>`;
+win.querySelector('.wb').appendChild(w);const f=w.querySelector('form');setTimeout(()=>f.name.focus(),30);
+if(!RM()){w.animate([{opacity:0},{opacity:1}],{duration:160,easing:'ease-out'});f.animate([{transform:'translateY(-24px)',opacity:0},{transform:'none',opacity:1}],{duration:220,easing:OUT})}
+const shut=()=>{w.style.pointerEvents='none';if(RM()){w.remove();return}f.animate([{transform:'none'},{transform:'translateY(-16px)'}],{duration:140,easing:'ease-in'});done(w.animate([{opacity:1},{opacity:0}],{duration:140,easing:'ease-in'}),()=>w.remove())};
+w.querySelector('[data-x]').onclick=shut;
+f.onsubmit=async e=>{e.preventDefault();const name=f.name.value.trim(),company=f.company.value.trim();if(name.length<2)return;
+const b=f.querySelector('.pri');b.disabled=true;b.textContent=d.busy;try{localStorage.setItem('azizbicer-dl-name',name)}catch(e){}
+try{const ac=new AbortController();setTimeout(()=>ac.abort(),4000);await fetch('/api/cv-download',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name,company,lang:L}),signal:ac.signal})}catch(e){}
+const a=document.createElement('a');a.href=C.pdf[L];a.download=C.pdf[L].split('/').pop();document.body.appendChild(a);a.click();a.remove();shut()}}
+
+/* ---------- Motion ---------- */
+/* Motion plays even when the OS asks for reduced motion: Windows turns that on with "Animation effects" off,
+   which hid every animation here. Opt out only with html.calm-motion (same switch as the main site). */
+const RM=()=>document.documentElement.classList.contains('calm-motion');
+const OUT='cubic-bezier(.2,.85,.25,1)',IN='cubic-bezier(.5,0,.75,0)';
+function anim(el,k,o){el._a&&el._a.cancel();const a=el.animate(k,o);el._a=a;return a}
+function done(a,f){a.finished.then(f,()=>{})}
+function centerOf(t){const r=t.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
+function launcher(id){const d=dock.querySelector(`.dk[data-id="${id}"]`);return d&&d.offsetParent?d:null}
+
+/* ---------- Window manager ---------- */
+const desk=document.getElementById('desk');let open={},z=10,n=0,quiet=false;
+const name=document.getElementById('appname');
+function focus(id){for(const k in open)open[k].classList.add('blur');const w=open[id];if(!w)return;const was=w.classList.contains('gone')||w._min;w._min=false;w.classList.remove('blur','gone');if(was)unminimize(w,id);w.style.zIndex=++z;name.innerHTML='<b>'+T.t[id]+'</b>';dockState();try{history.replaceState(null,'',location.pathname+location.search+'#'+id)}catch(e){}}
+function openApp(id,src){if(!body[id])return;if(open[id]){focus(id);return}
+const [aw,ah]=SIZE[id],W=desk.clientWidth,H=desk.clientHeight-90,w=Math.min(aw,W-40),h=Math.min(ah,H-20);
+const el=document.createElement('div');el.className='win';el.id='w-'+id;
+el.style.cssText=`width:${w}px;height:${h}px;left:${Math.max(10,(W-w)/2-120+n*28)}px;top:${Math.max(8,(H-h)/2-20+n*24)}px`;n=(n+1)%6;
+el.innerHTML=`<div class="bar"><div class="lights"><button class="l r" aria-label="${T.close}"></button><button class="l y" aria-label="${T.min}"></button><button class="l g" aria-label="${T.max}"></button></div><div class="ttl">${T.t[id]}</div></div><div class="wb">${body[id]()}</div>`;
+desk.appendChild(el);open[id]=el;fitWin(el,id);
+el.addEventListener('pointerdown',()=>focus(id));
+el.querySelector('.r').onclick=e=>{e.stopPropagation();closeWin(el,id);delete open[id];name.innerHTML='<b>'+T.desk+'</b>';dockState();if(!Object.keys(open).length)try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}};
+el.querySelector('.y').onclick=e=>{e.stopPropagation();minimize(el,id)};
+el.querySelector('.g').onclick=e=>{e.stopPropagation();toggleMax(el)};
+el.querySelector('.bar').ondblclick=e=>{if(!e.target.closest('.l'))toggleMax(el)};
+drag(el);
+if(id==='projects')projInit(el);
+focus(id);if(!quiet)zoomIn(el,src||launcher(id))}
+/* Size the window to its content (up to the free desk area above the Dock) and keep it on screen. */
+function fitWin(el,id){if(innerWidth<=700)return;const W=desk.clientWidth,H=desk.clientHeight-92,wb=el.querySelector('.wb'),c=wb.firstElementChild;
+if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>open[id]===el&&fitWin(el,id));
+const need=TALL.has(id)||!c?H:45+c.offsetHeight,h=Math.max(160,Math.min(need,H)),w=el.offsetWidth;
+el.style.height=h+'px';el.style.top=Math.max(4,Math.min(el.offsetTop,H-h))+'px';el.style.left=Math.max(10,Math.min(el.offsetLeft,W-w-10))+'px'}
+/* Open: the window grows out of the icon that launched it (macOS / iOS app launch). */
+function zoomIn(el,src){if(RM())return;const r=el.getBoundingClientRect();let ox='50%',oy='50%';
+if(src){const [x,y]=centerOf(src);ox=(x-r.left)+'px';oy=(y-r.top)+'px'}
+el.style.transformOrigin=`${ox} ${oy}`;
+el._kind='open';done(anim(el,[{transform:'scale(.12)',opacity:0},{opacity:1,offset:.35},{transform:'none',opacity:1}],{duration:300,easing:OUT}),()=>el.style.transformOrigin='')}
+/* Close: quick shrink + fade, then removed. Faster than open, as exits should be. */
+function closeWin(el){el.style.pointerEvents='none';if(RM()||el.classList.contains('gone')){el.remove();return}
+el._kind='close';done(anim(el,[{transform:'none',opacity:1},{transform:'scale(.94)',opacity:0}],{duration:150,easing:'ease-in'}),()=>el.remove())}
+/* Minimise: the window drops into its Dock icon, so it's clear where it went. */
+function minimize(el,id){el._min=true;dockState();const d=launcher(id);
+if(RM()||!d){el.classList.add('gone');return}
+const [x,y]=centerOf(d),[cx,cy]=centerOf(el);el.style.transformOrigin='50% 50%';
+el._kind='min';const a=anim(el,[{transform:'none',opacity:1},{transform:`translate(${x-cx}px,${y-cy}px) scale(.06)`,opacity:.3}],{duration:320,easing:IN,fill:'forwards'});
+done(a,()=>{if(el._min){el.classList.add('gone');a.cancel();el.style.transformOrigin=''}})}
+function unminimize(el,id){const d=launcher(id);if(RM()||!d)return;const run=el._a&&el._kind==='min'&&el._a.playState==='running';
+if(run){el._kind='open';el._a.reverse();done(el._a,()=>{el._a.cancel();el.style.transformOrigin=''});return}
+const [x,y]=centerOf(d),[cx,cy]=centerOf(el);el.style.transformOrigin='50% 50%';el._kind='open';
+done(anim(el,[{transform:`translate(${x-cx}px,${y-cy}px) scale(.06)`,opacity:.3},{transform:'none',opacity:1}],{duration:300,easing:OUT}),()=>el.style.transformOrigin='')}
+/* Zoom (green light): animate between the two frames with one transform (FLIP), no layout animation. */
+function toggleMax(el){const a=el.getBoundingClientRect();el.classList.toggle('max');if(RM()||innerWidth<=700)return;const b=el.getBoundingClientRect();
+el._kind='max';anim(el,[{transformOrigin:'0 0',transform:`translate(${a.left-b.left}px,${a.top-b.top}px) scale(${a.width/b.width},${a.height/b.height})`},{transformOrigin:'0 0',transform:'none'}],{duration:240,easing:OUT})}
+function drag(el){const b=el.querySelector('.bar');let sx,sy,ox,oy,on=false;
+b.addEventListener('pointerdown',e=>{if(e.target.closest('.l')||innerWidth<=700||el.classList.contains('max'))return;on=true;sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;b.setPointerCapture(e.pointerId)});
+b.addEventListener('pointermove',e=>{if(!on)return;el.style.left=Math.min(desk.clientWidth-80,Math.max(-el.offsetWidth+120,ox+e.clientX-sx))+'px';el.style.top=Math.min(desk.clientHeight-120,Math.max(0,oy+e.clientY-sy))+'px'});
+b.addEventListener('pointerup',()=>on=false)}
+function projInit(el){const m=el.querySelector('.fmain');
+const show=(pid,a)=>{m.innerHTML=projView(T.projects.find(x=>x.id===pid));m.scrollTop=0;if(a&&!RM())anim(m,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:180,easing:OUT});el.querySelectorAll('.fi').forEach(b=>b.classList.toggle('act',b.dataset.p===pid))};
+el.querySelectorAll('.fi').forEach(b=>b.onclick=()=>{if(!b.classList.contains('act'))show(b.dataset.p,1)});show(T.projects[0].id)}
+
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){openApp(t.dataset.go,t);return}
+const d=e.target.closest('[data-dl]');if(d)askDownload(d.closest('.win'))});
+
+/* ---------- Dock, icons, menus ---------- */
+const dockIds=['about','cv','projects','exp','edu','skills','polywa','safari','contact'];
+const dock=document.getElementById('dock'),ib=document.getElementById('icons');
+function dockState(){dock.querySelectorAll('.dk').forEach(b=>b.classList.toggle('on',!!open[b.dataset.id]))}
+const dk=id=>`<button class="dk" data-id="${id}" aria-label="${T.t[id]}">${IC[id]}<span class="tip">${T.t[id]}</span></button>`;
+const icons=[['cv','cvpdf'],['about','doc'],['projects','folder'],['exp','folder'],['edu','folder'],['skills','folder'],['polywa','pdf']];
+function render(){
+document.documentElement.lang=L;document.title=L==='en'?'Aziz Ahmet Biçer · Resume':'Aziz Ahmet Biçer · Özgeçmiş';
+document.getElementById('menus').innerHTML=T.menus.map((m,i)=>`<button class="m hide"${i===5?' data-go="help"':''}>${m}</button>`).join('');
+document.getElementById('note').innerHTML=T.note;
+document.getElementById('logo').setAttribute('aria-label',T.t.sys);
+document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.lang===L));
+name.innerHTML='<b>'+T.desk+'</b>';
+dock.innerHTML=dockIds.map(dk).join('')+'<span class="sep"></span>'+['sys','trash'].map(dk).join('');
+dock.querySelectorAll('.dk').forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(!open[id]&&!RM()){b.classList.remove('bounce');void b.offsetWidth;b.classList.add('bounce');setTimeout(()=>{b.classList.remove('bounce');openApp(id,b)},450)}else openApp(id,b)});
+ib.innerHTML=icons.map(([id,k])=>`<button class="di" data-id="${id}">${ico[k]}<span>${T.icons[id]}</span></button>`).join('');
+ib.querySelectorAll('.di').forEach(b=>{b.onclick=e=>{ib.querySelectorAll('.di').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(innerWidth<=700||e.detail===0)openApp(b.dataset.id,b)};b.ondblclick=()=>openApp(b.dataset.id,b)});
+const items=[...dock.querySelectorAll('.dk')];
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM()){
+let raf=0,mx=0;const BASE=54,MAX=96,RANGE=160;
+const centers=()=>items.map(b=>b.offsetLeft+BASE/2);let cs=centers();
+const step=()=>{raf=0;const x=mx-dock.getBoundingClientRect().left;items.forEach((b,i)=>{const d=Math.abs(x-cs[i]),k=Math.max(0,Math.cos(Math.min(1,d/RANGE)*Math.PI/2)),s=BASE+(MAX-BASE)*k*k;b.style.width=b.style.height=s.toFixed(1)+'px'})};
+dock.onmouseenter=()=>{items.forEach(b=>b.style.width=b.style.height='');cs=centers();dock.classList.add('mag')};
+dock.onmousemove=e=>{mx=e.clientX;if(!raf)raf=requestAnimationFrame(step)};
+dock.onmouseleave=()=>{cancelAnimationFrame(raf);raf=0;dock.classList.remove('mag');items.forEach(b=>b.style.width=b.style.height='')}}
+items.forEach(b=>{b.addEventListener('touchstart',()=>b.classList.add('press'),{passive:true});['touchend','touchcancel'].forEach(ev=>b.addEventListener(ev,()=>setTimeout(()=>b.classList.remove('press'),150)))})}
+function setLang(l){if(l===L)return;const was=Object.keys(open).filter(k=>!open[k].classList.contains('gone')).sort((a,b)=>open[a].style.zIndex-open[b].style.zIndex);
+L=l;T=L==='en'?EN:TR;try{localStorage.setItem('azizbicer-lang',L)}catch(e){}
+try{const u=new URL(location.href);u.searchParams.set('lang',L);history.replaceState(null,'',u)}catch(e){}
+desk.innerHTML='';open={};n=0;render();tick();quiet=true;was.forEach(k=>openApp(k));quiet=false}
+document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+document.getElementById('wall').onclick=()=>ib.querySelectorAll('.di').forEach(x=>x.classList.remove('sel'));
+document.getElementById('logo').onclick=()=>openApp('sys');
+
+const ck=document.getElementById('clock');
+const tick=()=>{ck.textContent=new Date().toLocaleString(L==='en'?'en-GB':'tr-TR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};setInterval(tick,15000);
+
+/* ---------- Context menu (right click / long press) ---------- */
+let ctx=null;const closeCtx=()=>{if(!ctx)return;const c=ctx;ctx=null;c.style.pointerEvents='none';if(RM()){c.remove();return}done(c.animate([{opacity:1},{opacity:0}],{duration:100,easing:'ease-in'}),()=>c.remove())};
+function showCtx(x,y,items){closeCtx();ctx=document.createElement('div');ctx.id='ctx';ctx.setAttribute('role','menu');
+ctx.innerHTML=items.map(it=>it==='-'?'<hr>':`<button role="menuitem"${it[1]?'':' disabled'}>${it[0]}</button>`).join('');
+document.body.appendChild(ctx);const bs=[...ctx.querySelectorAll('button')],acts=items.filter(i=>i!=='-');
+bs.forEach((b,i)=>b.onclick=e=>{e.stopPropagation();closeCtx();acts[i][1]&&acts[i][1]()});
+const r=ctx.getBoundingClientRect(),L0=Math.max(6,Math.min(x,innerWidth-r.width-6)),T0=Math.max(30,Math.min(y,innerHeight-r.height-6));ctx.style.left=L0+'px';ctx.style.top=T0+'px';ctx.style.transformOrigin=`${x-L0}px ${y-T0}px`;
+(bs.find(b=>!b.disabled)||bs[0]).focus({preventScroll:true})}
+let wallN=0;try{wallN=+localStorage.getItem('azizbicer-wall')||0}catch(e){}
+const setWall=(k,fade)=>{const w=document.getElementById('wall');if(fade&&!RM()){const o=document.createElement('div');o.style.cssText='position:fixed;inset:0;pointer-events:none;background-image:'+getComputedStyle(w).backgroundImage;w.after(o);done(o.animate([{opacity:1},{opacity:0}],{duration:600,easing:'ease-out'}),()=>o.remove())}w.classList.remove('w2','w3');if(k)w.classList.add('w'+(k+1));try{localStorage.setItem('azizbicer-wall',k)}catch(e){}};setWall(wallN%3);
+function menuFor(t){const c=T.ctx,di=t.closest('.di'),dk=t.closest('.dk');
+if(di||dk){const id=(di||dk).dataset.id,m=[[c.open,()=>openApp(id,di||dk)]];
+if(id==='cv')m.push([c.dl,()=>{openApp('cv');askDownload(open.cv)}]);
+m.push('-',[c.info,()=>openApp('sys')]);if(dk){m.push([c.keep,null]);if(open[id])m.push('-',[c.quit,()=>open[id].querySelector('.r').click()])}return m}
+if(t.closest('.win'))return null;
+return [[c.newFolder,null],'-',[T.t.cv,()=>openApp('cv')],[T.t.about,()=>openApp('about')],[T.t.contact,()=>openApp('contact')],'-',
+[c.wall,()=>{wallN=(wallN+1)%3;setWall(wallN,1)}],[c.sort,null],[c.closeAll,()=>Object.values(open).forEach(w=>w.querySelector('.r').click())],'-',[c.lang,()=>setLang(L==='en'?'tr':'en')]]}
+addEventListener('contextmenu',e=>{if(e.target.closest('#ctx,input,textarea,a,iframe,#menubar'))return;const m=menuFor(e.target);if(!m)return;e.preventDefault();showCtx(e.clientX,e.clientY,m)});
+let lp=0,lpXY=null;
+addEventListener('touchstart',e=>{const t=e.target;if(e.touches.length!==1||t.closest('#ctx,.win,#menubar'))return;const m=menuFor(t);if(!m)return;const p=e.touches[0];lpXY=[p.clientX,p.clientY];
+clearTimeout(lp);lp=setTimeout(()=>{lpXY=null;showCtx(p.clientX,p.clientY,m);t.closest('.dk')?.classList.remove('press');if(navigator.vibrate)navigator.vibrate(10)},520)},{passive:true});
+addEventListener('touchmove',e=>{if(!lpXY)return;const p=e.touches[0];if(Math.hypot(p.clientX-lpXY[0],p.clientY-lpXY[1])>10){clearTimeout(lp);lpXY=null}},{passive:true});
+addEventListener('touchend',e=>{clearTimeout(lp);if(ctx&&!lpXY&&e.target.closest('.dk,.di'))e.preventDefault();lpXY=null});
+addEventListener('pointerdown',e=>{if(ctx&&!e.target.closest('#ctx'))closeCtx()},true);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeCtx()});
+addEventListener('blur',closeCtx);addEventListener('resize',closeCtx);
+
+render();tick();
+const h=location.hash.slice(1);if(body[h])openApp(h);
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(body[k])openApp(k)});
+}
+</script>
+</body>
+</html>
