@@ -25,9 +25,10 @@ const P: Record<Wall, Record<Theme, Palette>> = {
 /** A smooth wave from x = -500 to 2100 (wider than the view so it can drift), closed at the bottom. */
 function wave(y: number, amp: number, len: number, phase: number): string {
   let d = `M-500 ${y}`;
-  for (let x = -500; x < 2100; x += len) {
-    const k = (x / len + phase) % 2 === 0 ? 1 : -1;
-    d += ` C${x + len * 0.35} ${y - amp * k} ${x + len * 0.65} ${y - amp * k} ${x + len} ${y}`;
+  // Alternate crests and troughs (so the joins are smooth), each a little different in height.
+  for (let x = -500, i = phase; x < 2100; x += len, i++) {
+    const a = amp * (0.75 + 0.35 * Math.sin(i * 1.9)) * (i % 2 === 0 ? 1 : -0.6);
+    d += ` C${x + len * 0.36} ${y - a} ${x + len * 0.64} ${y - a} ${x + len} ${y}`;
   }
   return `${d} L2100 1100 L-500 1100 Z`;
 }
