@@ -1,7 +1,12 @@
 'use client';
 import { Link, usePathname } from '@/i18n/navigation';
+import { STRIP } from './nav';
 
 const isActive = (pathname: string, href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`));
+
+/** Strip tabs can nest (/processes and /processes/troubleshooting): only the longest matching one is active. */
+const isActiveStrip = (pathname: string, href: string) =>
+  isActive(pathname, href) && !STRIP.some((s) => s.href.length > href.length && isActive(pathname, s.href));
 
 /** Bottom-bar tab (mobile): icon over label, active tab gets a tinted pill behind the icon. */
 export function BottomTab({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
@@ -20,7 +25,7 @@ export function BottomTab({ href, label, children }: { href: string; label: stri
 
 /** Top tab (desktop, on the orange strip): the current section is a solid ink block. */
 export function TopTab({ href, label }: { href: string; label: string }) {
-  const active = isActive(usePathname(), href);
+  const active = isActiveStrip(usePathname(), href);
   return (
     <Link
       href={href}
