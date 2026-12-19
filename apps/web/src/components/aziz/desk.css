@@ -185,7 +185,7 @@ button.ab-widget:hover { transform: translateY(-2px); background: rgba(255, 255,
 .ab-w-row > .ab-widget { aspect-ratio: 1; }
 .ab-w-row:last-child > .ab-widget { aspect-ratio: auto; min-height: 140px; }
 .ab-w-dim { color: rgba(255, 255, 255, .78); font-size: 12.5px; }
-.ab-w-kicker { display: flex; align-items: center; gap: 6px; font: 600 11px var(--sys); letter-spacing: .04em; text-transform: uppercase; color: rgba(255, 255, 255, .8); margin-bottom: 8px; }
+.ab-w-kicker { display: flex; align-items: center; gap: 6px; font: 600 12px var(--sys); color: rgba(255, 255, 255, .82); margin-bottom: 8px; }
 .ab-w-kicker svg { width: 14px; height: 14px; fill: none; }
 .ab-w-kicker svg path { stroke: currentColor; }
 

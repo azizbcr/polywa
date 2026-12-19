@@ -95,7 +95,8 @@ export function fmt(now: Date, lang: Lang, o: Intl.DateTimeFormatOptions) {
 export function Clock({ lang, seconds = false, day = true }: { lang: Lang; seconds?: boolean; day?: boolean }) {
   const now = useNow();
   if (!now) return <span className="ab-clock" />;
-  const d = fmt(now, lang, { weekday: 'short', day: 'numeric', month: 'short' });
+  // As the Mac menu bar writes it: weekday, day, month ("Cmt 19 Ara", "Sat 19 Dec").
+  const d = `${fmt(now, lang, { weekday: 'short' })} ${fmt(now, lang, { day: 'numeric' })} ${fmt(now, lang, { month: 'short' })}`;
   const time = fmt(now, lang, { hour: '2-digit', minute: '2-digit', second: seconds ? '2-digit' : undefined, hourCycle: 'h23' });
   return (
     <time className="ab-clock" dateTime={now.toISOString()} title="Europe/Istanbul">
