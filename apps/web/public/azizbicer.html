@@ -125,6 +125,7 @@ repeating-radial-gradient(ellipse at 50% 140%,rgba(255,255,255,.05) 0 2px,transp
 .pad h1{font-size:30px;line-height:1.08;margin:0 0 4px;letter-spacing:-.02em}
 .pad h2{font-size:17px;margin:24px 0 8px}
 .pad p{margin:0 0 10px;max-width:64ch}
+.win.wide .pad p{max-width:96ch}
 .sub{color:var(--mute);margin-bottom:14px!important}
 .hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .avatar{width:92px;height:92px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:700;color:#fff;background:linear-gradient(140deg,#1e6bff,#7b2ff7 60%,#ff5e62)}
@@ -654,7 +655,12 @@ focus(id);if(!quiet)zoomIn(el,src||launcher(id))}
 /* Size the window to its content (up to the free desk area above the Dock) and keep it on screen. */
 function fitWin(el,id){if(innerWidth<=700)return;const W=desk.clientWidth,H=desk.clientHeight-92,wb=el.querySelector('.wb'),c=wb.firstElementChild;
 if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>open[id]===el&&fitWin(el,id));
-const need=TALL.has(id)||!c?H:45+c.offsetHeight,h=Math.max(160,Math.min(need,H)),w=el.offsetWidth;
+let need=TALL.has(id)||!c?H:45+c.offsetHeight;
+/* Content taller than the free desk: widen the window (text reflows shorter) until it fits or reaches the desk width. */
+if(!TALL.has(id)&&c&&need>H){el.classList.add('wide');const maxW=Math.min(W-20,1320);let w0=el.offsetWidth;
+while(need>H&&w0<maxW){w0=Math.min(maxW,w0+80);el.style.width=w0+'px';need=45+c.offsetHeight}
+el.style.left=Math.max(10,(W-w0)/2)+'px'}
+const h=Math.max(160,Math.min(need,H)),w=el.offsetWidth;
 el.style.height=h+'px';el.style.top=Math.max(4,Math.min(el.offsetTop,H-h))+'px';el.style.left=Math.max(10,Math.min(el.offsetLeft,W-w-10))+'px'}
 /* Open: the window grows out of the icon that launched it (macOS / iOS app launch). */
 function zoomIn(el,src){if(RM())return;const r=el.getBoundingClientRect();let ox='50%',oy='50%';
