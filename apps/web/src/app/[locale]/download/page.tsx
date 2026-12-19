@@ -59,7 +59,7 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
           <div className="mt-10 grid grid-cols-[minmax(0,1fr)] border-2 border-fg sm:grid-cols-[minmax(0,1fr)_auto]">
             <div className="divide-y divide-border">
               {STORES.map((s) => (
-                <div key={s.key} className="flex flex-wrap items-center justify-between gap-4 p-5">
+                <div key={s.key} className="flex items-center justify-between gap-4 p-5">
                   <div>
                     <p className="font-display text-xl font-bold text-fg">{t(`stores.${s.key}`)}</p>
                     <p className="font-mono text-xs text-fg-muted">{s.url ? t('status.live') : t('status.soon')}</p>
@@ -71,7 +71,7 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
                   )}
                 </div>
               ))}
-              <div className="flex flex-wrap items-center justify-between gap-4 bg-surface p-5">
+              <div className="flex items-center justify-between gap-4 bg-surface p-5">
                 <div>
                   <p className="font-display text-xl font-bold text-fg">{t('web.title')}</p>
                   <p className="font-mono text-xs text-fg-muted">{t('web.sub')}</p>

@@ -1,3 +1,4 @@
+import { ScopedMessages } from '@/components/i18n/ScopedMessages';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { GLOSSARY, foldSearch } from '@polywa/content';
 import { GlossaryBrowser, type GlossaryEntry } from '@/components/glossary/GlossaryBrowser';
@@ -34,7 +35,7 @@ export default async function GlossaryPage({ params }: { params: Promise<{ local
   return (
     <div className="space-y-6">
       <PageHero photo="molecule" title={t('title')} lead={t('subtitle')} />
-      <GlossaryBrowser entries={entries} locale={l} />
+      <ScopedMessages ns={['glossary', 'content']}><GlossaryBrowser entries={entries} locale={l} /></ScopedMessages>
     </div>
   );
 }
