@@ -54,7 +54,8 @@ repeating-radial-gradient(ellipse at 50% 140%,rgba(255,255,255,.05) 0 2px,transp
     <div id="lang" role="group" aria-label="Dil / Language"><button data-lang="tr">TR</button><button data-lang="en">EN</button></div>
     <span class="hide">%86</span><svg class="hide" width="24" height="12" viewBox="0 0 24 12"><rect x=".5" y=".5" width="20" height="11" rx="3" fill="none" stroke="#fff" opacity=".7"/><rect x="2" y="2" width="15" height="8" rx="1.5" fill="#fff"/><rect x="21.5" y="4" width="1.6" height="4" rx=".8" fill="#fff" opacity=".7"/></svg>
     <svg width="16" height="12" viewBox="0 0 16 12" fill="#fff"><path d="M8 12l2.3-2.8a3.6 3.6 0 0 0-4.6 0z"/><path d="M3.4 6.4a7.2 7.2 0 0 1 9.2 0l-1.2 1.5a5.3 5.3 0 0 0-6.8 0z"/><path d="M1 3.4a11 11 0 0 1 14 0l-1.2 1.5a9.1 9.1 0 0 0-11.6 0z"/></svg>
-    <span id="clock"></span>
+    <button class="m hide" id="spotbtn" aria-label="Spotlight"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+    <span id="clock" title="İstanbul"></span>
   </div>
 </div>
 
@@ -117,6 +118,7 @@ repeating-radial-gradient(ellipse at 50% 140%,rgba(255,255,255,.05) 0 2px,transp
 #wall.w3{background:radial-gradient(110% 70% at 80% 110%,#ff9a52 0,transparent 50%),radial-gradient(90% 60% at 10% 0%,#5b5b66 0,transparent 60%),linear-gradient(165deg,#16191d 0%,#2a2d33 55%,#6b3a1d 100%)}
 </style>
 <div id="dockwrap"><div id="dock"></div></div>
+<div id="spot" hidden><div class="sb" role="dialog" aria-modal="true"><div class="si"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity=".6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="spotq" autocomplete="off" spellcheck="false"></div><ul id="spotr" role="listbox"></ul></div></div>
 
 <style>
 .pad{padding:22px 26px 30px}
@@ -190,6 +192,62 @@ body.printing #w-cv .wb{overflow:visible}body.printing .dlg{display:none!importa
 .aboutm dt{color:var(--mute);text-align:right}.aboutm dd{margin:0}
 </style>
 
+<style>
+/* Resize handles (right edge, bottom edge, corner), desktop only */
+.rz{position:absolute;z-index:3;touch-action:none}
+.rz.e{top:40px;right:0;bottom:14px;width:6px;cursor:ew-resize}.rz.s{left:0;right:14px;bottom:0;height:6px;cursor:ns-resize}.rz.se{right:0;bottom:0;width:16px;height:16px;cursor:nwse-resize}
+.win.max .rz{display:none}@media(max-width:700px){.rz{display:none}}
+.wb{container-type:inline-size}
+/* Terminal */
+.term{height:100%;min-height:300px;overflow:auto;padding:12px 14px 16px;background:#1b1b1e;color:#e6e6e9;font:13.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;cursor:text}
+.term .tlog>div{white-space:pre-wrap;word-break:break-word}
+.term .ps{color:#7ee787}.term .k{color:#ffb86b}.term .m{color:#9a9aa3}.term a{color:#79b8ff;text-decoration:none}
+.term .hl{display:grid;grid-template-columns:150px 1fr;gap:0 12px}
+.term form{display:flex;gap:8px}.term input{flex:1;font:inherit;color:inherit;background:none;border:0;outline:0;padding:0;caret-color:#7ee787}
+@container (max-width:520px){.term .hl{grid-template-columns:1fr}.term .hl b{margin-top:4px}}
+/* Notes */
+.fi.nt{flex-direction:column;align-items:flex-start;gap:1px;line-height:1.3}.fi.nt b{font-weight:600;font-size:13.5px}.fi.nt span{color:var(--mute);font-size:12px}
+.nview .meta{color:var(--mute);font-size:13px;margin-bottom:6px}
+.nview ol{margin:4px 0 0;padding-left:20px}.nview li{margin:3px 0}
+.notes .fside{width:250px}
+@media(max-width:700px){.notes .fside{width:auto}.fi.nt span{display:none}}
+/* DSC Analyzer */
+.dsc{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:14px 18px;padding:16px 18px 18px}
+.dtop{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.dtop label{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600}
+.dsc select{font:inherit;font-weight:400;font-size:14px;padding:5px 8px;border-radius:7px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.dtag{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:light-dark(#fde7d6,#4a2b17);color:light-dark(#a24a00,#ffb37a)}
+.dplot{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
+.dplot svg{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;border-radius:8px}
+.dplot svg:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.dplot .gl{stroke:var(--line);stroke-width:1}.dplot .tx{fill:var(--mute);font-size:11px;font-family:Inter,sans-serif}
+.dplot .tr{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.dplot .ar{fill:var(--acc);fill-opacity:.18}.dplot .bl{stroke:var(--acc);stroke-width:1.4;stroke-dasharray:4 3}
+.dplot .mk{stroke:#ff5e62;stroke-width:1.2}.dplot .mt{fill:#ff5e62;font-size:11px;font-weight:600;font-family:Inter,sans-serif}
+.dhint{font-size:12.5px;color:var(--mute);margin:6px 4px 0}
+.dside{display:flex;flex-direction:column;gap:10px;font-size:13.5px}
+.dout{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dout div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.dout dt{color:var(--mute);font-size:12px}.dout dd{margin:0;font-weight:600;font-size:16px;font-variant-numeric:tabular-nums}
+.dout .big{grid-column:1/-1}.dout .big dd{font-size:28px;letter-spacing:-.02em}.dout small{font-size:12px;font-weight:500;color:var(--mute)}
+.dside label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px}.dside label em{font-style:normal;font-weight:400;color:var(--mute)}
+.dside input[type=range]{width:100%;accent-color:var(--acc)}
+.dside .f{font-size:12.5px;color:var(--mute);margin:0}
+.dside .btns{margin:2px 0 0}
+@container (max-width:700px){.dsc{grid-template-columns:1fr}}
+/* Spotlight */
+#spot{position:fixed;inset:0;z-index:9600;display:flex;justify-content:center;align-items:flex-start;padding:16vh 16px 16px;background:rgba(0,0,0,.12)}
+#spot[hidden]{display:none}
+#spot .sb{width:min(620px,100%);border-radius:14px;overflow:hidden;background:light-dark(rgba(246,246,248,.86),rgba(36,36,40,.86));backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 24px 60px rgba(0,0,0,.4);color:var(--ink)}
+#spot .si{display:flex;align-items:center;gap:10px;padding:12px 16px}
+#spot input{flex:1;font:inherit;font-size:21px;background:none;border:0;outline:0;color:inherit}
+#spot ul{list-style:none;margin:0;padding:6px;border-top:1px solid var(--line);max-height:50vh;overflow:auto}
+#spot ul:empty{display:none}
+#spot li button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:6px 10px;border-radius:8px;font-size:14.5px}
+#spot li .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;flex:none}#spot li .ic svg{width:60%;height:60%}
+#spot li small{margin-left:auto;color:var(--mute);font-size:12px}
+#spot li button.on{background:var(--acc);color:#fff}#spot li button.on small{color:rgba(255,255,255,.8)}
+</style>
 <script>
 {
 const C={email:"azizbicer1@gmail.com",phone:"+90 543 545 65 11",tel:"+905435456511",linkedin:"https://www.linkedin.com/in/azizbicer",medium:"https://medium.com/@azizbicer1",web:"https://polywa.vercel.app",age:25,
@@ -218,17 +276,20 @@ safari:g('linear-gradient(160deg,#5ac8fa,#0a63d8)','<circle cx="12" cy="12" r="9
 contact:g('linear-gradient(160deg,#5ac8fa,#1a73e8)','<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),
 sys:g('linear-gradient(160deg,#9aa0a6,#4b5056)','<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'),
 help:g('linear-gradient(160deg,#9aa0a6,#4b5056)','<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17v.5"/>'),
+terminal:g('linear-gradient(160deg,#4a4a50,#121214)','<path d="M5 8l4 4-4 4M12 17h7"/>'),
+notes:g('linear-gradient(160deg,#ffe27a,#f5b400)','<path d="M6 4h12v16H6z"/><path d="M9 9h6M9 13h6M9 17h3"/>'),
+dsc:g('linear-gradient(160deg,#3a7bff,#0b1f4b)','<path d="M3 8h7c.8 0 1.2 1.5 1.6 4.5.4 3 .8 5.5 1.4 5.5s1-2.5 1.4-5.5C14.8 9.5 15.2 8 16 8h5"/>'),
 trash:g('linear-gradient(160deg,#e6e6ea,#a8a8b0)','<path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13"/>')};
 /* Widths only matter on desktop. Height is fitted to the content in openApp (fitWin), so readers don't have to scroll;
    windows that hold a viewer (cv, safari, projects) take the full desk height instead. */
-const SIZE={about:[780,560],cv:[820,660],projects:[980,580],exp:[860,580],edu:[700,540],skills:[900,580],polywa:[760,560],safari:[1100,640],contact:[560,420],sys:[440,480],help:[440,300],trash:[420,260]};
+const SIZE={terminal:[700,460],notes:[900,560],dsc:[980,620],about:[780,560],cv:[820,660],projects:[980,580],exp:[860,580],edu:[700,540],skills:[900,580],polywa:[760,560],safari:[1100,640],contact:[560,420],sys:[440,480],help:[440,300],trash:[420,260]};
 const TALL=new Set(['cv','safari','projects']);
 
 /* ---------- Content: TR ---------- */
 const TR={
 desk:'Masaüstü',menus:['Dosya','Düzen','Görünüm','Git','Pencere','Yardım'],
-note:'<b>Merhaba, ben Aziz.</b>Bu benim masaüstüm. Klasörlere çift tıkla ya da Dock’tan bir uygulama aç. CV’mi <b style="display:inline;font-size:inherit">Özgeçmiş.pdf</b>’ten indirebilirsin.',
-t:{about:'Hakkımda',cv:'Özgeçmiş.pdf',projects:'Projeler',exp:'Deneyim',edu:'Eğitim',skills:'Yetenekler',polywa:'Polywa',safari:'Safari',contact:'İletişim',sys:'Bu Profil Hakkında',help:'Yardım',trash:'Çöp Sepeti'},
+note:'<b>Merhaba, ben Aziz.</b>Bu benim masaüstüm. Klasörlere çift tıkla ya da Dock’tan bir uygulama aç. <b style="display:inline;font-size:inherit">DSC Analyzer</b>’da bir pike tıklayıp kristalliği hesaplayabilirsin (temsili veri). CV’mi <b style="display:inline;font-size:inherit">Özgeçmiş.pdf</b>’ten indirebilirsin.',
+t:{about:'Hakkımda',cv:'Özgeçmiş.pdf',projects:'Projeler',exp:'Deneyim',edu:'Eğitim',skills:'Yetenekler',polywa:'Polywa',safari:'Safari',contact:'İletişim',sys:'Bu Profil Hakkında',help:'Yardım',trash:'Çöp Sepeti',terminal:'Terminal',notes:'Notlar',dsc:'DSC Analyzer'},
 icons:{cv:'Özgeçmiş.pdf',about:'Hakkımda.txt',projects:'Projeler',exp:'Deneyim',edu:'Eğitim',skills:'Yetenekler',polywa:'Polywa.app'},
 close:'Kapat',min:'Küçült',max:'Büyüt',
 ctx:{newFolder:'Yeni Klasör',open:'Aç',info:'Bilgi Al',dl:'PDF indir',wall:'Masaüstü arka planını değiştir',lang:'English',sort:'Simgeleri düzenle',closeAll:'Tüm pencereleri kapat',showDesk:'Masaüstünü göster',keep:'Dock’ta Tut',quit:'Çık'},
@@ -264,7 +325,7 @@ li:['Malzeme kütüphanesi: polimer sayfaları, ticari isimler, malzeme karşıl
 {id:'tubitak',n:'TÜBİTAK 2209-B',c:'#e5383b',tag:'Ar-Ge projesi · proje yürütücüsü',bg:'linear-gradient(120deg,#e5383b,#8f1d2c)',
 d:'“Keten Yağının Polikarbonat/Akrilonitril Bütadien Stiren (PC/ABS) Kompozitlerin Özelliklerine Etkisinin Araştırılması”. Demo Plastik’te staj döneminde yürütüldü, ardından bitirme projesi olarak sürdürüldü. Amaç, PC/ABS parçalarının işlenebilirliğini ve enerji verimliliğini artırmaktı.',
 li:['Proje yürütücüsü olarak planlama ve deney tasarımı','SEM ile yüzey morfolojisi incelemesi','DSC ve TGA ile termal karakterizasyon','FTIR ile kimyasal yapı değişimlerinin belirlenmesi','Çekme ve darbe testleriyle mekanik performans değerlendirmesi','Endüstri ile üniversite arasında ortak çalışma']},
-{id:'dsc',n:'Burpol DSC Analyzer',c:'#1e6bff',tag:'Fabrika içi uygulama',bg:'linear-gradient(120deg,#0b1f4b,#1e6bff)',
+{id:'dsc',demo:1,n:'Burpol DSC Analyzer',c:'#1e6bff',tag:'Fabrika içi uygulama',bg:'linear-gradient(120deg,#0b1f4b,#1e6bff)',
 d:'Shimadzu DSC-60 Plus’tan alınan pik sıcaklığı ve entalpi değerleriyle polimer bileşimini hızlıca hesaplayan sade bir laboratuvar aracı.',
 li:['Girdi: malzeme adı, pik sıcaklığı, entalpi','Sonuç doğrudan bileşim olarak, ör. %98 PP · %2 PE','Sıcaklık aralığı → malzeme eşleşmeleri ayarlardan değiştirilebilir','Analiz geçmişi ve rapor çıktısı']},
 {id:'kul',n:'Kül / Dolgu Takip',c:'#34c759',tag:'Fabrika içi uygulama',bg:'linear-gradient(120deg,#0b8f7a,#34d3b0)',
@@ -282,8 +343,18 @@ li:['Kişisel yazıcıda prototip baskılar','Üniversitede kalıp tasarımı ç
 contactSub:'Kalite, proses, Ar-Ge veya kompozit malzeme pozisyonları için konuşmaya açığım.',
 sys:[['Sürüm','2026 · Kalite Mühendisi'],['İşlemci','4 ekstrüzyon hattı @ Burpol'],['Bellek','PP, ABS, PA, cam elyaf, mineral dolgu'],['Sensörler','MFI · DSC · FTIR'],['Seri no','BTÜ 2020–2025'],['Konum','Bursa, Türkiye'],['Güncelleme','Kompozit malzemeler, indiriliyor…']],
 sysRole:'Polimer Malzeme Mühendisi',
-help:'<h1 style="font-size:24px">Nasıl gezilir?</h1><p>Masaüstündeki klasör ve dosyalara çift tıkla (telefonda tek dokunuş yeter) ya da alttaki Dock’u kullan.</p><p>Pencereleri başlık çubuğundan sürükleyebilir; kırmızı ile kapatır, sarı ile küçültür, yeşil ile büyütürsün. Sağ üstten dili değiştirebilirsin.</p>',
+help:'<h1 style="font-size:24px">Nasıl gezilir?</h1><p>Masaüstündeki klasör ve dosyalara çift tıkla (telefonda tek dokunuş yeter) ya da alttaki Dock’u kullan.</p><p>Pencereleri başlık çubuğundan sürükleyebilir; kırmızı ile kapatır, sarı ile küçültür, yeşil ile büyütürsün. Pencerenin sağ alt köşesinden boyutunu değiştirebilirsin. Sağ üstten dili değiştirebilirsin.</p><p>Aramak için büyütece tıkla ya da <b>⌘K / Ctrl+K</b>. Terminal’i seversen orada <b>help</b> yaz.</p>',
 trash:['Çöp Sepeti boş.','Yarım kalan iş yok.'],
+term:{welcome:'aziz@masaustu ~ % komut listesi için help yaz.',hint:'Tab tamamlar, ↑ önceki komut.',
+help:[['whoami','ben kimim'],['experience','iş deneyimi'],['education','eğitim'],['skills','malzemeler, testler, araçlar'],['projects','projeler'],['learning','şu an öğrendiklerim'],['contact','iletişim'],['ls','masaüstündekiler'],['open <uygulama>','dsc, projeler, cv, notlar, polywa, iletisim'],['lang en|tr','dili değiştir'],['date','İstanbul saati'],['clear','ekranı temizle']],
+notFound:'komut bulunamadı',opening:'açılıyor',sudo:'Bu masaüstünde yetki kalite onayından geçer. Talebin kayda alındı.',openHint:'Ayrıntı için: open projeler'},
+dsc:{sample:'Numune',samples:['PP, PE izli geri dönüşüm (temsili)','PP homopolimer (temsili)','%30 talk dolgulu PP (temsili)'],rep:'Temsili veri · 10 °C/dk · ikinci ısıtma',
+hint:'Bir pike tıkla ya da eğri üzerinde sürükleyerek integrasyon aralığını seç. Klavyede ← → pikler arasında gezer.',peak:'Pik',onset:'Başlangıç',area:'ΔHm',xc:'Kristallik',
+dh0:'ΔH°m (%100 kristal)',filler:'Dolgu oranı',fillerHint:'kül sonucundan',comp:'PE izi',compHint:'temsili kalibrasyon: saf PE referansı',
+reset:'Sıfırla',csv:'CSV indir',xAxis:'Sıcaklık (°C)',yAxis:'Isı akışı (W/g) · endo aşağı',formula:'Xc = ΔHm / (ΔH°m · (1 − dolgu))',
+source:'ΔH°m: TA Instruments TN048 (Wunderlich, 1990). Eğriler sentetik; fabrika ya da müşteri verisi değildir.',demo:'Web demosunu aç'},
+nUi:{read:'Medium’da oku',contents:'Başlıklar',lang:''},
+spot:{ph:'Uygulama ya da proje ara',app:'Uygulama',proj:'Proje',none:'Sonuç yok'},
 dl:{btn:'PDF indir',title:'CV’yi indir',intro:'İndirmeden önce adını yazar mısın? Kimlerin indirdiğini görmek istiyorum.',name:'Ad Soyad',company:'Şirket (isteğe bağlı)',kvkk:'Adın ve şirket bilgin yalnızca CV’mi kimlerin indirdiğini görmem için saklanır; başka amaçla kullanılmaz ve kimseyle paylaşılmaz (KVKK).',go:'İndir',cancel:'Vazgeç',busy:'Hazırlanıyor…'},
 cv:{role:'Kalite Mühendisi · Polimer Malzeme Mühendisi',loc:'Bursa, Türkiye',age:C.age+' yaş',
 summary:['Özet','Polimer Malzeme Mühendisliği mezunu kalite mühendisi. Ekim 2025’ten beri PP ve mühendislik plastikleri üreten bir fabrikada dört ekstrüzyon hattının laboratuvar testlerini, giriş kalite kontrolünü ve reçete düzeltmelerini yürütüyorum. Geri dönüştürülmüş PP, PA, ABS ile talk ve cam elyaf takviyeli malzemelerle çalışıyorum. Lisans döneminde TÜBİTAK 2209-B projesinin yürütücüsü olarak termal, mekanik ve kimyasal karakterizasyon çalışmaları yaptım.'],
@@ -300,8 +371,8 @@ langs:['Diller',['Türkçe – Ana dil','İngilizce – Profesyonel çalışma y
 /* ---------- Content: EN ---------- */
 const EN={
 desk:'Desktop',menus:['File','Edit','View','Go','Window','Help'],
-note:'<b>Hi, I’m Aziz.</b>This is my desktop. Double-click a folder or open an app from the Dock. You can download my CV from <b style="display:inline;font-size:inherit">Resume.pdf</b>.',
-t:{about:'About Me',cv:'Resume.pdf',projects:'Projects',exp:'Experience',edu:'Education',skills:'Skills',polywa:'Polywa',safari:'Safari',contact:'Contact',sys:'About This Profile',help:'Help',trash:'Trash'},
+note:'<b>Hi, I’m Aziz.</b>This is my desktop. Double-click a folder or open an app from the Dock. In <b style="display:inline;font-size:inherit">DSC Analyzer</b> you can click a peak and get the crystallinity (representative data). You can download my CV from <b style="display:inline;font-size:inherit">Resume.pdf</b>.',
+t:{about:'About Me',cv:'Resume.pdf',projects:'Projects',exp:'Experience',edu:'Education',skills:'Skills',polywa:'Polywa',safari:'Safari',contact:'Contact',sys:'About This Profile',help:'Help',trash:'Trash',terminal:'Terminal',notes:'Notes',dsc:'DSC Analyzer'},
 icons:{cv:'Resume.pdf',about:'About.txt',projects:'Projects',exp:'Experience',edu:'Education',skills:'Skills',polywa:'Polywa.app'},
 close:'Close',min:'Minimize',max:'Zoom',
 ctx:{newFolder:'New Folder',open:'Open',info:'Get Info',dl:'Download PDF',wall:'Change Desktop Background',lang:'Türkçe',sort:'Clean Up',closeAll:'Close All Windows',showDesk:'Show Desktop',keep:'Keep in Dock',quit:'Quit'},
@@ -337,7 +408,7 @@ li:['Materials library: polymer pages, trade names, material comparison','Materi
 {id:'tubitak',n:'TÜBİTAK 2209-B',c:'#e5383b',tag:'R&D project · project lead',bg:'linear-gradient(120deg,#e5383b,#8f1d2c)',
 d:'“Investigation of the Effect of Linseed Oil on the Properties of Polycarbonate/Acrylonitrile Butadiene Styrene (PC/ABS) Composites.” Carried out during the internship at Demo Plastik and continued as my graduation project. The aim was to improve the processability and energy efficiency of PC/ABS parts.',
 li:['Planning and experimental design as project lead','Surface morphology by SEM','Thermal characterization by DSC and TGA','Chemical structure changes by FTIR','Mechanical performance by tensile and impact tests','Joint work between industry and university']},
-{id:'dsc',n:'Burpol DSC Analyzer',c:'#1e6bff',tag:'In-house plant tool',bg:'linear-gradient(120deg,#0b1f4b,#1e6bff)',
+{id:'dsc',demo:1,n:'Burpol DSC Analyzer',c:'#1e6bff',tag:'In-house plant tool',bg:'linear-gradient(120deg,#0b1f4b,#1e6bff)',
 d:'A simple lab tool that quickly works out polymer composition from the peak temperature and enthalpy values measured on a Shimadzu DSC-60 Plus.',
 li:['Input: material name, peak temperature, enthalpy','Result shown directly as composition, e.g. 98% PP · 2% PE','Temperature range → material matches editable in settings','Analysis history and report output']},
 {id:'kul',n:'Ash / Filler Tracker',c:'#34c759',tag:'In-house plant tool',bg:'linear-gradient(120deg,#0b8f7a,#34d3b0)',
@@ -355,8 +426,18 @@ li:['Prototype prints on a personal printer','Mold design work at university']}]
 contactSub:'Open to conversations about quality, process, R&D or composite materials roles.',
 sys:[['Version','2026 · Quality Engineer'],['Processor','4 extrusion lines @ Burpol'],['Memory','PP, ABS, PA, glass fiber, mineral fill'],['Sensors','MFI · DSC · FTIR'],['Serial no','BTU 2020–2025'],['Location','Bursa, Türkiye'],['Update','Composite materials, downloading…']],
 sysRole:'Polymer Materials Engineer',
-help:'<h1 style="font-size:24px">How to get around</h1><p>Double-click the folders and files on the desktop (a single tap on a phone) or use the Dock at the bottom.</p><p>Drag windows by the title bar; red closes, yellow minimizes, green zooms. Switch language at the top right.</p>',
+help:'<h1 style="font-size:24px">How to get around</h1><p>Double-click the folders and files on the desktop (a single tap on a phone) or use the Dock at the bottom.</p><p>Drag windows by the title bar; red closes, yellow minimizes, green zooms. Resize a window from its bottom-right corner. Switch language at the top right.</p><p>To search, click the magnifier or press <b>⌘K / Ctrl+K</b>. If you like terminals, type <b>help</b> in Terminal.</p>',
 trash:['Trash is empty.','No unfinished work.'],
+term:{welcome:'aziz@desktop ~ % type help for the command list.',hint:'Tab completes, ↑ recalls.',
+help:[['whoami','who I am'],['experience','work experience'],['education','education'],['skills','materials, tests, tools'],['projects','projects'],['learning','what I am learning'],['contact','contact'],['ls','what is on the desktop'],['open <app>','dsc, projects, cv, notes, polywa, contact'],['lang en|tr','switch language'],['date','Istanbul time'],['clear','clear the screen']],
+notFound:'command not found',opening:'opening',sudo:'On this desktop, privileges go through quality approval. Your request has been logged.',openHint:'For details: open projects'},
+dsc:{sample:'Sample',samples:['Recycled PP with a PE trace (representative)','PP homopolymer (representative)','PP with 30% talc (representative)'],rep:'Representative data · 10 °C/min · second heating',
+hint:'Click a peak, or drag along the curve to set the integration range. On the keyboard, ← → move between peaks.',peak:'Peak',onset:'Onset',area:'ΔHm',xc:'Crystallinity',
+dh0:'ΔH°m (100% crystalline)',filler:'Filler fraction',fillerHint:'from the ash result',comp:'PE trace',compHint:'representative calibration: pure PE reference',
+reset:'Reset',csv:'Download CSV',xAxis:'Temperature (°C)',yAxis:'Heat flow (W/g) · endo down',formula:'Xc = ΔHm / (ΔH°m · (1 − filler))',
+source:'ΔH°m: TA Instruments TN048 (Wunderlich, 1990). The curves are synthetic, not plant or customer data.',demo:'Open the web demo'},
+nUi:{read:'Read on Medium',contents:'Sections',lang:'The articles are in Turkish.'},
+spot:{ph:'Search apps and projects',app:'App',proj:'Project',none:'No results'},
 dl:{btn:'Download PDF',title:'Download my CV',intro:'Before you download, could you tell me your name? I’d like to know who downloads it.',name:'Full name',company:'Company (optional)',kvkk:'Your name and company are stored only so I can see who downloaded my CV. They are not used for anything else or shared with anyone (KVKK / GDPR).',go:'Download',cancel:'Cancel',busy:'Preparing…'},
 cv:{role:'Quality Engineer · Polymer Materials Engineer',loc:'Bursa, Türkiye',age:'Age '+C.age,
 summary:['Professional Summary','Polymer materials engineer working as a quality engineer at a plant that produces PP and engineering plastics. Since October 2025, I have carried out laboratory testing, incoming raw-material inspection and recipe adjustments across four extrusion lines, working with recycled PP, PA, ABS, and talc-filled and glass-fiber-reinforced grades. As an undergraduate, I led a TÜBİTAK 2209-B research project on PC/ABS and completed a long-term R&amp;D internship.'],
@@ -377,7 +458,7 @@ let T=L==='en'?EN:TR;
 
 /* ---------- Window bodies ---------- */
 const job=j=>`<div class="job"><h3>${j.h}</h3><div class="when">${j.w}</div>${j.co?`<p class="co">${j.co}</p>`:''}${ul(j.li)}</div>`;
-const projView=p=>`<div class="pad pj"><span class="tag">${p.tag}</span><div class="big" style="background:${p.bg}">${p.n}</div><p>${p.d}</p>${ul(p.li)}${p.link?`<div class="btns"><button class="btn pri" data-go="safari">${T.openSafari}</button><a class="btn" href="${p.link}" target="_blank" rel="noopener">${bare(p.link)} ↗</a></div>`:''}</div>`;
+const projView=p=>`<div class="pad pj"><span class="tag">${p.tag}</span><div class="big" style="background:${p.bg}">${p.n}</div><p>${p.d}</p>${ul(p.li)}${p.demo?`<div class="btns"><button class="btn pri" data-go="dsc">${T.dsc.demo}</button></div>`:''}${p.link?`<div class="btns"><button class="btn pri" data-go="safari">${T.openSafari}</button><a class="btn" href="${p.link}" target="_blank" rel="noopener">${bare(p.link)} ↗</a></div>`:''}</div>`;
 const body={
 about:()=>`<div class="pad"><div class="hero"><div class="avatar">AB</div><div><h1>Aziz Ahmet Biçer</h1><p class="sub">${T.role}</p><div class="chips">${T.chips.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div></div>
 <div class="facts">${[...T.facts,[T.lPhone,`<a href="tel:${C.tel}">${C.phone}</a>`],[T.lMail,`<a href="mailto:${C.email}">${C.email}</a>`]].map(x=>`<div><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>
@@ -388,7 +469,7 @@ exp:()=>`<div class="pad"><h1>${T.expTitle}</h1><p class="sub">${T.expSub}</p><d
 edu:()=>`<div class="pad"><h1>${T.eduTitle}</h1><p class="sub">${T.eduSub}</p><div class="tl">${T.edus.map(job).join('')}</div></div>`,
 skills:()=>{const s=(t,a)=>`<div class="card"><h3>${t}</h3><div class="chips">${a.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div>`,l=T.langs;
 return `<div class="pad"><h1>${T.skTitle}</h1><p class="sub">${T.skSub}</p><div class="grid2">${T.sk.map(x=>s(x[0],x[1])).join('')}
-<div class="card"><h3>${l[0]}</h3><div class="row"><span>${l[1]}</span><span>${l[2]}</span></div><div class="meter"><i style="width:100%"></i></div><div class="row"><span>${l[3]}</span><span>${l[4]}</span></div><div class="meter"><i style="width:72%"></i></div><p style="font-size:13px;color:var(--mute);margin:0">${l[5]}</p></div>
+<div class="card"><h3>${l[0]}</h3><div class="row"><b>${l[1]}</b><span>${l[2]}</span></div><div class="row" style="margin-top:6px"><b>${l[3]}</b><span>${l[4]}</span></div><p style="font-size:13px;color:var(--mute);margin:6px 0 0">${l[5]}</p></div>
 </div></div>`},
 projects:()=>`<div class="finder"><nav class="fside"><small>${T.t.projects}</small>${T.projects.map((p,i)=>`<button class="fi${i?'':' act'}" data-p="${p.id}"><i style="background:${p.c}"></i>${p.n}</button>`).join('')}</nav><div class="fmain"></div></div>`,
 polywa:()=>projView(T.projects[0]),
@@ -398,7 +479,14 @@ contact:()=>{const R=[[T.lPhone,C.phone,'tel:'+C.tel],[T.lMail,C.email,'mailto:'
 return `<div class="pad"><h1>${T.t.contact}</h1><p class="sub">${T.contactSub}</p>${R.map(x=>`<div class="card" style="margin-bottom:8px"><div style="color:var(--mute);font-size:13px">${x[0]}</div><a href="${x[2]}"${x[2].startsWith('http')?' target="_blank" rel="noopener"':''}>${x[1]}</a></div>`).join('')}</div>`},
 sys:()=>`<div class="aboutm"><div class="avatar">AB</div><h2 style="margin:0;font-size:22px">Aziz Ahmet Biçer</h2><div style="color:var(--mute)">${T.sysRole}</div><dl>${T.sys.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div>`,
 help:()=>`<div class="pad">${T.help}</div>`,
-trash:()=>`<div class="pad" style="text-align:center;padding-top:50px"><p style="margin:0 auto">${T.trash[0]}</p><p class="sub" style="margin:0 auto">${T.trash[1]}</p></div>`};
+trash:()=>`<div class="pad" style="text-align:center;padding-top:50px"><p style="margin:0 auto">${T.trash[0]}</p><p class="sub" style="margin:0 auto">${T.trash[1]}</p></div>`,
+terminal:()=>`<div class="term"><div class="tlog"></div><form><span class="ps">${L==='en'?'aziz@desktop':'aziz@masaustu'} ~ %</span><input aria-label="Terminal" autocomplete="off" autocapitalize="off" spellcheck="false"></form></div>`,
+notes:()=>`<div class="finder notes"><nav class="fside"><small>Medium</small>${ARTICLES.map((a,i)=>`<button class="fi nt${i?'':' act'}" data-n="${i}"><b>${a.t}</b><span>${a.d[L]}</span></button>`).join('')}</nav><div class="fmain"></div></div>`,
+dsc:()=>{const t=T.dsc;return `<div class="dsc"><div class="dtop"><label>${t.sample}<select name="s">${t.samples.map((x,i)=>`<option value="${i}">${x}</option>`).join('')}</select></label><span class="dtag">${t.rep}</span></div>
+<div><div class="dplot"><svg viewBox="0 0 640 300" role="img" tabindex="0" aria-label="${T.t.dsc}. ${t.hint}"></svg></div><p class="dhint">${t.hint}</p></div>
+<div class="dside"><dl class="dout"></dl><label>${t.dh0}<select name="p">${Object.keys(DH0).map(p=>`<option value="${p}">${p} · ${DH0[p]} J/g</option>`).join('')}</select></label>
+<label>${t.filler} <em>(${t.fillerHint})</em><input type="range" min="0" max="0.5" step="0.01"></label>
+<p class="f">${t.formula}</p><p class="f">${t.source}</p><div class="btns"><button class="btn" data-csv>${t.csv}</button><button class="btn" data-reset>${t.reset}</button></div></div></div>`}};
 
 function cvDoc(){const c=T.cv,sec=(t,h)=>`<h3>${t}</h3>${h}`,ent=(b,s)=>`<div class="ent"><b>${b}</b>${s?`<span>${s}</span>`:''}</div>`;
 const xp=w=>sec(w[0],ent(w[1],w[2])+`<p class="org">${w[3]}</p>`+ul(w[4]));
@@ -442,6 +530,109 @@ function done(a,f){a.finished.then(f,()=>{})}
 function centerOf(t){const r=t.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}
 function launcher(id){const d=dock.querySelector(`.dk[data-id="${id}"]`);return d&&d.offsetParent?d:null}
 
+/* ---------- Medium articles (from medium.com/feed/@azizbicer1) ---------- */
+const M_='https://medium.com/@azizbicer1/';
+const ARTICLES=[{t:'Türkiye’de Kompozit Malzemelerin Savunma Sanayindeki Rolü',d:{tr:'9 Ağustos 2025',en:'9 Aug 2025'},u:M_+'t%C3%BCrkiyede-kompozit-malzemelerin-savunma-sanayindeki-rol%C3%BC-0c67cde9afb2',lead:'Türkiye’nin savunma sanayii son yıllarda büyük bir dönüşüm geçiriyor. Bu dönüşümün merkezinde, kompozit malzemeler gibi ileri malzeme teknolojileri yer alıyor.',h:['Kompozit Malzeme Nedir? Temel Tanım ve Türleri','Savunma Sanayiinde Kompozit Malzemelerin Avantajları','Türkiye’de Kompozit Malzemelerin Kullanıldığı Önemli Projeler','Yerli Üretim Kapasitesi, Teknoloji Transferi ve Ar-Ge Faaliyetleri']},{t:'Polimerlerin Gizemli Dünyasını Aydınlatmak: Karakterizasyon Tekniklerine Samimi Bir Bakış',d:{tr:'25 Temmuz 2025',en:'25 Jul 2025'},u:M_+'polimerlerin-gizemli-d%C3%BCnyas%C4%B1n%C4%B1-ayd%C4%B1nlatmak-karakterizasyon-tekniklerine-samimi-bir-bak%C4%B1%C5%9F-ec3a2f2bf580',lead:'Hayatımızın her yerinde polimerler var, değil mi? Kullandığımız plastik su şişelerinden, giydiğimiz kıyafetlere, hatta tıbbi cihazlara kadar her yerdeler.',h:['Polimerlerin Kalbini Dinlemek: Termal Analiz Yöntemleri','Kimyasal Parmak İzleri: Spektroskopik Yöntemler','Boyutları Anlamak: Kromatografik Yöntemler','Yüzeyleri Keşfetmek: Mikroskobik Yöntemler','Güç ve Esneklik: Mekanik Testler']},{t:'Kompozitler ve Otomotiv Sektörü',d:{tr:'18 Temmuz 2025',en:'18 Jul 2025'},u:M_+'kompozitler-ve-otomotiv-sekt%C3%B6r%C3%BC-b98ebca1ae38',lead:'Otomotiv dünyası, günümüzde büyük bir dönüşümün eşiğinde durur.',h:['Kompozit Malzemeler Nedir? Temel Bilgiler','Neden Otomotiv? Kompozitlerin Avantajları ve Getirileri','Otomotivde Kullanılan Başlıca Kompozit Türleri ve Uygulamaları','Kompozitlerin Zorlukları ve Çözüm Arayışları']},{t:'Polimer Geri Dönüşümü ve Sürdürülebilirlik',d:{tr:'11 Temmuz 2025',en:'11 Jul 2025'},u:M_+'polimer-geri-d%C3%B6n%C3%BC%C5%9F%C3%BCm%C3%BC-ve-s%C3%BCrd%C3%BCr%C3%BClebilirlik-f8ce1e37534d',lead:'Günlük yaşantımızın adeta görünmez kahramanları olan polimerler, aslında plastikler, kauçuklar ve fiberler…',h:['Geri Dönüşüm Yöntemleri: Çeşitlilik ve Potansiyel','Geleceğin Teknolojileri: İnovasyonla Gelen Umut','Döngüsel Ekonomi ve Yaşam Döngüsü Değerlendirmesi (LCA)','Rakamlarla Geri Dönüşüm: Küresel ve Yerel Durum']},{t:'3D Baskıda Polimer Seçimi: PLA mı, ABS mi?',d:{tr:'6 Temmuz 2025',en:'6 Jul 2025'},u:M_+'3d-bask%C4%B1da-polimer-se%C3%A7imi-pla-m%C4%B1-abs-mi-bir-polimer-m%C3%BChendisinin-kapsaml%C4%B1-k%C4%B1lavuzu-31b2d63c75d2',lead:'',h:[]}];
+function notesInit(el){const m=el.querySelector('.fmain');
+const show=(i,a)=>{const x=ARTICLES[i];m.innerHTML=`<div class="pad nview"><div class="meta">Medium · ${x.d[L]}</div><h1 style="font-size:24px">${x.t}</h1>${x.lead?`<p>${x.lead}</p>`:''}${x.h.length?`<h2>${T.nUi.contents}</h2><ol>${x.h.map(h=>`<li>${h}</li>`).join('')}</ol>`:''}${T.nUi.lang?`<p class="sub" style="margin-top:12px">${T.nUi.lang}</p>`:''}<div class="btns"><a class="btn pri" href="${x.u}" target="_blank" rel="noopener">${T.nUi.read} ↗</a></div></div>`;m.scrollTop=0;
+if(a&&!RM())anim(m,[{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:180,easing:OUT});el.querySelectorAll('.fi').forEach(b=>b.classList.toggle('act',+b.dataset.n===i))};
+el.querySelectorAll('.fi').forEach(b=>b.onclick=()=>{if(!b.classList.contains('act'))show(+b.dataset.n,1)});show(0)}
+
+/* ---------- Terminal ---------- */
+function termInit(el){const t=T.term,box=el.querySelector('.term'),log=box.querySelector('.tlog'),f=box.querySelector('form'),inp=f.querySelector('input'),ps=f.querySelector('.ps').textContent;let hist=[],hi=0;
+const say=h=>{const d=document.createElement('div');d.innerHTML=h;log.appendChild(d);box.scrollTop=box.scrollHeight};
+const apps={dsc:'dsc',cv:'cv',ozgecmis:'cv',resume:'cv',projeler:'projects',projects:'projects',notlar:'notes',notes:'notes',polywa:'polywa',safari:'safari',iletisim:'contact',contact:'contact',deneyim:'exp',experience:'exp',egitim:'edu',education:'edu',yetenekler:'skills',skills:'skills',hakkimda:'about',about:'about',terminal:'terminal'};
+const line=(a,b)=>`<div class="hl"><b class="k">${esc(a)}</b><span>${b}</span></div>`;
+const C2={help:()=>t.help.map(x=>line(x[0],x[1])).join('')+`<span class="m">${t.hint}</span>`,
+whoami:()=>`<b>Aziz Ahmet Biçer</b> · ${T.role}\n${T.aboutP[0]}`,
+experience:()=>T.jobs.map(j=>`<b class="k">${j.h}</b>\n<span class="m">${j.w}</span>`).join('\n\n'),
+education:()=>T.edus.map(j=>`<b class="k">${j.h}</b>\n<span class="m">${j.w}</span>`).join('\n\n'),
+skills:()=>T.sk.map(x=>line(x[0],x[1].join(', '))).join(''),
+projects:()=>T.projects.map(p=>line(p.n,p.tag)).join('')+`<span class="m">${t.openHint}</span>`,
+learning:()=>T.learn.map(x=>'· '+x).join('\n'),
+contact:()=>line(T.lPhone,`<a href="tel:${C.tel}">${C.phone}</a>`)+line(T.lMail,`<a href="mailto:${C.email}">${C.email}</a>`)+line('LinkedIn',`<a href="${C.linkedin}" target="_blank" rel="noopener">${bare(C.linkedin)}</a>`)+line('Medium',`<a href="${C.medium}" target="_blank" rel="noopener">${bare(C.medium)}</a>`),
+ls:()=>Object.values(T.icons).join('   '),
+date:()=>new Date().toLocaleString(L==='en'?'en-GB':'tr-TR',{timeZone:'Europe/Istanbul',dateStyle:'full',timeStyle:'medium'})+' (İstanbul)',
+clear:()=>{log.innerHTML='';return null}};
+const norm=v=>v.toLowerCase().replace(/[çğıöşü]/g,c=>({ç:'c',ğ:'g',ı:'i',ö:'o',ş:'s',ü:'u'}[c]));
+const run=raw=>{const v=raw.trim();say(`<span class="ps">${ps}</span> ${esc(v)}`);if(!v)return;hist.push(v);hi=hist.length;
+const [c0,...rest]=v.split(/\s+/),c=norm(c0),arg=norm(rest.join(' '));
+if(c==='sudo'){say(t.sudo);return}
+if(c==='open'||c==='ac'){const id=apps[arg];if(id){say(`<span class="m">${t.opening}: ${T.t[id]}</span>`);openApp(id)}else say(`open: ${esc(arg)}: ${t.notFound}`);return}
+if(c==='lang'&&(arg==='en'||arg==='tr')){setLang(arg);return}
+const fn=C2[c];if(!fn){say(`zsh: ${t.notFound}: ${esc(c0)}`);return}const o=fn();if(o!=null)say(o)};
+f.onsubmit=e=>{e.preventDefault();run(inp.value);inp.value=''};
+inp.addEventListener('keydown',e=>{
+if(e.key==='ArrowUp'&&hist.length){e.preventDefault();hi=Math.max(0,hi-1);inp.value=hist[hi]}
+else if(e.key==='ArrowDown'&&hist.length){e.preventDefault();hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||''}
+else if(e.key==='Tab'){e.preventDefault();const v=norm(inp.value),pool=v.startsWith('open ')?Object.keys(apps).map(a=>'open '+a):[...Object.keys(C2),'open','lang','sudo'],m=pool.filter(x=>x.startsWith(v));if(m.length===1)inp.value=m[0]+(v.startsWith('open ')?'':' ');else if(m.length>1)say(m.join('   '))}});
+box.addEventListener('click',e=>{if(!e.target.closest('a')&&!getSelection().toString())inp.focus({preventScroll:true})});
+say(`<span class="m">${t.welcome}</span>`);if(!quiet)setTimeout(()=>inp.focus({preventScroll:true}),RM()?0:320)}
+
+/* ---------- DSC Analyzer: web demo of the plant tool, on synthetic curves ---------- */
+/* Melting peaks are asymmetric Gaussians on a sloping baseline, 10 °C/min, endo down. Every number on
+   screen is computed from the curve (integration against a straight baseline), never copied from these
+   parameters. ΔH°m (100% crystalline): PP 207, PE 293 J/g, TA Instruments TN048 (after Wunderlich 1990). */
+const D0=40,D1=200,DS=.25,BETA=10/60,DH0={PP:207,PE:293},PE_REF=190;
+const SAMPLES=[{peaks:[{tp:127.5,sl:4.2,sh:1.8,dh:4.2},{tp:163.5,sl:6.5,sh:2.4,dh:86}],filler:0,slope:-.0009},{peaks:[{tp:165,sl:6,sh:2.2,dh:97}],filler:0,slope:-.0008},{peaks:[{tp:166,sl:6.2,sh:2.3,dh:64}],filler:.3,slope:-.0007}];
+function dscCurve(s){const n=Math.round((D1-D0)/DS)+1,Tt=new Float64Array(n),q=new Float64Array(n);let seed=7;const rnd=()=>((seed=seed*16807%2147483647)/2147483647-.5);
+for(let i=0;i<n;i++){const t=D0+i*DS;let v=-.06+s.slope*(t-D0);for(const p of s.peaks){const sg=t<p.tp?p.sl:p.sh,A=p.dh*BETA/(Math.sqrt(Math.PI)/2*(p.sl+p.sh));v-=A*Math.exp(-(((t-p.tp)/sg)**2))}Tt[i]=t;q[i]=v+rnd()*.0016}return{T:Tt,q}}
+const dIdx=(c,t)=>Math.max(0,Math.min(c.T.length-1,Math.round((t-D0)/DS)));
+function integ(c,ta,tb){const i=dIdx(c,Math.min(ta,tb)),j=dIdx(c,Math.max(ta,tb));if(j-i<4)return null;const qa=c.q[i],qb=c.q[j],base=k=>qa+(qb-qa)*(k-i)/(j-i);
+let area=0,depth=-1e9,kp=i;for(let k=i;k<=j;k++){const d=base(k)-c.q[k];area+=d*DS;if(d>depth){depth=d;kp=k}}
+let sl=0,ki=kp;for(let k=i+1;k<kp;k++){const g=(base(k)-c.q[k]-(base(k-1)-c.q[k-1]))/DS;if(g>sl){sl=g;ki=k}}
+const onset=sl>0?c.T[ki]-(base(ki)-c.q[ki])/sl:c.T[i];return{i,j,a:c.T[i],b:c.T[j],peak:c.T[kp],kp,onset,dh:area/BETA}}
+function peakWin(s,t){let b=null;for(const p of s.peaks)if(!b||Math.abs(p.tp-t)<Math.abs(b.tp-t))b=p;if(!b||Math.abs(b.tp-t)>18)return null;return[b.tp-b.sl*3.4,b.tp+b.sh*4]}
+const polyAt=p=>p<145?'PE':'PP';
+function dscInit(el){const t=T.dsc,root=el.querySelector('.dsc'),svg=root.querySelector('svg'),sel=root.querySelector('select[name=s]'),ps=root.querySelector('select[name=p]'),fl=root.querySelector('input[type=range]'),out=root.querySelector('.dout');
+const W=640,H=300,P={l:54,r:14,t:14,b:40},iw=W-P.l-P.r,ih=H-P.t-P.b,NS='http://www.w3.org/2000/svg',loc=L==='en'?'en-GB':'tr-TR';
+const n=(v,d=1)=>v.toLocaleString(loc,{minimumFractionDigits:d,maximumFractionDigits:d});
+let si=0,s,c,qmin,qmax,range=null,poly=null,filler=0,raf=0,tmr=0,trace,area,base,mk,mt,mo;
+const X=v=>P.l+(v-D0)/(D1-D0)*iw,Y=q=>P.t+(qmax-q)/(qmax-qmin)*ih;
+const mkEl=(tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e};
+function load(k,intro){si=k;s=SAMPLES[k];c=dscCurve(s);filler=s.filler;poly=null;fl.value=filler;
+let lo=1e9,hi=-1e9;for(const v of c.q){if(v<lo)lo=v;if(v>hi)hi=v}const pd=(hi-lo)*.08;qmin=lo-pd;qmax=hi+pd;
+svg.textContent='';for(let v=40;v<=200;v+=20){mkEl('line',{class:'gl',x1:X(v),x2:X(v),y1:P.t,y2:P.t+ih});mkEl('text',{class:'tx',x:X(v),y:P.t+ih+16,'text-anchor':'middle'}).textContent=v}
+mkEl('text',{class:'tx',x:P.l+iw,y:H-6,'text-anchor':'end'}).textContent=t.xAxis;mkEl('text',{class:'tx',transform:`translate(16 ${P.t+ih/2}) rotate(-90)`,'text-anchor':'middle'}).textContent=t.yAxis;
+area=mkEl('path',{class:'ar'});base=mkEl('line',{class:'bl'});mk=mkEl('line',{class:'mk'});mo=mkEl('line',{class:'mk','stroke-dasharray':'2 3'});mt=mkEl('text',{class:'mt','text-anchor':'middle'});
+let d='';for(let i=0;i<c.T.length;i+=2)d+=(i?'L':'M')+X(c.T[i]).toFixed(1)+' '+Y(c.q[i]).toFixed(1);trace=mkEl('path',{class:'tr',d});
+const main=s.peaks[s.peaks.length-1],win=peakWin(s,main.tp);cancelAnimationFrame(raf);clearTimeout(tmr);
+if(!intro||RM()){range=win;update();return}
+range=null;update();const len=trace.getTotalLength();trace.style.strokeDasharray=len;trace.animate([{strokeDashoffset:len},{strokeDashoffset:0}],{duration:900,easing:'cubic-bezier(.4,0,.2,1)'});
+tmr=setTimeout(()=>{const t0=performance.now(),st=now=>{const p=Math.min(1,(now-t0)/700),e=1-(1-p)**3;range=[win[0],win[0]+(win[1]-win[0])*e];update();if(p<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)},950)}
+function update(){const r=range?integ(c,range[0],range[1]):null,hide=e=>e.setAttribute('visibility','hidden'),show=e=>e.setAttribute('visibility','visible');
+if(!r){[area,base,mk,mo,mt].forEach(hide);out.innerHTML=row(t.xc,'—','big')+row(t.area,'—')+row(t.peak,'—')+row(t.onset,'—');return}
+let d='';for(let k=r.i;k<=r.j;k++)d+=(k===r.i?'M':'L')+X(c.T[k]).toFixed(1)+' '+Y(c.q[k]).toFixed(1);d+=`L${X(r.a).toFixed(1)} ${Y(c.q[r.i]).toFixed(1)}Z`;
+area.setAttribute('d',d);[area,base,mk,mo,mt].forEach(show);
+base.setAttribute('x1',X(r.a));base.setAttribute('y1',Y(c.q[r.i]));base.setAttribute('x2',X(r.b));base.setAttribute('y2',Y(c.q[r.j]));
+const px=X(r.peak);mk.setAttribute('x1',px);mk.setAttribute('x2',px);mk.setAttribute('y1',P.t);mk.setAttribute('y2',Y(c.q[r.kp]));mt.setAttribute('x',Math.min(P.l+iw-30,px));mt.setAttribute('y',P.t+10);mt.textContent=n(r.peak)+' °C';
+const ox=X(Math.max(D0,r.onset));mo.setAttribute('x1',ox);mo.setAttribute('x2',ox);mo.setAttribute('y1',P.t+16);mo.setAttribute('y2',P.t+ih);
+const pol=poly||polyAt(r.peak);ps.value=pol;const xc=r.dh/(DH0[pol]*(1-filler));
+let h=row(t.xc,`${n(xc*100)}<small> %</small>`,'big')+row(t.area,`${n(r.dh)}<small> J/g</small>`)+row(t.peak,`${n(r.peak)}<small> °C</small>`)+row(t.onset,`${n(r.onset)}<small> °C</small>`);
+if(polyAt(r.peak)==='PE')h+=row(t.comp,`≈ ${n(r.dh/PE_REF*100)}<small> % PE</small>`,'big',`${t.compHint}: ${PE_REF} J/g`);out.innerHTML=h;svg._r=r}
+const row=(a,b,cl,sub)=>`<div${cl?` class="${cl}"`:''}><dt>${a}</dt><dd>${b}</dd>${sub?`<dt style="margin-top:2px">${sub}</dt>`:''}</div>`;
+const tAt=e=>{const r=svg.getBoundingClientRect(),px=(e.clientX-r.left)*W/r.width;return Math.max(D0,Math.min(D1,D0+(px-P.l)/iw*(D1-D0)))};
+svg.addEventListener('pointerdown',e=>{cancelAnimationFrame(raf);clearTimeout(tmr);const t0=tAt(e),sx=e.clientX;let moved=false;svg.setPointerCapture(e.pointerId);
+const mv=ev=>{if(Math.abs(ev.clientX-sx)>4)moved=true;if(!moved)return;const t1=tAt(ev);range=[Math.min(t0,t1),Math.max(t0,t1)];poly=null;update()};
+const up=()=>{svg.removeEventListener('pointermove',mv);if(!moved){const w=peakWin(s,t0);if(w){range=w;poly=null;update()}}};
+svg.addEventListener('pointermove',mv);svg.addEventListener('pointerup',up,{once:true})});
+svg.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const pk=s.peaks.map(p=>p.tp),cur=svg._r?svg._r.peak:pk[pk.length-1];let i=pk.findIndex(p=>Math.abs(p-cur)<6);if(i<0)i=pk.length-1;
+range=peakWin(s,pk[(i+(e.key==='ArrowRight'?1:pk.length-1))%pk.length]);poly=null;update()});
+sel.onchange=()=>load(+sel.value,true);ps.onchange=()=>{poly=ps.value;update()};fl.oninput=()=>{filler=+fl.value;update()};
+root.querySelector('[data-reset]').onclick=()=>load(si,false);
+root.querySelector('[data-csv]').onclick=()=>{const r=svg._r,pol=poly||(r?polyAt(r.peak):'PP'),rows=[`# ${T.t.dsc} - ${t.samples[si]}`,`# ${t.rep}`];
+if(r)rows.push(`# range_C=${r.a.toFixed(1)}-${r.b.toFixed(1)}; peak_C=${r.peak.toFixed(1)}; onset_C=${r.onset.toFixed(1)}; dH_J_g=${r.dh.toFixed(2)}; dH0_J_g=${DH0[pol]}; filler=${filler}; Xc_pct=${(r.dh/(DH0[pol]*(1-filler))*100).toFixed(1)}`);
+rows.push('T_C,heat_flow_W_g');for(let i=0;i<c.T.length;i++)rows.push(c.T[i].toFixed(2)+','+c.q[i].toFixed(5));
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='dsc-temsili-'+(si+1)+'.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+el._stop=()=>{cancelAnimationFrame(raf);clearTimeout(tmr)};
+load(0,!quiet)}
+
+/* ---------- Resize from the right edge, bottom edge or corner ---------- */
+function resizable(el){el.querySelectorAll('.rz').forEach(g=>{let on=false,sx,sy,w0,h0;const ex=g.classList.contains('e')||g.classList.contains('se'),ey=g.classList.contains('s')||g.classList.contains('se');
+g.addEventListener('pointerdown',e=>{if(innerWidth<=700||el.classList.contains('max'))return;e.preventDefault();on=true;sx=e.clientX;sy=e.clientY;w0=el.offsetWidth;h0=el.offsetHeight;g.setPointerCapture(e.pointerId)});
+g.addEventListener('pointermove',e=>{if(!on)return;if(ex)el.style.width=Math.max(380,Math.min(desk.clientWidth-el.offsetLeft-4,w0+e.clientX-sx))+'px';if(ey)el.style.height=Math.max(220,Math.min(desk.clientHeight-el.offsetTop-4,h0+e.clientY-sy))+'px'});
+g.addEventListener('pointerup',()=>on=false);g.addEventListener('pointercancel',()=>on=false)})}
+
 /* ---------- Window manager ---------- */
 const desk=document.getElementById('desk');let open={},z=10,n=0,quiet=false;
 const name=document.getElementById('appname');
@@ -450,15 +641,15 @@ function openApp(id,src){if(!body[id])return;if(open[id]){focus(id);return}
 const [aw,ah]=SIZE[id],W=desk.clientWidth,H=desk.clientHeight-90,w=Math.min(aw,W-40),h=Math.min(ah,H-20);
 const el=document.createElement('div');el.className='win';el.id='w-'+id;
 el.style.cssText=`width:${w}px;height:${h}px;left:${Math.max(10,(W-w)/2-120+n*28)}px;top:${Math.max(8,(H-h)/2-20+n*24)}px`;n=(n+1)%6;
-el.innerHTML=`<div class="bar"><div class="lights"><button class="l r" aria-label="${T.close}"></button><button class="l y" aria-label="${T.min}"></button><button class="l g" aria-label="${T.max}"></button></div><div class="ttl">${T.t[id]}</div></div><div class="wb">${body[id]()}</div>`;
+el.innerHTML=`<div class="bar"><div class="lights"><button class="l r" aria-label="${T.close}"></button><button class="l y" aria-label="${T.min}"></button><button class="l g" aria-label="${T.max}"></button></div><div class="ttl">${T.t[id]}</div></div><div class="wb">${body[id]()}</div><div class="rz e"></div><div class="rz s"></div><div class="rz se"></div>`;
 desk.appendChild(el);open[id]=el;fitWin(el,id);
 el.addEventListener('pointerdown',()=>focus(id));
-el.querySelector('.r').onclick=e=>{e.stopPropagation();closeWin(el,id);delete open[id];name.innerHTML='<b>'+T.desk+'</b>';dockState();if(!Object.keys(open).length)try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}};
+el.querySelector('.r').onclick=e=>{e.stopPropagation();el._stop&&el._stop();closeWin(el,id);delete open[id];name.innerHTML='<b>'+T.desk+'</b>';dockState();if(!Object.keys(open).length)try{history.replaceState(null,'',location.pathname+location.search)}catch(_){}};
 el.querySelector('.y').onclick=e=>{e.stopPropagation();minimize(el,id)};
 el.querySelector('.g').onclick=e=>{e.stopPropagation();toggleMax(el)};
 el.querySelector('.bar').ondblclick=e=>{if(!e.target.closest('.l'))toggleMax(el)};
-drag(el);
-if(id==='projects')projInit(el);
+drag(el);resizable(el);
+if(id==='projects')projInit(el);if(id==='notes')notesInit(el);if(id==='terminal')termInit(el);if(id==='dsc')dscInit(el);
 focus(id);if(!quiet)zoomIn(el,src||launcher(id))}
 /* Size the window to its content (up to the free desk area above the Dock) and keep it on screen. */
 function fitWin(el,id){if(innerWidth<=700)return;const W=desk.clientWidth,H=desk.clientHeight-92,wb=el.querySelector('.wb'),c=wb.firstElementChild;
@@ -498,7 +689,7 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t
 const d=e.target.closest('[data-dl]');if(d)askDownload(d.closest('.win'))});
 
 /* ---------- Dock, icons, menus ---------- */
-const dockIds=['about','cv','projects','exp','edu','skills','polywa','safari','contact'];
+const dockIds=['about','cv','projects','exp','edu','skills','dsc','notes','terminal','polywa','safari','contact'];
 const dock=document.getElementById('dock'),ib=document.getElementById('icons');
 function dockState(){dock.querySelectorAll('.dk').forEach(b=>b.classList.toggle('on',!!open[b.dataset.id]))}
 const dk=id=>`<button class="dk" data-id="${id}" aria-label="${T.t[id]}">${IC[id]}<span class="tip">${T.t[id]}</span></button>`;
@@ -532,7 +723,27 @@ document.getElementById('wall').onclick=()=>ib.querySelectorAll('.di').forEach(x
 document.getElementById('logo').onclick=()=>openApp('sys');
 
 const ck=document.getElementById('clock');
-const tick=()=>{ck.textContent=new Date().toLocaleString(L==='en'?'en-GB':'tr-TR',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};setInterval(tick,15000);
+const tick=()=>{ck.textContent=new Date().toLocaleString(L==='en'?'en-GB':'tr-TR',{timeZone:'Europe/Istanbul',weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+(function loop(){setTimeout(()=>{tick();loop()},60050-Date.now()%60000)})();
+
+/* ---------- Spotlight (magnifier, ⌘K / Ctrl+K, or / ) ---------- */
+const spot=document.getElementById('spot'),sq=document.getElementById('spotq'),sr=document.getElementById('spotr');let hits=[],sel=0,spotFrom=null;
+const fold=v=>v.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+function spotList(){const q=fold(sq.value.trim()),S=T.spot,apps=[...dockIds,'trash','sys','help'].map(id=>({id,name:T.t[id],kind:S.app,ic:IC[id]})),
+pr=T.projects.map(p=>({id:'projects',p:p.id,name:p.n,kind:S.proj,ic:IC.projects,extra:p.tag}));
+hits=[...apps,...pr].filter(x=>!q||fold(x.name+' '+(x.extra||'')).includes(q)).slice(0,q?9:7);sel=0;
+sr.innerHTML=hits.length?hits.map((x,i)=>`<li><button role="option" data-i="${i}"${i?'':' class="on"'}>${x.ic}<span>${x.name}</span><small>${x.kind}</small></button></li>`).join(''):`<li><button disabled><span>${S.none}</span></button></li>`;
+sr.querySelectorAll('button[data-i]').forEach(b=>{b.onclick=()=>spotGo(+b.dataset.i);b.onmousemove=()=>mark(+b.dataset.i)})}
+const mark=i=>{sel=i;sr.querySelectorAll('button[data-i]').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))};
+function spotOpen(){spotFrom=document.activeElement;sq.placeholder=T.spot.ph;sq.value='';spot.hidden=false;spotList();sq.focus();if(!RM())spot.firstElementChild.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:160,easing:OUT})}
+function spotClose(){if(spot.hidden)return;spot.hidden=true;spotFrom&&spotFrom.focus&&spotFrom.focus({preventScroll:true})}
+function spotGo(i){const x=hits[i];if(!x)return;spotClose();openApp(x.id);if(x.p){const b=open.projects&&open.projects.querySelector(`.fi[data-p="${x.p}"]`);b&&b.click()}}
+sq.oninput=spotList;
+sq.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(hits.length)mark((sel+(e.key==='ArrowDown'?1:hits.length-1))%hits.length)}else if(e.key==='Enter'){e.preventDefault();spotGo(sel)}else if(e.key==='Escape'){e.preventDefault();spotClose()}};
+spot.addEventListener('pointerdown',e=>{if(e.target===spot)spotClose()});
+document.getElementById('spotbtn').onclick=()=>spot.hidden?spotOpen():spotClose();
+addEventListener('keydown',e=>{const typing=e.target.closest&&e.target.closest('input,textarea,select');
+if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();spot.hidden?spotOpen():spotClose()}else if(e.key==='/'&&!typing&&spot.hidden){e.preventDefault();spotOpen()}});
 
 /* ---------- Context menu (right click / long press) ---------- */
 let ctx=null;const closeCtx=()=>{if(!ctx)return;const c=ctx;ctx=null;c.style.pointerEvents='none';if(RM()){c.remove();return}done(c.animate([{opacity:1},{opacity:0}],{duration:100,easing:'ease-in'}),()=>c.remove())};
