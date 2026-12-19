@@ -6,6 +6,7 @@ import { Avatar } from '../Icons';
 
 type Tab = 'overview' | 'experience' | 'education' | 'skills' | 'contact';
 const TABS: Tab[] = ['overview', 'experience', 'education', 'skills', 'contact'];
+/** The last skills group is the interests (R&D, composites, automotive, defence). */
 const DOT: Record<Tab, string> = { overview: '#ff9f0a', experience: '#0a84ff', education: '#bf5af2', skills: '#30d158', contact: '#ff375f' };
 
 /** "About Me": the CV as a Mac app, a sidebar of sections and a readable page beside it. */
@@ -47,7 +48,7 @@ export default function Me() {
             </dl>
             <h4>{t.open}</h4>
             <p>{c.mail.open}</p>
-            <p className="ab-chips is-soft">{(c.skills.find(([g]) => /ilgi|interest/i.test(g))?.[1] ?? []).map((x) => <span key={x}>{x}</span>)}</p>
+            <p className="ab-chips is-soft">{(c.skills[c.skills.length - 1]?.[1] ?? []).map((x) => <span key={x}>{x}</span>)}</p>
             <div className="ab-row">
               <button type="button" className="ab-btn is-signal" onClick={(e) => open('preview', e.currentTarget)}>{t.cv}</button>
               <button type="button" className="ab-btn" onClick={(e) => open('mail', e.currentTarget)}>{t.mail}</button>
