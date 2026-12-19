@@ -52,11 +52,14 @@ export const SECTION_GROUPS = [
   ] },
 ] as const;
 
-/** Sections shown directly on the desktop strip, in order; `from` is the first width that has room for it. */
+/**
+ * Sections shown directly on the desktop strip, ordered by how much people come for them (aziz, 2026-12-19):
+ * the big content sections first; tools and the rest live in "All sections".
+ * `from` is the first width that has room for it. */
 export const STRIP = [
   { key: 'library', href: '/materials', from: 'md' },
-  { key: 'tools', href: '/tools', from: 'md' },
   { key: 'processes', href: '/processes', from: 'md' },
+  { key: 'troubleshooting', href: '/processes/troubleshooting', from: 'lg' },
   { key: 'testing', href: '/test-methods', from: 'lg' },
   { key: 'quality', href: '/quality', from: 'xl' },
   { key: 'about', href: '/about', from: 'xl' },

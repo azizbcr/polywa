@@ -279,9 +279,6 @@ html.calm-motion .intro-cue-dot { animation: none; }
 [data-in] .odo-col { transform: translateY(calc(var(--d) * -1em)); transition: transform 1.4s var(--ease-in-out) var(--delay, 0ms); }
 .odo-col > span { height: 1em; }
 html.calm-motion [data-in] .odo-col, html.calm-motion [data-in] .plot-line { transition: none; }
-@media (prefers-reduced-motion: reduce) {
-  [data-in] .odo-col, [data-in] .plot-line { transition: none; }
-}
 
 /* ---- Home hero DSC trace (components/brand/HeroDsc). Timing comes from --at / --len set inline. ---- */
 .dsc-trace { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: dsc-draw 2.1s linear 0.25s forwards; }
@@ -295,12 +292,8 @@ html.calm-motion [data-in] .odo-col, html.calm-motion [data-in] .plot-line { tra
   animation: dsc-fill var(--dur-3) var(--ease-out) var(--at) forwards;
 }
 @keyframes dsc-fill { to { background-position: 0 0; } }
-@media (prefers-reduced-motion: reduce) {
-  .dsc-trace { animation: none; stroke-dashoffset: 0; }
-  .dsc-ev { animation: none; opacity: 1; }
-  .dsc-fill { animation: none; background-position: 0 0; }
-  .dsc-pen { display: none; }
-}
+/* Teaching motion (DSC trace, odometers, plot lines) plays even under prefers-reduced-motion, like the
+   defect/test animations; only the site's own calm-motion switch stops it. See PR #123. */
 html.calm-motion .dsc-trace { animation: none; stroke-dashoffset: 0; }
 html.calm-motion .dsc-ev { animation: none; opacity: 1; }
 html.calm-motion .dsc-fill { animation: none; background-position: 0 0; }
@@ -319,9 +312,7 @@ html.calm-motion .dsc-pen { display: none; }
 /* Field log recorder line (components/brand/FieldLog): unrolls downwards like chart paper. */
 .recorder-line { transform: scaleY(0); transform-origin: top; }
 [data-in] > .recorder-line { transform: scaleY(1); transition: transform 1.6s var(--ease-in-out); }
-@media (prefers-reduced-motion: reduce) { [data-in] > .recorder-line { transition: none; } }
 html.calm-motion [data-in] > .recorder-line { transition: none; }
 .axis-line { transform: scaleX(0); transform-origin: left; }
 [data-in] .axis-line { transform: scaleX(1); transition: transform 1.4s var(--ease-in-out); }
-@media (prefers-reduced-motion: reduce) { [data-in] .axis-line { transition: none; } }
 html.calm-motion [data-in] .axis-line { transition: none; }
