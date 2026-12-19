@@ -87,6 +87,8 @@ repeating-radial-gradient(ellipse at 50% 140%,rgba(255,255,255,.05) 0 2px,transp
 .l::after{content:"";position:absolute;inset:-8px}
 .ttl{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:13.5px;pointer-events:none;color:var(--mute)}
 .wb{flex:1;overflow:auto;position:relative}
+/* No visible scrollbars inside windows (they still scroll with wheel, touch and keys) */
+.win *{scrollbar-width:none}.win *::-webkit-scrollbar{display:none}
 @media(max-width:700px){.win{left:6px!important;top:6px!important;width:calc(100% - 12px)!important;height:calc(100% - 100px)!important}}
 </style>
 <div id="desk"></div>
