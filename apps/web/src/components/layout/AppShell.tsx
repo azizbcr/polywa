@@ -94,8 +94,9 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             <span className="md:hidden">
               <PhoneSearch label={tsec('search')} placeholder={tsec('searchPlaceholder')} closeLabel={tcm('close')} />
             </span>
-            <Link href="/recommend" className="hidden items-center rounded-sm bg-ink px-5 py-3 font-display text-ui font-semibold text-white transition-colors duration-200 ease-in-out hover:bg-primary sm:inline-flex dark:bg-primary dark:text-on-primary">
-              {ts('cta')}
+            <Link href="/download" className="btn-brand hidden items-center gap-2 bg-ink px-5 py-3 font-display text-ui font-semibold text-white [--btn-hover:var(--pw-primary)] sm:inline-flex dark:bg-primary dark:text-on-primary dark:[--btn-hover:#fff] dark:hover:text-[#14171A]">
+              <svg aria-hidden viewBox="0 0 20 20" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M10 3v10m-4-4 4 4 4-4M4 17h12" /></svg>
+              {ts('ctaDownload')}
             </Link>
             <span className="md:hidden">{phoneMenu}</span>
           </div>
@@ -139,6 +140,8 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
             </p>
             <p className="mt-5 text-base leading-relaxed text-white/70">{tf('principles')}</p>
             <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1">
+              <Link href="/about" className="inline-block py-1.5 font-semibold text-[#F7782A] hover:underline">{tsec('items.about.title')}</Link>
+              <Link href="/download" className="inline-block py-1.5 font-semibold text-[#F7782A] hover:underline">{tsec('items.download.title')}</Link>
               <Link href="/editorial" className="inline-block py-1.5 font-semibold text-[#F7782A] hover:underline">{tf('editorial')}</Link>
               <Link href="/editorial#faq" className="inline-block py-1.5 font-semibold text-[#F7782A] hover:underline">{tf('faq')}</Link>
             </p>

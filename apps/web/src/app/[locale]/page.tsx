@@ -1,15 +1,14 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { GLOSSARY, MARKETS, polymersForMarket, POLYMER_INDEX, POLYMER_TIPS, PROCESSES, PROCESS_DEFECTS, RECOMMENDER_NEEDS } from '@polywa/content';
+import { GLOSSARY, POLYMER_INDEX, PROCESS_DEFECTS, TEST_METHODS } from '@polywa/content';
+import { CALCULATORS } from '@polywa/calc';
 import { Link } from '@/i18n/navigation';
-import { pick } from '@/lib/content/locale';
-import { dayIndex, tipHref } from '@/lib/content/links';
-import { MarketTile } from '@/components/markets/MarketTile';
-import { MouldingDefectAnimation } from '@/components/defects/MouldingDefectAnimation';
-import { defectAnimLabels } from '@/components/defects/labels';
-import { ProcessGlyph } from '@/components/processes/ProcessGlyph';
 import { SectionIndex } from '@/components/layout/SectionIndex';
 import { pageMeta } from '@/lib/seo';
-import { HomeIntro } from '@/components/home/HomeIntro';
+import { HeroDsc, type HeroCopy } from '@/components/brand/HeroDsc';
+import { FieldLog, type LogEntry } from '@/components/brand/FieldLog';
+import { ScrollStory, type Chapter } from '@/components/brand/ScrollStory';
+import { Reveal } from '@/components/brand/Reveal';
+import { Odometer } from '@/components/brand/Odometer';
 
 export const revalidate = 3600;
 
@@ -20,228 +19,97 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return { ...pageMeta(locale, '', { description: t('description') }), title: { absolute: t('title') } };
 }
 
-/** Quick links under the search box: polymers people open most. */
-const POPULAR = ['pp', 'pa6', 'abs', 'pc', 'peek'];
+/** Real counts from the content packages; the readout band shows these and nothing else. */
+const COUNTS = {
+  polymers: POLYMER_INDEX.length,
+  calculators: CALCULATORS.length,
+  tests: TEST_METHODS.length,
+  defects: PROCESS_DEFECTS.length,
+  terms: GLOSSARY.length,
+};
 
 /**
- * Home. One idea per band: find (hero search + a real value row), the site's index, processes,
- * defects, the quick recommender, applications, notes. No stat strips, no icon-card rows.
+ * Home, three acts: the DSC hero (what Polywa is, in one image), one shift's questions and the tools that
+ * answer them (why it exists), and the app itself told by scrolling (what is inside). Then the readout of
+ * what the library holds and the site index.
  */
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const t = await getTranslations('home2');
-  const tm = await getTranslations('markets');
-  const h = await getTranslations('home3');
-  const k = await getTranslations('home4');
-  const shortAnim = await defectAnimLabels('short-shot');
-
-  // Rotate the notes so a different one leads each day.
-  const start = dayIndex(POLYMER_TIPS.length);
-  const tips = [...POLYMER_TIPS.slice(start), ...POLYMER_TIPS.slice(0, start)].slice(0, 4);
-  const term = GLOSSARY[dayIndex(GLOSSARY.length)]!;
-  const quickNeeds = ['impact', 'heat', 'chemical', 'transparency', 'flexibility', 'weathering', 'food_contact', 'low_cost'];
-  const btn = 'inline-flex items-center justify-center gap-2 rounded-sm px-6 py-3.5 font-display text-ui font-semibold transition-colors';
-  const bleed = 'mx-[calc(50%-50vw)]';
-  const h2 = 'font-display text-4xl font-bold leading-tight lg:text-5xl';
-  const inner = 'mx-auto max-w-6xl px-4 lg:px-8';
-  const defectsBy = (proc: string) => PROCESS_DEFECTS.filter((d) => d.process === proc);
+  const t = await getTranslations('brand.home');
+  const hero = t.raw('hero') as HeroCopy;
+  hero.lead = t('hero.lead', COUNTS);
+  // Arrays come raw from i18n; fill the {count} placeholders with the real numbers.
+  const fill = (s: string) => s.replace(/\{(\w+)\}/g, (m, k: string) => (k in COUNTS ? String(COUNTS[k as keyof typeof COUNTS]) : m));
+  const log = (t.raw('log.entries') as LogEntry[]).map((e) => ({ ...e, a: fill(e.a) }));
+  const chapters = (t.raw('story.chapters') as Chapter[]).map((c) => ({ ...c, title: fill(c.title), body: fill(c.body) }));
+  const h2 = 'font-display text-[2.25rem] font-extrabold leading-[1.02] text-fg lg:text-[3.5rem]';
 
   return (
-    <div className="space-y-20 lg:space-y-28">
-      {/* Opening scene: full-screen 3D "polywa." in a pellet heap; scrolling moves into the page. */}
-      <div className="-mt-5 lg:-mt-10">
-        <HomeIntro scrollLabel={k('introScroll')} />
-      </div>
+    <div className="space-y-24 lg:space-y-36">
+      <HeroDsc copy={hero} />
 
-      {/* Hero: short headline and search top left, quick entries top right. */}
-      <section className={`relative -mt-20 ${bleed} overflow-hidden bg-bg pb-6 lg:-mt-28`}>
-        <div className={`relative z-10 ${inner} grid grid-cols-[minmax(0,1fr)] gap-8 pt-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-16 lg:pt-14`}>
-          <div>
-            <h1 className="max-w-[20ch] font-display text-4xl font-bold leading-[0.98] text-fg sm:text-5xl lg:text-6xl">{t('heroTitle')}</h1>
-            <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-fg-muted">{k('heroLeadShort')}</p>
-            <form action={`/${locale}/search`} method="get" role="search" className="mt-7 flex w-full max-w-xl items-center gap-2 rounded-sm bg-surface p-1.5 pl-4 text-fg shadow-[0_14px_34px_-22px_rgb(0_0_0/0.55)] ring-primary focus-within:ring-2">
-              <label htmlFor="home-q" className="sr-only">{t('searchLabel')}</label>
-              <svg aria-hidden viewBox="0 0 24 24" className="size-5 shrink-0 text-fg-muted" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
-              <input id="home-q" name="q" type="search" autoComplete="off" placeholder={t('searchHint')} className="min-w-0 flex-1 bg-transparent py-2.5 text-base text-fg placeholder:text-fg-muted focus:outline-none" />
-              <button type="submit" className="rounded-sm bg-primary px-5 py-3 font-display text-base font-semibold text-on-primary hover:bg-accent">{t('searchButton')}</button>
-            </form>
-            <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-base">
-              <span className="text-fg-muted">{t('popular')}:</span>
-              {POPULAR.map((slug) => {
-                const p = POLYMER_INDEX.find((x) => x.slug === slug);
-                return p ? (
-                  <Link key={slug} href={`/polymers/${slug}`} className="font-mono text-sm font-medium text-fg underline decoration-fg/30 underline-offset-4 hover:decoration-primary">
-                    {p.abbreviation}
-                  </Link>
-                ) : null;
-              })}
-            </p>
-          </div>
-          <nav aria-label={k('quickNav')} className="hidden lg:block">
-            <ul className="grid grid-cols-2 gap-x-10 pt-3">
-              {([['/polymers', 'qMaterials'], ['/recommend', 'qRecommend'], ['/compare', 'qCompare'], ['/test-methods', 'qTests']] as const).map(([href, key]) => (
-                <li key={key}>
-                  <Link href={href} className="flex min-h-11 items-center gap-3 text-base font-medium text-fg transition-colors hover:text-primary">
-                    <span aria-hidden className="size-2 shrink-0 bg-orange" />
-                    {k(key)}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
+      {/* Act 2: a shift's questions. Header is split: claim left, how to read the log right. */}
+      <section aria-labelledby="log-h">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+          <h2 id="log-h" className={`wide ${h2}`}>{t('log.title')}</h2>
+          <p className="max-w-[48ch] text-lead leading-relaxed text-fg-muted">{t('log.lead')}</p>
+        </div>
+        <div className="mt-12">
+          <FieldLog entries={log} open={t('log.open')} />
+        </div>
+        <p className="mt-4 border-t border-border pt-4 font-mono text-xs text-fg-muted">{t('log.note')}</p>
+      </section>
+
+      {/* Act 3: what is inside the app, by scrolling. */}
+      <section aria-labelledby="story-h">
+        <div className="max-w-3xl">
+          <p className="font-mono text-sm text-fg-muted">{t('story.kicker')}</p>
+          <h2 id="story-h" className={`wide mt-3 ${h2}`}>{t('story.title')}</h2>
+        </div>
+        <div className="mt-8 lg:mt-0">
+          <ScrollStory chapters={chapters} />
         </div>
       </section>
 
-      {/* Index: every section of the site with what it holds. */}
+      {/* Readout: what the library holds, rolled in like counters on a test machine. Real counts only. */}
+      <section aria-labelledby="ro-h" className="mx-[calc(50%-50vw)] border-y border-border bg-surface">
+        <div className="mx-auto max-w-6xl px-4 py-14 lg:px-8 lg:py-20">
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
+            <h2 id="ro-h" className="font-display text-2xl font-bold text-fg">{t('readout.title')}</h2>
+            <p className="font-mono text-xs text-fg-muted">{t('readout.note')}</p>
+          </div>
+          <Reveal as="dl" className="mt-10 grid grid-cols-2 border-l border-t border-border sm:grid-cols-5">
+            {(Object.keys(COUNTS) as (keyof typeof COUNTS)[]).map((k, i) => (
+              <div key={k} className="relative last:col-span-2 sm:last:col-span-1 border-b border-r border-border px-4 pb-5 pt-10 lg:px-6">
+                {/* scale ticks along the top edge of each cell, like a gauge face */}
+                <span aria-hidden className="absolute inset-x-0 top-0 h-2 bg-[repeating-linear-gradient(to_right,var(--pw-border)_0_1px,transparent_1px_8px)]" />
+                <dd className="text-[2.75rem] font-medium leading-none text-fg lg:text-[3.5rem]"><Odometer value={COUNTS[k]} stagger={70 + i * 10} /></dd>
+                <dt className="mt-3 text-sm leading-snug text-fg-muted">{t(`readout.items.${k}`)}</dt>
+              </div>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Index of the whole site. */}
       <section aria-labelledby="idx-h">
-        <div className="max-w-3xl">
-          <h2 id="idx-h" className={`${h2} text-fg`}>{k('indexTitle')}</h2>
-          <p className="mt-3 text-lead leading-relaxed text-fg-muted">{k('indexLead')}</p>
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+          <h2 id="idx-h" className={h2}>{t('index.title')}</h2>
+          <p className="max-w-[48ch] text-lead leading-relaxed text-fg-muted">{t('index.lead')}</p>
         </div>
         <div className="mt-10">
           <SectionIndex variant="page" />
         </div>
       </section>
 
-      {/* Processes: every method with its schematic, on ink. */}
-      <section aria-labelledby="proc-h" className={`${bleed} bg-ink text-white`}>
-        <div className={`${inner} py-16 lg:py-24`}>
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-end">
-            <h2 id="proc-h" className={h2}>{k('procTitle')}</h2>
-            <div>
-              <p className="max-w-[52ch] text-lead leading-relaxed text-white/80">{k('procLead', { count: PROCESSES.length })}</p>
-              <Link href="/processes" className="mt-4 inline-flex font-semibold text-teal hover:underline">{k('procAll')}</Link>
-            </div>
-          </div>
-          <ul className="mt-12 grid grid-cols-[minmax(0,1fr)] border-t border-white/15 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
-            {PROCESSES.map((p) => (
-              <li key={p.slug} className="border-b border-white/15">
-                <Link href={`/processes/${p.slug}`} className="group/p flex items-center gap-5 py-5">
-                  <ProcessGlyph slug={p.slug} className="h-12 w-28 shrink-0 transition-transform duration-200 group-hover/p:translate-x-0.5" />
-                  <span className="min-w-0">
-                    <span className="block font-display text-xl font-semibold leading-tight transition-colors group-hover/p:text-teal">{pick(p.name, locale)}</span>
-                    <span className="mt-1 line-clamp-2 text-sm leading-snug text-white/65">{pick(p.summary, locale)}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
+      {/* Close: one line, one action. */}
+      <section aria-labelledby="end-h" className="grid grid-cols-[minmax(0,1fr)] items-end gap-6 border-t-2 border-fg pt-8 lg:grid-cols-[minmax(0,1fr)_auto]">
+        <h2 id="end-h" className="max-w-[22ch] font-display text-[2rem] font-extrabold leading-[1.05] text-fg lg:text-[2.75rem]">{t('end.title')}</h2>
+        <Link href="/download" className="btn-brand inline-flex min-h-12 w-fit items-center gap-3 bg-primary px-6 font-display text-lg font-bold text-on-primary [--btn-hover:var(--pw-ink)] dark:[--btn-hover:#fff] dark:hover:text-[#14171A]">
+          {t('end.cta')} <span aria-hidden>→</span>
+        </Link>
       </section>
-
-      {/* Defects: the animation of one defect beside the full list, by process. */}
-      <section aria-labelledby="fx-h" className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-16">
-        <div>
-          <h2 id="fx-h" className={`${h2} text-fg`}>{t('featureFix.title')}</h2>
-          <p className="mt-4 max-w-[56ch] text-lead leading-relaxed text-fg-muted">{t('featureFix.body', { count: PROCESS_DEFECTS.length })}</p>
-          <div className="mt-8">
-            <MouldingDefectAnimation variant="short-shot" labels={shortAnim} />
-          </div>
-        </div>
-        <div className="grid content-start gap-10 sm:grid-cols-2 lg:grid-cols-1 lg:pt-3">
-          {(['injection-molding', 'extrusion'] as const).map((proc) => (
-            <div key={proc}>
-              <h3 className="border-b-2 border-ink pb-2 font-display text-xl font-bold text-fg dark:border-white">{pick(PROCESSES.find((p) => p.slug === proc)!.name, locale)}</h3>
-              <ul className="grid grid-cols-2 gap-x-6">
-                {defectsBy(proc).map((d) => (
-                  <li key={d.slug} className="border-b border-border">
-                    <Link href={`/processes/troubleshooting/${d.slug}`} className="block py-3 text-base font-medium text-fg transition-colors hover:text-primary">{pick(d.name, locale)}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          <Link href="/processes/troubleshooting" className={`${btn} w-fit bg-primary text-on-primary hover:bg-accent`}>{t('featureFix.cta')}</Link>
-        </div>
-      </section>
-
-      {/* Quick recommendation: orange band with a white form card; submits to the recommender. */}
-      <section aria-labelledby="qr-h" className={`${bleed} bg-primary text-white dark:bg-band`}>
-        <div className={`${inner} grid grid-cols-[minmax(0,1fr)] gap-10 py-14 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16 lg:py-20`}>
-          <div>
-            <h2 id="qr-h" className={h2}>{h('quickTitle')}</h2>
-            <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-white">{h('quickLead')}</p>
-            <ul className="mt-7 space-y-3">
-              {(['needs', 'reasons', 'values'] as const).map((k) => (
-                <li key={k} className="flex items-center gap-3 font-display text-xl font-semibold">
-                  <span aria-hidden className="size-2.5 shrink-0 bg-white" />
-                  {h(`quickPoints.${k}`, { count: RECOMMENDER_NEEDS.length })}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <form action={`/${locale}/recommend`} method="get" className="bg-surface p-6 text-fg shadow-[0_24px_60px_-30px_rgb(0_0_0/0.6)] sm:p-9">
-            <p className="font-display text-2xl font-bold">{h('quickFormTitle')}</p>
-            <span aria-hidden className="mt-2 block h-[3px] w-12 bg-orange" />
-            <fieldset className="mt-6">
-              <legend className="sr-only">{h('quickFormTitle')}</legend>
-              <div className="grid grid-cols-2 gap-2.5">
-                {quickNeeds.map((k) => {
-                  const n = RECOMMENDER_NEEDS.find((x) => x.key === k);
-                  return n ? (
-                    <label key={k} className="flex cursor-pointer items-center gap-2.5 rounded-sm border border-border px-3 py-2.5 text-base leading-tight has-[:checked]:border-primary has-[:checked]:bg-primary/8 has-[:checked]:text-primary">
-                      <input type="checkbox" name="need" value={k} className="size-4 shrink-0 accent-[var(--pw-primary)]" />
-                      {pick(n.label, locale)}
-                    </label>
-                  ) : null;
-                })}
-              </div>
-            </fieldset>
-            <label htmlFor="qr-q" className="mt-5 block text-sm font-semibold text-fg-muted">{h('quickTextLabel')}</label>
-            <input id="qr-q" name="q" type="text" placeholder={t('searchPlaceholder')} className="mt-1.5 w-full rounded-sm border border-border bg-bg px-3.5 py-3 text-base placeholder:text-fg-muted focus:border-primary focus:outline-none" />
-            <button type="submit" className={`${btn} mt-5 w-full bg-ink text-white hover:bg-black`}>{h('quickSubmit')}</button>
-          </form>
-        </div>
-      </section>
-
-      {/* Applications: photo tiles, one per industry. */}
-      <section aria-labelledby="mk-h">
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-          <div>
-            <h2 id="mk-h" className={`${h2} text-fg`}>{tm('homeTitle')}</h2>
-            <p className="mt-3 max-w-[56ch] text-lead text-fg-muted">{tm('homeLead')}</p>
-          </div>
-          <Link href="/markets" className="font-semibold text-primary hover:underline">{tm('back')}</Link>
-        </div>
-        <ul className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
-          {MARKETS.map((m, i) => (
-            <li key={m.slug} className={i === 0 ? 'col-span-2 lg:row-span-2' : i === MARKETS.length - 1 ? 'col-span-2' : ''}>
-              <MarketTile slug={m.slug} name={pick(m.name, locale)} blurb={i === 0 ? pick(m.blurb, locale) : undefined} count={tm('count', { count: polymersForMarket(m.slug).length })} large={i === 0} />
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* Notes: short facts and tips as a reading list, plus the term of the day. */}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
-        <section aria-labelledby="tips-h">
-          <h2 id="tips-h" className={`${h2} text-fg`}>{t('insightsTitle')}</h2>
-          <ul className="mt-8 grid grid-cols-[minmax(0,1fr)] border-t border-border md:grid-cols-2 md:gap-x-10">
-            {tips.map((tip) => (
-              <li key={tip.slug} className="border-b border-border py-6">
-                <p className="text-sm font-semibold text-accent">{t(`tipKind.${tip.kind}`)}</p>
-                <h3 className="mt-1 font-display text-xl font-semibold leading-snug text-fg">{pick(tip.title, locale)}</h3>
-                <p className="mt-2 text-base leading-relaxed text-fg-muted">{pick(tip.body, locale)}</p>
-                {tip.link && (
-                  <Link href={tipHref(tip.link)} className="mt-3 inline-block font-semibold text-primary hover:underline">
-                    {t('readMore')}
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section aria-labelledby="term-h" className="self-start bg-ink p-8 text-white lg:mt-[4.5rem]">
-          <h2 id="term-h" className="text-sm font-semibold text-teal">{t('termTitle')}</h2>
-          <p className="mt-3 font-display text-3xl font-bold">{pick(term.term, locale)}</p>
-          <p className="text-sm text-white/65" lang={locale === 'tr' ? 'en' : 'tr'}>{pick(term.term, locale === 'tr' ? 'en' : 'tr')}</p>
-          <p className="mt-4 text-base leading-relaxed text-white/85">{pick(term.definition, locale)}</p>
-          <Link href={`/glossary/${term.slug}`} className="mt-5 inline-block font-semibold text-teal hover:underline">
-            {t('readMore')}
-          </Link>
-        </section>
-      </div>
     </div>
   );
 }

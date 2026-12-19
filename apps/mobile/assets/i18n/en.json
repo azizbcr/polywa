@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Polywa — The Digital Hub for Polymer Engineering",
-    "description": "Polymer database, engineering calculators, testing and manufacturing knowledge, in English and Turkish."
+    "title": "Polywa: a pocket app for the polymer lab and the production line",
+    "description": "MFI, ash, moisture and filler calculations with formula and standard; incoming lot QC form; 257 polymers, 15 test methods, production defects. Built by a polymer engineer, in Turkish and English."
   },
   "nav": {
     "home": "Home",
@@ -2024,7 +2024,8 @@
     "cta": "Recommend a material",
     "footerCta": "Which plastic fits your part?",
     "footerCtaSub": "Pick your conditions and the recommender ranks candidates with reasons.",
-    "rights": "Polywa. A polymer engineering reference."
+    "rights": "Polywa. A polymer engineering reference.",
+    "ctaDownload": "Get the app"
   },
   "home3": {
     "heroCtaFix": "Fix a defect",
@@ -2078,7 +2079,7 @@
     },
     "items": {
       "polymers": {
-        "title": "Materials",
+        "title": "Polymers",
         "body": "{count} polymers with properties, sources and standards"
       },
       "markets": {
@@ -2132,6 +2133,22 @@
       "glossary": {
         "title": "Glossary",
         "body": "{count} polymer terms in Turkish and English"
+      },
+      "library": {
+        "title": "Materials library",
+        "body": "MFI, Tm, Tg and density; every value with its source, filterable table"
+      },
+      "tools": {
+        "title": "Tools",
+        "body": "Formulas, units and worked examples; a working demo on the page"
+      },
+      "about": {
+        "title": "About",
+        "body": "Why Polywa exists and who builds it"
+      },
+      "download": {
+        "title": "Download and contact",
+        "body": "The app, a QR code, write to the developer"
       }
     }
   },
@@ -2148,6 +2165,518 @@
     "qMaterials": "Materials",
     "qRecommend": "Recommend a material",
     "qCompare": "Compare",
-    "qTests": "Test equipment"
+    "qTests": "Test equipment",
+    "introScroll": "Scroll"
+  },
+  "brand": {
+    "home": {
+      "hero": {
+        "tag": "DSC · ISO 11357 · 2nd heating · 10 K/min · N₂",
+        "sample": "Sample: PET, schematic curve",
+        "line1": "Sample in,",
+        "line2": "decision out.",
+        "lead": "Polywa is a pocket app for the polymer lab and the production line. It runs MFI, ash, moisture and filler calculations with their formula and standard, logs the incoming lot, and carries {polymers} polymers and {tests} test methods with it.",
+        "cta": "Get the app",
+        "ctaSub": "Android and iOS versions in development. The web version is open now.",
+        "second": "See the tools",
+        "axisT": "T / °C",
+        "axisQ": "heat flow · exo ↑",
+        "ev": {
+          "tg": "Tg 72 °C*",
+          "tcc": "Tcc cold crystallisation",
+          "tm": "Tm 265 °C*"
+        },
+        "note": "Schematic second-heating curve, not a measurement. * Literature values for PET (Sigma-Aldrich compilation of thermal transitions of homopolymers).",
+        "phoneAlt": "MFR calculator in the Polywa app: three cut masses and a 30 s cut interval give MFR 8.23 g/10 min, with the steps shown",
+        "readout": {
+          "near": "event:"
+        }
+      },
+      "log": {
+        "title": "Six questions in one shift.",
+        "lead": "Questions asked every day in the lab and on the line. Next to each, the Polywa tool that answers it, with its formula and the standard behind it.",
+        "open": "open the tool",
+        "note": "Times and scenes are examples. The tools exist in the app and on this site.",
+        "entries": [
+          {
+            "time": "07:40",
+            "where": "Incoming QC",
+            "q": "A new lot arrived. It has a certificate, but do we accept it?",
+            "tool": "Incoming lot QC form",
+            "a": "Supplier, lot number and date; your own result and a pass / fail mark for each check; then accept, hold or reject. The form stays on the phone and you set the limits.",
+            "std": "melt flow · moisture · ash · density",
+            "href": "/recycling/qc-form"
+          },
+          {
+            "time": "09:15",
+            "where": "Lab",
+            "q": "I took three cut-offs on the MFI tester. What is it in g/10 min?",
+            "tool": "MFR calculator",
+            "a": "Enter the cut masses and the cut interval; mean mass and MFR come with the steps. Conversion from MVR and melt density is there too.",
+            "formula": "MFR = 600 × m̄ / t",
+            "std": "ISO 1133-1",
+            "href": "/calculators/mfr"
+          },
+          {
+            "time": "11:30",
+            "where": "Lab",
+            "q": "The ash is out of the furnace. How much talc is in it?",
+            "tool": "Ash test and filler maths",
+            "a": "The steps of the ash test from crucible preparation to the desiccator, with the usual mistakes; filler percentage and phr maths next to it.",
+            "formula": "ash % = m_ash / m_sample × 100",
+            "std": "ISO 3451-1",
+            "href": "/test-methods/ash-content"
+          },
+          {
+            "time": "13:50",
+            "where": "Process",
+            "q": "PA6 is out of the dryer. How much moisture is left?",
+            "tool": "Moisture calculator",
+            "a": "Moisture on wet and dry basis from the mass before and after drying, also in ppm. The water to remove to reach a target is a separate calculation.",
+            "formula": "moisture % = (m₁ − m₂) / m₁ × 100",
+            "std": "gravimetric, wet basis",
+            "href": "/calculators/moisture"
+          },
+          {
+            "time": "15:20",
+            "where": "Production",
+            "q": "There is a sink mark on the part. Mould or material?",
+            "tool": "Production defects guide",
+            "a": "{defects} injection moulding and extrusion defects, each animated: how it forms, where it shows, what to check first. Causes split into process, mould and material.",
+            "href": "/processes/troubleshooting"
+          },
+          {
+            "time": "17:05",
+            "where": "R&D",
+            "q": "The customer wants something cheaper than PC/ABS.",
+            "tool": "Material recommender and comparison",
+            "a": "Pick the needs (impact, heat, chemicals, transparency) and get candidates with reasons; then put two to four polymers side by side with sourced values.",
+            "href": "/recommend"
+          }
+        ]
+      },
+      "story": {
+        "kicker": "Inside the app",
+        "title": "A lab notebook that lives in your pocket.",
+        "chapters": [
+          {
+            "no": "01",
+            "title": "{polymers} polymers, with their identity.",
+            "body": "For every polymer: abbreviation, family and morphology; strengths and weaknesses, typical applications, processing notes. Reverse search from a trade name to the polymer as well.",
+            "facts": [
+              "Values show their source, test standard and condition",
+              "Values awaiting editor review are marked",
+              "Missing data is never filled with guesses"
+            ],
+            "href": "/materials",
+            "cta": "Materials library",
+            "img": "/app/materials.webp",
+            "alt": "Materials list in the Polywa app: polypropylene, polyethylene, HDPE, LDPE, LLDPE, PVC",
+            "top": "#B94207"
+          },
+          {
+            "no": "02",
+            "title": "{tests} tests, with standard and specimen.",
+            "body": "From MFI to DSC, from Izod to FTIR: what each test measures, how the instrument works (animated), the ISO and ASTM standards, specimen preparation and conditioning.",
+            "facts": [
+              "Standard numbers checked against the publisher's catalogue",
+              "Specimen preparation and conditioning on their own page",
+              "Common measurement mistakes"
+            ],
+            "href": "/test-methods",
+            "cta": "Test methods",
+            "img": "/app/test-mfi.webp",
+            "alt": "Melt flow rate (MFI/MFR) test page in the Polywa app with an animation of the instrument",
+            "top": "#B94207"
+          },
+          {
+            "no": "03",
+            "title": "{calculators} calculations, with the steps.",
+            "body": "Blend density, filler and glass-fibre content, masterbatch dosing, MFR, moisture, shrinkage, part weight, scrap rate. The result is not a lone number: it shows which formula ran with which values.",
+            "facts": [
+              "Steps and formula under every result",
+              "Says what is wrong with a bad input",
+              "Copy the result with one tap"
+            ],
+            "href": "/tools",
+            "cta": "Tools and formulas",
+            "img": "/app/calc-filler.webp",
+            "alt": "Filler percentage in the Polywa app: 80 kg resin and 20 kg filler give 20 % and 25 phr, with the steps (Turkish interface)",
+            "top": "#B94207"
+          },
+          {
+            "no": "04",
+            "title": "Quality systems, with shop-floor examples.",
+            "body": "Incoming lot QC form, 8D, 5 Whys, Pareto and fishbone; what ISO 9001 and IATF 16949 mean on the floor. Example cases are fictional and marked as such.",
+            "facts": [
+              "The lot form is stored on the device",
+              "Quality tools worked on an example case",
+              "What the standards ask for, in our own words"
+            ],
+            "href": "/quality",
+            "cta": "Quality",
+            "img": "/app/quality.webp",
+            "alt": "Quality management page in the Polywa app: the PDCA cycle (Turkish interface)",
+            "top": "#B94207"
+          },
+          {
+            "no": "05",
+            "title": "Fix the defect by seeing it.",
+            "body": "Flash, sink marks, warpage, weld lines, splay: each of {defects} defects animated. How it forms, where it shows, what to check first.",
+            "facts": [
+              "Injection moulding and extrusion apart",
+              "Causes grouped into process, mould and material",
+              "Links to the related tests and terms"
+            ],
+            "href": "/processes/troubleshooting",
+            "cta": "Production defects",
+            "img": "/app/defects.webp",
+            "alt": "Troubleshooting list in the Polywa app: short shot, flash, sink marks, warpage (Turkish interface)",
+            "top": "#B94207"
+          }
+        ]
+      },
+      "readout": {
+        "title": "In the library right now",
+        "note": "Counted from the site's own content.",
+        "items": {
+          "polymers": "polymer identities",
+          "calculators": "calculators",
+          "tests": "test methods",
+          "defects": "production defects, animated",
+          "terms": "glossary terms"
+        }
+      },
+      "index": {
+        "title": "The whole site.",
+        "lead": "Every section of the app is open on the web too. Look around here before you install it."
+      },
+      "end": {
+        "title": "Take it to the shop floor on your phone.",
+        "cta": "Download and contact"
+      }
+    },
+    "tools": {
+      "metaTitle": "Tools: formulas, units, worked examples",
+      "metaDesc": "MFR (ISO 1133-1), ash and filler content (ISO 3451-1), blend density, moisture and shrinkage: formula, units and examples computed by the engine itself. Working demo on the page.",
+      "kicker": "{count} calculations · one engine, web and app",
+      "title": "Tools",
+      "lead": "The formula, units and an example for each calculation in the app. Every example is computed while the page is built, by the engine the app uses; the number written here is the number you will see on the phone.",
+      "indexLabel": "Formula sheets",
+      "example": "Worked example · inputs are sample measurements",
+      "result": "Result",
+      "open": "Open the calculator",
+      "demo": {
+        "title": "Try it",
+        "lead": "Computed in your browser by the app's engine.",
+        "modes": {
+          "ash": "Ash → filler content",
+          "mfr": "MFR from cut-offs"
+        },
+        "fields": {
+          "m0": "Sample mass, m₀",
+          "mr": "Residue after ashing, mᵣ",
+          "cuts": "Cut-off masses",
+          "cutsHint": "Separate with spaces, e.g. 0.412 0.405 0.418",
+          "t": "Cut interval, t"
+        },
+        "out": {
+          "ash": "Ash (filler) content · ISO 3451-1",
+          "phr": "Per hundred resin",
+          "mfr": "MFR · ISO 1133-1, method A",
+          "mean": "Mean cut-off mass"
+        },
+        "bad": "Check the values: masses must be positive and the residue smaller than the sample.",
+        "note": "Ash is the inorganic part left when the polymer has burnt off completely; pigments, stabilisers and losses on ignition affect it. For MFR, always report the test temperature and load with the result."
+      },
+      "items": {
+        "mfr": {
+          "name": "Melt mass-flow rate (MFR)",
+          "short": "MFR",
+          "what": "MFR from timed cut-offs (ISO 1133-1, method A). Test temperature and load come from the material specification and are reported with the result, e.g. 230 °C / 2.16 kg.",
+          "vars": {
+            "m": "mean mass of the cut-offs",
+            "t": "time between two cuts",
+            "mfr": "melt mass-flow rate"
+          },
+          "in": {
+            "cuts": "Cut-offs",
+            "t": "Cut interval"
+          },
+          "caveat": "If MVR is known, MFR = MVR · ρ_m, where ρ_m is the melt density at the test temperature, not the room-temperature density."
+        },
+        "ash": {
+          "name": "Ash and filler content",
+          "short": "Ash / filler",
+          "what": "The inorganic part left after ashing in a furnace: an estimate of talc, CaCO₃ or glass-fibre content. The same mass balance gives filler percentage and phr in a formulation.",
+          "vars": {
+            "m0": "dry sample mass",
+            "mr": "residue mass after ashing",
+            "w": "ash (filler) content, percent of total"
+          },
+          "in": {
+            "m0": "Sample",
+            "mr": "Residue"
+          },
+          "caveat": "The residue is not only filler: pigments such as TiO₂ and some additives remain too; CaCO₃ decomposes and loses mass at high temperature."
+        },
+        "density": {
+          "name": "Blend density",
+          "short": "Density",
+          "what": "Theoretical density of a blend from the mass fraction and density of each component (rule of mixtures). Densities in the example are from manufacturer pages: Hostalen GC 7260 (HDPE) and Lupolen 1800S (LDPE), LyondellBasell.",
+          "vars": {
+            "w": "mass fraction of the component (0-1)",
+            "rhoi": "density of the component",
+            "rho": "theoretical density of the blend"
+          },
+          "in": {
+            "a": "Component 1",
+            "b": "Component 2"
+          },
+          "caveat": "Assumes no voids and additive volumes. A measured density (ISO 1183-1) usually comes out slightly lower."
+        },
+        "moisture": {
+          "name": "Moisture (loss on drying)",
+          "short": "Moisture",
+          "what": "Moisture on wet basis from weighing before and after drying, also in ppm. Moisture-sensitive polymers (PA, PET, PBT, PC) are checked before processing.",
+          "vars": {
+            "m1": "mass before drying",
+            "m2": "mass after drying",
+            "x": "moisture, wet basis"
+          },
+          "in": {
+            "m1": "Before",
+            "m2": "After"
+          },
+          "caveat": "Gravimetric loss counts every volatile as moisture. At low moisture levels, water-specific methods such as Karl Fischer are more reliable."
+        },
+        "shrinkage": {
+          "name": "Moulding shrinkage",
+          "short": "Shrinkage",
+          "what": "Shrinkage percent from the mould cavity and the same dimension on the cooled part; the other way round, the mould size for a target part size.",
+          "vars": {
+            "lk": "mould cavity dimension (at room temperature)",
+            "lp": "part dimension (after conditioning)",
+            "s": "moulding shrinkage"
+          },
+          "in": {
+            "lk": "Mould",
+            "lp": "Part"
+          },
+          "caveat": "Shrinkage differs along and across the flow; the gap is large in glass-filled materials. Always state the direction."
+        }
+      },
+      "more": {
+        "short": "more calculators",
+        "title": "{count} more calculators"
+      }
+    },
+    "materials": {
+      "metaTitle": "Materials library: MFI, Tm, Tg and density, sourced",
+      "metaDesc": "MFI, melting and glass transition temperature and density for PP, PE, ABS, PC/ABS, PA, PBT and glass-fibre grades; every value from the maker's own page, with its test condition. Filterable table.",
+      "kicker": "{grades} grades · every value next to its source",
+      "title": "Materials library",
+      "lead": "The four values asked for most on the floor: MFI, Tm, Tg and density. Every number comes from a maker's own page, with the condition it was printed with. A value that is not there is never filled with a guess.",
+      "review": "Values were copied from their source as printed and are awaiting editor verification. Check them against the current datasheet of the grade you buy.",
+      "scalesLabel": "Scales",
+      "scaleRho": "Density scale",
+      "scaleTm": "Melting point scale",
+      "scaleNote": "Orange: glass-fibre reinforced. Only grades with a source in the table.",
+      "tableTitle": "Grade table",
+      "table": {
+        "all": "All",
+        "families": {
+          "polyolefin": "Polyolefins",
+          "styrenic": "Styrenics",
+          "engineering": "Engineering plastics",
+          "reinforced": "Glass-fibre reinforced",
+          "mineral": "Mineral filled"
+        },
+        "search": "Search the table",
+        "searchPh": "Grade, polymer, maker",
+        "only": "Commercial grades only",
+        "cols": {
+          "material": "Material",
+          "filler": "Filler",
+          "mfr": "MFI",
+          "tm": "Tm",
+          "tg": "Tg",
+          "rho": "Density",
+          "source": "Source"
+        },
+        "form": {
+          "shape": "stock shape",
+          "resin": "resin",
+          "lit": "literature",
+          "todo": ""
+        },
+        "fill": {
+          "gf": "Glass fibre",
+          "talc": "Talc",
+          "caco3": "CaCO₃",
+          "none": "Unfilled"
+        },
+        "todo": "[TO BE FILLED]",
+        "open": "opens in a new tab",
+        "count": "{n} rows",
+        "empty": "No rows match this filter.",
+        "litGrade": "Literature value"
+      },
+      "foot": {
+        "grades": "Commercial grades: LyondellBasell, Covestro and BASF product pages, and Ensinger stock-shape pages. Ensinger values are for plates and rods and may differ from a moulding resin.",
+        "lit": "Literature rows: the most commonly reported values in the Sigma-Aldrich compilation of thermal transitions of homopolymers. They vary with molecular weight, tacticity, thermal history and method.",
+        "todo": "[TO BE FILLED]: no sourced grade for this family yet. Talc- and CaCO₃-filled PP and similar systems will be added once read from a maker's datasheet."
+      },
+      "all": "All polymer identities: {count} polymers.",
+      "allCta": "Go to the polymer list"
+    },
+    "about": {
+      "metaTitle": "About: why Polywa exists and who builds it",
+      "metaDesc": "Polywa grew out of small tools written in the quality lab of a polymer plant. Built by Aziz Ahmet Biçer, polymer materials engineer and quality engineer.",
+      "kicker": "About",
+      "title": "An app that grew out of a notebook.",
+      "origin": {
+        "p1": "The first lines of Polywa were written in a plant laboratory, next to records kept in a notebook. MFI, density and ash results from four extrusion lines went onto paper every shift, and the same sums were redone by hand every day.",
+        "p2": "First came small tools for that lab:",
+        "tools": [
+          {
+            "name": "Ash / filler log",
+            "body": "Ash measurements moved from the notebook to the computer; ash and filler content are calculated automatically, with a warning when furnace time is up."
+          },
+          {
+            "name": "DSC analysis",
+            "body": "A helper that works out polymer type and blend ratio from peak temperature and enthalpy."
+          },
+          {
+            "name": "Pallet tracking",
+            "body": "PP pallet numbers moved to one shared list on the plant's computers."
+          },
+          {
+            "name": "Blend work order",
+            "body": "Customer, lot and pallet numbers of the rows picked in the production sheet go into the work order automatically."
+          }
+        ],
+        "p3": "Polywa takes the same approach from one plant to the whole industry: answer the questions that come back every shift with their formula, units and standard, and put material knowledge in your pocket together with its source."
+      },
+      "rules": {
+        "title": "Three rules the data follows.",
+        "items": [
+          {
+            "h": "No number without a source.",
+            "p": "Every property value carries the page it was read from, its test standard and condition. A value that could not be found stays empty or reads [TO BE FILLED]."
+          },
+          {
+            "h": "Review is visible.",
+            "p": "Values awaiting editor verification are marked. Fictional example cases are labelled as fiction."
+          },
+          {
+            "h": "The maths is open.",
+            "p": "Every calculator shows the steps and the formula under the result. The same engine runs on the web and in the app."
+          }
+        ]
+      },
+      "person": {
+        "kicker": "Developer",
+        "job": "Quality Engineer · Polymer Materials Engineer",
+        "p1": "Polymer Materials Engineering graduate of Bursa Technical University. Since October 2025 he has run lab testing, incoming quality control and process monitoring for four extrusion lines at a plant producing PP and engineering plastics, working with recycled PP, PA and ABS and with talc- and glass-fibre-reinforced grades.",
+        "p2": "He checks incoming PP for foreign polymers (PE, PA) by DSC before it is released to production. As an undergraduate he led a TÜBİTAK 2209-B project on PC/ABS composites, studied with SEM, DSC, TGA, FTIR, tensile and impact tests.",
+        "stdTitle": "Standards he uses every day"
+      },
+      "timeline": {
+        "label": "Education and work timeline",
+        "items": [
+          {
+            "y": 2020,
+            "m": 9,
+            "label": "Degree",
+            "body": "Polymer Materials Engineering, Bursa Technical University (2020–2025)."
+          },
+          {
+            "y": 2023,
+            "m": 8,
+            "label": "R&D internship",
+            "body": "Long-term: injection moulding and extrusion analysis; MFI, flammability, ash and density tests; plasma surface treatment trials."
+          },
+          {
+            "y": 2024,
+            "m": 1,
+            "label": "TÜBİTAK 2209-B",
+            "body": "Project lead: effect of linseed oil on the properties of PC/ABS composites."
+          },
+          {
+            "y": 2025,
+            "m": 2,
+            "label": "Graduation",
+            "body": "Degree completed."
+          },
+          {
+            "y": 2025,
+            "m": 10,
+            "label": "Quality engineer",
+            "body": "Four extrusion lines: lab, incoming QC, process monitoring; processes linked to IATF 16949."
+          },
+          {
+            "y": 2026,
+            "m": 12,
+            "label": "Polywa",
+            "body": "Web version live, mobile app in development."
+          }
+        ]
+      },
+      "cv": {
+        "title": "Personal page",
+        "body": "Experience, projects, education and CV, in windows that open like a desktop. Turkish and English.",
+        "aria": "Open Aziz Ahmet Biçer's personal page",
+        "window": "About me"
+      }
+    },
+    "download": {
+      "metaTitle": "Download and contact",
+      "metaDesc": "Get Polywa for Android and iOS, use the web version right away, write to the developer.",
+      "kicker": "Download · contact",
+      "title": "Put Polywa on your phone.",
+      "lead": "The Android and iOS app is in development. Until then every section is open on this site; scan the QR code, open it on your phone and add it to your home screen.",
+      "stores": {
+        "android": "Google Play",
+        "ios": "App Store"
+      },
+      "status": {
+        "live": "available",
+        "soon": "release date: [TO BE FILLED]"
+      },
+      "get": "Get it",
+      "notYet": "not yet",
+      "web": {
+        "title": "Web version",
+        "sub": "open now · phone and desktop",
+        "cta": "Open"
+      },
+      "qr": "Scan with your phone camera",
+      "qrAlt": "QR code linking to {url}",
+      "statusNote": "Store links will appear here when the app is published.",
+      "phoneAlt": "Home screen of the Polywa app: headline, search box and the polywa. wordmark (Turkish interface)",
+      "contact": {
+        "title": "Write.",
+        "lead": "A wrong value, a missing test, a calculation that would help on the floor. The developer reads every message.",
+        "mail": "Email",
+        "dev": "Developer",
+        "form": {
+          "name": "Your name",
+          "email": "Your email (optional)",
+          "topic": "Topic",
+          "topics": [
+            "Feedback",
+            "Data correction",
+            "Suggest a calculation or test",
+            "Collaboration",
+            "Other"
+          ],
+          "message": "Your message",
+          "send": "Send",
+          "how": "Send opens your mail app with this message. Nothing is stored on this site.",
+          "need": "Add your name and a message."
+        }
+      }
+    }
   }
 }

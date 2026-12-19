@@ -1,0 +1,94 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+import { Link } from '@/i18n/navigation';
+import { PhoneFrame } from './PhoneFrame';
+
+export interface Chapter {
+  no: string;
+  title: string;
+  body: string;
+  facts: string[];
+  href: string;
+  cta: string;
+  img: string;
+  alt: string;
+  top: string;
+}
+
+/**
+ * Feature story told by scrolling. Desktop: the phone stays pinned on the right while the chapters scroll
+ * past on the left; the screen inside swaps with a short vertical wipe when a chapter crosses the middle
+ * of the viewport, and a scale on the left marks progress. Phones: each chapter carries its own screen
+ * (pinning a phone inside a phone helps nobody).
+ */
+export function ScrollStory({ chapters }: { chapters: Chapter[] }) {
+  const [active, setActive] = useState(0);
+  const refs = useRef<(HTMLElement | null)[]>([]);
+  useEffect(() => {
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    refs.current.forEach((r) => r && io.observe(r));
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-x-16 lg:grid-cols-[3.5rem_minmax(0,1fr)_18rem]">
+      {/* progress scale: one tick per chapter, the active one long and orange */}
+      <ol aria-hidden className="sticky top-32 hidden h-fit space-y-5 pt-2 lg:block">
+        {chapters.map((c, i) => (
+          <li key={c.no} className="flex items-center gap-2 font-mono text-xs">
+            <span className={`h-[2px] transition-all duration-[var(--dur-2)] ease-[var(--ease-out)] ${i === active ? 'w-8 bg-primary' : 'w-4 bg-border'}`} />
+            <span className={i === active ? 'text-fg' : 'text-fg-muted'}>{c.no}</span>
+          </li>
+        ))}
+      </ol>
+      <div>
+        {chapters.map((c, i) => (
+          <section
+            key={c.no}
+            data-i={i}
+            ref={(el) => { refs.current[i] = el; }}
+            aria-labelledby={`ch-${i}`}
+            className="flex min-h-0 flex-col justify-center border-t border-border py-12 lg:min-h-[66vh] lg:border-t-0 lg:py-0"
+          >
+            <p className="font-mono text-sm text-primary">{c.no}</p>
+            <h3 id={`ch-${i}`} className="mt-3 max-w-[18ch] font-display text-[2rem] font-extrabold leading-[1.05] text-fg lg:text-[2.75rem]">{c.title}</h3>
+            <p className="mt-4 max-w-[50ch] text-lead leading-relaxed text-fg-muted">{c.body}</p>
+            <ul className="mt-6 max-w-[52ch] divide-y divide-border border-y border-border">
+              {c.facts.map((f) => (
+                <li key={f} className="flex gap-3 py-2.5 text-[0.9375rem] text-fg">
+                  <span aria-hidden className="mt-[0.55rem] h-px w-3 shrink-0 bg-primary" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <Link href={c.href} className="link-arrow mt-6 inline-flex w-fit items-baseline gap-2 font-semibold text-primary">
+              <span className="link-rule">{c.cta}</span> <span className="arr" aria-hidden>→</span>
+            </Link>
+            <div className="mx-auto mt-10 w-[62vw] max-w-[280px] lg:hidden">
+              <PhoneFrame src={c.img} alt={c.alt} top={c.top} sizes="62vw" />
+            </div>
+          </section>
+        ))}
+      </div>
+      {/* pinned phone (desktop) */}
+      <div className="hidden lg:block">
+        <div className="sticky top-[max(6rem,calc(50vh-19rem))]">
+          <div className="relative">
+            <PhoneFrame src={chapters[0]!.img} alt="" top={chapters[active]!.top} sizes="288px" className="invisible" />
+            <div className="absolute inset-0">
+              {chapters.map((c, i) => (
+                <div key={c.no} className="story-screen absolute inset-0" data-on={i === active ? '' : undefined} aria-hidden={i !== active}>
+                  <PhoneFrame src={c.img} alt={c.alt} top={c.top} sizes="288px" />
+                </div>
+              ))}
+            </div>
+          </div>
+          <p className="mt-4 text-center font-mono text-xs text-fg-muted">{chapters[active]!.no} · {chapters[active]!.title}</p>
+        </div>
+      </div>
+    </div>
+  );
+}

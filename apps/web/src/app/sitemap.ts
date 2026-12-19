@@ -9,6 +9,10 @@ import type { PagePath } from '@/lib/seo';
 export function sitemapPaths(): PagePath[] {
   return [
     '',
+    '/materials',
+    '/tools',
+    '/about',
+    '/download',
     '/polymers',
     ...POLYMER_INDEX.map((p) => `/polymers/${p.slug}` as const),
     '/test-methods',

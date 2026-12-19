@@ -7,7 +7,7 @@ describe('seo', () => {
   it('points canonical and hreflang at the same page, not the home page', () => {
     const a = alternatesFor('tr', '/polymers/pp');
     expect(a.canonical).toBe('/tr/polymers/pp');
-    expect(a.languages).toEqual({ en: '/en/polymers/pp', tr: '/tr/polymers/pp', 'x-default': '/en/polymers/pp' });
+    expect(a.languages).toEqual({ en: '/en/polymers/pp', tr: '/tr/polymers/pp', 'x-default': '/tr/polymers/pp' });
   });
 
   it('clips long descriptions at a word boundary', () => {

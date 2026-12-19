@@ -184,3 +184,144 @@ html.dark {
 @keyframes intro-cue { from { transform: translateY(-100%); } to { transform: translateY(250%); } }
 .intro-cue-dot { animation: intro-cue 1.6s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
 html.calm-motion .intro-cue-dot { animation: none; }
+
+/* =====================================================================================================
+   Brand system (2026-12-19 agency redesign)
+   Palette: one main colour (process orange, --pw-primary / --pw-signal), one accent (steel blue,
+   --pw-steel: reference lines, spec limits, data), neutrals (--pw-ink ... --pw-paper). All in
+   packages/design-tokens; light and dark both defined there.
+   Motion: one easing family and one duration scale for everything that moves.
+   ===================================================================================================== */
+:root {
+  --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
+  --ease-in-out: cubic-bezier(0.6, 0, 0.2, 1);
+  --dur-1: 160ms;
+  --dur-2: 240ms;
+  --dur-3: 420ms;
+  --dur-4: 900ms;
+}
+
+@theme inline {
+  --color-signal: var(--pw-signal);
+  --color-steel: var(--pw-steel);
+  --color-grid: var(--pw-grid);
+  --color-paper: var(--pw-paper);
+  --ease-brand: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+@layer base {
+  /* Archivo is a variable-width family: headings and UI run semi-condensed (dense, technical);
+     brand headlines opt into the expanded cut with `.wide`. */
+  .font-display { font-stretch: 88%; }
+  .wide { font-stretch: 118%; letter-spacing: -0.02em; }
+  /* Numbers in data never jump width while they change. */
+  .font-mono { font-variant-numeric: tabular-nums slashed-zero; }
+}
+
+/* Millimetre-paper graticule: 4 mm minor, 20 mm major, drawn from the grid token so it follows the theme. */
+.graticule {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--pw-grid) 100%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--pw-grid) 100%, transparent) 1px, transparent 1px),
+    linear-gradient(to right, color-mix(in srgb, var(--pw-grid) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--pw-grid) 45%, transparent) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+}
+.graticule-ink {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(to right, rgb(255 255 255 / 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.03) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+}
+
+/* Brand link: the underline is a rule that grows from the left on hover, the arrow nudges. */
+.link-rule { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size var(--dur-2) var(--ease-out), color var(--dur-1); }
+.link-rule:hover, .link-rule:focus-visible { background-size: 100% 1px; }
+.link-arrow > .arr { display: inline-block; transition: transform var(--dur-2) var(--ease-out); }
+.link-arrow:hover > .arr, .link-arrow:focus-visible > .arr { transform: translateX(4px); }
+
+/* Primary brand button: the fill wipes in from the left on hover; pressing sinks it 1 px. */
+.btn-brand { position: relative; isolation: isolate; overflow: hidden; }
+.btn-brand::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--btn-hover, var(--pw-ink)); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-2) var(--ease-out); }
+.btn-brand:hover::before, .btn-brand:focus-visible::before { transform: scaleX(1); }
+.btn-brand:active { transform: translateY(1px); }
+
+/* Plotted line: draws itself when its figure scrolls into view (components/brand/Reveal sets data-in). */
+.plot-line { stroke-dasharray: var(--len, 1); stroke-dashoffset: var(--len, 1); }
+[data-in] .plot-line { stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s var(--ease-in-out) var(--delay, 0ms); }
+
+/* ---- view transitions (components/motion/PageTransition). Header and footer stay put. ---- */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+::view-transition-old(.vt-out) { animation: vt-fade-out var(--dur-1) var(--ease-out) both; }
+::view-transition-new(.vt-fade) { animation: vt-fade-in var(--dur-2) var(--ease-out) var(--dur-1) both; }
+::view-transition-new(.vt-plot) { animation: vt-wipe-x var(--dur-3) var(--ease-out) both; }
+::view-transition-new(.vt-feed) { animation: vt-wipe-y var(--dur-3) var(--ease-out) both; }
+::view-transition-new(.vt-aperture) { animation: vt-aperture var(--dur-3) var(--ease-out) both; }
+::view-transition-new(.vt-focus) { animation: vt-focus var(--dur-3) var(--ease-out) both; }
+::view-transition-new(.vt-iris) { animation: vt-iris var(--dur-3) var(--ease-out) both; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+@keyframes vt-wipe-x { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes vt-wipe-y { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes vt-aperture { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0); } }
+@keyframes vt-focus { from { opacity: 0; filter: blur(6px); transform: scale(0.99); } to { opacity: 1; filter: none; transform: none; } }
+@keyframes vt-iris { from { clip-path: circle(0% at 50% 30%); } to { clip-path: circle(150% at 50% 30%); } }
+/* Reduced motion: every page change becomes the same short crossfade (no wipes or scaling). */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(*) { animation: vt-fade-in var(--dur-2) linear both !important; }
+}
+
+/* Odometer digits (components/brand/Odometer): each digit is a column 0-9 that rolls to its value. */
+.odo { display: inline-flex; overflow: hidden; height: 1em; line-height: 1; }
+.odo-col { display: flex; flex-direction: column; transform: translateY(0); }
+[data-in] .odo-col { transform: translateY(calc(var(--d) * -1em)); transition: transform 1.4s var(--ease-in-out) var(--delay, 0ms); }
+.odo-col > span { height: 1em; }
+html.calm-motion [data-in] .odo-col, html.calm-motion [data-in] .plot-line { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-in] .odo-col, [data-in] .plot-line { transition: none; }
+}
+
+/* ---- Home hero DSC trace (components/brand/HeroDsc). Timing comes from --at / --len set inline. ---- */
+.dsc-trace { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: dsc-draw 2.1s linear 0.25s forwards; }
+@keyframes dsc-draw { to { stroke-dashoffset: 0; } }
+.dsc-ev { opacity: 0; animation: dsc-ev var(--dur-2) var(--ease-out) var(--at) forwards; }
+@keyframes dsc-ev { to { opacity: 1; } }
+/* Headline: legible (dim) from the first frame, then filled from the left as the pen reaches its event. */
+.dsc-fill {
+  background: linear-gradient(90deg, #fff 50%, rgb(255 255 255 / 0.22) 50%) 100% 0 / 200% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: dsc-fill var(--dur-3) var(--ease-out) var(--at) forwards;
+}
+@keyframes dsc-fill { to { background-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .dsc-trace { animation: none; stroke-dashoffset: 0; }
+  .dsc-ev { animation: none; opacity: 1; }
+  .dsc-fill { animation: none; background-position: 0 0; }
+  .dsc-pen { display: none; }
+}
+html.calm-motion .dsc-trace { animation: none; stroke-dashoffset: 0; }
+html.calm-motion .dsc-ev { animation: none; opacity: 1; }
+html.calm-motion .dsc-fill { animation: none; background-position: 0 0; }
+html.calm-motion .dsc-pen { display: none; }
+@media (forced-colors: active) { .dsc-fill { background: none; color: CanvasText; } }
+
+/* Scroll story (components/brand/ScrollStory): the pinned phone swaps screens with a vertical wipe. */
+.story-screen { clip-path: inset(0 0 100% 0); transition: clip-path var(--dur-3) var(--ease-out); }
+.story-screen[data-on] { clip-path: inset(0); z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .story-screen { transition: opacity var(--dur-2) linear; clip-path: none; opacity: 0; } .story-screen[data-on] { opacity: 1; } }
+
+/* Cross-document view transition to the personal page (/azizbicer opts in too; shared name cv-window). */
+@view-transition { navigation: auto; }
+::view-transition-group(cv-window) { animation-duration: var(--dur-3); animation-timing-function: var(--ease-out); }
+
+/* Field log recorder line (components/brand/FieldLog): unrolls downwards like chart paper. */
+.recorder-line { transform: scaleY(0); transform-origin: top; }
+[data-in] > .recorder-line { transform: scaleY(1); transition: transform 1.6s var(--ease-in-out); }
+@media (prefers-reduced-motion: reduce) { [data-in] > .recorder-line { transition: none; } }
+html.calm-motion [data-in] > .recorder-line { transition: none; }
+.axis-line { transform: scaleX(0); transform-origin: left; }
+[data-in] .axis-line { transform: scaleX(1); transition: transform 1.4s var(--ease-in-out); }
+@media (prefers-reduced-motion: reduce) { [data-in] .axis-line { transition: none; } }
+html.calm-motion [data-in] .axis-line { transition: none; }

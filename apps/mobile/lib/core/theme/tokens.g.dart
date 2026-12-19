@@ -24,6 +24,11 @@ abstract final class LightColors {
   static const danger = Color(0xFFB91C1C);
   static const info = Color(0xFF2F5D7C);
   static const focus = Color(0xFFB94207);
+  static const signal = Color(0xFFF26B1D);
+  static const steel = Color(0xFF2F5D7C);
+  static const grid = Color(0xFFDADDE1);
+  static const ink = Color(0xFF14171A);
+  static const paper = Color(0xFFF3F4F6);
 }
 
 abstract final class DarkColors {
@@ -41,6 +46,11 @@ abstract final class DarkColors {
   static const danger = Color(0xFFF87171);
   static const info = Color(0xFF8DBBDD);
   static const focus = Color(0xFFF58A3D);
+  static const signal = Color(0xFFF7782A);
+  static const steel = Color(0xFF8DBBDD);
+  static const grid = Color(0xFF2A2F35);
+  static const ink = Color(0xFF0E1012);
+  static const paper = Color(0xFF16191D);
 }
 
 abstract final class ChartColors {
