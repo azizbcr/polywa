@@ -2,7 +2,7 @@
  * Everything the personal site says, in Turkish and English. One source for the desktop, the phone home
  * screen and the classic (indexable) CV view, so the three can never drift apart.
  *
- * Rules (from aziz's brief, 2026-12-19): nothing invented. Facts come from his brief and from the CV
+ * Rules (from aziz's brief, 2026-12-19): nothing invented. Facts come from the brief and from the CV
  * page that was already approved (public/azizbicer.html before this rewrite). Unknown numbers and screenshots
  * are written as [DOLDURULACAK]. Demo data is labelled "temsili" / "representative".
  */
