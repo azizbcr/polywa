@@ -1,19 +1,9 @@
 'use client';
 import { useState } from 'react';
-import { useDesk } from '../context';
-import type { Project } from '../content';
+import { useDesk, useGoto } from '../context';
+import { type Project, shown } from '../content';
+import { FolderIcon } from '../Icons';
 import { AshDemo } from './AshDemo';
-
-function Folder({ open }: { open?: boolean }) {
-  return (
-    <svg viewBox="0 0 64 50" aria-hidden className="ab-folder">
-      <path d="M2 7a4 4 0 0 1 4-4h17l5 5h30a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z" fill="#b8925a" />
-      <path d={open ? 'M6 18h56l-4 26a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z' : 'M2 15h60v29a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z'} fill="#d4b27c" />
-      <rect x="10" y="24" width="20" height="10" rx="1.5" fill="#f4efe5" />
-      <path d="M13 28h14M13 31h9" stroke="#1c1b18" strokeWidth="1.2" />
-    </svg>
-  );
-}
 
 /** Finder → Projects: every project is a folder; inside, problem → what I did → what changed. */
 export default function Finder({ start }: { start?: string }) {
@@ -24,6 +14,7 @@ export default function Finder({ start }: { start?: string }) {
   const list = c.projects.filter((p) => group === 'all' || p.group === group);
   const p = c.projects.find((x) => x.id === sel);
   const groups = Object.keys(f.groups) as Project['group'][];
+  useGoto('finder', (id) => { setGroup('all'); setSel(id); });
 
   return (
     <div className="ab-app ab-finder">
@@ -54,7 +45,7 @@ export default function Finder({ start }: { start?: string }) {
             {list.map((x) => (
               <li key={x.id}>
                 <button type="button" onClick={() => setSel(x.id)} onDoubleClick={() => setSel(x.id)}>
-                  <Folder />
+                  <FolderIcon />
                   <span className="ab-fname">{x.name}</span>
                   <span className="ab-fmeta">{x.tag}</span>
                 </button>
@@ -76,10 +67,12 @@ export default function Finder({ start }: { start?: string }) {
                 <h4><span>02</span>{f.did}</h4>
                 <ul>{p.did.map((d) => <li key={d}>{d}</li>)}</ul>
               </li>
-              <li>
-                <h4><span>03</span>{f.changed}</h4>
-                <ul>{p.changed.map((d) => <li key={d} className={d.includes('[DOLDURULACAK]') ? 'is-todo' : undefined}>{d}</li>)}</ul>
-              </li>
+              {p.changed.some(shown) && (
+                <li>
+                  <h4><span>03</span>{f.changed}</h4>
+                  <ul>{p.changed.filter(shown).map((d) => <li key={d}>{d}</li>)}</ul>
+                </li>
+              )}
             </ol>
             {(p.demo || p.link) && (
               <div className="ab-row">
@@ -88,16 +81,14 @@ export default function Finder({ start }: { start?: string }) {
               </div>
             )}
             {p.id === 'ash' && <AshDemo />}
-            <section className="ab-shots" aria-label={f.shots}>
-              <h4>{f.shots}</h4>
-              {p.shots.length ? (
+            {p.shots.length > 0 && (
+              <section className="ab-shots" aria-label={f.shots}>
+                <h4>{f.shots}</h4>
                 <div className="ab-shot-row">
                   {p.shots.map((s) => <img key={s.src} src={s.src} alt={s.alt} loading="lazy" decoding="async" width={390} height={844} />)}
                 </div>
-              ) : (
-                <p className="ab-todo">{f.noShot}</p>
-              )}
-            </section>
+              </section>
+            )}
           </article>
         )}
       </div>

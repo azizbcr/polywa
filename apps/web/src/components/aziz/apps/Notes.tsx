@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { CONTACT } from '../content';
-import { useDesk } from '../context';
+import { useDesk, useGoto } from '../context';
 
 /** Notes → Medium articles (real feed, titles and opening lines quoted) and short technical notes. */
 export default function Notes() {
@@ -12,6 +12,7 @@ export default function Notes() {
     ...c.notes.map((n, i) => ({ key: `n${i}`, kind: 'tech' as const, title: n.title, sub: u.tech })),
   ];
   const [sel, setSel] = useState(items[0]!.key);
+  useGoto('notes', (k) => { if (items.some((x) => x.key === k)) setSel(k); });
   const a = sel.startsWith('a') ? c.articles[Number(sel.slice(1))] : null;
   const n = sel.startsWith('n') ? c.notes[Number(sel.slice(1))] : null;
 

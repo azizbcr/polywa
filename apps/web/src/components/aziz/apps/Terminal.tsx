@@ -1,12 +1,13 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import { CONTACT, type AppId, type Copy } from '../content';
+import { CONTACT, type AppId, type Copy, shown } from '../content';
 import { useDesk } from '../context';
 import { calm } from '../motion';
 
 type Line = { id: number; node: React.ReactNode };
 
 const OPEN: Record<string, AppId> = {
+  me: 'me', hakkimda: 'me', 'hakkımda': 'me', about: 'me',
   dsc: 'dsc', projeler: 'finder', projects: 'finder', finder: 'finder', cv: 'preview', ozgecmis: 'preview', 'özgeçmiş': 'preview', resume: 'preview',
   notlar: 'notes', notes: 'notes', posta: 'mail', mail: 'mail', polywa: 'polywa', cop: 'trash', 'çöp': 'trash', trash: 'trash',
   ogreniyorum: 'learn', 'öğreniyorum': 'learn', learning: 'learn',
@@ -66,7 +67,7 @@ function run(cmd: string, c: Copy, act: { open: (id: AppId) => void; lang: (l: '
     case 'learning':
       return (
         <div className="t-block">
-          {c.learning.map((l) => <div key={l.name}><b>{l.name}</b> <span className="t-dim">[{l.steps.map((s) => (s.done ? '■' : '□')).join('')}]</span> {l.steps.filter((s) => s.done).map((s) => s.label).join(', ')}</div>)}
+          {c.learning.map((l) => <div key={l.name}><b>{l.name}</b> <span className="t-dim">[{l.steps.filter((s) => shown(s.label)).map((s) => (s.done ? '■' : '□')).join('')}]</span> {l.steps.filter((s) => s.done).map((s) => s.label).join(', ')}</div>)}
         </div>
       );
     case 'contact':

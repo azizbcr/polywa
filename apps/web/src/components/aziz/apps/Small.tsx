@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { CONTACT } from '../content';
+import { CONTACT, shown } from '../content';
 import { useDesk } from '../context';
 import { Mark } from '../Icons';
 
@@ -88,7 +88,7 @@ export function Learn() {
               <td>{l.kind}</td>
               <td>
                 <ol className="ab-steps">
-                  {l.steps.map((s) => <li key={s.label} data-done={s.done || undefined}><span aria-hidden /> {s.label}</li>)}
+                  {l.steps.filter((s) => shown(s.label)).map((s) => <li key={s.label} data-done={s.done || undefined}><span aria-hidden /> {s.label}</li>)}
                 </ol>
               </td>
               <td><span className="ab-run" aria-hidden />{u.running}</td>

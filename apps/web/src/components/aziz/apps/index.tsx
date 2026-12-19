@@ -5,6 +5,7 @@ import type { AppId } from '../content';
 /** Each app is its own chunk, loaded when its window opens (the desktop shell stays small). */
 const Loading = () => <div className="ab-app ab-loading" aria-busy="true" />;
 
+const Me = dynamic(() => import('./Me'), { ssr: false, loading: Loading });
 const Dsc = dynamic(() => import('./Dsc'), { ssr: false, loading: Loading });
 const Finder = dynamic(() => import('./Finder'), { ssr: false, loading: Loading });
 const Terminal = dynamic(() => import('./Terminal'), { ssr: false, loading: Loading });
@@ -18,6 +19,7 @@ const About = dynamic(() => import('./Small').then((m) => m.About), { ssr: false
 
 export function AppBody({ id }: { id: AppId }) {
   switch (id) {
+    case 'me': return <Me />;
     case 'dsc': return <Dsc />;
     case 'finder': return <Finder />;
     case 'terminal': return <Terminal />;
@@ -34,7 +36,7 @@ export function AppBody({ id }: { id: AppId }) {
 /** Warm the chunk on hover/focus so the window has content by the time it finishes opening. */
 export function preload(id: AppId) {
   const m: Partial<Record<AppId, () => Promise<unknown>>> = {
-    dsc: () => import('./Dsc'), finder: () => import('./Finder'), terminal: () => import('./Terminal'), notes: () => import('./Notes'), preview: () => import('./Preview'),
+    me: () => import('./Me'), dsc: () => import('./Dsc'), finder: () => import('./Finder'), terminal: () => import('./Terminal'), notes: () => import('./Notes'), preview: () => import('./Preview'),
   };
   void (m[id] ?? (() => import('./Small')))().catch(() => {});
 }

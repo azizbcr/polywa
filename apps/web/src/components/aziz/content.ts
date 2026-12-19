@@ -20,7 +20,10 @@ export const CONTACT = {
   pages: { tr: ['/cv/cv-tr-1.jpg', '/cv/cv-tr-2.jpg'], en: ['/cv/cv-en-1.jpg', '/cv/cv-en-2.jpg'] },
 } as const;
 
-export type AppId = 'finder' | 'terminal' | 'dsc' | 'notes' | 'preview' | 'polywa' | 'mail' | 'learn' | 'trash' | 'about';
+export type AppId = 'me' | 'finder' | 'terminal' | 'dsc' | 'notes' | 'preview' | 'polywa' | 'mail' | 'learn' | 'trash' | 'about';
+
+/** Placeholders ([DOLDURULACAK]) stay in the data for aziz to fill in, but are never shown to visitors. */
+export const shown = (s: string) => !s.includes(TODO);
 
 export interface Project {
   id: string;
@@ -82,6 +85,17 @@ export interface Copy {
   };
   classic: { desktop: string; download: string; proof: string; experience: string; education: string; skills: string; writing: string; learning: string; contact: string; languages: string; skip: string };
   phone: { swipe: string; close: string };
+  /** The macOS-style shell: lock screen, menus, Spotlight, Control Center, widgets, notification, About Me app. */
+  os: {
+    lockHint: string; lockGo: string; desktop: string;
+    view: string; go: string; dark: string; wall: string; walls: [string, string, string]; lock: string; spotlight: string; control: string;
+    spot: { placeholder: string; apps: string; projects: string; articles: string; jobs: string; empty: string; hint: string };
+    cc: { dark: string; motion: string; lang: string; wall: string; on: string; off: string };
+    widget: { city: string; latest: string; open: string; cv: string; classic: string; learning: string };
+    notif: { from: string; now: string; body: string; open: string; close: string };
+    ctx: { wall: string; arrange: string };
+    me: { overview: string; experience: string; education: string; skills: string; contact: string; now: string; where: string; school: string; langs: string; schoolVal: string; cv: string; mail: string; open: string };
+  };
 }
 
 const tr: Copy = {
@@ -95,7 +109,7 @@ const tr: Copy = {
     no: 'Numune no', material: 'Malzeme', grade: 'Sınıf', status: 'Durum', note: 'Not',
     tryDsc: 'DSC analizini dene', cv: 'Özgeçmiş (PDF)', classic: 'Klasik görünüm',
   },
-  apps: { finder: 'Projeler', terminal: 'Terminal', dsc: 'DSC Analyzer', notes: 'Notlar', preview: 'Özgeçmiş.pdf', polywa: 'Polywa', mail: 'Posta', learn: 'Öğreniyorum', trash: 'Çöp', about: 'Bu masaüstü hakkında' },
+  apps: { me: 'Hakkımda', finder: 'Projeler', terminal: 'Terminal', dsc: 'DSC Analyzer', notes: 'Notlar', preview: 'Özgeçmiş.pdf', polywa: 'Polywa', mail: 'Posta', learn: 'Öğreniyorum', trash: 'Çöp', about: 'Bu masaüstü hakkında' },
   menu: {
     file: 'Dosya', window: 'Pencere', help: 'Yardım', about: 'Bu masaüstü hakkında', classic: 'Klasik görünüm', calm: 'Hareketi durdur', calmOff: 'Hareketi aç',
     restart: 'Yeniden başlat', closeAll: 'Tüm pencereleri kapat', noWindows: 'Açık pencere yok',
@@ -261,7 +275,7 @@ const tr: Copy = {
   about: {
     title: 'Bu masaüstü hakkında',
     rows: [['Sürüm', '2026 · Kalite Mühendisi'], ['İşlemci', '4 ekstrüzyon hattı'], ['Bellek', 'PP, ABS, PA, cam elyaf, mineral dolgu'], ['Sensörler', 'MFI · DSC · FTIR'], ['Seri no', 'BTÜ 2020 – 2025'], ['Güncelleme', 'CATIA, IELTS, işaret dili · yükleniyor']],
-    foot: 'Duvar kâğıdı: çapraz polarizör altında PP sferülitleri. Kodla üretilmiş temsili bir görüntü; her açılışta yeniden kristallenir.',
+    foot: 'Duvar kâğıtları kodla çizildi; Denetim Merkezi’nden değiştirebilirsin. Bu masaüstü Next.js ile yazıldı ve Polywa’nın içinde çalışıyor.',
   },
   term: {
     welcome: 'aziz@masaustu: komut listesi için help yaz.',
@@ -280,6 +294,16 @@ const tr: Copy = {
     writing: 'Yazılar', learning: 'Şu an öğrendiklerim', contact: 'İletişim', languages: 'Diller', skip: 'İçeriğe geç',
   },
   phone: { swipe: 'Kapatmak için yukarı kaydır', close: 'Kapat' },
+  os: {
+    lockHint: 'Giriş yapmak için tıkla ya da Enter’a bas', lockGo: 'Giriş yap', desktop: 'Masaüstü',
+    view: 'Görünüm', go: 'Git', dark: 'Karanlık görünüm', wall: 'Duvar kâğıdı', walls: ['Gün batımı', 'Okyanus', 'Grafit'], lock: 'Ekranı kilitle', spotlight: 'Spotlight’ta ara', control: 'Denetim Merkezi',
+    spot: { placeholder: 'Spotlight’ta ara', apps: 'Uygulamalar', projects: 'Projeler', articles: 'Yazılar', jobs: 'Deneyim ve eğitim', empty: 'Sonuç yok', hint: '↑ ↓ gez · ↵ aç · esc kapat' },
+    cc: { dark: 'Karanlık Mod', motion: 'Hareket', lang: 'Dil', wall: 'Duvar kâğıdı', on: 'Açık', off: 'Kapalı' },
+    widget: { city: 'Bursa', latest: 'Son yazı', open: 'Hakkımda', cv: 'Özgeçmiş', classic: 'Klasik görünüm', learning: 'Şu an öğreniyorum' },
+    notif: { from: 'Aziz Ahmet Biçer', now: 'şimdi', body: 'Masaüstüme hoş geldin! Simgelere çift tıkla, Dock’u kullan ya da ⌘K ile ara.', open: 'Aç', close: 'Kapat' },
+    ctx: { wall: 'Duvar kâğıdını değiştir', arrange: 'Tüm pencereleri kapat' },
+    me: { overview: 'Genel bakış', experience: 'Deneyim', education: 'Eğitim', skills: 'Yetenekler', contact: 'İletişim', now: 'Şu an', where: 'Konum', school: 'Eğitim', langs: 'Diller', schoolVal: 'Polimer Malzeme Müh. · BTÜ', cv: 'Özgeçmişi aç', mail: 'E-posta yaz', open: 'Açık olduğum roller' },
+  },
 };
 
 const en: Copy = {
@@ -293,7 +317,7 @@ const en: Copy = {
     no: 'Sample no', material: 'Material', grade: 'Grade', status: 'Status', note: 'Note',
     tryDsc: 'Try the DSC analysis', cv: 'Résumé (PDF)', classic: 'Classic view',
   },
-  apps: { finder: 'Projects', terminal: 'Terminal', dsc: 'DSC Analyzer', notes: 'Notes', preview: 'Resume.pdf', polywa: 'Polywa', mail: 'Mail', learn: 'Learning', trash: 'Trash', about: 'About this desktop' },
+  apps: { me: 'About Me', finder: 'Projects', terminal: 'Terminal', dsc: 'DSC Analyzer', notes: 'Notes', preview: 'Resume.pdf', polywa: 'Polywa', mail: 'Mail', learn: 'Learning', trash: 'Trash', about: 'About this desktop' },
   menu: {
     file: 'File', window: 'Window', help: 'Help', about: 'About this desktop', classic: 'Classic view', calm: 'Stop motion', calmOff: 'Allow motion',
     restart: 'Restart', closeAll: 'Close all windows', noWindows: 'No open windows',
@@ -453,7 +477,7 @@ const en: Copy = {
   about: {
     title: 'About this desktop',
     rows: [['Version', '2026 · Quality Engineer'], ['Processor', '4 extrusion lines'], ['Memory', 'PP, ABS, PA, glass fibre, mineral fill'], ['Sensors', 'MFI · DSC · FTIR'], ['Serial no', 'BTU 2020 – 2025'], ['Updates', 'CATIA, IELTS, sign language · installing']],
-    foot: 'Wallpaper: PP spherulites under crossed polarisers. A representative image drawn in code; it crystallises again on every start.',
+    foot: 'The wallpapers are drawn in code; switch them in Control Center. This desktop is written in Next.js and runs inside Polywa.',
   },
   term: {
     welcome: 'aziz@desktop: type help for the command list.',
@@ -472,6 +496,16 @@ const en: Copy = {
     writing: 'Writing', learning: 'Currently learning', contact: 'Contact', languages: 'Languages', skip: 'Skip to content',
   },
   phone: { swipe: 'Swipe up to close', close: 'Close' },
+  os: {
+    lockHint: 'Click or press Enter to log in', lockGo: 'Log in', desktop: 'Desktop',
+    view: 'View', go: 'Go', dark: 'Dark appearance', wall: 'Wallpaper', walls: ['Sunset', 'Ocean', 'Graphite'], lock: 'Lock screen', spotlight: 'Search with Spotlight', control: 'Control Center',
+    spot: { placeholder: 'Spotlight Search', apps: 'Applications', projects: 'Projects', articles: 'Writing', jobs: 'Experience and education', empty: 'No results', hint: '↑ ↓ move · ↵ open · esc close' },
+    cc: { dark: 'Dark Mode', motion: 'Motion', lang: 'Language', wall: 'Wallpaper', on: 'On', off: 'Off' },
+    widget: { city: 'Bursa', latest: 'Latest article', open: 'About Me', cv: 'Résumé', classic: 'Classic view', learning: 'Currently learning' },
+    notif: { from: 'Aziz Ahmet Biçer', now: 'now', body: 'Welcome to my desktop! Double-click an icon, use the Dock, or search with ⌘K.', open: 'Open', close: 'Close' },
+    ctx: { wall: 'Change wallpaper', arrange: 'Close all windows' },
+    me: { overview: 'Overview', experience: 'Experience', education: 'Education', skills: 'Skills', contact: 'Contact', now: 'Now', where: 'Location', school: 'Education', langs: 'Languages', schoolVal: 'Polymer Materials Eng. · BTU', cv: 'Open résumé', mail: 'Write an email', open: 'Roles I’m open to' },
+  },
 };
 
 export const COPY: Record<Lang, Copy> = { tr, en };

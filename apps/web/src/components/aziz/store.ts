@@ -30,12 +30,13 @@ export type Action =
 export interface Area { x: number; y: number; w: number; h: number }
 
 export const MENU_H = 30;
-export const DOCK_H = 86;
+export const DOCK_H = 92;
 export const MIN_W = 360;
 export const MIN_H = 240;
 
 /** Preferred size per app; 'tall' takes most of the desk height (document viewers). */
 const SIZE: Record<AppId, [number, number | 'tall']> = {
+  me: [900, 620],
   finder: [920, 600],
   terminal: [660, 440],
   dsc: [960, 620],
@@ -105,10 +106,13 @@ export function focused(s: DeskState): Win | undefined {
   return s.wins.filter((w) => !w.min).sort((a, b) => b.z - a.z)[0];
 }
 
-const KEY = 'ab-desk-v1';
-const APPS: AppId[] = ['finder', 'terminal', 'dsc', 'notes', 'preview', 'polywa', 'mail', 'learn', 'trash', 'about'];
+const KEY = 'ab-desk-v2';
+const APPS: AppId[] = ['me', 'finder', 'terminal', 'dsc', 'notes', 'preview', 'polywa', 'mail', 'learn', 'trash', 'about'];
 
-export interface Saved { wins: Win[]; lang?: Lang; booted?: boolean; calm?: boolean }
+export type Wall = 0 | 1 | 2;
+export type Theme = 'light' | 'dark';
+
+export interface Saved { wins: Win[]; lang?: Lang; booted?: boolean; calm?: boolean; wall?: Wall; theme?: Theme }
 
 export function loadSaved(): Saved | null {
   try {

@@ -1,4 +1,4 @@
-import { COPY, CONTACT, type Lang } from './content';
+import { COPY, CONTACT, type Lang, shown } from './content';
 import { Mark } from './Icons';
 import { ClassicCv } from './ClassicCv';
 
@@ -10,7 +10,6 @@ export function Classic({ lang }: { lang: Lang }) {
   const c = COPY[lang];
   const k = c.classic;
   const other = lang === 'tr' ? { href: '/azizbicer/classic', label: 'English' } : { href: '/azizbicer/klasik', label: 'Türkçe' };
-  const todo = (s: string) => (s.includes('[DOLDURULACAK]') ? 'is-todo' : undefined);
   return (
     <div className="ab-classic-page">
       <a className="ab-skip" href="#cv">{k.skip}</a>
@@ -23,7 +22,7 @@ export function Classic({ lang }: { lang: Lang }) {
       </header>
       <main id="cv" className="cl-main">
         <section className="cl-hero" aria-labelledby="cl-name">
-          <p className="cl-mono">{c.label.no} AAB-2026 · {c.location}</p>
+          <p className="cl-mono">{c.location}</p>
           <h1 id="cl-name">{c.name}</h1>
           <p className="cl-role">{c.role} · {c.now}</p>
           <p className="cl-thesis">{c.thesis}</p>
@@ -43,7 +42,7 @@ export function Classic({ lang }: { lang: Lang }) {
                 <dl>
                   <div><dt>{c.finder.problem}</dt><dd>{p.problem}</dd></div>
                   <div><dt>{c.finder.did}</dt><dd>{p.did.join(' ')}</dd></div>
-                  <div><dt>{c.finder.changed}</dt><dd>{p.changed.map((x) => <span key={x} className={todo(x)}>{x} </span>)}</dd></div>
+                  {p.changed.some(shown) && <div><dt>{c.finder.changed}</dt><dd>{p.changed.filter(shown).map((x) => <span key={x}>{x} </span>)}</dd></div>}
                 </dl>
                 {p.id === 'dsc' && <a className="cl-link" href="/azizbicer">{lang === 'tr' ? 'Web demosu masaüstünde: DSC Analyzer →' : 'Web demo on the desktop: DSC Analyzer →'}</a>}
               </li>
@@ -87,7 +86,7 @@ export function Classic({ lang }: { lang: Lang }) {
             {c.learning.map((l) => (
               <li key={l.name}>
                 <b>{l.name}</b>
-                <ol className="ab-steps">{l.steps.map((s) => <li key={s.label} data-done={s.done || undefined} className={todo(s.label)}><span aria-hidden /> {s.label}</li>)}</ol>
+                <ol className="ab-steps">{l.steps.filter((s) => shown(s.label)).map((s) => <li key={s.label} data-done={s.done || undefined}><span aria-hidden /> {s.label}</li>)}</ol>
               </li>
             ))}
           </ul>

@@ -1,20 +1,21 @@
 'use client';
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import type { AppId } from './content';
 import { useDesk } from './context';
-import { Clock, LangSwitch, SampleLabel } from './Chrome';
-import { AppIcon } from './Icons';
+import { Clock, LangSwitch } from './Chrome';
+import { AppIcon, Glyph } from './Icons';
+import { ProfileWidget } from './Widgets';
 import { AppBody, preload } from './apps';
 import { EASE_IN, calm, play, reduced, spring } from './motion';
 
-const GRID: AppId[] = ['finder', 'dsc', 'terminal', 'notes', 'preview', 'polywa', 'mail', 'learn', 'trash', 'about'];
-const DOCK: AppId[] = ['dsc', 'finder', 'preview', 'mail'];
+const GRID: AppId[] = ['me', 'finder', 'dsc', 'preview', 'notes', 'polywa', 'terminal', 'learn', 'trash', 'about'];
+const DOCK: AppId[] = ['me', 'finder', 'preview', 'mail'];
 
-/** Phones: the same identity as a home screen. Apps open full screen; swipe up on the bar to close. */
+/** Phones: the same desktop as a home screen. Apps open full screen; swipe up on the bar to close. */
 export function Phone({ app, onClose }: { app: { id: AppId; from: DOMRect | null } | null; onClose: () => void }) {
-  const { c, lang, open, classicHref } = useDesk();
-  const icon = (id: AppId, label = true) => (
-    <li key={id}>
+  const { c, lang, open } = useDesk();
+  const icon = (id: AppId, label = true, i = 0) => (
+    <li key={id} style={{ ['--i' as string]: i }}>
       <button type="button" className="ab-pi" data-dock={id} aria-label={label ? undefined : c.apps[id]} onClick={(e) => open(id, e.currentTarget)} onTouchStart={() => preload(id)}>
         <AppIcon id={id} />
         {label && <span>{c.apps[id]}</span>}
@@ -23,21 +24,19 @@ export function Phone({ app, onClose }: { app: { id: AppId; from: DOMRect | null
   );
   return (
     <>
-    <div className="ab-phone" inert={app ? true : undefined}>
-      <header className="ab-status">
-        <Clock lang={lang} seconds={false} />
-        <div className="ab-row">
-          <a className="ab-classic" href={classicHref}>{c.menu.classic}</a>
-          <LangSwitch />
-        </div>
-      </header>
-      <main className="ab-home">
-        <SampleLabel compact />
-        <ul className="ab-pgrid" aria-label={c.lang === 'tr' ? 'Uygulamalar' : 'Apps'}>{GRID.map((id) => icon(id))}</ul>
-      </main>
-      <nav className="ab-pdock" aria-label="Dock"><ul>{DOCK.map((id) => icon(id, false))}</ul></nav>
-    </div>
-    {app && <PhoneApp key={app.id} id={app.id} from={app.from} onClose={onClose} />}
+      <div className="ab-phone" inert={app ? true : undefined}>
+        <header className="ab-status">
+          <Clock lang={lang} day={false} />
+          <span className="ab-status-r" aria-hidden>{Glyph.wifi}{Glyph.battery}</span>
+        </header>
+        <main className="ab-home">
+          <ProfileWidget compact />
+          <ul className="ab-pgrid" aria-label={c.lang === 'tr' ? 'Uygulamalar' : 'Apps'}>{GRID.map((id, i) => icon(id, true, i))}</ul>
+          <div className="ab-phone-lang"><LangSwitch /></div>
+        </main>
+        <nav className="ab-pdock" aria-label="Dock"><ul>{DOCK.map((id) => icon(id, false))}</ul></nav>
+      </div>
+      {app && <PhoneApp key={app.id} id={app.id} from={app.from} onClose={onClose} />}
     </>
   );
 }
@@ -54,7 +53,8 @@ function PhoneApp({ id, from, onClose }: { id: AppId; from: DOMRect | null; onCl
     if (!target || reduced()) return [{ opacity: 1 }, { opacity: 0 }];
     const dx = target.left + target.width / 2 - (r.left + r.width / 2);
     const dy = target.top + target.height / 2 - (r.top + r.height / 2);
-    return [{ transform: getComputedStyle(el).transform === 'none' ? 'none' : getComputedStyle(el).transform, borderRadius: '28px' }, { transform: `translate(${dx}px, ${dy}px) scale(${target.width / r.width})`, borderRadius: '60px', opacity: 0.2 }];
+    const now = getComputedStyle(el).transform;
+    return [{ transform: now === 'none' ? 'none' : now, borderRadius: '28px' }, { transform: `translate(${dx}px, ${dy}px) scale(${target.width / r.width})`, borderRadius: '60px', opacity: 0.2 }];
   };
 
   const close = async () => {
@@ -105,10 +105,10 @@ function PhoneApp({ id, from, onClose }: { id: AppId; from: DOMRect | null; onCl
       bar.removeEventListener('pointermove', move);
       if (dy < -90 || v < -0.6) { void close(); return; }
       if (dy === 0) return;
-      const from = el.style.transform;
+      const start = el.style.transform;
       el.style.transform = '';
       el.style.borderRadius = '';
-      play(el, [{ transform: from }, { transform: 'none' }], { duration: 380, easing: spring() });
+      play(el, [{ transform: start }, { transform: 'none' }], { duration: 380, easing: spring() });
     };
     bar.addEventListener('pointermove', move);
     bar.addEventListener('pointerup', up, { once: true });
@@ -118,8 +118,9 @@ function PhoneApp({ id, from, onClose }: { id: AppId; from: DOMRect | null; onCl
   return (
     <div className="ab-papp" ref={ref} role="dialog" aria-modal="true" aria-labelledby="ab-papp-title" onKeyDown={(e) => { if (e.key === 'Escape') void close(); }}>
       <header className="ab-papp-head">
+        <button type="button" className="ab-papp-close" onClick={() => void close()}>‹ {c.phone.close}</button>
         <h2 id="ab-papp-title">{c.apps[id]}</h2>
-        <button type="button" className="ab-papp-close" onClick={() => void close()}>{c.phone.close}</button>
+        <span aria-hidden />
       </header>
       <div className="ab-papp-body"><AppBody id={id} /></div>
       <button type="button" className="ab-homebar" aria-label={c.phone.swipe} onPointerDown={swipe} onClick={(e) => { if (e.detail === 0) void close(); }}>

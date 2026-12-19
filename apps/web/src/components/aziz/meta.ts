@@ -22,10 +22,10 @@ export function azizMeta(lang: Lang, path: string, classic: boolean): Metadata {
       description: c.thesis,
       url: path,
       locale: lang === 'tr' ? 'tr_TR' : 'en_US',
-      images: [{ url: '/azizbicer/og.jpg', width: 1200, height: 630, alt: lang === 'tr' ? 'Aziz Ahmet Biçer’in masaüstü: sferülit duvar kâğıdı, numune etiketi ve DSC Analyzer penceresi' : 'Aziz Ahmet Biçer’s desktop: spherulite wallpaper, sample label and the DSC Analyzer window' }],
+      images: [{ url: '/azizbicer/og.jpg', width: 1200, height: 630, alt: lang === 'tr' ? 'Aziz Ahmet Biçer’in macOS tarzı masaüstü: menü çubuğu, widget’lar, pencereler ve Dock' : 'Aziz Ahmet Biçer’s macOS-style desktop: menu bar, widgets, windows and the Dock' }],
     },
     twitter: { card: 'summary_large_image', title, description: c.thesis, images: ['/azizbicer/og.jpg'] },
-    other: { 'theme-color': '#151412' },
+    other: { 'theme-color': '#1d2b6b' },
   };
 }
 
