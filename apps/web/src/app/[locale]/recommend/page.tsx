@@ -1,3 +1,4 @@
+import { ScopedMessages } from '@/components/i18n/ScopedMessages';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { NEED_PROPERTIES, POLYMER_INDEX, RECOMMENDER_NEEDS } from '@polywa/content';
 import { listEvidence } from '@/lib/content/evidence';
@@ -29,7 +30,7 @@ export default async function RecommendPage({ params, searchParams }: { params: 
     <div className="space-y-5">
       <PageHero photo="carInterior" title={t('title')} lead={t('subtitle')} />
       {/* key: a new ?q= from the home search box remounts with fresh state */}
-      <Recommender key={`${initial}|${initialNeeds.join(',')}`} polymers={polymers} evidence={evidence} initialQuery={initial.slice(0, 300)} initialNeeds={initialNeeds} />
+      <ScopedMessages ns={['recommend', 'polymers']}><Recommender key={`${initial}|${initialNeeds.join(',')}`} polymers={polymers} evidence={evidence} initialQuery={initial.slice(0, 300)} initialNeeds={initialNeeds} /></ScopedMessages>
     </div>
   );
 }

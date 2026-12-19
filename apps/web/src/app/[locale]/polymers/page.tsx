@@ -1,3 +1,4 @@
+import { ScopedMessages } from '@/components/i18n/ScopedMessages';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { POLYMER_CATEGORIES, POLYMER_INDEX, getPolymerOverview, polymerSearchText } from '@polywa/content';
 import { listPolymers } from '@/lib/content/polymers';
@@ -38,7 +39,7 @@ export default async function MaterialsPage({ params }: { params: Promise<{ loca
       <PageHero photo="granules" title={t('title')} lead={t('subtitle')} />
       {!fromDb && <Notice tone="info">{t('fallback')}</Notice>}
       {res.status === 'ok' && res.data.some((p) => p.isDemo) && <Notice tone="info">{tc('demoBanner')}</Notice>}
-      <PolymerBrowser items={items} categories={categories} />
+      <ScopedMessages ns={['polymers', 'materials']}><PolymerBrowser items={items} categories={categories} /></ScopedMessages>
     </div>
   );
 }

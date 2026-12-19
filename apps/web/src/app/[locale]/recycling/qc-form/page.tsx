@@ -1,3 +1,4 @@
+import { ScopedMessages } from '@/components/i18n/ScopedMessages';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { RECYCLING_QC, TEST_METHODS } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
@@ -28,7 +29,7 @@ export default async function QcFormPage({ params }: { params: Promise<{ locale:
         <p className="mt-1 text-fg-muted">{t('lead')}</p>
       </header>
       <p className="max-w-[60ch] rounded-md border border-warning/40 bg-warning/5 px-3 py-2 text-sm text-fg">{t('limitsNote')}</p>
-      <QcForm checks={checks} locale={locale} />
+      <ScopedMessages ns={['qcForm']}><QcForm checks={checks} locale={locale} /></ScopedMessages>
     </div>
   );
 }
