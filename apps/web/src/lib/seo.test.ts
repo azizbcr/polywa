@@ -30,11 +30,7 @@ describe('seo', () => {
     expect(paths).toContain('/quality');
     expect(paths).toContain('/quality/8d');
     expect(paths.some((p) => /admin|auth|\/edit(\/|$)/.test(p))).toBe(false);
-    const all = sitemap();
-    // aziz's personal site sits outside the locale tree: the desktop and its classic view in TR and EN.
-    const personal = all.filter((e) => /\/azizbicer(\/|$)/.test(e.url));
-    expect(personal.map((e) => new URL(e.url).pathname).sort()).toEqual(['/azizbicer', '/azizbicer/classic', '/azizbicer/klasik']);
-    const entries = all.filter((e) => !personal.includes(e));
+    const entries = sitemap();
     expect(entries.length).toBe(paths.length * 2);
     expect(entries.every((e) => /^https?:\/\/[^/]+\/(en|tr)(\/|$)/.test(e.url))).toBe(true);
   });
