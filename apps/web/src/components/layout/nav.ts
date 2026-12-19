@@ -29,6 +29,7 @@ export const MORE = [
  */
 export const SECTION_GROUPS = [
   { key: 'materials', items: [
+    { key: 'library', href: '/materials' },
     { key: 'polymers', href: '/polymers', count: 'materials' },
     { key: 'markets', href: '/markets', count: 'markets' },
     { key: 'tradeNames', href: '/trade-names', count: 'tradeNames' },
@@ -42,6 +43,7 @@ export const SECTION_GROUPS = [
     { key: 'quality', href: '/quality' },
   ] },
   { key: 'tools', items: [
+    { key: 'tools', href: '/tools' },
     { key: 'compare', href: '/compare' },
     { key: 'recommend', href: '/recommend' },
     { key: 'calculators', href: '/calculators', count: 'calculators' },
@@ -52,10 +54,10 @@ export const SECTION_GROUPS = [
 
 /** Sections shown directly on the desktop strip, in order; `from` is the first width that has room for it. */
 export const STRIP = [
-  { key: 'polymers', href: '/polymers', from: 'md' },
+  { key: 'library', href: '/materials', from: 'md' },
+  { key: 'tools', href: '/tools', from: 'md' },
   { key: 'processes', href: '/processes', from: 'md' },
-  { key: 'testing', href: '/test-methods', from: 'md' },
-  { key: 'quality', href: '/quality', from: 'lg' },
-  { key: 'recycling', href: '/recycling', from: 'xl' },
-  { key: 'compare', href: '/compare', from: 'xl' },
+  { key: 'testing', href: '/test-methods', from: 'lg' },
+  { key: 'quality', href: '/quality', from: 'xl' },
+  { key: 'about', href: '/about', from: 'xl' },
 ] as const;

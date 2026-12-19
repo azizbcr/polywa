@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { isSupabaseConfigured } from '@/lib/env';
-import { supabaseBrowser } from '@/lib/supabase/client';
 
 type State = { status: 'loading' } | { status: 'anon' } | { status: 'user'; email: string | null; role: string };
 
@@ -17,16 +16,27 @@ export function AccountMenu() {
 
   useEffect(() => {
     if (!isSupabaseConfigured()) return;
-    const db = supabaseBrowser();
-    const load = async () => {
-      const { data } = await db.auth.getUser();
-      if (!data.user) return setState({ status: 'anon' });
-      const { data: p } = await db.from('user_profiles').select('role').eq('id', data.user.id).single();
-      setState({ status: 'user', email: data.user.email ?? null, role: p?.role ?? 'user' });
+    // The Supabase client (~260 kB) is loaded only after the page is idle, so it never competes with
+    // the first paint or hydration; the menu shows its loading state until then.
+    let unsub = () => {};
+    let cancelled = false;
+    const start = async () => {
+      const { supabaseBrowser } = await import('@/lib/supabase/client');
+      if (cancelled) return;
+      const db = supabaseBrowser();
+      const load = async () => {
+        const { data } = await db.auth.getUser();
+        if (!data.user) return setState({ status: 'anon' });
+        const { data: p } = await db.from('user_profiles').select('role').eq('id', data.user.id).single();
+        setState({ status: 'user', email: data.user.email ?? null, role: p?.role ?? 'user' });
+      };
+      void load();
+      const { data: sub } = db.auth.onAuthStateChange(() => void load());
+      unsub = () => sub.subscription.unsubscribe();
     };
-    void load();
-    const { data: sub } = db.auth.onAuthStateChange(() => void load());
-    return () => sub.subscription.unsubscribe();
+    const idle = (cb: () => void) => (typeof window.requestIdleCallback === 'function' ? window.requestIdleCallback(cb, { timeout: 3000 }) : setTimeout(cb, 1500));
+    idle(() => void start());
+    return () => { cancelled = true; unsub(); };
   }, []);
 
   if (!isSupabaseConfigured() || state.status === 'loading') return null;

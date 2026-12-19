@@ -1,7 +1,7 @@
 {
   "meta": {
-    "title": "Polywa — Polimer Mühendisliğinin Dijital Merkezi",
-    "description": "Polimer veritabanı, mühendislik hesaplayıcıları, test ve üretim bilgisi; Türkçe ve İngilizce."
+    "title": "Polywa: polimer laboratuvarı ve üretim hattı için cep uygulaması",
+    "description": "MFI, kül, nem ve dolgu hesapları formülü ve standardıyla; gelen lot kontrol formu; 257 polimer, 15 test yöntemi, üretim hataları. Polimer mühendisi tarafından, Türkçe ve İngilizce."
   },
   "nav": {
     "home": "Ana sayfa",
@@ -2024,7 +2024,8 @@
     "cta": "Malzeme öner",
     "footerCta": "Hangi plastik işinize uyar?",
     "footerCtaSub": "Koşullarınızı seçin, önerici adayları gerekçeleriyle sıralasın.",
-    "rights": "Polywa. Polimer mühendisliği başvuru kaynağı."
+    "rights": "Polywa. Polimer mühendisliği başvuru kaynağı.",
+    "ctaDownload": "Uygulamayı indir"
   },
   "home3": {
     "heroCtaFix": "Hatayı çöz",
@@ -2078,7 +2079,7 @@
     },
     "items": {
       "polymers": {
-        "title": "Malzemeler",
+        "title": "Polimerler",
         "body": "{count} polimer: özellikler, kaynak ve standartlarıyla"
       },
       "markets": {
@@ -2132,6 +2133,22 @@
       "glossary": {
         "title": "Sözlük",
         "body": "{count} polimer terimi, Türkçe ve İngilizce"
+      },
+      "library": {
+        "title": "Malzeme kütüphanesi",
+        "body": "MFI, Tm, Tg ve yoğunluk; her değer kaynağıyla, filtrelenebilir tablo"
+      },
+      "tools": {
+        "title": "Araçlar",
+        "body": "Formüller, birimler ve örnek hesaplar; sitede çalışan demo"
+      },
+      "about": {
+        "title": "Hakkında",
+        "body": "Polywa neden var, kim geliştiriyor"
+      },
+      "download": {
+        "title": "İndir ve iletişim",
+        "body": "Uygulama, QR kod, geliştiriciye yaz"
       }
     }
   },
@@ -2150,5 +2167,517 @@
     "qCompare": "Karşılaştır",
     "qTests": "Test cihazları",
     "introScroll": "Kaydır"
+  },
+  "brand": {
+    "home": {
+      "hero": {
+        "tag": "DSC · ISO 11357 · 2. ısıtma · 10 K/dk · N₂",
+        "sample": "Numune: PET, şematik eğri",
+        "line1": "Numuneden",
+        "line2": "karara.",
+        "lead": "Polywa, polimer laboratuvarı ve üretim hattı için bir cep uygulaması. MFI, kül, nem ve dolgu hesaplarını formülü ve standardıyla yapar, gelen lotu kayda geçirir; {polymers} polimeri ve {tests} test yöntemini yanında taşır.",
+        "cta": "Uygulamayı indir",
+        "ctaSub": "Android ve iOS sürümü geliştiriliyor. Web sürümü şimdi açık.",
+        "second": "Araçlara bak",
+        "axisT": "T / °C",
+        "axisQ": "ısı akışı · ekzo ↑",
+        "ev": {
+          "tg": "Tg 72 °C*",
+          "tcc": "Tcc soğuk kristalleşme",
+          "tm": "Tm 265 °C*"
+        },
+        "note": "Şematik ikinci ısıtma eğrisi, ölçüm değildir. * PET için literatür değerleri (Sigma-Aldrich, homopolimerlerin termal geçişleri derlemesi).",
+        "phoneAlt": "Polywa uygulamasında MFR hesaplayıcı: üç kesit kütlesi ve 30 s kesim aralığından MFR 8,23 g/10 dk, ara adımlarıyla",
+        "readout": {
+          "near": "olay:"
+        }
+      },
+      "log": {
+        "title": "Bir vardiyada altı soru.",
+        "lead": "Laboratuvarda ve hatta her gün sorulan sorular. Her birinin karşısında, Polywa'da onu cevaplayan araç; formülü ve dayandığı standartla.",
+        "open": "aracı aç",
+        "note": "Saatler ve sahneler örnektir. Araçlar uygulamada ve bu sitede gerçekten var.",
+        "entries": [
+          {
+            "time": "07:40",
+            "where": "Giriş kalite",
+            "q": "Yeni lot geldi. Sertifika var ama kabul mü, red mi?",
+            "tool": "Gelen lot kontrol formu",
+            "a": "Tedarikçi, lot numarası ve tarih; her kontrol için kendi sonucun ve uygun / uygun değil işareti; sonunda kabul, beklet ya da reddet. Form telefonda saklanır, sınır değerleri sen girersin.",
+            "std": "eriyik akışı · nem · kül · yoğunluk",
+            "href": "/recycling/qc-form"
+          },
+          {
+            "time": "09:15",
+            "where": "Laboratuvar",
+            "q": "MFI cihazından üç kesit aldım. Sonuç kaç g/10 dk?",
+            "tool": "MFR hesaplayıcı",
+            "a": "Kesit kütlelerini ve kesim aralığını gir; ortalama kütle ve MFR ara adımlarıyla gelir. MVR ve eriyik yoğunluğundan dönüşüm de var.",
+            "formula": "MFR = 600 × m̄ / t",
+            "std": "ISO 1133-1",
+            "href": "/calculators/mfr"
+          },
+          {
+            "time": "11:30",
+            "where": "Laboratuvar",
+            "q": "Kül fırından çıktı. Talk oranı kaç?",
+            "tool": "Kül tayini ve dolgu hesabı",
+            "a": "Kroze hazırlığından desikatöre kadar kül testinin adımları ve sık yapılan hatalar; dolgu yüzdesi ve phr hesabı yanında.",
+            "formula": "kül % = m_kül / m_numune × 100",
+            "std": "ISO 3451-1",
+            "href": "/test-methods/ash-content"
+          },
+          {
+            "time": "13:50",
+            "where": "Proses",
+            "q": "PA6 kurutucudan çıktı. İçinde ne kadar nem kaldı?",
+            "tool": "Nem hesaplayıcı",
+            "a": "Kurutma öncesi ve sonrası kütleden yaş ve kuru bazda nem, ppm olarak da. Hedef neme inmek için uzaklaştırılacak su ayrı bir hesapta.",
+            "formula": "nem % = (m₁ − m₂) / m₁ × 100",
+            "std": "gravimetrik, yaş baz",
+            "href": "/calculators/moisture"
+          },
+          {
+            "time": "15:20",
+            "where": "Üretim",
+            "q": "Parçada çöküntü izi var. Kalıptan mı, malzemeden mi?",
+            "tool": "Üretim hataları rehberi",
+            "a": "Enjeksiyon ve ekstrüzyonun {defects} hatası, her biri canlandırmayla: nasıl oluşur, nerede görülür, önce neye bakılır. Nedenler proses, kalıp ve malzeme diye ayrılır.",
+            "href": "/processes/troubleshooting"
+          },
+          {
+            "time": "17:05",
+            "where": "Ar-Ge",
+            "q": "Müşteri PC/ABS yerine daha ucuz bir seçenek soruyor.",
+            "tool": "Malzeme önerici ve karşılaştırma",
+            "a": "İhtiyaçları seç (darbe, ısı, kimyasal, şeffaflık), adaylar gerekçeleriyle gelsin; sonra iki ila dört polimeri kaynaklı değerleriyle yan yana koy.",
+            "href": "/recommend"
+          }
+        ]
+      },
+      "story": {
+        "kicker": "Uygulamanın içi",
+        "title": "Cepte duran bir laboratuvar defteri.",
+        "chapters": [
+          {
+            "no": "01",
+            "title": "{polymers} polimer, kimliğiyle.",
+            "body": "Her polimer için kısaltma, aile ve morfoloji; güçlü ve zayıf yönler, tipik uygulamalar, işleme notları. Ticari isimden polimere geri arama da var.",
+            "facts": [
+              "Değerler kaynağı, test standardı ve koşuluyla gösterilir",
+              "Editör onayı bekleyen değerler işaretlidir",
+              "Eksik veri tahminle doldurulmaz"
+            ],
+            "href": "/materials",
+            "cta": "Malzeme kütüphanesi",
+            "img": "/app/materials.webp",
+            "alt": "Polywa uygulamasında malzeme listesi: polipropilen, polietilen, HDPE, LDPE, LLDPE, PVC",
+            "top": "#B94207"
+          },
+          {
+            "no": "02",
+            "title": "{tests} test, standardı ve numunesiyle.",
+            "body": "MFI'dan DSC'ye, Izod'dan FTIR'a: her test için neyi ölçtüğü, cihazın nasıl çalıştığı (canlandırmayla), ilgili ISO ve ASTM standartları, numune hazırlama ve kondisyonlama.",
+            "facts": [
+              "Standart numaraları yayıncının kataloğundan kontrol edildi",
+              "Numune hazırlama ve kondisyonlama ayrı sayfada",
+              "Sık yapılan ölçüm hataları"
+            ],
+            "href": "/test-methods",
+            "cta": "Test yöntemleri",
+            "img": "/app/test-mfi.webp",
+            "alt": "Polywa uygulamasında eriyik akış hızı (MFI/MFR) test sayfası, cihazın çalışmasını gösteren canlandırmayla",
+            "top": "#B94207"
+          },
+          {
+            "no": "03",
+            "title": "{calculators} hesap, ara adımlarıyla.",
+            "body": "Karışım yoğunluğu, dolgu ve cam elyaf oranı, masterbatch dozajı, MFR, nem, çekme payı, parça ağırlığı, hurda oranı. Sonuç tek bir sayı değil: hangi formülün hangi değerle çalıştığını gösterir.",
+            "facts": [
+              "Her sonucun altında ara adımlar ve formül",
+              "Hatalı girişte neyin yanlış olduğunu söyler",
+              "Sonucu tek dokunuşla kopyala"
+            ],
+            "href": "/tools",
+            "cta": "Araçlar ve formüller",
+            "img": "/app/calc-filler.webp",
+            "alt": "Polywa uygulamasında dolgu yüzdesi hesabı: 80 kg reçine ve 20 kg dolgu için %20 ve 25 phr, ara adımlarıyla",
+            "top": "#B94207"
+          },
+          {
+            "no": "04",
+            "title": "Kalite sistemi, sahadan örneklerle.",
+            "body": "Gelen lot kontrol formu, 8D, 5 Neden, Pareto ve balık kılçığı; ISO 9001 ve IATF 16949'un sahadaki karşılığı. Örnek vakalar kurgudur ve öyle işaretlidir.",
+            "facts": [
+              "Lot formu cihazda saklanır",
+              "Kalite araçları örnek vaka üzerinde",
+              "Standartların ne istediği, kendi cümlelerimizle"
+            ],
+            "href": "/quality",
+            "cta": "Kalite",
+            "img": "/app/quality.webp",
+            "alt": "Polywa uygulamasında kalite yönetimi sayfası: PUKÖ döngüsü",
+            "top": "#B94207"
+          },
+          {
+            "no": "05",
+            "title": "Hatayı görerek çöz.",
+            "body": "Çapak, çöküntü, çarpılma, kaynak izi, gümüş çizgi: {defects} hatanın her biri canlandırmayla. Nasıl oluşur, nerede görülür, önce neye bakılır.",
+            "facts": [
+              "Enjeksiyon ve ekstrüzyon ayrı",
+              "Nedenler proses, kalıp ve malzeme diye gruplu",
+              "İlgili test ve terimlere bağlantı"
+            ],
+            "href": "/processes/troubleshooting",
+            "cta": "Üretim hataları",
+            "img": "/app/defects.webp",
+            "alt": "Polywa uygulamasında sorun giderme listesi: eksik baskı, çapak, çökme izleri, çarpılma",
+            "top": "#B94207"
+          }
+        ]
+      },
+      "readout": {
+        "title": "Kütüphanede şu an",
+        "note": "Sayılar sitenin içeriğinden hesaplanır.",
+        "items": {
+          "polymers": "polimer kimliği",
+          "calculators": "hesaplayıcı",
+          "tests": "test yöntemi",
+          "defects": "üretim hatası, canlandırmalı",
+          "terms": "terim, sözlükte"
+        }
+      },
+      "index": {
+        "title": "Sitenin tamamı.",
+        "lead": "Uygulamadaki her bölüm web'de de açık. Telefona indirmeden önce buradan gezebilirsin."
+      },
+      "end": {
+        "title": "Sahada denemek için telefona al.",
+        "cta": "İndir ve iletişim"
+      }
+    },
+    "tools": {
+      "metaTitle": "Araçlar: formüller, birimler, örnek hesaplar",
+      "metaDesc": "MFR (ISO 1133-1), kül ve dolgu oranı (ISO 3451-1), karışım yoğunluğu, nem ve çekme payı: formül, birim ve motorun kendi hesapladığı örneklerle. Sitede çalışan demo.",
+      "kicker": "{count} hesap · aynı motor, web ve uygulama",
+      "title": "Araçlar",
+      "lead": "Uygulamadaki hesapların formülü, birimi ve örneği. Her örnek sayfa oluşturulurken uygulamanın kullandığı hesap motoruyla hesaplanır; burada yazan sayı, telefonda göreceğin sayıdır.",
+      "indexLabel": "Formül sayfaları",
+      "example": "Örnek hesap · girdiler örnek ölçümdür",
+      "result": "Sonuç",
+      "open": "Hesaplayıcıyı aç",
+      "demo": {
+        "title": "Dene",
+        "lead": "Uygulamadaki motorla, tarayıcında hesaplanır.",
+        "modes": {
+          "ash": "Kül → dolgu oranı",
+          "mfr": "Kesitlerden MFR"
+        },
+        "fields": {
+          "m0": "Numune kütlesi, m₀",
+          "mr": "Fırın sonrası kalıntı, mᵣ",
+          "cuts": "Kesit kütleleri",
+          "cutsHint": "Boşlukla ayır, ör. 0.412 0.405 0.418",
+          "t": "Kesim aralığı, t"
+        },
+        "out": {
+          "ash": "Kül (dolgu) oranı · ISO 3451-1",
+          "phr": "Reçineye göre",
+          "mfr": "MFR · ISO 1133-1, yöntem A",
+          "mean": "Ortalama kesit kütlesi"
+        },
+        "bad": "Değerleri kontrol et: kütleler pozitif olmalı, kalıntı numuneden küçük olmalı.",
+        "note": "Kül oranı, polimer tamamen yandığında kalan inorganik kısımdır; pigment, stabilizan ve yanma kayıpları sonucu etkiler. MFR'de test sıcaklığı ve yükü sonuçla birlikte yazılmalıdır."
+      },
+      "items": {
+        "mfr": {
+          "name": "Eriyik kütle akış hızı (MFR)",
+          "short": "MFR",
+          "what": "Kesim yöntemiyle (ISO 1133-1, yöntem A) alınan kesitlerden MFR. Test sıcaklığı ve yük malzeme spesifikasyonundan gelir ve sonuçla birlikte yazılır, ör. 230 °C / 2,16 kg.",
+          "vars": {
+            "m": "kesitlerin ortalama kütlesi",
+            "t": "iki kesim arasındaki süre",
+            "mfr": "eriyik kütle akış hızı"
+          },
+          "in": {
+            "cuts": "Kesitler",
+            "t": "Kesim aralığı"
+          },
+          "caveat": "MVR biliniyorsa MFR = MVR · ρ_m; ρ_m test sıcaklığındaki eriyik yoğunluğudur, oda sıcaklığı yoğunluğu değil."
+        },
+        "ash": {
+          "name": "Kül ve dolgu oranı",
+          "short": "Kül / dolgu",
+          "what": "Fırında yakma sonrası kalan inorganik kısım: talk, CaCO₃ veya cam elyaf oranının tahmini. Aynı kütle dengesi formülasyonda dolgu yüzdesi ve phr hesabı için de kullanılır.",
+          "vars": {
+            "m0": "kuru numune kütlesi",
+            "mr": "yakma sonrası kalıntı kütlesi",
+            "w": "kül (dolgu) oranı, toplamın yüzdesi"
+          },
+          "in": {
+            "m0": "Numune",
+            "mr": "Kalıntı"
+          },
+          "caveat": "Kalıntı yalnızca dolgu değildir: TiO₂ gibi pigmentler ve bazı katkılar da kalır; CaCO₃ yüksek sıcaklıkta bozunarak kütle kaybeder."
+        },
+        "density": {
+          "name": "Karışım yoğunluğu",
+          "short": "Yoğunluk",
+          "what": "Bileşenlerin kütle oranı ve yoğunluğundan karışımın teorik yoğunluğu (karışım kuralı). Örnekteki yoğunluklar üretici sayfalarından: Hostalen GC 7260 (HDPE) ve Lupolen 1800S (LDPE), LyondellBasell.",
+          "vars": {
+            "w": "bileşenin kütle oranı (0-1)",
+            "rhoi": "bileşenin yoğunluğu",
+            "rho": "karışımın teorik yoğunluğu"
+          },
+          "in": {
+            "a": "Bileşen 1",
+            "b": "Bileşen 2"
+          },
+          "caveat": "Boşluk olmadığı ve hacimlerin toplanabilir olduğu varsayılır. Ölçülen yoğunluk (ISO 1183-1) genellikle biraz daha düşük çıkar."
+        },
+        "moisture": {
+          "name": "Nem (kurutma kaybı)",
+          "short": "Nem",
+          "what": "Kurutma öncesi ve sonrası tartımdan yaş bazda nem, ppm olarak da. Neme hassas polimerler (PA, PET, PBT, PC) işlenmeden önce kontrol edilir.",
+          "vars": {
+            "m1": "kurutma öncesi kütle",
+            "m2": "kurutma sonrası kütle",
+            "x": "yaş bazda nem"
+          },
+          "in": {
+            "m1": "Önce",
+            "m2": "Sonra"
+          },
+          "caveat": "Gravimetrik kayıp uçucu her şeyi nem sayar. Düşük nem seviyelerinde Karl Fischer gibi suya özgü yöntemler daha güvenilirdir."
+        },
+        "shrinkage": {
+          "name": "Kalıplama çekmesi",
+          "short": "Çekme payı",
+          "what": "Kalıp boşluğu ile soğumuş parçanın aynı ölçüsünden çekme yüzdesi; tersinden, hedef parça ölçüsü için kalıp ölçüsü.",
+          "vars": {
+            "lk": "kalıp boşluğu ölçüsü (oda sıcaklığında)",
+            "lp": "parça ölçüsü (kondisyonlama sonrası)",
+            "s": "kalıplama çekmesi"
+          },
+          "in": {
+            "lk": "Kalıp",
+            "lp": "Parça"
+          },
+          "caveat": "Çekme akış yönüne ve dik yöne göre farklıdır; cam elyaflı malzemelerde fark büyüktür. Yönü her zaman yazın."
+        }
+      },
+      "more": {
+        "short": "diğer hesap",
+        "title": "Diğer {count} hesap"
+      }
+    },
+    "materials": {
+      "metaTitle": "Malzeme kütüphanesi: MFI, Tm, Tg ve yoğunluk, kaynaklı",
+      "metaDesc": "PP, PE, ABS, PC/ABS, PA, PBT ve cam elyaf takviyeli kaliteler için MFI, erime ve camsı geçiş sıcaklığı ve yoğunluk; her değer üretici sayfasından, test koşuluyla. Filtrelenebilir tablo.",
+      "kicker": "{grades} kalite · her değerin kaynağı yanında",
+      "title": "Malzeme kütüphanesi",
+      "lead": "Sahada en çok sorulan dört değer: MFI, Tm, Tg ve yoğunluk. Her sayı bir üreticinin kendi sayfasından, basıldığı koşulla birlikte. Bulunmayan değer tahminle doldurulmaz.",
+      "review": "Değerler kaynağından birebir kopyalandı ve editör doğrulaması bekliyor. Satın aldığın kalitenin güncel teknik föyüyle karşılaştır.",
+      "scalesLabel": "Ölçekler",
+      "scaleRho": "Yoğunluk ölçeği",
+      "scaleTm": "Erime sıcaklığı ölçeği",
+      "scaleNote": "Turuncu: cam elyaf takviyeli. Yalnızca tabloda kaynağı olan kaliteler.",
+      "tableTitle": "Kalite tablosu",
+      "table": {
+        "all": "Tümü",
+        "families": {
+          "polyolefin": "Poliolefinler",
+          "styrenic": "Stirenikler",
+          "engineering": "Mühendislik plastikleri",
+          "reinforced": "Cam elyaf takviyeli",
+          "mineral": "Mineral dolgulu"
+        },
+        "search": "Tabloda ara",
+        "searchPh": "Kalite, polimer, üretici",
+        "only": "Yalnızca ticari kaliteler",
+        "cols": {
+          "material": "Malzeme",
+          "filler": "Dolgu",
+          "mfr": "MFI",
+          "tm": "Tm",
+          "tg": "Tg",
+          "rho": "Yoğunluk",
+          "source": "Kaynak"
+        },
+        "form": {
+          "shape": "yarı mamul",
+          "resin": "granül",
+          "lit": "literatür",
+          "todo": ""
+        },
+        "fill": {
+          "gf": "Cam elyaf",
+          "talc": "Talk",
+          "caco3": "CaCO₃",
+          "none": "Dolgusuz",
+          "mineral": "Mineral"
+        },
+        "todo": "[DOLDURULACAK]",
+        "open": "yeni sekmede açılır",
+        "count": "{n} satır",
+        "empty": "Bu filtreyle eşleşen satır yok.",
+        "litGrade": "Literatür değeri"
+      },
+      "foot": {
+        "grades": "Ticari kaliteler: LyondellBasell, Covestro ve BASF ürün sayfaları ile Ensinger yarı mamul sayfaları. Ensinger değerleri levha ve çubuk içindir; kalıplama granülüyle birebir aynı olmayabilir.",
+        "lit": "Literatür satırları: Sigma-Aldrich homopolimer termal geçiş derlemesindeki en sık bildirilen değerler. Molekül ağırlığına, taktisiteye, ısıl geçmişe ve yönteme göre değişir.",
+        "todo": "[DOLDURULACAK]: bu aile için henüz kaynaklı bir kalite yok. Talk ve CaCO₃ dolgulu PP gibi sistemler bir üretici föyünden okunduğunda eklenecek."
+      },
+      "all": "Tüm polimer kimlikleri: {count} polimer.",
+      "allCta": "Polimer listesine git"
+    },
+    "about": {
+      "metaTitle": "Hakkında: Polywa neden var, kim geliştiriyor",
+      "metaDesc": "Polywa, bir polimer fabrikasının kalite laboratuvarında yazılan küçük araçlardan doğdu. Geliştirici Aziz Ahmet Biçer, polimer malzeme mühendisi ve kalite mühendisi.",
+      "kicker": "Hakkında",
+      "title": "Defterden doğan bir uygulama.",
+      "origin": {
+        "p1": "Polywa'nın ilk satırları bir fabrika laboratuvarında, defterle tutulan kayıtların yanında yazıldı. Dört ekstrüzyon hattının MFI, yoğunluk ve kül sonuçları her vardiya kâğıda geçiyor, aynı hesaplar her gün elle yeniden yapılıyordu.",
+        "p2": "Önce o laboratuvar için küçük araçlar çıktı:",
+        "tools": [
+          {
+            "name": "Kül / dolgu takibi",
+            "body": "Defterdeki kül ölçümleri bilgisayara taşındı; kül ve dolgu oranı kendiliğinden hesaplanıyor, fırın süresi dolunca uyarıyor."
+          },
+          {
+            "name": "DSC analizi",
+            "body": "Pik sıcaklığı ve entalpiden polimer türünü ve karışım oranını hesaplayan bir yardımcı."
+          },
+          {
+            "name": "Palet takibi",
+            "body": "PP paletlerinin numaraları, fabrikadaki bilgisayarlarda ortak bir listeye taşındı."
+          },
+          {
+            "name": "Karışım iş emri",
+            "body": "Üretim tablosundan seçilen satırların müşteri, lot ve palet numaraları iş emrine kendiliğinden aktarılıyor."
+          }
+        ],
+        "p3": "Polywa aynı yaklaşımı tek bir fabrikadan bütün sektöre taşıyor: her vardiyada tekrar eden soruları formülü, birimi ve standardıyla cevaplamak; malzeme bilgisini kaynağıyla birlikte cebe koymak."
+      },
+      "rules": {
+        "title": "Verinin uyduğu üç kural.",
+        "items": [
+          {
+            "h": "Kaynaksız sayı yok.",
+            "p": "Her özellik değeri okunduğu sayfayı, test standardını ve koşulunu taşır. Bir değer bulunamadıysa boş kalır ya da [DOLDURULACAK] yazar."
+          },
+          {
+            "h": "Onay görünür.",
+            "p": "Editör doğrulaması bekleyen değerler işaretlidir. Kurgusal örnek vakalar kurgu olarak etiketlenir."
+          },
+          {
+            "h": "Hesap şeffaf.",
+            "p": "Her hesaplayıcı sonucun altında ara adımları ve formülü gösterir. Aynı hesap motoru web'de ve uygulamada çalışır."
+          }
+        ]
+      },
+      "person": {
+        "kicker": "Geliştirici",
+        "job": "Kalite Mühendisi · Polimer Malzeme Mühendisi",
+        "p1": "Bursa Teknik Üniversitesi Polimer Malzeme Mühendisliği mezunu. Ekim 2025'ten beri PP ve mühendislik plastikleri üreten bir fabrikada dört ekstrüzyon hattının laboratuvar testlerini, giriş kalite kontrolünü ve süreç takibini yürütüyor; geri dönüştürülmüş PP, PA, ABS ile talk ve cam elyaf takviyeli malzemelerle çalışıyor.",
+        "p2": "Gelen PP hammaddesinde yabancı polimer (PE, PA) kontaminasyonunu üretim onayından önce DSC ile doğruluyor. Lisans döneminde TÜBİTAK 2209-B projesinin yürütücüsü olarak PC/ABS kompozitlerini SEM, DSC, TGA, FTIR, çekme ve darbe testleriyle inceledi.",
+        "stdTitle": "Her gün kullandığı standartlar"
+      },
+      "timeline": {
+        "label": "Eğitim ve iş deneyimi zaman çizelgesi",
+        "items": [
+          {
+            "y": 2020,
+            "m": 9,
+            "label": "Lisans",
+            "body": "Polimer Malzeme Mühendisliği, Bursa Teknik Üniversitesi (2020–2025)."
+          },
+          {
+            "y": 2023,
+            "m": 8,
+            "label": "Ar-Ge stajı",
+            "body": "Uzun dönem: enjeksiyon ve ekstrüzyon analizi; MFI, yanmazlık, kül ve yoğunluk testleri; plazma yüzey işlemi deneyleri."
+          },
+          {
+            "y": 2024,
+            "m": 1,
+            "label": "TÜBİTAK 2209-B",
+            "body": "Proje yürütücüsü: keten yağının PC/ABS kompozitlerin özelliklerine etkisi."
+          },
+          {
+            "y": 2025,
+            "m": 2,
+            "label": "Mezuniyet",
+            "body": "Lisans tamamlandı."
+          },
+          {
+            "y": 2025,
+            "m": 10,
+            "label": "Kalite mühendisi",
+            "body": "Dört ekstrüzyon hattı: laboratuvar, giriş kalite, süreç takibi; IATF 16949 ile bağlantılı süreçler."
+          },
+          {
+            "y": 2026,
+            "m": 12,
+            "label": "Polywa",
+            "body": "Web sürümü yayında, mobil uygulama geliştiriliyor."
+          }
+        ]
+      },
+      "cv": {
+        "title": "Kişisel sayfa",
+        "body": "Deneyim, projeler, eğitim ve CV; bir masaüstü gibi açılan pencerelerde. Türkçe ve İngilizce.",
+        "aria": "Aziz Ahmet Biçer'in kişisel sayfasını aç",
+        "window": "Hakkımda"
+      }
+    },
+    "download": {
+      "metaTitle": "İndir ve iletişim",
+      "metaDesc": "Polywa'yı Android ve iOS'a indir, web sürümünü hemen kullan, geliştiriciye yaz.",
+      "kicker": "İndir · iletişim",
+      "title": "Polywa'yı telefona al.",
+      "lead": "Android ve iOS uygulaması geliştiriliyor. O zamana kadar her bölüm bu sitede açık; QR kodu okutup telefonda aç, ana ekrana ekle.",
+      "stores": {
+        "android": "Google Play",
+        "ios": "App Store"
+      },
+      "status": {
+        "live": "yayında",
+        "soon": "yayın tarihi: [DOLDURULACAK]"
+      },
+      "get": "İndir",
+      "notYet": "henüz yok",
+      "web": {
+        "title": "Web sürümü",
+        "sub": "şimdi açık · telefon ve masaüstü",
+        "cta": "Aç"
+      },
+      "qr": "Telefonun kamerasıyla okut",
+      "qrAlt": "{url} adresine giden QR kod",
+      "statusNote": "Mağaza bağlantıları uygulama yayınlandığında burada görünecek.",
+      "phoneAlt": "Polywa uygulamasının ana ekranı: başlık, arama kutusu ve polywa. yazısı",
+      "contact": {
+        "title": "Yaz.",
+        "lead": "Yanlış bir değer, eksik bir test, sahada işine yarayacak bir hesap. Her mesajı geliştirici okur.",
+        "mail": "E-posta",
+        "dev": "Geliştirici",
+        "form": {
+          "name": "Adın",
+          "email": "E-postan (isteğe bağlı)",
+          "topic": "Konu",
+          "topics": [
+            "Geri bildirim",
+            "Veri düzeltme",
+            "Yeni hesap veya test önerisi",
+            "İş birliği",
+            "Diğer"
+          ],
+          "message": "Mesajın",
+          "send": "Gönder",
+          "how": "Gönder, e-posta uygulamanı bu mesajla açar. Bu sitede hiçbir şey saklanmaz.",
+          "need": "Adını ve mesajını yaz."
+        }
+      }
+    }
   }
 }
