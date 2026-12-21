@@ -106,6 +106,10 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
       <nav aria-label={tt('mainNav')} className="print:hidden sticky top-0 z-30 hidden bg-primary text-white dark:bg-band shadow-[0_2px_0_rgba(0,0,0,0.08)] md:block">
         <div className="mx-auto flex h-14 max-w-6xl items-stretch px-4 lg:px-8">
           <div className="-ml-4 flex h-full items-stretch">
+            {/* Home mark: the logo, white on a darker orange block (orange again on hover). The white bar scrolls away, so this keeps a way home on the sticky strip (like YouTube's logo). */}
+            <Link href="/" aria-label={tt('home')} title={tt('home')} className="flex h-full w-14 shrink-0 items-center justify-center border-r border-white/20 bg-black/20 text-white transition-colors duration-200 ease-in-out [--pw-brand-teal:#fff] hover:bg-ink hover:[--pw-brand-teal:#F7782A]">
+              <Logo />
+            </Link>
             <Glide className="flex h-full items-stretch" indicator="bg-ink">
               {STRIP.map(({ key, href, from }) => (
                 <span key={key} className={`h-full ${from === 'md' ? 'flex' : from === 'lg' ? 'hidden lg:flex' : 'hidden xl:flex'}`}>
