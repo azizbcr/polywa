@@ -16,9 +16,21 @@ import { pick } from '@/lib/content/locale';
 import { polymerNames } from '@/lib/content/polymer-names';
 import { heroImg } from '@/lib/photo';
 
-const PRODUCT_PHOTOS: Partial<Record<string, PhotoKey>> = { pipe: 'corrugatedPipes', cable: 'cables', automotive: 'moldedBezel', closures: 'caps', technical: 'moldedParts', housings: 'moldedHousing', medical: 'syringe', masterbatch: 'masterbatch', recycling: 'recyclingBales', bottles: 'bottleRows', pet: 'bottles' };
+/** Photo per "Ne üretilir" card, keyed by process slug then product key (keys repeat across processes).
+ *  A card with no photo here has no licensed photo that really shows that product; it keeps the orange rule. */
+const PRODUCT_PHOTOS: Partial<Record<string, Partial<Record<string, PhotoKey>>>> = {
+  extrusion: { pipe: 'corrugatedPipes', profile: 'pvcWindow', sheet: 'acrylicPanels', 'blown-film': 'plasticBag', 'cast-film': 'plasticWrap', cable: 'cables' },
+  'injection-molding': { automotive: 'moldedBezel', closures: 'caps', packaging: 'takeaway', technical: 'moldedParts', medical: 'syringe', housings: 'moldedHousing' },
+  'twin-screw-compounding': { 'glass-pa': 'gears', 'mineral-pp': 'moldedBezel', masterbatch: 'masterbatch', flame: 'breakers', blends: 'moldedHousing', recycling: 'recyclingBales' },
+  'blow-molding': { bottles: 'bottleRows', pet: 'bottles', jerrycans: 'jerrycans', ducts: 'engineBay', toys: 'toyCar' },
+  thermoforming: { cups: 'clearCups', trays: 'takeaway', blister: 'blister', liners: 'fridges', clear: 'clearBowls' },
+  'rotational-molding': { tanks: 'waterTanks', kayaks: 'kayak', playground: 'slides', barriers: 'roadBarriers', ducts: 'engineBay' },
+  'compression-molding': { seals: 'rubberRings', smc: 'truck', electrical: 'breakers', gmt: 'carBodyLine', brakes: 'brake' },
+  'transfer-molding': { chips: 'chip', coils: 'copperCoil', 'rubber-metal': 'engineBay', electrical: 'breakersRow', rtm: 'carbonFabric' },
+  'composite-processing': { boats: 'boatHull', blades: 'windTurbine', aero: 'planeWing', pipes: 'pipes', profiles: 'carbonFabric', auto: 'carBodyLine' },
+};
 const ZONE_TONES = ['bg-[#8FB3D1]', 'bg-[#F0A030]', 'bg-[#FF7A3C]', 'bg-[#F7782A]', 'bg-[#93A3B5]', 'bg-[#34D399]'];
-const HERO_PHOTOS: Partial<Record<string, PhotoKey>> = { 'injection-molding': 'injectionOperator', extrusion: 'corrugatedPipes', 'twin-screw-compounding': 'masterbatch', 'blow-molding': 'bottleRows', thermoforming: 'containers', 'compression-molding': 'mould', 'transfer-molding': 'mould', 'composite-processing': 'hexagons' };
+const HERO_PHOTOS: Partial<Record<string, PhotoKey>> = { 'injection-molding': 'injectionOperator', extrusion: 'corrugatedPipes', 'twin-screw-compounding': 'masterbatch', 'blow-molding': 'bottleRows', thermoforming: 'containers', 'compression-molding': 'mould', 'transfer-molding': 'mould', 'composite-processing': 'hexagons', 'rotational-molding': 'waterTanks' };
 
 /** Long-form process page: interactive line, screw zones, settings, products, start-up, comparison, defects. */
 export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: ProcessGuide; deep: ProcessDeepDive; locale: string }) {
@@ -148,7 +160,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
         </div>
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {deep.products.map((p) => {
-            const photo = PRODUCT_PHOTOS[p.key];
+            const photo = PRODUCT_PHOTOS[guide.slug]?.[p.key];
             return (
               <li key={p.key} className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface">
                 {photo ? (
