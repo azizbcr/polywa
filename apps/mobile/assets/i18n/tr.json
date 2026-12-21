@@ -1833,7 +1833,37 @@
     "mapSpecimen": "Numune",
     "mapTests": "Testler",
     "standardsUsed": "Bu adımın standartları",
-    "back": "Test cihazları"
+    "back": "Test cihazları",
+    "drawings": {
+      "title": "Numuneler ölçüleriyle",
+      "lead": "Çizimler gerçek ölçekte; her ölçü standardın nominal değeridir. Toleranslar ve tüm ölçüler için standardın kendisine bakın.",
+      "mm": "mm",
+      "overall": "toplam boy",
+      "parallel": "dar paralel bölüm",
+      "gauge": "ölçü boyu",
+      "grips": "çeneler arası",
+      "narrow": "dar bölüm genişliği",
+      "ends": "uç genişliği",
+      "thickness": "kalınlık",
+      "topView": "ÜSTTEN",
+      "sideView": "YANDAN",
+      "gripZone": "çene bölgesi",
+      "flow": "akış yönü (boyuna)",
+      "square": "kare plaka · kalınlık ölçeği 3 kat büyütüldü",
+      "b2": "B2",
+      "isoA1": "ISO 527-2 tip 1A = ISO 20753 tip A1 (çekme çubuğu)",
+      "isoA1Caption": "Uzama, ortadaki 75 mm’lik ölçü boyunda ölçülür; numune çenelere, aradaki mesafe 115 mm olacak şekilde bağlanır. Çenelerin taradığı uç bölgeler ölçüme girmez. Kalınlık 4 mm, dar bölüm 10 mm, uçlar 20 mm.",
+      "astm": "ASTM D638 tip I",
+      "astmCaption": "Amerikan standardındaki en yaygın çekme çubuğu: toplam 165 mm, ölçü boyu 50 mm, dar bölüm 13 mm. Kalınlık 7 mm’ye kadar olabilir; çizimdeki yan görünüş sadece şekli gösterir.",
+      "b2Title": "B2 çubuk: A1’in ortasından",
+      "b2Caption": "Eğilme, Izod, Charpy ve HDT numunesi, A1’in 80 mm’lik dar bölümünden kesilir: 80 × 10 × 4 mm.",
+      "dTitle": "D1 / D2 kare plakalar",
+      "dCaption": "Delme darbe ve benzeri testler için 1 mm ve 2 mm kalınlığında kare plakalar.",
+      "radiusNote": "Geçiş yarıçapı çizimde şekli vermek için var, değeri yazılmadı.",
+      "sources": "Ölçülerin kontrol edildiği kaynaklar",
+      "tensileLink": "Ölçülü çekme çubuğu çizimi",
+      "scale": "ölçekli çizim · mm"
+    }
   },
   "quality": {
     "title": "Kalite yönetimi",
@@ -2193,14 +2223,14 @@
         }
       },
       "log": {
-        "title": "Bir vardiyada altı soru.",
-        "lead": "Laboratuvarda ve hatta her gün sorulan sorular. Her birinin karşısında, Polywa'da onu cevaplayan araç; formülü ve dayandığı standartla.",
+        "title": "Polimerle çalışanların sorduğu altı soru.",
+        "lead": "Mühendis, öğrenci, kalite ya da Ar-Ge: polimerle uğraşan herkesin bir gün karşısına çıkan sorular. Her birinin karşısında, Polywa'da onu cevaplayan araç; formülü ve dayandığı standartla.",
         "open": "aracı aç",
-        "note": "Saatler ve sahneler örnektir. Araçlar uygulamada ve bu sitede gerçekten var.",
+        "note": "Sorular örnektir. Araçlar uygulamada ve bu sitede gerçekten var.",
         "entries": [
           {
-            "time": "07:40",
-            "where": "Giriş kalite",
+            "time": "01",
+            "where": "Kalite mühendisi",
             "q": "Yeni lot geldi. Sertifika var ama kabul mü, red mi?",
             "tool": "Gelen lot kontrol formu",
             "a": "Tedarikçi, lot numarası ve tarih; her kontrol için kendi sonucun ve uygun / uygun değil işareti; sonunda kabul, beklet ya da reddet. Form telefonda saklanır, sınır değerleri sen girersin.",
@@ -2208,9 +2238,9 @@
             "href": "/recycling/qc-form"
           },
           {
-            "time": "09:15",
-            "where": "Laboratuvar",
-            "q": "MFI cihazından üç kesit aldım. Sonuç kaç g/10 dk?",
+            "time": "02",
+            "where": "Öğrenci, laboratuvar dersi",
+            "q": "MFI deneyinde üç kesit aldım. Sonuç kaç g/10 dk?",
             "tool": "MFR hesaplayıcı",
             "a": "Kesit kütlelerini ve kesim aralığını gir; ortalama kütle ve MFR ara adımlarıyla gelir. MVR ve eriyik yoğunluğundan dönüşüm de var.",
             "formula": "MFR = 600 × m̄ / t",
@@ -2218,9 +2248,9 @@
             "href": "/calculators/mfr"
           },
           {
-            "time": "11:30",
-            "where": "Laboratuvar",
-            "q": "Kül fırından çıktı. Talk oranı kaç?",
+            "time": "03",
+            "where": "Malzeme mühendisi",
+            "q": "Kül testi bitti. Malzemede ne kadar talk var?",
             "tool": "Kül tayini ve dolgu hesabı",
             "a": "Kroze hazırlığından desikatöre kadar kül testinin adımları ve sık yapılan hatalar; dolgu yüzdesi ve phr hesabı yanında.",
             "formula": "kül % = m_kül / m_numune × 100",
@@ -2228,9 +2258,9 @@
             "href": "/test-methods/ash-content"
           },
           {
-            "time": "13:50",
-            "where": "Proses",
-            "q": "PA6 kurutucudan çıktı. İçinde ne kadar nem kaldı?",
+            "time": "04",
+            "where": "Proses mühendisi",
+            "q": "PA6'yı kuruttum. İçinde ne kadar nem kaldı?",
             "tool": "Nem hesaplayıcı",
             "a": "Kurutma öncesi ve sonrası kütleden yaş ve kuru bazda nem, ppm olarak da. Hedef neme inmek için uzaklaştırılacak su ayrı bir hesapta.",
             "formula": "nem % = (m₁ − m₂) / m₁ × 100",
@@ -2238,22 +2268,50 @@
             "href": "/calculators/moisture"
           },
           {
-            "time": "15:20",
-            "where": "Üretim",
+            "time": "05",
+            "where": "Üretim mühendisi",
             "q": "Parçada çöküntü izi var. Kalıptan mı, malzemeden mi?",
             "tool": "Üretim hataları rehberi",
             "a": "Enjeksiyon ve ekstrüzyonun {defects} hatası, her biri canlandırmayla: nasıl oluşur, nerede görülür, önce neye bakılır. Nedenler proses, kalıp ve malzeme diye ayrılır.",
             "href": "/processes/troubleshooting"
           },
           {
-            "time": "17:05",
-            "where": "Ar-Ge",
+            "time": "06",
+            "where": "Ar-Ge ve teknik satış",
             "q": "Müşteri PC/ABS yerine daha ucuz bir seçenek soruyor.",
             "tool": "Malzeme önerici ve karşılaştırma",
             "a": "İhtiyaçları seç (darbe, ısı, kimyasal, şeffaflık), adaylar gerekçeleriyle gelsin; sonra iki ila dört polimeri kaynaklı değerleriyle yan yana koy.",
             "href": "/recommend"
           }
         ]
+      },
+      "field": {
+        "kicker": "Sahadan",
+        "title": "Her bölüm hattın bir köşesinden çıkar.",
+        "lead": "Makine başı, laboratuvar, giriş kalite, geri dönüşüm sahası. Polywa'daki bilgi bu yerlerde sorulan sorulara göre dizildi.",
+        "note": "Videolar ve fotoğraflar temsilidir · Pexels, Unsplash",
+        "tiles": {
+          "injection": {
+            "title": "Enjeksiyon makinesi başı",
+            "body": "Çapak, çökme, eksik baskı. Parça kalıptan çıktığında sorulan sorular ve ayar önerileri."
+          },
+          "extrusion": {
+            "title": "Ekstrüzyon hattı",
+            "body": "Boru, profil, film. Kalıp çizgisinden dalgalanmaya kadar hat sorunları."
+          },
+          "lab": {
+            "title": "Test laboratuvarı",
+            "body": "MFI, çekme, darbe, DSC. Hangi standart, hangi numune, hangi koşul."
+          },
+          "quality": {
+            "title": "Giriş kalite",
+            "body": "Ölç, kaydet, karar ver. Kontrol planları, SPC ve çözülmüş vaka örnekleri."
+          },
+          "recycling": {
+            "title": "Geri dönüşüm sahası",
+            "body": "Balyadan granüle. rPET, rPP, rHDPE ve geri dönüşümde çıkan sorunlar."
+          }
+        }
       },
       "story": {
         "kicker": "Uygulamanın içi",
@@ -2335,6 +2393,9 @@
             "top": "#B94207"
           }
         ]
+      },
+      "band": {
+        "caption": "PET şişe balyaları, bir geri dönüşüm tesisinin deposunda. Görüntü temsilidir · Pexels"
       },
       "readout": {
         "title": "Kütüphanede şu an",
@@ -2469,7 +2530,8 @@
       "more": {
         "short": "diğer hesap",
         "title": "Diğer {count} hesap"
-      }
+      },
+      "band": "Hesap makine başında yapılır: ayar paneli ve proses değerleri. Fotoğraflar temsilidir · Unsplash"
     },
     "materials": {
       "metaTitle": "Malzeme kütüphanesi: MFI, Tm, Tg ve yoğunluk, kaynaklı",
@@ -2514,7 +2576,8 @@
           "gf": "Cam elyaf",
           "talc": "Talk",
           "caco3": "CaCO₃",
-          "none": "Dolgusuz"
+          "none": "Dolgusuz",
+          "mineral": "Mineral"
         },
         "todo": "[DOLDURULACAK]",
         "open": "yeni sekmede açılır",
@@ -2528,7 +2591,13 @@
         "todo": "[DOLDURULACAK]: bu aile için henüz kaynaklı bir kalite yok. Talk ve CaCO₃ dolgulu PP gibi sistemler bir üretici föyünden okunduğunda eklenecek."
       },
       "all": "Tüm polimer kimlikleri: {count} polimer.",
-      "allCta": "Polimer listesine git"
+      "allCta": "Polimer listesine git",
+      "photos": {
+        "pellets": "Granül: kütüphanenin başladığı yer",
+        "parts": "Kalıplanmış parça",
+        "product": "Ürün ve kullanım",
+        "note": "Fotoğraflar temsilidir · Unsplash"
+      }
     },
     "about": {
       "metaTitle": "Hakkında: Polywa neden var, kim geliştiriyor",
@@ -2628,7 +2697,8 @@
         "body": "Deneyim, projeler, eğitim ve CV; bir masaüstü gibi açılan pencerelerde. Türkçe ve İngilizce.",
         "aria": "Aziz Ahmet Biçer'in kişisel sayfasını aç",
         "window": "Hakkımda"
-      }
+      },
+      "band": "Polimer laboratuvarı: DSC, FTIR ve mikroskopla geçen günler. Fotoğraflar temsilidir · Unsplash"
     },
     "download": {
       "metaTitle": "İndir ve iletişim",

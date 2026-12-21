@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ADDITIVES, PROCESS_DEFECTS, TEST_METHODS, getTestMethod, getTestStandards } from '@polywa/content';
+import { BarFigure, TensileBarFigure } from '@/components/testing/SpecimenSheet';
 import { StandardsList } from '@/components/testing/StandardsList';
 import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
@@ -118,6 +119,8 @@ export default async function TestMethodPage({ params }: Params) {
                   </li>
                 ))}
               </ol>
+              {slug === 'tensile' && <TensileBarFigure />}
+              {['flexural', 'izod', 'charpy', 'hdt'].includes(slug) && <BarFigure />}
               <div className="rounded-lg border border-border bg-surface p-4">
                 <h3 className="text-sm font-semibold text-fg">{t('conditioning')}</h3>
                 <ul className="mt-2 space-y-1.5 text-base leading-relaxed text-fg">

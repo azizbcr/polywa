@@ -1833,7 +1833,37 @@
     "mapSpecimen": "Specimen",
     "mapTests": "Tests",
     "standardsUsed": "Standards for this step",
-    "back": "Test equipment"
+    "back": "Test equipment",
+    "drawings": {
+      "title": "The specimens, dimensioned",
+      "lead": "Drawn to scale; every figure is the nominal value from the standard. For tolerances and the full set of dimensions, see the standard itself.",
+      "mm": "mm",
+      "overall": "overall length",
+      "parallel": "narrow parallel section",
+      "gauge": "gauge length",
+      "grips": "between grips",
+      "narrow": "narrow width",
+      "ends": "end width",
+      "thickness": "thickness",
+      "topView": "TOP",
+      "sideView": "SIDE",
+      "gripZone": "grip zone",
+      "flow": "flow direction (lengthwise)",
+      "square": "square plates · thickness drawn 3× larger",
+      "b2": "B2",
+      "isoA1": "ISO 527-2 type 1A = ISO 20753 type A1 (tensile bar)",
+      "isoA1Caption": "Strain is measured over the central 75 mm gauge length; the bar is clamped with 115 mm between the grips. The hatched ends sit in the grips and are not measured. Thickness 4 mm, narrow section 10 mm, ends 20 mm.",
+      "astm": "ASTM D638 type I",
+      "astmCaption": "The most common bar in the American standard: 165 mm overall, 50 mm gauge length, 13 mm narrow section. Thickness can be up to 7 mm; the side view only shows the shape.",
+      "b2Title": "B2 bar: cut from the middle of A1",
+      "b2Caption": "The flexural, Izod, Charpy and HDT bar is cut from the 80 mm narrow section of A1: 80 × 10 × 4 mm.",
+      "dTitle": "D1 / D2 square plates",
+      "dCaption": "Square plates 1 mm and 2 mm thick, for puncture impact and similar tests.",
+      "radiusNote": "The fillet radius shapes the drawing; its value is not printed.",
+      "sources": "Where the dimensions were checked",
+      "tensileLink": "Dimensioned tensile bar drawing",
+      "scale": "drawn to scale · mm"
+    }
   },
   "quality": {
     "title": "Quality management",
@@ -2193,14 +2223,14 @@
         }
       },
       "log": {
-        "title": "Six questions in one shift.",
-        "lead": "Questions asked every day in the lab and on the line. Next to each, the Polywa tool that answers it, with its formula and the standard behind it.",
+        "title": "Six questions people who work with polymers ask.",
+        "lead": "Engineer, student, quality or R&D: questions everyone who works with polymers runs into one day. Next to each, the Polywa tool that answers it, with its formula and the standard behind it.",
         "open": "open the tool",
-        "note": "Times and scenes are examples. The tools exist in the app and on this site.",
+        "note": "The questions are examples. The tools really exist in the app and on this site.",
         "entries": [
           {
-            "time": "07:40",
-            "where": "Incoming QC",
+            "time": "01",
+            "where": "Quality engineer",
             "q": "A new lot arrived. It has a certificate, but do we accept it?",
             "tool": "Incoming lot QC form",
             "a": "Supplier, lot number and date; your own result and a pass / fail mark for each check; then accept, hold or reject. The form stays on the phone and you set the limits.",
@@ -2208,9 +2238,9 @@
             "href": "/recycling/qc-form"
           },
           {
-            "time": "09:15",
-            "where": "Lab",
-            "q": "I took three cut-offs on the MFI tester. What is it in g/10 min?",
+            "time": "02",
+            "where": "Student, lab class",
+            "q": "I took three cut-offs in the MFI lab. What is the result in g/10 min?",
             "tool": "MFR calculator",
             "a": "Enter the cut masses and the cut interval; mean mass and MFR come with the steps. Conversion from MVR and melt density is there too.",
             "formula": "MFR = 600 × m̄ / t",
@@ -2218,9 +2248,9 @@
             "href": "/calculators/mfr"
           },
           {
-            "time": "11:30",
-            "where": "Lab",
-            "q": "The ash is out of the furnace. How much talc is in it?",
+            "time": "03",
+            "where": "Materials engineer",
+            "q": "The ash test is done. How much talc is in the material?",
             "tool": "Ash test and filler maths",
             "a": "The steps of the ash test from crucible preparation to the desiccator, with the usual mistakes; filler percentage and phr maths next to it.",
             "formula": "ash % = m_ash / m_sample × 100",
@@ -2228,9 +2258,9 @@
             "href": "/test-methods/ash-content"
           },
           {
-            "time": "13:50",
-            "where": "Process",
-            "q": "PA6 is out of the dryer. How much moisture is left?",
+            "time": "04",
+            "where": "Process engineer",
+            "q": "I dried the PA6. How much moisture is left?",
             "tool": "Moisture calculator",
             "a": "Moisture on wet and dry basis from the mass before and after drying, also in ppm. The water to remove to reach a target is a separate calculation.",
             "formula": "moisture % = (m₁ − m₂) / m₁ × 100",
@@ -2238,22 +2268,50 @@
             "href": "/calculators/moisture"
           },
           {
-            "time": "15:20",
-            "where": "Production",
+            "time": "05",
+            "where": "Production engineer",
             "q": "There is a sink mark on the part. Mould or material?",
             "tool": "Production defects guide",
             "a": "{defects} injection moulding and extrusion defects, each animated: how it forms, where it shows, what to check first. Causes split into process, mould and material.",
             "href": "/processes/troubleshooting"
           },
           {
-            "time": "17:05",
-            "where": "R&D",
+            "time": "06",
+            "where": "R&D and technical sales",
             "q": "The customer wants something cheaper than PC/ABS.",
             "tool": "Material recommender and comparison",
             "a": "Pick the needs (impact, heat, chemicals, transparency) and get candidates with reasons; then put two to four polymers side by side with sourced values.",
             "href": "/recommend"
           }
         ]
+      },
+      "field": {
+        "kicker": "From the floor",
+        "title": "Every section starts somewhere on the line.",
+        "lead": "The machine side, the lab, incoming inspection, the recycling yard. Polywa is ordered by the questions asked in these places.",
+        "note": "Representative videos and photographs · Pexels, Unsplash",
+        "tiles": {
+          "injection": {
+            "title": "At the injection machine",
+            "body": "Flash, sink marks, short shots. The questions asked when a part leaves the mould, and what to adjust."
+          },
+          "extrusion": {
+            "title": "On the extrusion line",
+            "body": "Pipe, profile, film. Line problems from die lines to surging."
+          },
+          "lab": {
+            "title": "In the test lab",
+            "body": "MFI, tensile, impact, DSC. Which standard, which specimen, which conditions."
+          },
+          "quality": {
+            "title": "Incoming inspection",
+            "body": "Measure, record, decide. Control plans, SPC and worked cases."
+          },
+          "recycling": {
+            "title": "In the recycling yard",
+            "body": "From bale to pellet. rPET, rPP, rHDPE and the problems recycling brings."
+          }
+        }
       },
       "story": {
         "kicker": "Inside the app",
@@ -2335,6 +2393,9 @@
             "top": "#B94207"
           }
         ]
+      },
+      "band": {
+        "caption": "Bales of PET bottles in a recycling plant warehouse. Representative footage · Pexels"
       },
       "readout": {
         "title": "In the library right now",
@@ -2469,7 +2530,8 @@
       "more": {
         "short": "more calculators",
         "title": "{count} more calculators"
-      }
+      },
+      "band": "Calculations happen at the machine: the control panel and process settings. Representative photographs · Unsplash"
     },
     "materials": {
       "metaTitle": "Materials library: MFI, Tm, Tg and density, sourced",
@@ -2514,7 +2576,8 @@
           "gf": "Glass fibre",
           "talc": "Talc",
           "caco3": "CaCO₃",
-          "none": "Unfilled"
+          "none": "Unfilled",
+          "mineral": "Mineral"
         },
         "todo": "[TO BE FILLED]",
         "open": "opens in a new tab",
@@ -2528,7 +2591,13 @@
         "todo": "[TO BE FILLED]: no sourced grade for this family yet. Talc- and CaCO₃-filled PP and similar systems will be added once read from a maker's datasheet."
       },
       "all": "All polymer identities: {count} polymers.",
-      "allCta": "Go to the polymer list"
+      "allCta": "Go to the polymer list",
+      "photos": {
+        "pellets": "Pellets: where the library starts",
+        "parts": "Moulded part",
+        "product": "Product in use",
+        "note": "Representative photographs · Unsplash"
+      }
     },
     "about": {
       "metaTitle": "About: why Polywa exists and who builds it",
@@ -2628,7 +2697,8 @@
         "body": "Experience, projects, education and CV, in windows that open like a desktop. Turkish and English.",
         "aria": "Open Aziz Ahmet Biçer's personal page",
         "window": "About me"
-      }
+      },
+      "band": "A polymer lab: days spent with DSC, FTIR and the microscope. Representative photographs · Unsplash"
     },
     "download": {
       "metaTitle": "Download and contact",
