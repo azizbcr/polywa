@@ -298,6 +298,67 @@ class PolymerProcessing {
   final List<({String defect, Bi why})> prone;
 }
 
+/// One printed figure: a range, a single value, or only a lower / upper limit.
+class SheetValue {
+  SheetValue.fromJson(Map<String, dynamic> j)
+      : min = j['min'] as num?,
+        max = j['max'] as num?,
+        typical = j['typical'] as num?,
+        note = j['note'] == null ? null : Bi.from(j['note']);
+  static SheetValue? of(dynamic j) => j == null ? null : SheetValue.fromJson(j as Map<String, dynamic>);
+  final num? min;
+  final num? max;
+  final num? typical;
+  final Bi? note;
+
+  String text(String Function(num) f) => min != null && max != null
+      ? '${f(min!)} – ${f(max!)}'
+      : typical != null
+          ? f(typical!)
+          : min != null
+              ? '≥ ${f(min!)}'
+              : '≤ ${f(max!)}';
+}
+
+/// Processing conditions as printed by one source (PROCESSING_DATA); sources are never merged.
+class ProcessingSheet {
+  ProcessingSheet.fromJson(Map<String, dynamic> j)
+      : kind = j['kind'] as String,
+        name = Bi.from(j['name']),
+        publisher = j['publisher'] as String,
+        url = j['url'] as String,
+        converted = j['converted'] == true,
+        melt = SheetValue.of(j['melt']),
+        mould = SheetValue.of(j['mould']),
+        dryingNeed = (j['drying'] as Map?)?['need'] as String?,
+        dryTemp = SheetValue.of((j['drying'] as Map?)?['temp']),
+        dryTime = SheetValue.of((j['drying'] as Map?)?['time']),
+        moisture = SheetValue.of((j['drying'] as Map?)?['moisture']),
+        shrinkage = SheetValue.of(j['shrinkage']);
+  final String kind;
+  final Bi name;
+  final String publisher;
+  final String url;
+  final bool converted;
+  final SheetValue? melt;
+  final SheetValue? mould;
+
+  /// yes | if-damp | no, or null when the source does not mention drying.
+  final String? dryingNeed;
+  final SheetValue? dryTemp;
+  final SheetValue? dryTime;
+  final SheetValue? moisture;
+  final SheetValue? shrinkage;
+}
+
+class ProcessingData {
+  ProcessingData.fromJson(Map<String, dynamic> j)
+      : route = j['route'] as String,
+        sheets = [for (final x in j['sheets'] as List) ProcessingSheet.fromJson(x as Map<String, dynamic>)];
+  final String route;
+  final List<ProcessingSheet> sheets;
+}
+
 class ProcessDefect {
   ProcessDefect.fromJson(Map<String, dynamic> j)
       : slug = j['slug'] as String,
@@ -521,6 +582,7 @@ class Content {
         processDeep = {for (final d in j['processDeep'] as List) d['slug'] as String: ProcessDeep.fromJson(d as Map<String, dynamic>)},
         marketScenes = {for (final e in (j['marketScenes'] as Map<String, dynamic>).entries) e.key: MarketScene.fromJson(e.value as Map<String, dynamic>)},
         polymerProcessing = {for (final p in j['polymerProcessing'] as List) p['slug'] as String: PolymerProcessing.fromJson(p as Map<String, dynamic>)},
+        processingData = {for (final p in (j['processingData'] as List? ?? const [])) p['slug'] as String: ProcessingData.fromJson(p as Map<String, dynamic>)},
         tradeNames = [for (final t in (j['tradeNames'] as List? ?? const [])) TradeName.fromJson(t as Map<String, dynamic>)],
         testStandards = {for (final t in (j['testStandards'] as List? ?? const [])) t['slug'] as String: TestStandards.fromJson(t as Map<String, dynamic>)},
         specimenPrep = [for (final p in (j['specimenPrep'] as List? ?? const [])) PrepStep.fromJson(p as Map<String, dynamic>)],
@@ -565,6 +627,7 @@ class Content {
   final Map<String, ProcessDeep> processDeep;
   final Map<String, MarketScene> marketScenes;
   final Map<String, PolymerProcessing> polymerProcessing;
+  final Map<String, ProcessingData> processingData;
   final List<TradeName> tradeNames;
   final Quality? quality;
   /// `list:slug` keys of every item an editor has reviewed (review: 'reviewed' in packages/content).
