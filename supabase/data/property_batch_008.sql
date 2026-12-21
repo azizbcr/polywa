@@ -631,2655 +631,533 @@ select p.id, 'CJ Biomaterials', 'PHACT', 'PHACT A1000P', 'Amorphous PHA', null, 
  where p.slug = 'pha' and s.url = 'https://plasticker.de/docs/recybase/32154_1742976504.pdf'
 on conflict (manufacturer, grade_code) do update set description = excluded.description, filler_summary = excluded.filler_summary, tds_source_id = excluded.tds_source_id, status = 'published';
 
--- 4. Grade values
--- SABIC LLDPE 118WJ (SABIC)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'SABIC LLDPE 118WJ'), d.id, null, null, 1.0, null, 'g/10 min', null, null, '190 °C / 2.16 kg, ISO 1133', s.id, 'Data sheet › typical values; film: 30 µm, blow-up ratio 2.5', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lldpe' and d.key = 'melt_flow_rate' and s.url = 'https://www.polydisteurope.com/assets/uploads/files/SABIC%C2%AE_LLDPE_118WJ_Global_Technical_Data_Sheet.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'SABIC LLDPE 118WJ'), d.id, null, null, 0.918, null, 'g/cm³', null, null, 'ASTM D1505', s.id, 'Data sheet › typical values; film: 30 µm, blow-up ratio 2.5', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lldpe' and d.key = 'density' and s.url = 'https://www.polydisteurope.com/assets/uploads/files/SABIC%C2%AE_LLDPE_118WJ_Global_Technical_Data_Sheet.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'SABIC LLDPE 118WJ'), d.id, null, null, 160, null, 'MPa', null, null, 'ISO 527-3, 30 µm film, machine direction (MD)', s.id, 'Data sheet › typical values; film: 30 µm, blow-up ratio 2.5', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lldpe' and d.key = 'tensile_modulus' and s.url = 'https://www.polydisteurope.com/assets/uploads/files/SABIC%C2%AE_LLDPE_118WJ_Global_Technical_Data_Sheet.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'SABIC LLDPE 118WJ'), d.id, null, null, 37, null, 'MPa', null, null, 'ISO 527-3, 30 µm film, machine direction (MD)', s.id, 'Data sheet › typical values; film: 30 µm, blow-up ratio 2.5', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lldpe' and d.key = 'tensile_strength_break' and s.url = 'https://www.polydisteurope.com/assets/uploads/files/SABIC%C2%AE_LLDPE_118WJ_Global_Technical_Data_Sheet.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'SABIC LLDPE 118WJ'), d.id, null, null, 600, null, '%', null, null, 'ISO 527-3, 30 µm film, machine direction (MD)', s.id, 'Data sheet › typical values; film: 30 µm, blow-up ratio 2.5', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lldpe' and d.key = 'elongation_at_break' and s.url = 'https://www.polydisteurope.com/assets/uploads/files/SABIC%C2%AE_LLDPE_118WJ_Global_Technical_Data_Sheet.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'SABIC LLDPE 118WJ'), d.id, null, null, 101, null, '°C', null, null, 'ISO 306, VST/A, 10 N', s.id, 'Data sheet › typical values; film: 30 µm, blow-up ratio 2.5', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lldpe' and d.key = 'vicat_softening' and s.url = 'https://www.polydisteurope.com/assets/uploads/files/SABIC%C2%AE_LLDPE_118WJ_Global_Technical_Data_Sheet.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'SABIC LLDPE 118WJ'), d.id, null, null, 121, null, '°C', null, null, 'DSC, SABIC method', s.id, 'Data sheet › typical values; film: 30 µm, blow-up ratio 2.5', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lldpe' and d.key = 'melting_temperature' and s.url = 'https://www.polydisteurope.com/assets/uploads/files/SABIC%C2%AE_LLDPE_118WJ_Global_Technical_Data_Sheet.pdf';
-
--- Petrothene GA501022 (LyondellBasell)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Petrothene GA501022'), d.id, null, null, 1.0, null, 'g/10 min', null, null, '190 °C / 2.16 kg', s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lldpe' and d.key = 'melt_flow_rate' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Petrothene-GA501022/4088b03c-1194-4a54-8d1d-f8e4e0284fbc';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Petrothene GA501022'), d.id, null, null, 0.918, null, 'g/cm³', null, null, 'base resin, 23 °C', s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lldpe' and d.key = 'density' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Petrothene-GA501022/4088b03c-1194-4a54-8d1d-f8e4e0284fbc';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Petrothene GA501022'), d.id, null, null, 45.5, null, 'MPa', null, null, 'film, machine direction (MD), gauge not stated', s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lldpe' and d.key = 'tensile_strength_break' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Petrothene-GA501022/4088b03c-1194-4a54-8d1d-f8e4e0284fbc';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Petrothene GA501022'), d.id, null, null, 580, null, '%', null, null, 'film, machine direction (MD), gauge not stated', s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lldpe' and d.key = 'elongation_at_break' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Petrothene-GA501022/4088b03c-1194-4a54-8d1d-f8e4e0284fbc';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Petrothene GA501022'), d.id, null, null, 107, null, '°C', null, null, 'method not stated', s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lldpe' and d.key = 'vicat_softening' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Petrothene-GA501022/4088b03c-1194-4a54-8d1d-f8e4e0284fbc';
-
--- SikaBiresin UR419 (Sika)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin UR419'), d.id, null, null, 1.1, null, 'g/cm³', null, null, 'mixed system, printed in kg/l', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pur' and d.key = 'density' and s.url = 'https://deu.sika.com/dms/getdocument.get/c0ce2a4d-b500-4a1a-870a-810ccc4eed97/sikabiresin-ur419.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin UR419'), d.id, null, null, 98, null, 'Shore A', null, null, 'ISO 868', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pur' and d.key = 'hardness_shore_a' and s.url = 'https://deu.sika.com/dms/getdocument.get/c0ce2a4d-b500-4a1a-870a-810ccc4eed97/sikabiresin-ur419.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin UR419'), d.id, null, null, 54, null, 'Shore D', null, null, 'ISO 868', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pur' and d.key = 'hardness_shore_d' and s.url = 'https://deu.sika.com/dms/getdocument.get/c0ce2a4d-b500-4a1a-870a-810ccc4eed97/sikabiresin-ur419.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin UR419'), d.id, null, null, 25, null, 'MPa', null, null, 'ISO 527; printed as ''tensile strength''', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pur' and d.key = 'tensile_strength_break' and s.url = 'https://deu.sika.com/dms/getdocument.get/c0ce2a4d-b500-4a1a-870a-810ccc4eed97/sikabiresin-ur419.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin UR419'), d.id, null, null, 320, null, '%', null, null, 'ISO 527', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pur' and d.key = 'elongation_at_break' and s.url = 'https://deu.sika.com/dms/getdocument.get/c0ce2a4d-b500-4a1a-870a-810ccc4eed97/sikabiresin-ur419.pdf';
-
--- SikaBiresin F40 (Sika)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin F40'), d.id, null, null, 84, null, 'Shore D', null, null, 'ISO 868', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pur' and d.key = 'hardness_shore_d' and s.url = 'https://deu.sika.com/dms/getdocument.get/8690117d-30c2-4ea5-a2fb-9cc900dd9251/sikabiresin-f40.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin F40'), d.id, null, null, 23, null, 'MPa', null, null, 'ISO 527; printed as ''tensile strength''', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pur' and d.key = 'tensile_strength_break' and s.url = 'https://deu.sika.com/dms/getdocument.get/8690117d-30c2-4ea5-a2fb-9cc900dd9251/sikabiresin-f40.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin F40'), d.id, null, null, 4800, null, 'MPa', null, null, 'ISO 527', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pur' and d.key = 'tensile_modulus' and s.url = 'https://deu.sika.com/dms/getdocument.get/8690117d-30c2-4ea5-a2fb-9cc900dd9251/sikabiresin-f40.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin F40'), d.id, null, null, 61, null, 'MPa', null, null, 'ISO 178', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pur' and d.key = 'flexural_strength' and s.url = 'https://deu.sika.com/dms/getdocument.get/8690117d-30c2-4ea5-a2fb-9cc900dd9251/sikabiresin-f40.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin F40'), d.id, null, null, 3750, null, 'MPa', null, null, 'ISO 178', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pur' and d.key = 'flexural_modulus' and s.url = 'https://deu.sika.com/dms/getdocument.get/8690117d-30c2-4ea5-a2fb-9cc900dd9251/sikabiresin-f40.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin F40'), d.id, null, null, 97, null, '°C', null, null, 'ISO 75B; post-cured 24 h at 80 °C', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pur' and d.key = 'hdt_0_45mpa' and s.url = 'https://deu.sika.com/dms/getdocument.get/8690117d-30c2-4ea5-a2fb-9cc900dd9251/sikabiresin-f40.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin F40'), d.id, null, null, 69, null, '°C', null, null, 'ISO 11359 (TMA)', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pur' and d.key = 'glass_transition_temperature' and s.url = 'https://deu.sika.com/dms/getdocument.get/8690117d-30c2-4ea5-a2fb-9cc900dd9251/sikabiresin-f40.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin F40'), d.id, null, null, 8.5, null, '10⁻⁵/K', null, null, 'ISO 11359, 15–110 °C', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pur' and d.key = 'clte' and s.url = 'https://deu.sika.com/dms/getdocument.get/8690117d-30c2-4ea5-a2fb-9cc900dd9251/sikabiresin-f40.pdf';
-
--- SikaBiresin CR141 (Sika)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin CR141'), d.id, null, null, 139, null, '°C', null, null, 'ISO 11357 (DSC)', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epoxy' and d.key = 'glass_transition_temperature' and s.url = 'https://industry.sika.com/content/dam/dms/deaddconst01/m/sikabiresin-cr141.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin CR141'), d.id, null, null, 78, null, 'MPa', null, null, 'ISO 527; printed as ''tensile strength''', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epoxy' and d.key = 'tensile_strength_break' and s.url = 'https://industry.sika.com/content/dam/dms/deaddconst01/m/sikabiresin-cr141.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin CR141'), d.id, null, null, 3200, null, 'MPa', null, null, 'ISO 527', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epoxy' and d.key = 'tensile_modulus' and s.url = 'https://industry.sika.com/content/dam/dms/deaddconst01/m/sikabiresin-cr141.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin CR141'), d.id, null, null, 145, null, 'MPa', null, null, 'ISO 178', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epoxy' and d.key = 'flexural_strength' and s.url = 'https://industry.sika.com/content/dam/dms/deaddconst01/m/sikabiresin-cr141.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin CR141'), d.id, null, null, 3100, null, 'MPa', null, null, 'ISO 178', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epoxy' and d.key = 'flexural_modulus' and s.url = 'https://industry.sika.com/content/dam/dms/deaddconst01/m/sikabiresin-cr141.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin CR141'), d.id, null, null, 87, null, 'Shore D', null, null, 'ISO 868', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epoxy' and d.key = 'hardness_shore_d' and s.url = 'https://industry.sika.com/content/dam/dms/deaddconst01/m/sikabiresin-cr141.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin CR141'), d.id, null, null, 137, null, '°C', null, null, 'ISO 75B', s.id, 'Product data sheet › typical product data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epoxy' and d.key = 'hdt_0_45mpa' and s.url = 'https://industry.sika.com/content/dam/dms/deaddconst01/m/sikabiresin-cr141.pdf';
-
--- SikaBiresin CR83 / CH83-6 (Sika)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin CR83 / CH83-6'), d.id, null, null, 1.15, null, 'g/cm³', null, null, 'cured, printed in g/ml', s.id, 'Product data sheet › typical product data, column CH83-6', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epoxy' and d.key = 'density' and s.url = 'https://industry.sika.com/content/dam/dms/deaddconst01/z/sikabiresin-cr83.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin CR83 / CH83-6'), d.id, null, null, 80, null, '°C', null, null, 'ISO 11357 (DSC)', s.id, 'Product data sheet › typical product data, column CH83-6', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epoxy' and d.key = 'glass_transition_temperature' and s.url = 'https://industry.sika.com/content/dam/dms/deaddconst01/z/sikabiresin-cr83.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin CR83 / CH83-6'), d.id, null, null, 91, null, 'MPa', null, null, 'ISO 527; printed as ''tensile strength''', s.id, 'Product data sheet › typical product data, column CH83-6', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epoxy' and d.key = 'tensile_strength_break' and s.url = 'https://industry.sika.com/content/dam/dms/deaddconst01/z/sikabiresin-cr83.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin CR83 / CH83-6'), d.id, null, null, 3200, null, 'MPa', null, null, 'ISO 527', s.id, 'Product data sheet › typical product data, column CH83-6', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epoxy' and d.key = 'tensile_modulus' and s.url = 'https://industry.sika.com/content/dam/dms/deaddconst01/z/sikabiresin-cr83.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin CR83 / CH83-6'), d.id, null, null, 134, null, 'MPa', null, null, 'ISO 178', s.id, 'Product data sheet › typical product data, column CH83-6', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epoxy' and d.key = 'flexural_strength' and s.url = 'https://industry.sika.com/content/dam/dms/deaddconst01/z/sikabiresin-cr83.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin CR83 / CH83-6'), d.id, null, null, 3350, null, 'MPa', null, null, 'ISO 178', s.id, 'Product data sheet › typical product data, column CH83-6', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epoxy' and d.key = 'flexural_modulus' and s.url = 'https://industry.sika.com/content/dam/dms/deaddconst01/z/sikabiresin-cr83.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin CR83 / CH83-6'), d.id, null, null, 85, null, 'Shore D', null, null, 'ISO 868', s.id, 'Product data sheet › typical product data, column CH83-6', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epoxy' and d.key = 'hardness_shore_d' and s.url = 'https://industry.sika.com/content/dam/dms/deaddconst01/z/sikabiresin-cr83.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Sika' and g.grade_code = 'SikaBiresin CR83 / CH83-6'), d.id, null, null, 79, null, '°C', null, null, 'ISO 75A', s.id, 'Product data sheet › typical product data, column CH83-6', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epoxy' and d.key = 'hdt_1_8mpa' and s.url = 'https://industry.sika.com/content/dam/dms/deaddconst01/z/sikabiresin-cr83.pdf';
-
--- Lupolen 3721C (LyondellBasell)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Lupolen 3721C'), d.id, null, null, 0.6, null, 'g/10 min', null, null, '190 °C / 5.0 kg', s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mdpe' and d.key = 'melt_flow_rate' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Lupolen-3721C/5b8aca15-d207-4b6b-ad94-9bd9467ec605';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Lupolen 3721C'), d.id, null, null, 0.937, null, 'g/cm³', 'Method not named in the source.', null, null, s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mdpe' and d.key = 'density' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Lupolen-3721C/5b8aca15-d207-4b6b-ad94-9bd9467ec605';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Lupolen 3721C'), d.id, null, null, 700, null, 'MPa', 'Method not named in the source.', null, null, s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mdpe' and d.key = 'tensile_modulus' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Lupolen-3721C/5b8aca15-d207-4b6b-ad94-9bd9467ec605';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Lupolen 3721C'), d.id, null, null, 20, null, 'MPa', 'Method not named in the source.', null, null, s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mdpe' and d.key = 'tensile_strength_yield' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Lupolen-3721C/5b8aca15-d207-4b6b-ad94-9bd9467ec605';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Lupolen 3721C'), d.id, null, null, 121, null, '°C', null, null, 'Vicat A/50', s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mdpe' and d.key = 'vicat_softening' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Lupolen-3721C/5b8aca15-d207-4b6b-ad94-9bd9467ec605';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Lupolen 3721C'), d.id, null, null, 127, null, '°C', null, null, 'peak melting point', s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mdpe' and d.key = 'melting_temperature' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Lupolen-3721C/5b8aca15-d207-4b6b-ad94-9bd9467ec605';
-
--- Ultrathene UE624000 (LyondellBasell)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Ultrathene UE624000'), d.id, null, null, 2.1, null, 'g/10 min', null, null, '''equivalent melt index'', load not stated', s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'eva' and d.key = 'melt_flow_rate' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Ultrathene-UE624000/bbec6761-9ce7-4a99-ab26-9354686f9711';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Ultrathene UE624000'), d.id, null, null, 91, null, 'Shore A', 'Method not named in the source.', null, null, s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'eva' and d.key = 'hardness_shore_a' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Ultrathene-UE624000/bbec6761-9ce7-4a99-ab26-9354686f9711';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Ultrathene UE624000'), d.id, null, null, 61, null, '°C', null, null, 'Vicat A1', s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'eva' and d.key = 'vicat_softening' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Ultrathene-UE624000/bbec6761-9ce7-4a99-ab26-9354686f9711';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Ultrathene UE624000'), d.id, null, null, 560, null, '%', null, null, 'film, machine direction (MD)', s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'eva' and d.key = 'elongation_at_break' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Ultrathene-UE624000/bbec6761-9ce7-4a99-ab26-9354686f9711';
-
--- SHC7260 (Braskem)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Braskem' and g.grade_code = 'SHC7260'), d.id, null, null, 7.2, null, 'g/10 min', null, null, '190 °C / 2.16 kg, ISO 1133', s.id, 'Data sheet › control and typical properties, compression-moulded plaque', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'bio-pe' and d.key = 'melt_flow_rate' and s.url = 'https://fkur.com/wp-content/uploads/SHC7260-enUS-ISO.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Braskem' and g.grade_code = 'SHC7260'), d.id, null, null, 0.959, null, 'g/cm³', null, null, 'ISO 1183-1', s.id, 'Data sheet › control and typical properties, compression-moulded plaque', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'bio-pe' and d.key = 'density' and s.url = 'https://fkur.com/wp-content/uploads/SHC7260-enUS-ISO.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Braskem' and g.grade_code = 'SHC7260'), d.id, null, null, 30, null, 'MPa', null, null, 'ISO 527', s.id, 'Data sheet › control and typical properties, compression-moulded plaque', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'bio-pe' and d.key = 'tensile_strength_yield' and s.url = 'https://fkur.com/wp-content/uploads/SHC7260-enUS-ISO.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Braskem' and g.grade_code = 'SHC7260'), d.id, null, null, 15, null, 'MPa', null, null, 'ISO 527', s.id, 'Data sheet › control and typical properties, compression-moulded plaque', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'bio-pe' and d.key = 'tensile_strength_break' and s.url = 'https://fkur.com/wp-content/uploads/SHC7260-enUS-ISO.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Braskem' and g.grade_code = 'SHC7260'), d.id, null, null, 220, null, '%', null, null, 'ISO 527', s.id, 'Data sheet › control and typical properties, compression-moulded plaque', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'bio-pe' and d.key = 'elongation_at_break' and s.url = 'https://fkur.com/wp-content/uploads/SHC7260-enUS-ISO.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Braskem' and g.grade_code = 'SHC7260'), d.id, null, null, 1340, null, 'MPa', null, null, 'ISO 178', s.id, 'Data sheet › control and typical properties, compression-moulded plaque', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'bio-pe' and d.key = 'flexural_modulus' and s.url = 'https://fkur.com/wp-content/uploads/SHC7260-enUS-ISO.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Braskem' and g.grade_code = 'SHC7260'), d.id, null, null, 126, null, '°C', null, null, 'ISO 306, 10 N', s.id, 'Data sheet › control and typical properties, compression-moulded plaque', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'bio-pe' and d.key = 'vicat_softening' and s.url = 'https://fkur.com/wp-content/uploads/SHC7260-enUS-ISO.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Braskem' and g.grade_code = 'SHC7260'), d.id, null, null, 76, null, '°C', null, null, 'ISO 75, 0.455 MPa', s.id, 'Data sheet › control and typical properties, compression-moulded plaque', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'bio-pe' and d.key = 'hdt_0_45mpa' and s.url = 'https://fkur.com/wp-content/uploads/SHC7260-enUS-ISO.pdf';
-
--- Uponor Aqua PE-Xa pipe (Uponor)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Uponor' and g.grade_code = 'Uponor Aqua PE-Xa pipe'), d.id, null, null, 0.938, null, 'g/cm³', 'Method not named in the source.', null, null, s.id, 'p. 10, section 5.1 Technical specifications', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pe-x' and d.key = 'density' and s.url = 'https://brandportal.uponor.com/m/7f2a7ca3918eecd5/original/TI-Aqua-PEX-piping-system-EN-1135536-v3.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Uponor' and g.grade_code = 'Uponor Aqua PE-Xa pipe'), d.id, 19, 26, null, null, 'MPa', null, null, 'DIN 53455, 20 °C; printed as ''tensile strength''', s.id, 'p. 10, section 5.1 Technical specifications', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pe-x' and d.key = 'tensile_strength_break' and s.url = 'https://brandportal.uponor.com/m/7f2a7ca3918eecd5/original/TI-Aqua-PEX-piping-system-EN-1135536-v3.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Uponor' and g.grade_code = 'Uponor Aqua PE-Xa pipe'), d.id, 800, 900, null, null, 'MPa', null, null, 'DIN 53457, 20 °C', s.id, 'p. 10, section 5.1 Technical specifications', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pe-x' and d.key = 'tensile_modulus' and s.url = 'https://brandportal.uponor.com/m/7f2a7ca3918eecd5/original/TI-Aqua-PEX-piping-system-EN-1135536-v3.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Uponor' and g.grade_code = 'Uponor Aqua PE-Xa pipe'), d.id, 350, 550, null, null, '%', null, null, 'DIN 53455, 20 °C', s.id, 'p. 10, section 5.1 Technical specifications', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pe-x' and d.key = 'elongation_at_break' and s.url = 'https://brandportal.uponor.com/m/7f2a7ca3918eecd5/original/TI-Aqua-PEX-piping-system-EN-1135536-v3.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Uponor' and g.grade_code = 'Uponor Aqua PE-Xa pipe'), d.id, null, null, 14, null, '10⁻⁵/K', null, null, 'DIN 53752, 20 °C', s.id, 'p. 10, section 5.1 Technical specifications', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pe-x' and d.key = 'clte' and s.url = 'https://brandportal.uponor.com/m/7f2a7ca3918eecd5/original/TI-Aqua-PEX-piping-system-EN-1135536-v3.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Uponor' and g.grade_code = 'Uponor Aqua PE-Xa pipe'), d.id, null, null, 0.35, null, 'W/(m·K)', null, null, 'DIN 52612, 20 °C', s.id, 'p. 10, section 5.1 Technical specifications', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pe-x' and d.key = 'thermal_conductivity' and s.url = 'https://brandportal.uponor.com/m/7f2a7ca3918eecd5/original/TI-Aqua-PEX-piping-system-EN-1135536-v3.pdf';
-
--- Polystone P homopolymer EHS natural (Röchling)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Polystone P homopolymer EHS natural'), d.id, 0.9, null, null, null, 'g/cm³', null, null, 'DIN EN ISO 1183-1, printed as ''>0.90''', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pp-h' and d.key = 'density' and s.url = 'https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Polystone P homopolymer EHS natural'), d.id, 30, null, null, null, 'MPa', null, null, 'DIN EN ISO 527, printed as ''>30''', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pp-h' and d.key = 'tensile_strength_yield' and s.url = 'https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Polystone P homopolymer EHS natural'), d.id, 50, null, null, null, '%', null, null, 'DIN EN ISO 527, printed as ''>50''', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pp-h' and d.key = 'elongation_at_break' and s.url = 'https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Polystone P homopolymer EHS natural'), d.id, 1500, null, null, null, 'MPa', null, null, 'DIN EN ISO 527, printed as ''>1500''', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pp-h' and d.key = 'tensile_modulus' and s.url = 'https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Polystone P homopolymer EHS natural'), d.id, 4, null, null, null, 'kJ/m²', null, null, 'DIN EN ISO 179, printed as ''>4''', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pp-h' and d.key = 'impact_charpy_notched' and s.url = 'https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Polystone P homopolymer EHS natural'), d.id, 70, null, null, null, 'Shore D', null, null, 'DIN EN ISO 868, printed as ''>70''', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pp-h' and d.key = 'hardness_shore_d' and s.url = 'https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Polystone P homopolymer EHS natural'), d.id, 162, 167, null, null, '°C', null, null, 'ISO 11357-3', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pp-h' and d.key = 'melting_temperature' and s.url = 'https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Polystone P homopolymer EHS natural'), d.id, null, null, 0.2, null, 'W/(m·K)', null, null, 'DIN 52612-1', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pp-h' and d.key = 'thermal_conductivity' and s.url = 'https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Polystone P homopolymer EHS natural'), d.id, 12, 19, null, null, '10⁻⁵/K', null, null, 'DIN 53752', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pp-h' and d.key = 'clte' and s.url = 'https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Polystone P homopolymer EHS natural'), d.id, null, null, 90, null, '°C', null, null, 'DIN EN ISO 306, Vicat B', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pp-h' and d.key = 'vicat_softening' and s.url = 'https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584';
-
--- Hifax CA 12 A (LyondellBasell)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Hifax CA 12 A'), d.id, null, null, 0.8, null, 'g/10 min', null, null, '230 °C / 2.16 kg', s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpo' and d.key = 'melt_flow_rate' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Hifax CA 12 A'), d.id, null, null, 0.88, null, 'g/cm³', null, null, '23 °C, method A', s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpo' and d.key = 'density' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Hifax CA 12 A'), d.id, null, null, 330, null, 'MPa', 'Method not named in the source.', null, null, s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpo' and d.key = 'flexural_modulus' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Hifax CA 12 A'), d.id, null, null, 9, null, 'MPa', 'Method not named in the source.', null, null, s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpo' and d.key = 'tensile_strength_yield' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Hifax CA 12 A'), d.id, null, null, 13, null, 'MPa', 'Method not named in the source.', null, null, s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpo' and d.key = 'tensile_strength_break' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Hifax CA 12 A'), d.id, null, null, 550, null, '%', 'Method not named in the source.', null, null, s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpo' and d.key = 'elongation_at_break' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Hifax CA 12 A'), d.id, null, null, 70, null, 'kJ/m²', null, null, '23 °C', s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpo' and d.key = 'impact_charpy_notched' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Hifax CA 12 A'), d.id, null, null, 36, null, 'Shore D', 'Method not named in the source.', null, null, s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpo' and d.key = 'hardness_shore_d' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Hifax CA 12 A'), d.id, null, null, 78, null, '°C', null, null, 'Vicat A50', s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpo' and d.key = 'vicat_softening' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Hifax CA 12 A'), d.id, null, null, 50, null, '°C', null, null, '0.45 MPa, unannealed', s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpo' and d.key = 'hdt_0_45mpa' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'LyondellBasell' and g.grade_code = 'Hifax CA 12 A'), d.id, null, null, 163, null, '°C', 'Method not named in the source.', null, null, s.id, 'Product page › Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpo' and d.key = 'melting_temperature' and s.url = 'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd';
-
--- Queo 7007LA (Borealis)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Borealis' and g.grade_code = 'Queo 7007LA'), d.id, null, null, 0.87, null, 'g/cm³', null, null, 'ISO 1183-1', s.id, 'Product data sheet › physical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'poe' and d.key = 'density' and s.url = 'https://www.borealisgroup.com/storage/Datasheets/7007LA-PDS-REG_WORLD-EN-V4-PDS-WORLD-53860-PDS_QUEO%207007LA_4_12022024.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Borealis' and g.grade_code = 'Queo 7007LA'), d.id, null, null, 6.6, null, 'g/10 min', null, null, '190 °C / 2.16 kg, ISO 1133-1', s.id, 'Product data sheet › physical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'poe' and d.key = 'melt_flow_rate' and s.url = 'https://www.borealisgroup.com/storage/Datasheets/7007LA-PDS-REG_WORLD-EN-V4-PDS-WORLD-53860-PDS_QUEO%207007LA_4_12022024.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Borealis' and g.grade_code = 'Queo 7007LA'), d.id, null, null, 8, null, 'MPa', null, null, 'ISO 527-1 (as printed), moulded plaque', s.id, 'Product data sheet › physical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'poe' and d.key = 'flexural_modulus' and s.url = 'https://www.borealisgroup.com/storage/Datasheets/7007LA-PDS-REG_WORLD-EN-V4-PDS-WORLD-53860-PDS_QUEO%207007LA_4_12022024.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Borealis' and g.grade_code = 'Queo 7007LA'), d.id, null, null, 6, null, 'MPa', null, null, 'ISO 527', s.id, 'Product data sheet › physical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'poe' and d.key = 'tensile_strength_break' and s.url = 'https://www.borealisgroup.com/storage/Datasheets/7007LA-PDS-REG_WORLD-EN-V4-PDS-WORLD-53860-PDS_QUEO%207007LA_4_12022024.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Borealis' and g.grade_code = 'Queo 7007LA'), d.id, 400, null, null, null, '%', null, null, 'ISO 527-1, printed as ''>400''', s.id, 'Product data sheet › physical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'poe' and d.key = 'elongation_at_break' and s.url = 'https://www.borealisgroup.com/storage/Datasheets/7007LA-PDS-REG_WORLD-EN-V4-PDS-WORLD-53860-PDS_QUEO%207007LA_4_12022024.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Borealis' and g.grade_code = 'Queo 7007LA'), d.id, null, null, 60, null, '°C', null, null, 'ISO 11357-3', s.id, 'Product data sheet › physical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'poe' and d.key = 'melting_temperature' and s.url = 'https://www.borealisgroup.com/storage/Datasheets/7007LA-PDS-REG_WORLD-EN-V4-PDS-WORLD-53860-PDS_QUEO%207007LA_4_12022024.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Borealis' and g.grade_code = 'Queo 7007LA'), d.id, null, null, 35, null, '°C', null, null, 'ISO 306, A50, 10 N', s.id, 'Product data sheet › physical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'poe' and d.key = 'vicat_softening' and s.url = 'https://www.borealisgroup.com/storage/Datasheets/7007LA-PDS-REG_WORLD-EN-V4-PDS-WORLD-53860-PDS_QUEO%207007LA_4_12022024.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Borealis' and g.grade_code = 'Queo 7007LA'), d.id, null, null, 71, null, 'Shore A', null, null, 'ISO 868', s.id, 'Product data sheet › physical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'poe' and d.key = 'hardness_shore_a' and s.url = 'https://www.borealisgroup.com/storage/Datasheets/7007LA-PDS-REG_WORLD-EN-V4-PDS-WORLD-53860-PDS_QUEO%207007LA_4_12022024.pdf';
-
--- STAMAX 30YM240 (SABIC)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'STAMAX 30YM240'), d.id, null, null, 1.12, null, 'g/cm³', null, null, 'ISO 1183', s.id, 'Data sheet › typical values, injection-moulded, 23 °C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lft' and d.key = 'density' and s.url = 'https://plasticker.de/docs/recybase/34087_1758022473.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'STAMAX 30YM240'), d.id, null, null, 6650, null, 'MPa', null, null, 'ISO 527/1B', s.id, 'Data sheet › typical values, injection-moulded, 23 °C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lft' and d.key = 'tensile_modulus' and s.url = 'https://plasticker.de/docs/recybase/34087_1758022473.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'STAMAX 30YM240'), d.id, null, null, 110, null, 'MPa', null, null, 'ISO 527/1B; printed as ''tensile strength''', s.id, 'Data sheet › typical values, injection-moulded, 23 °C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lft' and d.key = 'tensile_strength_break' and s.url = 'https://plasticker.de/docs/recybase/34087_1758022473.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'STAMAX 30YM240'), d.id, null, null, 2.3, null, '%', null, null, 'ISO 527/1B', s.id, 'Data sheet › typical values, injection-moulded, 23 °C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lft' and d.key = 'elongation_at_break' and s.url = 'https://plasticker.de/docs/recybase/34087_1758022473.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'STAMAX 30YM240'), d.id, null, null, 5900, null, 'MPa', null, null, 'ISO 178', s.id, 'Data sheet › typical values, injection-moulded, 23 °C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lft' and d.key = 'flexural_modulus' and s.url = 'https://plasticker.de/docs/recybase/34087_1758022473.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'STAMAX 30YM240'), d.id, null, null, 147, null, 'MPa', null, null, 'ISO 178', s.id, 'Data sheet › typical values, injection-moulded, 23 °C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lft' and d.key = 'flexural_strength' and s.url = 'https://plasticker.de/docs/recybase/34087_1758022473.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'STAMAX 30YM240'), d.id, null, null, 19, null, 'kJ/m²', null, null, 'ISO 179/1eA, 23 °C', s.id, 'Data sheet › typical values, injection-moulded, 23 °C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lft' and d.key = 'impact_charpy_notched' and s.url = 'https://plasticker.de/docs/recybase/34087_1758022473.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'STAMAX 30YM240'), d.id, null, null, 156, null, '°C', null, null, 'ISO 75/A, 1.80 MPa', s.id, 'Data sheet › typical values, injection-moulded, 23 °C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lft' and d.key = 'hdt_1_8mpa' and s.url = 'https://plasticker.de/docs/recybase/34087_1758022473.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'STAMAX 30YM240'), d.id, null, null, 4.1, null, '10⁻⁵/K', null, null, 'ASTM D 696, 23–80 °C', s.id, 'Data sheet › typical values, injection-moulded, 23 °C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lft' and d.key = 'clte' and s.url = 'https://plasticker.de/docs/recybase/34087_1758022473.pdf';
-
--- Trovidur PVC-U grey (Röchling)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PVC-U grey'), d.id, null, null, 1.45, null, 'g/cm³', null, null, 'DIN EN ISO 1183-1', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvc-u' and d.key = 'density' and s.url = 'https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PVC-U grey'), d.id, null, null, 45, null, 'MPa', null, null, 'DIN EN ISO 527', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvc-u' and d.key = 'tensile_strength_yield' and s.url = 'https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PVC-U grey'), d.id, null, null, 15, null, '%', null, null, 'DIN EN ISO 527', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvc-u' and d.key = 'elongation_at_break' and s.url = 'https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PVC-U grey'), d.id, null, null, 3000, null, 'MPa', null, null, 'DIN EN ISO 527', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvc-u' and d.key = 'tensile_modulus' and s.url = 'https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PVC-U grey'), d.id, null, null, 2, null, 'kJ/m²', null, null, 'DIN EN ISO 179', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvc-u' and d.key = 'impact_charpy_notched' and s.url = 'https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PVC-U grey'), d.id, null, null, 79, null, 'Shore D', null, null, 'DIN EN ISO 868', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvc-u' and d.key = 'hardness_shore_d' and s.url = 'https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PVC-U grey'), d.id, null, null, 0.2, null, 'W/(m·K)', null, null, 'DIN 52612-1', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvc-u' and d.key = 'thermal_conductivity' and s.url = 'https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PVC-U grey'), d.id, null, null, 8, null, '10⁻⁵/K', null, null, 'DIN 53752', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvc-u' and d.key = 'clte' and s.url = 'https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PVC-U grey'), d.id, null, null, 60, null, '°C', null, null, 'upper end of ''service temperature, long term 0…60 °C''', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvc-u' and d.key = 'continuous_use_temperature' and s.url = 'https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PVC-U grey'), d.id, null, null, 1e15, null, 'Ω·cm', null, null, 'DIN EN 62631-3-1', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvc-u' and d.key = 'volume_resistivity' and s.url = 'https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PVC-U grey'), d.id, null, null, null, 'V-0', null, null, null, 'UL 94, 3 mm and 6 mm', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvc-u' and d.key = 'flammability_rating' and s.url = 'https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf';
-
--- Trovidur PHT (Röchling)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PHT'), d.id, null, null, 1.64, null, 'g/cm³', null, null, 'DIN EN ISO 1183-1', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'cpvc' and d.key = 'density' and s.url = 'https://roechling.com/industrial/materials/thermoplastics/industrial-plastics/pvc-c/trovidur-pht-591021';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PHT'), d.id, null, null, 60, null, 'MPa', null, null, 'DIN EN ISO 527', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'cpvc' and d.key = 'tensile_strength_yield' and s.url = 'https://roechling.com/industrial/materials/thermoplastics/industrial-plastics/pvc-c/trovidur-pht-591021';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PHT'), d.id, null, null, 15, null, '%', null, null, 'DIN EN ISO 527', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'cpvc' and d.key = 'elongation_at_break' and s.url = 'https://roechling.com/industrial/materials/thermoplastics/industrial-plastics/pvc-c/trovidur-pht-591021';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PHT'), d.id, null, null, 3000, null, 'MPa', null, null, 'DIN EN ISO 527', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'cpvc' and d.key = 'tensile_modulus' and s.url = 'https://roechling.com/industrial/materials/thermoplastics/industrial-plastics/pvc-c/trovidur-pht-591021';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PHT'), d.id, null, null, 6, null, 'kJ/m²', null, null, 'DIN EN ISO 179', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'cpvc' and d.key = 'impact_charpy_notched' and s.url = 'https://roechling.com/industrial/materials/thermoplastics/industrial-plastics/pvc-c/trovidur-pht-591021';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PHT'), d.id, null, null, 82, null, 'Shore D', null, null, 'DIN EN ISO 868', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'cpvc' and d.key = 'hardness_shore_d' and s.url = 'https://roechling.com/industrial/materials/thermoplastics/industrial-plastics/pvc-c/trovidur-pht-591021';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PHT'), d.id, null, null, 0.13, null, 'W/(m·K)', null, null, 'DIN 52612-1', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'cpvc' and d.key = 'thermal_conductivity' and s.url = 'https://roechling.com/industrial/materials/thermoplastics/industrial-plastics/pvc-c/trovidur-pht-591021';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Trovidur PHT'), d.id, null, null, 107, null, '°C', null, null, 'DIN EN ISO 306, Vicat B', s.id, 'Product page › technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'cpvc' and d.key = 'vicat_softening' and s.url = 'https://roechling.com/industrial/materials/thermoplastics/industrial-plastics/pvc-c/trovidur-pht-591021';
-
--- PVC 63.323-01 (Angst+Pfister)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Angst+Pfister' and g.grade_code = 'PVC 63.323-01'), d.id, null, null, 1.3, null, 'g/cm³', 'Method not named in the source.', null, null, s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvc-p' and d.key = 'density' and s.url = 'https://www.apsoparts.com/media/downloads/asset//std.lang.all/3-/01/PVC_63_323-01.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Angst+Pfister' and g.grade_code = 'PVC 63.323-01'), d.id, null, null, 60, null, 'Shore A', null, null, 'ISO 868, printed as ''60 ±2''', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvc-p' and d.key = 'hardness_shore_a' and s.url = 'https://www.apsoparts.com/media/downloads/asset//std.lang.all/3-/01/PVC_63_323-01.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Angst+Pfister' and g.grade_code = 'PVC 63.323-01'), d.id, 9, null, null, null, 'MPa', null, null, 'ISO 527, printed as ''≥ 9''; printed as ''tensile strength''', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvc-p' and d.key = 'tensile_strength_break' and s.url = 'https://www.apsoparts.com/media/downloads/asset//std.lang.all/3-/01/PVC_63_323-01.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Angst+Pfister' and g.grade_code = 'PVC 63.323-01'), d.id, 250, null, null, null, '%', null, null, 'ISO 527, printed as ''≥ 250''', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvc-p' and d.key = 'elongation_at_break' and s.url = 'https://www.apsoparts.com/media/downloads/asset//std.lang.all/3-/01/PVC_63_323-01.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Angst+Pfister' and g.grade_code = 'PVC 63.323-01'), d.id, null, null, 50, null, '°C', null, null, 'maximum operating temperature, long term (no standard stated)', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvc-p' and d.key = 'continuous_use_temperature' and s.url = 'https://www.apsoparts.com/media/downloads/asset//std.lang.all/3-/01/PVC_63_323-01.pdf';
-
--- Luran S 757R (INEOS Styrolution)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Luran S 757R'), d.id, null, null, 1.07, null, 'g/cm³', null, null, 'ISO 1183', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'asa' and d.key = 'density' and s.url = 'https://plasticker.de/docs/recybase/35956_1735808178.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Luran S 757R'), d.id, null, null, 2600, null, 'MPa', null, null, 'ISO 527', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'asa' and d.key = 'tensile_modulus' and s.url = 'https://plasticker.de/docs/recybase/35956_1735808178.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Luran S 757R'), d.id, null, null, 56, null, 'MPa', null, null, 'ISO 527, 23 °C', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'asa' and d.key = 'tensile_strength_yield' and s.url = 'https://plasticker.de/docs/recybase/35956_1735808178.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Luran S 757R'), d.id, null, null, 8, null, '%', null, null, 'ISO 527, nominal, 23 °C', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'asa' and d.key = 'elongation_at_break' and s.url = 'https://plasticker.de/docs/recybase/35956_1735808178.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Luran S 757R'), d.id, null, null, 80, null, 'MPa', null, null, 'ISO 178, 23 °C', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'asa' and d.key = 'flexural_strength' and s.url = 'https://plasticker.de/docs/recybase/35956_1735808178.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Luran S 757R'), d.id, null, null, 12, null, 'kJ/m²', null, null, 'ISO 179/1eA, 23 °C', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'asa' and d.key = 'impact_charpy_notched' and s.url = 'https://plasticker.de/docs/recybase/35956_1735808178.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Luran S 757R'), d.id, null, null, 98, null, '°C', null, null, 'ISO 306, B/50', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'asa' and d.key = 'vicat_softening' and s.url = 'https://plasticker.de/docs/recybase/35956_1735808178.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Luran S 757R'), d.id, null, null, 97, null, '°C', null, null, 'ISO 75, annealed 4 h at 80 °C', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'asa' and d.key = 'hdt_1_8mpa' and s.url = 'https://plasticker.de/docs/recybase/35956_1735808178.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Luran S 757R'), d.id, null, null, 101, null, '°C', null, null, 'ISO 75, annealed 4 h at 80 °C', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'asa' and d.key = 'hdt_0_45mpa' and s.url = 'https://plasticker.de/docs/recybase/35956_1735808178.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Luran S 757R'), d.id, null, null, 0.17, null, 'W/(m·K)', null, null, 'DIN 52612-1', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'asa' and d.key = 'thermal_conductivity' and s.url = 'https://plasticker.de/docs/recybase/35956_1735808178.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Luran S 757R'), d.id, 8, 11, null, null, '10⁻⁵/K', null, null, 'ISO 11359', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'asa' and d.key = 'clte' and s.url = 'https://plasticker.de/docs/recybase/35956_1735808178.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Luran S 757R'), d.id, null, null, 1e14, null, 'Ω·cm', null, null, 'IEC 62631-3-1', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'asa' and d.key = 'volume_resistivity' and s.url = 'https://plasticker.de/docs/recybase/35956_1735808178.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Luran S 757R'), d.id, null, null, null, 'HB', null, null, null, 'IEC 60695-11-10, 1.5 mm', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'asa' and d.key = 'flammability_rating' and s.url = 'https://plasticker.de/docs/recybase/35956_1735808178.pdf';
-
--- Luran 368R (INEOS Styrolution)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Luran 368R'), d.id, null, null, 3700, null, 'MPa', null, null, 'ISO 527, 23 °C', s.id, 'p. 8, Luran table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'san' and d.key = 'tensile_modulus' and s.url = 'https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Luran 368R'), d.id, null, null, 3, null, '%', null, null, 'ISO 527, 23 °C', s.id, 'p. 8, Luran table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'san' and d.key = 'elongation_at_break' and s.url = 'https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Luran 368R'), d.id, null, null, 2, null, 'kJ/m²', null, null, 'ISO 179/1eA, 23 °C', s.id, 'p. 8, Luran table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'san' and d.key = 'impact_charpy_notched' and s.url = 'https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Luran 368R'), d.id, null, null, 106, null, '°C', null, null, 'ISO 306, B/50', s.id, 'p. 8, Luran table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'san' and d.key = 'vicat_softening' and s.url = 'https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf';
-
--- Styrolution PS 454N (INEOS Styrolution)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Styrolution PS 454N'), d.id, null, null, 2200, null, 'MPa', null, null, 'ISO 527, 23 °C', s.id, 'p. 62, HIPS table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'hips' and d.key = 'tensile_modulus' and s.url = 'https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Styrolution PS 454N'), d.id, null, null, 25, null, '%', null, null, 'ISO 527, 23 °C', s.id, 'p. 62, HIPS table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'hips' and d.key = 'elongation_at_break' and s.url = 'https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Styrolution PS 454N'), d.id, null, null, 8, null, 'kJ/m²', null, null, 'ISO 179/1eA, 23 °C', s.id, 'p. 62, HIPS table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'hips' and d.key = 'impact_charpy_notched' and s.url = 'https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Styrolution PS 454N'), d.id, null, null, 82, null, '°C', null, null, 'ISO 306, B/50', s.id, 'p. 62, HIPS table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'hips' and d.key = 'vicat_softening' and s.url = 'https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf';
-
--- Styrolution PS 165N/L (INEOS Styrolution)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Styrolution PS 165N/L'), d.id, null, null, 3300, null, 'MPa', null, null, 'ISO 527, 23 °C', s.id, 'p. 58, GPPS table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'gpps' and d.key = 'tensile_modulus' and s.url = 'https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Styrolution PS 165N/L'), d.id, null, null, 86, null, 'MPa', null, null, 'ISO 178, 23 °C', s.id, 'p. 58, GPPS table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'gpps' and d.key = 'flexural_strength' and s.url = 'https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Styrolution' and g.grade_code = 'Styrolution PS 165N/L'), d.id, null, null, 89, null, '°C', null, null, 'ISO 306, B/50', s.id, 'p. 58, GPPS table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'gpps' and d.key = 'vicat_softening' and s.url = 'https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf';
-
--- Isover EPS 100 (Saint-Gobain Isover)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Saint-Gobain Isover' and g.grade_code = 'Isover EPS 100'), d.id, 0.018, 0.02, null, null, 'g/cm³', null, null, 'EN ISO 29470, indicative; printed in kg/m³', s.id, 'Technical sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'eps' and d.key = 'density' and s.url = 'https://www.isover.cz/dokumenty/technicke-listy/tl-isover-eps-100-en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Saint-Gobain Isover' and g.grade_code = 'Isover EPS 100'), d.id, null, null, 0.037, null, 'W/(m·K)', null, null, 'declared value λD, EN 12667', s.id, 'Technical sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'eps' and d.key = 'thermal_conductivity' and s.url = 'https://www.isover.cz/dokumenty/technicke-listy/tl-isover-eps-100-en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Saint-Gobain Isover' and g.grade_code = 'Isover EPS 100'), d.id, null, null, 80, null, '°C', null, null, 'maximum temperature for use (no standard stated)', s.id, 'Technical sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'eps' and d.key = 'continuous_use_temperature' and s.url = 'https://www.isover.cz/dokumenty/technicke-listy/tl-isover-eps-100-en.pdf';
-
--- Styrodur 3035 CS (BASF)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'BASF' and g.grade_code = 'Styrodur 3035 CS'), d.id, 0.034, 0.038, null, null, 'W/(m·K)', null, null, 'declared value λD, DIN EN 13164, 50–200 mm board', s.id, 'Technical data table, column 3035 CS', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'xps' and d.key = 'thermal_conductivity' and s.url = 'https://www.backtoearth.co.uk/wp-content/uploads/2023/10/styrodur_technical_data.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'BASF' and g.grade_code = 'Styrodur 3035 CS'), d.id, null, null, 8, null, '10⁻⁵/K', null, null, 'DIN 53752, longitudinal', s.id, 'Technical data table, column 3035 CS', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'xps' and d.key = 'clte' and s.url = 'https://www.backtoearth.co.uk/wp-content/uploads/2023/10/styrodur_technical_data.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'BASF' and g.grade_code = 'Styrodur 3035 CS'), d.id, null, null, 75, null, '°C', null, null, 'application temperature limit, DIN EN 14706', s.id, 'Technical data table, column 3035 CS', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'xps' and d.key = 'continuous_use_temperature' and s.url = 'https://www.backtoearth.co.uk/wp-content/uploads/2023/10/styrodur_technical_data.pdf';
-
--- Eastar 6763 (Eastman)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Eastar 6763'), d.id, null, null, 1.27, null, 'g/cm³', null, null, 'ASTM D 792 (specific gravity)', s.id, 'Technical data sheet, injection-moulded', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'petg' and d.key = 'density' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Eastar 6763'), d.id, null, null, 50, null, 'MPa', null, null, 'ISO 527', s.id, 'Technical data sheet, injection-moulded', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'petg' and d.key = 'tensile_strength_yield' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Eastar 6763'), d.id, null, null, 28, null, 'MPa', null, null, 'ISO 527', s.id, 'Technical data sheet, injection-moulded', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'petg' and d.key = 'tensile_strength_break' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Eastar 6763'), d.id, null, null, 100, null, '%', null, null, 'ISO 527', s.id, 'Technical data sheet, injection-moulded', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'petg' and d.key = 'elongation_at_break' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Eastar 6763'), d.id, null, null, 2000, null, 'MPa', null, null, 'ISO 178', s.id, 'Technical data sheet, injection-moulded', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'petg' and d.key = 'flexural_modulus' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Eastar 6763'), d.id, null, null, 68, null, 'MPa', null, null, 'ISO 178', s.id, 'Technical data sheet, injection-moulded', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'petg' and d.key = 'flexural_strength' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Eastar 6763'), d.id, null, null, 6.2, null, 'kJ/m²', null, null, 'ISO 180, 23 °C', s.id, 'Technical data sheet, injection-moulded', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'petg' and d.key = 'impact_izod_notched' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Eastar 6763'), d.id, null, null, 70, null, '°C', null, null, 'ASTM D 648, 0.455 MPa', s.id, 'Technical data sheet, injection-moulded', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'petg' and d.key = 'hdt_0_45mpa' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Eastar 6763'), d.id, null, null, 64, null, '°C', null, null, 'ASTM D 648, 1.82 MPa', s.id, 'Technical data sheet, injection-moulded', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'petg' and d.key = 'hdt_1_8mpa' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Eastar 6763'), d.id, null, null, 85, null, '°C', null, null, 'ASTM D 1525', s.id, 'Technical data sheet, injection-moulded', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'petg' and d.key = 'vicat_softening' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Eastar 6763'), d.id, null, null, 80, null, '°C', null, null, 'DSC', s.id, 'Technical data sheet, injection-moulded', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'petg' and d.key = 'glass_transition_temperature' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Eastar 6763'), d.id, null, null, 0.21, null, 'W/(m·K)', null, null, 'ASTM C 177', s.id, 'Technical data sheet, injection-moulded', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'petg' and d.key = 'thermal_conductivity' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Eastar 6763'), d.id, null, null, 16, null, 'kV/mm', null, null, 'ASTM D 149, short time', s.id, 'Technical data sheet, injection-moulded', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'petg' and d.key = 'dielectric_strength' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Eastar 6763'), d.id, null, null, 1e15, null, 'Ω·cm', null, null, 'ASTM D 257', s.id, 'Technical data sheet, injection-moulded', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'petg' and d.key = 'volume_resistivity' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763';
-
--- A-PET sheet (Oadby) (Oadby Plastics)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Oadby Plastics' and g.grade_code = 'A-PET sheet (Oadby)'), d.id, null, null, 1.33, null, 'g/cm³', null, null, 'ISO 1183-1', s.id, 'Product datasheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'apet' and d.key = 'density' and s.url = 'https://www.oadbyplastics.co.uk/wp-content/uploads/2025/11/A-PET-Product-Datasheet.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Oadby Plastics' and g.grade_code = 'A-PET sheet (Oadby)'), d.id, null, null, 2400, null, 'MPa', null, null, 'ISO 527-2', s.id, 'Product datasheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'apet' and d.key = 'tensile_modulus' and s.url = 'https://www.oadbyplastics.co.uk/wp-content/uploads/2025/11/A-PET-Product-Datasheet.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Oadby Plastics' and g.grade_code = 'A-PET sheet (Oadby)'), d.id, null, null, 2400, null, 'MPa', null, null, 'ISO 178', s.id, 'Product datasheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'apet' and d.key = 'flexural_modulus' and s.url = 'https://www.oadbyplastics.co.uk/wp-content/uploads/2025/11/A-PET-Product-Datasheet.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Oadby Plastics' and g.grade_code = 'A-PET sheet (Oadby)'), d.id, null, null, 4, null, 'kJ/m²', null, null, 'ISO 179-1/1eA', s.id, 'Product datasheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'apet' and d.key = 'impact_charpy_notched' and s.url = 'https://www.oadbyplastics.co.uk/wp-content/uploads/2025/11/A-PET-Product-Datasheet.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Oadby Plastics' and g.grade_code = 'A-PET sheet (Oadby)'), d.id, null, null, 70, null, '°C', null, null, 'ISO 306, B/50', s.id, 'Product datasheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'apet' and d.key = 'vicat_softening' and s.url = 'https://www.oadbyplastics.co.uk/wp-content/uploads/2025/11/A-PET-Product-Datasheet.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Oadby Plastics' and g.grade_code = 'A-PET sheet (Oadby)'), d.id, null, null, 0.2, null, 'W/(m·K)', null, null, 'ISO 22007-1, 23 °C', s.id, 'Product datasheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'apet' and d.key = 'thermal_conductivity' and s.url = 'https://www.oadbyplastics.co.uk/wp-content/uploads/2025/11/A-PET-Product-Datasheet.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Oadby Plastics' and g.grade_code = 'A-PET sheet (Oadby)'), d.id, null, null, 17, null, 'kV/mm', null, null, 'IEC 60243-1', s.id, 'Product datasheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'apet' and d.key = 'dielectric_strength' and s.url = 'https://www.oadbyplastics.co.uk/wp-content/uploads/2025/11/A-PET-Product-Datasheet.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Oadby Plastics' and g.grade_code = 'A-PET sheet (Oadby)'), d.id, null, null, 65, null, '°C', null, null, 'maximum service temperature, long term (no standard stated)', s.id, 'Product datasheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'apet' and d.key = 'continuous_use_temperature' and s.url = 'https://www.oadbyplastics.co.uk/wp-content/uploads/2025/11/A-PET-Product-Datasheet.pdf';
-
--- Makroblend UT6007 (Covestro)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Covestro' and g.grade_code = 'Makroblend UT6007'), d.id, null, null, 1.2, null, 'g/cm³', null, null, 'ISO 1183-1, 23 °C', s.id, 'Product page › property data table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pc-pbt' and d.key = 'density' and s.url = 'https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Covestro' and g.grade_code = 'Makroblend UT6007'), d.id, null, null, 2200, null, 'MPa', null, null, 'ISO 527-1,-2, 1 mm/min', s.id, 'Product page › property data table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pc-pbt' and d.key = 'tensile_modulus' and s.url = 'https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Covestro' and g.grade_code = 'Makroblend UT6007'), d.id, null, null, 60, null, 'MPa', null, null, 'ISO 527-1,-2, 50 mm/min', s.id, 'Product page › property data table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pc-pbt' and d.key = 'tensile_strength_yield' and s.url = 'https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Covestro' and g.grade_code = 'Makroblend UT6007'), d.id, 50, null, null, null, '%', null, null, 'nominal, printed as ''>50''', s.id, 'Product page › property data table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pc-pbt' and d.key = 'elongation_at_break' and s.url = 'https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Covestro' and g.grade_code = 'Makroblend UT6007'), d.id, null, null, 2150, null, 'MPa', null, null, 'ISO 178, 2 mm/min', s.id, 'Product page › property data table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pc-pbt' and d.key = 'flexural_modulus' and s.url = 'https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Covestro' and g.grade_code = 'Makroblend UT6007'), d.id, null, null, 60, null, 'kJ/m²', null, null, 'ISO 179-1/1eA, 23 °C', s.id, 'Product page › property data table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pc-pbt' and d.key = 'impact_charpy_notched' and s.url = 'https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Covestro' and g.grade_code = 'Makroblend UT6007'), d.id, null, null, 110, null, '°C', null, null, 'ISO 75-1,-2', s.id, 'Product page › property data table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pc-pbt' and d.key = 'hdt_0_45mpa' and s.url = 'https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Covestro' and g.grade_code = 'Makroblend UT6007'), d.id, null, null, 85, null, '°C', null, null, 'ISO 75-1,-2', s.id, 'Product page › property data table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pc-pbt' and d.key = 'hdt_1_8mpa' and s.url = 'https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Covestro' and g.grade_code = 'Makroblend UT6007'), d.id, null, null, 126, null, '°C', null, null, 'ISO 306, 50 N, 120 °C/h', s.id, 'Product page › property data table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pc-pbt' and d.key = 'vicat_softening' and s.url = 'https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Covestro' and g.grade_code = 'Makroblend UT6007'), d.id, null, null, 9, null, '10⁻⁵/K', null, null, '23–55 °C, parallel and normal', s.id, 'Product page › property data table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pc-pbt' and d.key = 'clte' and s.url = 'https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Covestro' and g.grade_code = 'Makroblend UT6007'), d.id, null, null, 0.2, null, 'W/(m·K)', 'Method not named in the source.', null, null, s.id, 'Product page › property data table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pc-pbt' and d.key = 'thermal_conductivity' and s.url = 'https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Covestro' and g.grade_code = 'Makroblend UT6007'), d.id, null, null, 30, null, 'kV/mm', null, null, '1 mm', s.id, 'Product page › property data table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pc-pbt' and d.key = 'dielectric_strength' and s.url = 'https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Covestro' and g.grade_code = 'Makroblend UT6007'), d.id, null, null, null, 'HB', null, null, null, 'UL 94, 1.6 mm (Covestro test)', s.id, 'Product page › property data table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pc-pbt' and d.key = 'flammability_rating' and s.url = 'https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625';
-
--- TOPAS 6013M-07 (TOPAS Advanced Polymers)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'TOPAS Advanced Polymers' and g.grade_code = 'TOPAS 6013M-07'), d.id, null, null, 1.02, null, 'g/cm³', null, null, 'ISO 1183', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'coc' and d.key = 'density' and s.url = 'https://topas.com/wp-content/uploads/2023/05/TDS-6013M-07_e.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'TOPAS Advanced Polymers' and g.grade_code = 'TOPAS 6013M-07'), d.id, null, null, 2900, null, 'MPa', null, null, 'ISO 527-3 (as printed), 1 mm/min', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'coc' and d.key = 'tensile_modulus' and s.url = 'https://topas.com/wp-content/uploads/2023/05/TDS-6013M-07_e.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'TOPAS Advanced Polymers' and g.grade_code = 'TOPAS 6013M-07'), d.id, null, null, 63, null, 'MPa', null, null, 'ISO 527-3 (as printed), 5 mm/min', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'coc' and d.key = 'tensile_strength_break' and s.url = 'https://topas.com/wp-content/uploads/2023/05/TDS-6013M-07_e.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'TOPAS Advanced Polymers' and g.grade_code = 'TOPAS 6013M-07'), d.id, null, null, 2.6, null, '%', null, null, 'ISO 527-3 (as printed), 5 mm/min', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'coc' and d.key = 'elongation_at_break' and s.url = 'https://topas.com/wp-content/uploads/2023/05/TDS-6013M-07_e.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'TOPAS Advanced Polymers' and g.grade_code = 'TOPAS 6013M-07'), d.id, null, null, 1.7, null, 'kJ/m²', null, null, 'ISO 179/1eA, 23 °C', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'coc' and d.key = 'impact_charpy_notched' and s.url = 'https://topas.com/wp-content/uploads/2023/05/TDS-6013M-07_e.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'TOPAS Advanced Polymers' and g.grade_code = 'TOPAS 6013M-07'), d.id, null, null, 142, null, '°C', null, null, 'ISO 11357-1,-2, 20 °C/min', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'coc' and d.key = 'glass_transition_temperature' and s.url = 'https://topas.com/wp-content/uploads/2023/05/TDS-6013M-07_e.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'TOPAS Advanced Polymers' and g.grade_code = 'TOPAS 6013M-07'), d.id, null, null, 130, null, '°C', null, null, 'ISO 75-1,-2', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'coc' and d.key = 'hdt_0_45mpa' and s.url = 'https://topas.com/wp-content/uploads/2023/05/TDS-6013M-07_e.pdf';
-
--- EVAL F101B (Kuraray)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Kuraray' and g.grade_code = 'EVAL F101B'), d.id, null, null, 1.6, null, 'g/10 min', null, null, '190 °C / 2.16 kg, ISO 1133', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'evoh' and d.key = 'melt_flow_rate' and s.url = 'https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Kuraray' and g.grade_code = 'EVAL F101B'), d.id, null, null, 1.19, null, 'g/cm³', null, null, 'ISO 1183-3', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'evoh' and d.key = 'density' and s.url = 'https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Kuraray' and g.grade_code = 'EVAL F101B'), d.id, null, null, 183, null, '°C', null, null, 'ISO 11357', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'evoh' and d.key = 'melting_temperature' and s.url = 'https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Kuraray' and g.grade_code = 'EVAL F101B'), d.id, null, null, 60, null, '°C', null, null, 'ISO 11357', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'evoh' and d.key = 'glass_transition_temperature' and s.url = 'https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Kuraray' and g.grade_code = 'EVAL F101B'), d.id, null, null, 172, null, '°C', null, null, 'ISO 306', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'evoh' and d.key = 'vicat_softening' and s.url = 'https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Kuraray' and g.grade_code = 'EVAL F101B'), d.id, null, null, 34, null, 'MPa', null, null, 'ISO 527, dry, 23 °C', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'evoh' and d.key = 'tensile_strength_break' and s.url = 'https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Kuraray' and g.grade_code = 'EVAL F101B'), d.id, null, null, 15, null, '%', null, null, 'ISO 527, dry, 23 °C', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'evoh' and d.key = 'elongation_at_break' and s.url = 'https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Kuraray' and g.grade_code = 'EVAL F101B'), d.id, null, null, 4500, null, 'MPa', null, null, 'ISO 527, dry, 23 °C', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'evoh' and d.key = 'tensile_modulus' and s.url = 'https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Kuraray' and g.grade_code = 'EVAL F101B'), d.id, null, null, 4300, null, 'MPa', null, null, 'ISO 178, dry, 23 °C', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'evoh' and d.key = 'flexural_modulus' and s.url = 'https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf';
-
--- Saflex Clear RB (Eastman)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Saflex Clear RB'), d.id, null, null, 1.07, null, 'g/cm³', null, null, 'ASTM D792 (specific gravity), 23 °C', s.id, 'Product bulletin › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvb' and d.key = 'density' and s.url = 'https://saflex-vanceva.eastman.com/content/dam/saflex/product-pages/saflex-clear/ai-arch-4321_saflex_clear_product_bulletin.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Saflex Clear RB'), d.id, null, null, 25, null, 'MPa', null, null, 'ISO 527-3, 23 °C, 50 % RH, 50 mm/min; printed as ''tensile strength''', s.id, 'Product bulletin › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvb' and d.key = 'tensile_strength_break' and s.url = 'https://saflex-vanceva.eastman.com/content/dam/saflex/product-pages/saflex-clear/ai-arch-4321_saflex_clear_product_bulletin.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Saflex Clear RB'), d.id, null, null, 266, null, '%', null, null, 'ISO 527-3, 23 °C, 50 % RH, 50 mm/min', s.id, 'Product bulletin › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvb' and d.key = 'elongation_at_break' and s.url = 'https://saflex-vanceva.eastman.com/content/dam/saflex/product-pages/saflex-clear/ai-arch-4321_saflex_clear_product_bulletin.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Saflex Clear RB'), d.id, null, null, 52, null, 'Shore D', null, null, 'ASTM D2240, sheets stacked to 12.5 mm', s.id, 'Product bulletin › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvb' and d.key = 'hardness_shore_d' and s.url = 'https://saflex-vanceva.eastman.com/content/dam/saflex/product-pages/saflex-clear/ai-arch-4321_saflex_clear_product_bulletin.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Saflex Clear RB'), d.id, null, null, 15.5, null, '10⁻⁵/K', null, null, 'ASTM D831 (as printed), 30–100 °C', s.id, 'Product bulletin › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvb' and d.key = 'clte' and s.url = 'https://saflex-vanceva.eastman.com/content/dam/saflex/product-pages/saflex-clear/ai-arch-4321_saflex_clear_product_bulletin.pdf';
-
--- Tenite Acetate 105E1R26033 (Eastman)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Tenite Acetate 105E1R26033'), d.id, null, null, 1.27, null, 'g/cm³', null, null, 'ASTM D 792 (specific gravity)', s.id, 'Technical data sheet, 23 °C, 50 % RH', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ca' and d.key = 'density' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Tenite Acetate 105E1R26033'), d.id, null, null, 26.2, null, 'MPa', null, null, 'ASTM D 638', s.id, 'Technical data sheet, 23 °C, 50 % RH', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ca' and d.key = 'tensile_strength_yield' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Tenite Acetate 105E1R26033'), d.id, null, null, 29.6, null, 'MPa', null, null, 'ASTM D 638', s.id, 'Technical data sheet, 23 °C, 50 % RH', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ca' and d.key = 'tensile_strength_break' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Tenite Acetate 105E1R26033'), d.id, null, null, 30, null, '%', null, null, 'ASTM D 638', s.id, 'Technical data sheet, 23 °C, 50 % RH', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ca' and d.key = 'elongation_at_break' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Tenite Acetate 105E1R26033'), d.id, null, null, 1655, null, 'MPa', null, null, 'ASTM D 790', s.id, 'Technical data sheet, 23 °C, 50 % RH', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ca' and d.key = 'flexural_modulus' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Tenite Acetate 105E1R26033'), d.id, null, null, 219, null, 'J/m', null, null, 'ASTM D 256, 23 °C', s.id, 'Technical data sheet, 23 °C, 50 % RH', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ca' and d.key = 'impact_izod_notched' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Tenite Acetate 105E1R26033'), d.id, null, null, 74, null, '°C', null, null, 'ASTM D 648, 0.455 MPa, conditioned 4 h at 70 °C', s.id, 'Technical data sheet, 23 °C, 50 % RH', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ca' and d.key = 'hdt_0_45mpa' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Tenite Acetate 105E1R26033'), d.id, null, null, 63, null, '°C', null, null, 'ASTM D 648, 1.82 MPa, conditioned 4 h at 70 °C', s.id, 'Technical data sheet, 23 °C, 50 % RH', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ca' and d.key = 'hdt_1_8mpa' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Tenite Acetate 105E1R26033'), d.id, null, null, 2.3, null, '%', null, null, 'ASTM D 570, 24 h immersion', s.id, 'Technical data sheet, 23 °C, 50 % RH', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ca' and d.key = 'water_absorption_24h' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Eastman' and g.grade_code = 'Tenite Acetate 105E1R26033'), d.id, 0.17, 0.33, null, null, 'W/(m·K)', null, null, 'ASTM C 177', s.id, 'Technical data sheet, 23 °C, 50 % RH', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ca' and d.key = 'thermal_conductivity' and s.url = 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp';
-
--- Rilsan BMNO (Arkema)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Arkema' and g.grade_code = 'Rilsan BMNO'), d.id, null, null, 1.03, null, 'g/cm³', null, null, 'ISO 1183-1, 23 °C', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa11' and d.key = 'density' and s.url = 'https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Arkema' and g.grade_code = 'Rilsan BMNO'), d.id, null, null, 1280, null, 'MPa', null, null, 'ISO 527-1/-2, 23 °C, conditioned', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa11' and d.key = 'tensile_modulus' and s.url = 'https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Arkema' and g.grade_code = 'Rilsan BMNO'), d.id, null, null, 41, null, 'MPa', null, null, 'ISO 527-1/-2, 23 °C, conditioned', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa11' and d.key = 'tensile_strength_yield' and s.url = 'https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Arkema' and g.grade_code = 'Rilsan BMNO'), d.id, null, null, 58, null, 'MPa', null, null, 'ISO 527-1/-2, 23 °C, conditioned', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa11' and d.key = 'tensile_strength_break' and s.url = 'https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Arkema' and g.grade_code = 'Rilsan BMNO'), d.id, null, null, 1140, null, 'MPa', null, null, 'ISO 178, 23 °C, conditioned', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa11' and d.key = 'flexural_modulus' and s.url = 'https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Arkema' and g.grade_code = 'Rilsan BMNO'), d.id, null, null, 8.3, null, 'kJ/m²', null, null, 'ISO 179 1eA, 23 °C, conditioned', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa11' and d.key = 'impact_charpy_notched' and s.url = 'https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Arkema' and g.grade_code = 'Rilsan BMNO'), d.id, null, null, 68, null, 'Shore D', null, null, 'ISO 868, 15 s, conditioned', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa11' and d.key = 'hardness_shore_d' and s.url = 'https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Arkema' and g.grade_code = 'Rilsan BMNO'), d.id, null, null, 145, null, '°C', null, null, 'ISO 75-1/-2', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa11' and d.key = 'hdt_0_45mpa' and s.url = 'https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Arkema' and g.grade_code = 'Rilsan BMNO'), d.id, null, null, 50, null, '°C', null, null, 'ISO 75-1/-2', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa11' and d.key = 'hdt_1_8mpa' and s.url = 'https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Arkema' and g.grade_code = 'Rilsan BMNO'), d.id, null, null, 189, null, '°C', null, null, 'ISO 11357-1/-3, 10 °C/min', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa11' and d.key = 'melting_temperature' and s.url = 'https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Arkema' and g.grade_code = 'Rilsan BMNO'), d.id, null, null, 1.9, null, '%', null, null, 'ISO 62, 23 °C, immersion to equilibrium', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa11' and d.key = 'water_absorption_saturation' and s.url = 'https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Arkema' and g.grade_code = 'Rilsan BMNO'), d.id, null, null, null, 'HB', null, null, null, 'IEC 60695-11-10, 0.8 mm', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa11' and d.key = 'flammability_rating' and s.url = 'https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf';
-
--- VESTAMID Terra HS16 (Evonik)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID Terra HS16'), d.id, null, null, 1.06, null, 'g/cm³', null, null, 'ISO 1183', s.id, 'Property table, column HS16', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa610' and d.key = 'density' and s.url = 'https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID Terra HS16'), d.id, null, null, 223, null, '°C', null, null, 'ISO 11357 (DSC)', s.id, 'Property table, column HS16', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa610' and d.key = 'melting_temperature' and s.url = 'https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID Terra HS16'), d.id, null, null, 48, null, '°C', null, null, 'ISO 11357 (DSC)', s.id, 'Property table, column HS16', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa610' and d.key = 'glass_transition_temperature' and s.url = 'https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID Terra HS16'), d.id, null, null, 196, null, '°C', null, null, 'ISO 306, B, 50 N', s.id, 'Property table, column HS16', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa610' and d.key = 'vicat_softening' and s.url = 'https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID Terra HS16'), d.id, null, null, 61, null, 'MPa', null, null, 'ISO 527', s.id, 'Property table, column HS16', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa610' and d.key = 'tensile_strength_yield' and s.url = 'https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID Terra HS16'), d.id, null, null, 2100, null, 'MPa', null, null, 'ISO 527', s.id, 'Property table, column HS16', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa610' and d.key = 'tensile_modulus' and s.url = 'https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID Terra HS16'), d.id, null, null, 6, null, 'kJ/m²', null, null, 'ISO 179/1eA, 23 °C', s.id, 'Property table, column HS16', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa610' and d.key = 'impact_charpy_notched' and s.url = 'https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf';
-
--- VESTAMID Terra DS16 (Evonik)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID Terra DS16'), d.id, null, null, 1.05, null, 'g/cm³', null, null, 'ISO 1183', s.id, 'Property table, column DS16', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa1010' and d.key = 'density' and s.url = 'https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID Terra DS16'), d.id, null, null, 200, null, '°C', null, null, 'ISO 11357 (DSC)', s.id, 'Property table, column DS16', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa1010' and d.key = 'melting_temperature' and s.url = 'https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID Terra DS16'), d.id, null, null, 37, null, '°C', null, null, 'ISO 11357 (DSC)', s.id, 'Property table, column DS16', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa1010' and d.key = 'glass_transition_temperature' and s.url = 'https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID Terra DS16'), d.id, null, null, 171, null, '°C', null, null, 'ISO 306, B, 50 N', s.id, 'Property table, column DS16', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa1010' and d.key = 'vicat_softening' and s.url = 'https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID Terra DS16'), d.id, null, null, 54, null, 'MPa', null, null, 'ISO 527', s.id, 'Property table, column DS16', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa1010' and d.key = 'tensile_strength_yield' and s.url = 'https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID Terra DS16'), d.id, null, null, 1700, null, 'MPa', null, null, 'ISO 527', s.id, 'Property table, column DS16', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa1010' and d.key = 'tensile_modulus' and s.url = 'https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID Terra DS16'), d.id, null, null, 7, null, 'kJ/m²', null, null, 'ISO 179/1eA, 23 °C', s.id, 'Property table, column DS16', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa1010' and d.key = 'impact_charpy_notched' and s.url = 'https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf';
-
--- VESTAMID D18 (Evonik)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID D18'), d.id, null, null, 1.06, null, 'g/cm³', null, null, 'ISO 1183, dry', s.id, 'Technical data, dry', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa612' and d.key = 'density' and s.url = 'https://knowde.com/stores/evonik/products/vestamid-d18';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID D18'), d.id, null, null, 190, null, '%', null, null, 'ISO 527, nominal, dry', s.id, 'Technical data, dry', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa612' and d.key = 'elongation_at_break' and s.url = 'https://knowde.com/stores/evonik/products/vestamid-d18';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID D18'), d.id, null, null, 215, null, '°C', null, null, 'ISO 11357-1/-3; printed as 419 °F', s.id, 'Technical data, dry', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa612' and d.key = 'melting_temperature' and s.url = 'https://knowde.com/stores/evonik/products/vestamid-d18';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID D18'), d.id, null, null, 60, null, '°C', null, null, 'ISO 75-1/-2; printed as 140 °F', s.id, 'Technical data, dry', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa612' and d.key = 'hdt_1_8mpa' and s.url = 'https://knowde.com/stores/evonik/products/vestamid-d18';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID D18'), d.id, null, null, 140, null, '°C', null, null, 'ISO 75-1/-2; printed as 284 °F', s.id, 'Technical data, dry', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa612' and d.key = 'hdt_0_45mpa' and s.url = 'https://knowde.com/stores/evonik/products/vestamid-d18';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Evonik' and g.grade_code = 'VESTAMID D18'), d.id, null, null, 180, null, '°C', null, null, 'ISO 306, B, 50 N, 50 K/h; printed as 356 °F', s.id, 'Technical data, dry', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa612' and d.key = 'vicat_softening' and s.url = 'https://knowde.com/stores/evonik/products/vestamid-d18';
-
--- Sustamid 46 (Röchling)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustamid 46'), d.id, null, null, 1.18, null, 'g/cm³', null, null, 'DIN EN ISO 1183-1', s.id, 'Engineering plastics tables, row SUSTAMID 46', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa46' and d.key = 'density' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustamid 46'), d.id, null, null, 95, null, 'MPa', null, null, 'DIN EN ISO 527', s.id, 'Engineering plastics tables, row SUSTAMID 46', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa46' and d.key = 'tensile_strength_yield' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustamid 46'), d.id, null, null, 30, null, '%', null, null, 'DIN EN ISO 527', s.id, 'Engineering plastics tables, row SUSTAMID 46', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa46' and d.key = 'elongation_at_break' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustamid 46'), d.id, null, null, 3100, null, 'MPa', null, null, 'DIN EN ISO 527', s.id, 'Engineering plastics tables, row SUSTAMID 46', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa46' and d.key = 'tensile_modulus' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustamid 46'), d.id, null, null, 6, null, 'kJ/m²', null, null, 'DIN EN ISO 179 (Charpy)', s.id, 'Engineering plastics tables, row SUSTAMID 46', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa46' and d.key = 'impact_charpy_notched' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustamid 46'), d.id, null, null, 84, null, 'Shore D', null, null, 'DIN EN ISO 868', s.id, 'Engineering plastics tables, row SUSTAMID 46', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa46' and d.key = 'hardness_shore_d' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustamid 46'), d.id, null, null, 0.3, null, 'W/(m·K)', null, null, 'DIN 52612', s.id, 'Engineering plastics tables, row SUSTAMID 46', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa46' and d.key = 'thermal_conductivity' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustamid 46'), d.id, null, null, 8, null, '10⁻⁵/K', null, null, 'DIN 53752', s.id, 'Engineering plastics tables, row SUSTAMID 46', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa46' and d.key = 'clte' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustamid 46'), d.id, null, null, 135, null, '°C', null, null, 'service temperature, long term (no standard stated)', s.id, 'Engineering plastics tables, row SUSTAMID 46', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa46' and d.key = 'continuous_use_temperature' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustamid 46'), d.id, null, null, 160, null, '°C', null, null, 'DIN EN ISO 75, method A', s.id, 'Engineering plastics tables, row SUSTAMID 46', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa46' and d.key = 'hdt_1_8mpa' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustamid 46'), d.id, null, null, 1e15, null, 'Ω·cm', null, null, 'IEC 60093', s.id, 'Engineering plastics tables, row SUSTAMID 46', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa46' and d.key = 'volume_resistivity' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustamid 46'), d.id, null, null, 22, null, 'kV/mm', null, null, 'IEC 60243', s.id, 'Engineering plastics tables, row SUSTAMID 46', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa46' and d.key = 'dielectric_strength' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustamid 46'), d.id, null, null, 295, null, '°C', null, null, 'ISO 11357-3', s.id, 'Engineering plastics tables, row SUSTAMID 46', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pa46' and d.key = 'melting_temperature' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
--- Grivory HTV-5H1 natural (EMS-GRIVORY)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'EMS-GRIVORY' and g.grade_code = 'Grivory HTV-5H1 natural'), d.id, null, null, 1.65, null, 'g/cm³', null, null, 'ISO 1183', s.id, 'Technical data sheet, dry', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ppa' and d.key = 'density' and s.url = 'https://plasticker.de/docs/recybase/943_1765271983.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'EMS-GRIVORY' and g.grade_code = 'Grivory HTV-5H1 natural'), d.id, null, null, 18000, null, 'MPa', null, null, 'ISO 527, 1 mm/min, dry', s.id, 'Technical data sheet, dry', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ppa' and d.key = 'tensile_modulus' and s.url = 'https://plasticker.de/docs/recybase/943_1765271983.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'EMS-GRIVORY' and g.grade_code = 'Grivory HTV-5H1 natural'), d.id, null, null, 250, null, 'MPa', null, null, 'ISO 527, 5 mm/min, dry', s.id, 'Technical data sheet, dry', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ppa' and d.key = 'tensile_strength_break' and s.url = 'https://plasticker.de/docs/recybase/943_1765271983.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'EMS-GRIVORY' and g.grade_code = 'Grivory HTV-5H1 natural'), d.id, null, null, 2, null, '%', null, null, 'ISO 527, 5 mm/min, dry', s.id, 'Technical data sheet, dry', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ppa' and d.key = 'elongation_at_break' and s.url = 'https://plasticker.de/docs/recybase/943_1765271983.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'EMS-GRIVORY' and g.grade_code = 'Grivory HTV-5H1 natural'), d.id, null, null, 11, null, 'kJ/m²', null, null, 'ISO 179/1eA, 23 °C, dry', s.id, 'Technical data sheet, dry', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ppa' and d.key = 'impact_charpy_notched' and s.url = 'https://plasticker.de/docs/recybase/943_1765271983.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'EMS-GRIVORY' and g.grade_code = 'Grivory HTV-5H1 natural'), d.id, null, null, 325, null, '°C', null, null, 'ISO 11357 (DSC)', s.id, 'Technical data sheet, dry', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ppa' and d.key = 'melting_temperature' and s.url = 'https://plasticker.de/docs/recybase/943_1765271983.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'EMS-GRIVORY' and g.grade_code = 'Grivory HTV-5H1 natural'), d.id, null, null, 285, null, '°C', null, null, 'ISO 75, HDT/A', s.id, 'Technical data sheet, dry', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ppa' and d.key = 'hdt_1_8mpa' and s.url = 'https://plasticker.de/docs/recybase/943_1765271983.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'EMS-GRIVORY' and g.grade_code = 'Grivory HTV-5H1 natural'), d.id, null, null, 150, null, '°C', null, null, 'maximum usage temperature, long term, ISO 2578', s.id, 'Technical data sheet, dry', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ppa' and d.key = 'continuous_use_temperature' and s.url = 'https://plasticker.de/docs/recybase/943_1765271983.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'EMS-GRIVORY' and g.grade_code = 'Grivory HTV-5H1 natural'), d.id, null, null, 35, null, 'kV/mm', null, null, 'IEC 60243-1', s.id, 'Technical data sheet, dry', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ppa' and d.key = 'dielectric_strength' and s.url = 'https://plasticker.de/docs/recybase/943_1765271983.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'EMS-GRIVORY' and g.grade_code = 'Grivory HTV-5H1 natural'), d.id, null, null, 1e13, null, 'Ω·cm', null, null, 'IEC 60093', s.id, 'Technical data sheet, dry', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ppa' and d.key = 'volume_resistivity' and s.url = 'https://plasticker.de/docs/recybase/943_1765271983.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'EMS-GRIVORY' and g.grade_code = 'Grivory HTV-5H1 natural'), d.id, null, null, null, 'HB', null, null, null, 'UL 94, 0.8 mm', s.id, 'Technical data sheet, dry', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'ppa' and d.key = 'flammability_rating' and s.url = 'https://plasticker.de/docs/recybase/943_1765271983.pdf';
-
--- Sustarin C (Röchling)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin C'), d.id, null, null, 1.41, null, 'g/cm³', null, null, 'DIN EN ISO 1183-1', s.id, 'Engineering plastics tables, row SUSTARIN C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-c' and d.key = 'density' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin C'), d.id, null, null, 67, null, 'MPa', null, null, 'DIN EN ISO 527', s.id, 'Engineering plastics tables, row SUSTARIN C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-c' and d.key = 'tensile_strength_yield' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin C'), d.id, null, null, 30, null, '%', null, null, 'DIN EN ISO 527', s.id, 'Engineering plastics tables, row SUSTARIN C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-c' and d.key = 'elongation_at_break' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin C'), d.id, null, null, 2800, null, 'MPa', null, null, 'DIN EN ISO 527', s.id, 'Engineering plastics tables, row SUSTARIN C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-c' and d.key = 'tensile_modulus' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin C'), d.id, null, null, 6, null, 'kJ/m²', null, null, 'DIN EN ISO 179 (Charpy)', s.id, 'Engineering plastics tables, row SUSTARIN C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-c' and d.key = 'impact_charpy_notched' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin C'), d.id, null, null, 81, null, 'Shore D', null, null, 'DIN EN ISO 868', s.id, 'Engineering plastics tables, row SUSTARIN C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-c' and d.key = 'hardness_shore_d' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin C'), d.id, null, null, 0.31, null, 'W/(m·K)', null, null, 'DIN 52612', s.id, 'Engineering plastics tables, row SUSTARIN C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-c' and d.key = 'thermal_conductivity' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin C'), d.id, null, null, 11, null, '10⁻⁵/K', null, null, 'DIN 53752', s.id, 'Engineering plastics tables, row SUSTARIN C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-c' and d.key = 'clte' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin C'), d.id, null, null, 100, null, '°C', null, null, 'service temperature, long term (no standard stated)', s.id, 'Engineering plastics tables, row SUSTARIN C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-c' and d.key = 'continuous_use_temperature' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin C'), d.id, null, null, 110, null, '°C', null, null, 'DIN EN ISO 75, method A', s.id, 'Engineering plastics tables, row SUSTARIN C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-c' and d.key = 'hdt_1_8mpa' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin C'), d.id, null, null, 1e13, null, 'Ω·cm', null, null, 'IEC 60093', s.id, 'Engineering plastics tables, row SUSTARIN C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-c' and d.key = 'volume_resistivity' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin C'), d.id, null, null, 40, null, 'kV/mm', null, null, 'IEC 60243', s.id, 'Engineering plastics tables, row SUSTARIN C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-c' and d.key = 'dielectric_strength' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin C'), d.id, null, null, 165, null, '°C', null, null, 'ISO 11357-3', s.id, 'Engineering plastics tables, row SUSTARIN C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-c' and d.key = 'melting_temperature' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
--- Sustarin H (Röchling)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin H'), d.id, null, null, 1.42, null, 'g/cm³', null, null, 'DIN EN ISO 1183-1', s.id, 'Engineering plastics tables, row SUSTARIN H', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-h' and d.key = 'density' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin H'), d.id, null, null, 75, null, 'MPa', null, null, 'DIN EN ISO 527', s.id, 'Engineering plastics tables, row SUSTARIN H', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-h' and d.key = 'tensile_strength_yield' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin H'), d.id, null, null, 30, null, '%', null, null, 'DIN EN ISO 527', s.id, 'Engineering plastics tables, row SUSTARIN H', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-h' and d.key = 'elongation_at_break' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin H'), d.id, null, null, 3200, null, 'MPa', null, null, 'DIN EN ISO 527', s.id, 'Engineering plastics tables, row SUSTARIN H', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-h' and d.key = 'tensile_modulus' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin H'), d.id, null, null, 10, null, 'kJ/m²', null, null, 'DIN EN ISO 179 (Charpy)', s.id, 'Engineering plastics tables, row SUSTARIN H', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-h' and d.key = 'impact_charpy_notched' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin H'), d.id, null, null, 83, null, 'Shore D', null, null, 'DIN EN ISO 868', s.id, 'Engineering plastics tables, row SUSTARIN H', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-h' and d.key = 'hardness_shore_d' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin H'), d.id, null, null, 0.31, null, 'W/(m·K)', null, null, 'DIN 52612', s.id, 'Engineering plastics tables, row SUSTARIN H', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-h' and d.key = 'thermal_conductivity' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin H'), d.id, null, null, 10, null, '10⁻⁵/K', null, null, 'DIN 53752', s.id, 'Engineering plastics tables, row SUSTARIN H', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-h' and d.key = 'clte' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin H'), d.id, null, null, 90, null, '°C', null, null, 'service temperature, long term (no standard stated)', s.id, 'Engineering plastics tables, row SUSTARIN H', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-h' and d.key = 'continuous_use_temperature' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin H'), d.id, null, null, 110, null, '°C', null, null, 'DIN EN ISO 75, method A', s.id, 'Engineering plastics tables, row SUSTARIN H', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-h' and d.key = 'hdt_1_8mpa' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin H'), d.id, null, null, 1e15, null, 'Ω·cm', null, null, 'IEC 60093', s.id, 'Engineering plastics tables, row SUSTARIN H', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-h' and d.key = 'volume_resistivity' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin H'), d.id, null, null, 25, null, 'kV/mm', null, null, 'IEC 60243', s.id, 'Engineering plastics tables, row SUSTARIN H', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-h' and d.key = 'dielectric_strength' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustarin H'), d.id, null, null, 175, null, '°C', null, null, 'ISO 11357-3', s.id, 'Engineering plastics tables, row SUSTARIN H', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pom-h' and d.key = 'melting_temperature' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
--- NORYL 731S (SABIC)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'NORYL 731S'), d.id, null, null, 1.08, null, 'g/cm³', null, null, 'ASTM D 792 (specific gravity)', s.id, 'Data sheet › typical property values', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mppe' and d.key = 'density' and s.url = 'https://protolabs.com/media/55plxdm1/noryl-731s.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'NORYL 731S'), d.id, null, null, 58, null, 'MPa', null, null, 'ASTM D 638, type I, 50 mm/min', s.id, 'Data sheet › typical property values', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mppe' and d.key = 'tensile_strength_yield' and s.url = 'https://protolabs.com/media/55plxdm1/noryl-731s.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'NORYL 731S'), d.id, null, null, 30, null, '%', null, null, 'ASTM D 638, type I, 50 mm/min', s.id, 'Data sheet › typical property values', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mppe' and d.key = 'elongation_at_break' and s.url = 'https://protolabs.com/media/55plxdm1/noryl-731s.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'NORYL 731S'), d.id, null, null, 93, null, 'MPa', null, null, 'ASTM D 790, at yield, 1.3 mm/min', s.id, 'Data sheet › typical property values', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mppe' and d.key = 'flexural_strength' and s.url = 'https://protolabs.com/media/55plxdm1/noryl-731s.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'NORYL 731S'), d.id, null, null, 2420, null, 'MPa', null, null, 'ASTM D 790, 1.3 mm/min', s.id, 'Data sheet › typical property values', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mppe' and d.key = 'flexural_modulus' and s.url = 'https://protolabs.com/media/55plxdm1/noryl-731s.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'NORYL 731S'), d.id, null, null, 208, null, 'J/m', null, null, 'ASTM D 256, 23 °C', s.id, 'Data sheet › typical property values', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mppe' and d.key = 'impact_izod_notched' and s.url = 'https://protolabs.com/media/55plxdm1/noryl-731s.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'NORYL 731S'), d.id, null, null, 117, null, '°C', null, null, 'ASTM D 648, 1.82 MPa, 3.2 mm, unannealed', s.id, 'Data sheet › typical property values', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mppe' and d.key = 'hdt_1_8mpa' and s.url = 'https://protolabs.com/media/55plxdm1/noryl-731s.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'NORYL 731S'), d.id, null, null, 0.06, null, '%', null, null, 'ASTM D 570, 23 °C, 24 h', s.id, 'Data sheet › typical property values', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mppe' and d.key = 'water_absorption_24h' and s.url = 'https://protolabs.com/media/55plxdm1/noryl-731s.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'SABIC' and g.grade_code = 'NORYL 731S'), d.id, null, null, null, 'HB', null, null, null, 'UL 94, 1.5 mm', s.id, 'Data sheet › typical property values', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mppe' and d.key = 'flammability_rating' and s.url = 'https://protolabs.com/media/55plxdm1/noryl-731s.pdf';
-
--- Sustason PES (Röchling)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustason PES'), d.id, null, null, 1.37, null, 'g/cm³', null, null, 'DIN EN ISO 1183-1', s.id, 'Engineering plastics tables, row SUSTASON PES', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pesu' and d.key = 'density' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustason PES'), d.id, null, null, 90, null, 'MPa', null, null, 'DIN EN ISO 527', s.id, 'Engineering plastics tables, row SUSTASON PES', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pesu' and d.key = 'tensile_strength_yield' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustason PES'), d.id, null, null, 15, null, '%', null, null, 'DIN EN ISO 527', s.id, 'Engineering plastics tables, row SUSTASON PES', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pesu' and d.key = 'elongation_at_break' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustason PES'), d.id, null, null, 2700, null, 'MPa', null, null, 'DIN EN ISO 527', s.id, 'Engineering plastics tables, row SUSTASON PES', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pesu' and d.key = 'tensile_modulus' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustason PES'), d.id, null, null, 7, null, 'kJ/m²', null, null, 'DIN EN ISO 179 (Charpy)', s.id, 'Engineering plastics tables, row SUSTASON PES', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pesu' and d.key = 'impact_charpy_notched' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustason PES'), d.id, null, null, 85, null, 'Shore D', null, null, 'DIN EN ISO 868', s.id, 'Engineering plastics tables, row SUSTASON PES', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pesu' and d.key = 'hardness_shore_d' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustason PES'), d.id, null, null, 0.18, null, 'W/(m·K)', null, null, 'DIN 52612', s.id, 'Engineering plastics tables, row SUSTASON PES', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pesu' and d.key = 'thermal_conductivity' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustason PES'), d.id, null, null, 5.5, null, '10⁻⁵/K', null, null, 'DIN 53752', s.id, 'Engineering plastics tables, row SUSTASON PES', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pesu' and d.key = 'clte' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustason PES'), d.id, null, null, 180, null, '°C', null, null, 'service temperature, long term (no standard stated)', s.id, 'Engineering plastics tables, row SUSTASON PES', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pesu' and d.key = 'continuous_use_temperature' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustason PES'), d.id, null, null, 200, null, '°C', null, null, 'DIN EN ISO 75, method A', s.id, 'Engineering plastics tables, row SUSTASON PES', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pesu' and d.key = 'hdt_1_8mpa' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustason PES'), d.id, null, null, 1e18, null, 'Ω·cm', null, null, 'IEC 60093', s.id, 'Engineering plastics tables, row SUSTASON PES', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pesu' and d.key = 'volume_resistivity' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Sustason PES'), d.id, null, null, 25, null, 'kV/mm', null, null, 'IEC 60243', s.id, 'Engineering plastics tables, row SUSTASON PES', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pesu' and d.key = 'dielectric_strength' and s.url = 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf';
-
--- Vectra E130i (Celanese)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Celanese' and g.grade_code = 'Vectra E130i'), d.id, null, null, 1.61, null, 'g/cm³', null, null, 'ISO 1183', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lcp' and d.key = 'density' and s.url = 'https://protolabs.com/media/30lixavj/vectra-e130i.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Celanese' and g.grade_code = 'Vectra E130i'), d.id, null, null, 1.6, null, '%', null, null, 'ISO 527-2/5', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lcp' and d.key = 'elongation_at_break' and s.url = 'https://protolabs.com/media/30lixavj/vectra-e130i.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Celanese' and g.grade_code = 'Vectra E130i'), d.id, null, null, null, 'M 71', null, null, null, 'ISO 2039-2', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lcp' and d.key = 'hardness_rockwell' and s.url = 'https://protolabs.com/media/30lixavj/vectra-e130i.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Celanese' and g.grade_code = 'Vectra E130i'), d.id, null, null, 335, null, '°C', null, null, 'ISO 11357-3, 10 °C/min; printed as 635 °F', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lcp' and d.key = 'melting_temperature' and s.url = 'https://protolabs.com/media/30lixavj/vectra-e130i.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Celanese' and g.grade_code = 'Vectra E130i'), d.id, null, null, 270, null, '°C', null, null, 'ISO 75-2/A, unannealed; printed as 518 °F', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lcp' and d.key = 'hdt_1_8mpa' and s.url = 'https://protolabs.com/media/30lixavj/vectra-e130i.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Celanese' and g.grade_code = 'Vectra E130i'), d.id, null, null, 1e15, null, 'Ω·cm', null, null, 'IEC 62631-3-1', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lcp' and d.key = 'volume_resistivity' and s.url = 'https://protolabs.com/media/30lixavj/vectra-e130i.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Celanese' and g.grade_code = 'Vectra E130i'), d.id, null, null, null, 'V-0', null, null, null, 'UL 94, 0.2 mm', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lcp' and d.key = 'flammability_rating' and s.url = 'https://protolabs.com/media/30lixavj/vectra-e130i.pdf';
-
--- Torlon 4203L (Syensqo)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Syensqo' and g.grade_code = 'Torlon 4203L'), d.id, null, null, 1.42, null, 'g/cm³', null, null, 'ASTM D 792 (specific gravity)', s.id, 'Technical data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pai' and d.key = 'density' and s.url = 'https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Syensqo' and g.grade_code = 'Torlon 4203L'), d.id, null, null, 0.33, null, '%', null, null, 'ASTM D 570, 24 h', s.id, 'Technical data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pai' and d.key = 'water_absorption_24h' and s.url = 'https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Syensqo' and g.grade_code = 'Torlon 4203L'), d.id, null, null, 4480, null, 'MPa', null, null, 'ASTM D 638, type I', s.id, 'Technical data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pai' and d.key = 'tensile_modulus' and s.url = 'https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Syensqo' and g.grade_code = 'Torlon 4203L'), d.id, null, null, 152, null, 'MPa', null, null, 'ASTM D 638, type I; printed as ''tensile strength''', s.id, 'Technical data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pai' and d.key = 'tensile_strength_break' and s.url = 'https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Syensqo' and g.grade_code = 'Torlon 4203L'), d.id, null, null, 7.6, null, '%', null, null, 'ASTM D 638, type I', s.id, 'Technical data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pai' and d.key = 'elongation_at_break' and s.url = 'https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Syensqo' and g.grade_code = 'Torlon 4203L'), d.id, null, null, 5030, null, 'MPa', null, null, 'ASTM D 790, 23 °C', s.id, 'Technical data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pai' and d.key = 'flexural_modulus' and s.url = 'https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Syensqo' and g.grade_code = 'Torlon 4203L'), d.id, null, null, 241, null, 'MPa', null, null, 'ASTM D 790, 23 °C', s.id, 'Technical data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pai' and d.key = 'flexural_strength' and s.url = 'https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Syensqo' and g.grade_code = 'Torlon 4203L'), d.id, null, null, 140, null, 'J/m', null, null, 'ASTM D 256', s.id, 'Technical data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pai' and d.key = 'impact_izod_notched' and s.url = 'https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Syensqo' and g.grade_code = 'Torlon 4203L'), d.id, null, null, 278, null, '°C', null, null, 'ASTM D 648, 1.8 MPa, unannealed', s.id, 'Technical data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pai' and d.key = 'hdt_1_8mpa' and s.url = 'https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Syensqo' and g.grade_code = 'Torlon 4203L'), d.id, null, null, 277, null, '°C', null, null, 'DSC, onset, second heat', s.id, 'Technical data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pai' and d.key = 'glass_transition_temperature' and s.url = 'https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Syensqo' and g.grade_code = 'Torlon 4203L'), d.id, null, null, 0.26, null, 'W/(m·K)', null, null, 'ASTM C 177', s.id, 'Technical data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pai' and d.key = 'thermal_conductivity' and s.url = 'https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Syensqo' and g.grade_code = 'Torlon 4203L'), d.id, null, null, 2e17, null, 'Ω·cm', null, null, 'ASTM D 257', s.id, 'Technical data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pai' and d.key = 'volume_resistivity' and s.url = 'https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Syensqo' and g.grade_code = 'Torlon 4203L'), d.id, null, null, 23, null, 'kV/mm', null, null, 'ASTM D 149', s.id, 'Technical data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pai' and d.key = 'dielectric_strength' and s.url = 'https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf';
-
--- Teflon FEP film (Chemours)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemours' and g.grade_code = 'Teflon FEP film'), d.id, null, null, 2.15, null, 'g/cm³', null, null, 'ASTM D1505', s.id, 'Properties bulletin › typical property table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'fep' and d.key = 'density' and s.url = 'https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemours' and g.grade_code = 'Teflon FEP film'), d.id, null, null, 21, null, 'MPa', null, null, 'ASTM D882, 0.025 mm film, 25 °C', s.id, 'Properties bulletin › typical property table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'fep' and d.key = 'tensile_strength_break' and s.url = 'https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemours' and g.grade_code = 'Teflon FEP film'), d.id, null, null, 300, null, '%', null, null, 'ASTM D882, 0.025 mm film, 25 °C', s.id, 'Properties bulletin › typical property table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'fep' and d.key = 'elongation_at_break' and s.url = 'https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemours' and g.grade_code = 'Teflon FEP film'), d.id, null, null, 480, null, 'MPa', null, null, 'ASTM D882, 0.025 mm film, 25 °C', s.id, 'Properties bulletin › typical property table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'fep' and d.key = 'tensile_modulus' and s.url = 'https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemours' and g.grade_code = 'Teflon FEP film'), d.id, 260, 280, null, null, '°C', null, null, 'ASTM D3418 (DTA)', s.id, 'Properties bulletin › typical property table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'fep' and d.key = 'melting_temperature' and s.url = 'https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemours' and g.grade_code = 'Teflon FEP film'), d.id, null, null, 0.195, null, 'W/(m·K)', null, null, 'Cenco-Fitch', s.id, 'Properties bulletin › typical property table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'fep' and d.key = 'thermal_conductivity' and s.url = 'https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemours' and g.grade_code = 'Teflon FEP film'), d.id, null, null, 70, null, '°C', null, null, 'ASTM D648, tensile bars, 0.46 N/mm²', s.id, 'Properties bulletin › typical property table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'fep' and d.key = 'hdt_0_45mpa' and s.url = 'https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemours' and g.grade_code = 'Teflon FEP film'), d.id, null, null, 51, null, '°C', null, null, 'ASTM D648, tensile bars, 1.82 N/mm²', s.id, 'Properties bulletin › typical property table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'fep' and d.key = 'hdt_1_8mpa' and s.url = 'https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemours' and g.grade_code = 'Teflon FEP film'), d.id, null, null, 205, null, '°C', null, null, 'upper continuous service temperature', s.id, 'Properties bulletin › typical property table', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'fep' and d.key = 'continuous_use_temperature' and s.url = 'https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540';
-
--- Teflon PFA film (Chemours)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemours' and g.grade_code = 'Teflon PFA film'), d.id, null, null, 2.15, null, 'g/cm³', null, null, 'ASTM D1505', s.id, 'Properties bulletin › Table 2', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pfa' and d.key = 'density' and s.url = 'https://www.teflon.com/es/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemours' and g.grade_code = 'Teflon PFA film'), d.id, null, null, 21, null, 'MPa', null, null, 'ASTM D882, 0.05 mm film, 25 °C', s.id, 'Properties bulletin › Table 2', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pfa' and d.key = 'tensile_strength_break' and s.url = 'https://www.teflon.com/es/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemours' and g.grade_code = 'Teflon PFA film'), d.id, null, null, 300, null, '%', null, null, 'ASTM D882, 0.05 mm film, 25 °C', s.id, 'Properties bulletin › Table 2', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pfa' and d.key = 'elongation_at_break' and s.url = 'https://www.teflon.com/es/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemours' and g.grade_code = 'Teflon PFA film'), d.id, null, null, 480, null, 'MPa', null, null, 'ASTM D882, 0.05 mm film, 25 °C', s.id, 'Properties bulletin › Table 2', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pfa' and d.key = 'tensile_modulus' and s.url = 'https://www.teflon.com/es/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemours' and g.grade_code = 'Teflon PFA film'), d.id, 302, 310, null, null, '°C', null, null, 'ASTM D3418', s.id, 'Properties bulletin › Table 2', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pfa' and d.key = 'melting_temperature' and s.url = 'https://www.teflon.com/es/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemours' and g.grade_code = 'Teflon PFA film'), d.id, null, null, 0.195, null, 'W/(m·K)', null, null, 'Cenco-Fitch', s.id, 'Properties bulletin › Table 2', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pfa' and d.key = 'thermal_conductivity' and s.url = 'https://www.teflon.com/es/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemours' and g.grade_code = 'Teflon PFA film'), d.id, null, null, 260, null, '°C', null, null, 'upper continuous service temperature', s.id, 'Properties bulletin › Table 2', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pfa' and d.key = 'continuous_use_temperature' and s.url = 'https://www.teflon.com/es/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemours' and g.grade_code = 'Teflon PFA film'), d.id, null, null, 260, null, 'kV/mm', null, null, 'ASTM D149, 0.025 mm film, 23 °C, 60 Hz', s.id, 'Properties bulletin › Table 2', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pfa' and d.key = 'dielectric_strength' and s.url = 'https://www.teflon.com/es/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf';
-
--- Fluon ETFE C-88AXP (AGC)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'AGC' and g.grade_code = 'Fluon ETFE C-88AXP'), d.id, null, null, 1.73, null, 'g/cm³', null, null, 'ASTM D-792 (specific gravity)', s.id, 'Table 18, column C-88AXP', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'etfe' and d.key = 'density' and s.url = 'https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'AGC' and g.grade_code = 'Fluon ETFE C-88AXP'), d.id, 9.0, 12.0, null, null, 'g/10 min', null, null, 'ASTM D-3159, 297 °C / 5 kg', s.id, 'Table 18, column C-88AXP', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'etfe' and d.key = 'melt_flow_rate' and s.url = 'https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'AGC' and g.grade_code = 'Fluon ETFE C-88AXP'), d.id, null, null, 260, null, '°C', 'Method not named in the source.', null, null, s.id, 'Table 18, column C-88AXP', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'etfe' and d.key = 'melting_temperature' and s.url = 'https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'AGC' and g.grade_code = 'Fluon ETFE C-88AXP'), d.id, null, null, 48, null, 'MPa', null, null, 'ASTM D-638; printed as ''tensile strength''', s.id, 'Table 18, column C-88AXP', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'etfe' and d.key = 'tensile_strength_break' and s.url = 'https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'AGC' and g.grade_code = 'Fluon ETFE C-88AXP'), d.id, null, null, 415, null, '%', null, null, 'ASTM D-638', s.id, 'Table 18, column C-88AXP', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'etfe' and d.key = 'elongation_at_break' and s.url = 'https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'AGC' and g.grade_code = 'Fluon ETFE C-88AXP'), d.id, null, null, 890, null, 'MPa', null, null, 'ASTM D-790', s.id, 'Table 18, column C-88AXP', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'etfe' and d.key = 'flexural_modulus' and s.url = 'https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'AGC' and g.grade_code = 'Fluon ETFE C-88AXP'), d.id, null, null, 25, null, 'MPa', null, null, 'ASTM D-790', s.id, 'Table 18, column C-88AXP', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'etfe' and d.key = 'flexural_strength' and s.url = 'https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'AGC' and g.grade_code = 'Fluon ETFE C-88AXP'), d.id, null, null, 67, null, 'Shore D', null, null, 'ASTM D-2240', s.id, 'Table 18, column C-88AXP', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'etfe' and d.key = 'hardness_shore_d' and s.url = 'https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'AGC' and g.grade_code = 'Fluon ETFE C-88AXP'), d.id, null, null, 9.4, null, '10⁻⁵/K', null, null, 'ASTM D-696', s.id, 'Table 18, column C-88AXP', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'etfe' and d.key = 'clte' and s.url = 'https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf';
-
--- Crystic 400PA (Scott Bader)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Scott Bader' and g.grade_code = 'Crystic 400PA'), d.id, null, null, 55, null, 'MPa', null, null, 'BS 2782; printed as ''tensile strength''', s.id, 'Typical properties of cured unfilled casting', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'unsaturated-polyester' and d.key = 'tensile_strength_break' and s.url = 'https://a.storyblok.com/f/329344/x/c2cb2f18eb/crystic-400pa-english.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Scott Bader' and g.grade_code = 'Crystic 400PA'), d.id, null, null, 4400, null, 'MPa', null, null, 'BS 2782', s.id, 'Typical properties of cured unfilled casting', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'unsaturated-polyester' and d.key = 'tensile_modulus' and s.url = 'https://a.storyblok.com/f/329344/x/c2cb2f18eb/crystic-400pa-english.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Scott Bader' and g.grade_code = 'Crystic 400PA'), d.id, null, null, 2.0, null, '%', null, null, 'BS 2782', s.id, 'Typical properties of cured unfilled casting', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'unsaturated-polyester' and d.key = 'elongation_at_break' and s.url = 'https://a.storyblok.com/f/329344/x/c2cb2f18eb/crystic-400pa-english.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Scott Bader' and g.grade_code = 'Crystic 400PA'), d.id, null, null, 63, null, '°C', null, null, 'BS 2782, 1.80 MPa; cured 24 h 20 °C, 5 h 80 °C, 3 h 120 °C', s.id, 'Typical properties of cured unfilled casting', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'unsaturated-polyester' and d.key = 'hdt_1_8mpa' and s.url = 'https://a.storyblok.com/f/329344/x/c2cb2f18eb/crystic-400pa-english.pdf';
-
--- Derakane Signia 411 (INEOS Composites (Ashland))
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Composites (Ashland)' and g.grade_code = 'Derakane Signia 411'), d.id, null, null, 1.13, null, 'g/cm³', null, null, 'ISO 1183, printed without unit', s.id, 'Typical casting properties, 25 °C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'vinyl-ester' and d.key = 'density' and s.url = 'https://ashland.com/file_source/Ashland/links/DERAKANE%20SIGNIA%e2%84%a2%20411%20TDS.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Composites (Ashland)' and g.grade_code = 'Derakane Signia 411'), d.id, null, null, 86, null, 'MPa', null, null, 'ISO 527; printed as ''tensile strength''', s.id, 'Typical casting properties, 25 °C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'vinyl-ester' and d.key = 'tensile_strength_break' and s.url = 'https://ashland.com/file_source/Ashland/links/DERAKANE%20SIGNIA%e2%84%a2%20411%20TDS.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Composites (Ashland)' and g.grade_code = 'Derakane Signia 411'), d.id, null, null, 3100, null, 'MPa', null, null, 'ISO 527', s.id, 'Typical casting properties, 25 °C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'vinyl-ester' and d.key = 'tensile_modulus' and s.url = 'https://ashland.com/file_source/Ashland/links/DERAKANE%20SIGNIA%e2%84%a2%20411%20TDS.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Composites (Ashland)' and g.grade_code = 'Derakane Signia 411'), d.id, null, null, 150, null, 'MPa', null, null, 'ISO 178', s.id, 'Typical casting properties, 25 °C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'vinyl-ester' and d.key = 'flexural_strength' and s.url = 'https://ashland.com/file_source/Ashland/links/DERAKANE%20SIGNIA%e2%84%a2%20411%20TDS.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Composites (Ashland)' and g.grade_code = 'Derakane Signia 411'), d.id, null, null, 3400, null, 'MPa', null, null, 'ISO 178', s.id, 'Typical casting properties, 25 °C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'vinyl-ester' and d.key = 'flexural_modulus' and s.url = 'https://ashland.com/file_source/Ashland/links/DERAKANE%20SIGNIA%e2%84%a2%20411%20TDS.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'INEOS Composites (Ashland)' and g.grade_code = 'Derakane Signia 411'), d.id, null, null, 105, null, '°C', null, null, 'ISO 75, max. stress 1.8 MPa', s.id, 'Typical casting properties, 25 °C', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'vinyl-ester' and d.key = 'hdt_1_8mpa' and s.url = 'https://ashland.com/file_source/Ashland/links/DERAKANE%20SIGNIA%e2%84%a2%20411%20TDS.pdf';
-
--- Bakelite PF 2736 (Hexion)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Hexion' and g.grade_code = 'Bakelite PF 2736'), d.id, null, null, 1.57, null, 'g/cm³', null, null, 'ISO 1183, 23 °C', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'phenolic' and d.key = 'density' and s.url = 'https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Hexion' and g.grade_code = 'Bakelite PF 2736'), d.id, null, null, 50, null, 'MPa', null, null, 'ISO 527-1/2, 5 mm/min; printed as ''tensile strength''', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'phenolic' and d.key = 'tensile_strength_break' and s.url = 'https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Hexion' and g.grade_code = 'Bakelite PF 2736'), d.id, null, null, 10000, null, 'MPa', null, null, 'ISO 527-1/2, 1 mm/min', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'phenolic' and d.key = 'tensile_modulus' and s.url = 'https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Hexion' and g.grade_code = 'Bakelite PF 2736'), d.id, null, null, 95, null, 'MPa', null, null, 'ISO 178, 2 mm/min', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'phenolic' and d.key = 'flexural_strength' and s.url = 'https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Hexion' and g.grade_code = 'Bakelite PF 2736'), d.id, null, null, 9000, null, 'MPa', null, null, 'ISO 178', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'phenolic' and d.key = 'flexural_modulus' and s.url = 'https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Hexion' and g.grade_code = 'Bakelite PF 2736'), d.id, null, null, 1.3, null, 'kJ/m²', null, null, 'ISO 179-1/eA, 23 °C', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'phenolic' and d.key = 'impact_charpy_notched' and s.url = 'https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Hexion' and g.grade_code = 'Bakelite PF 2736'), d.id, null, null, 1e12, null, 'Ω·cm', null, null, 'IEC 60093', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'phenolic' and d.key = 'volume_resistivity' and s.url = 'https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Hexion' and g.grade_code = 'Bakelite PF 2736'), d.id, null, null, 20, null, 'kV/mm', null, null, 'IEC 60243-1, 1 mm, short term, in transformer oil', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'phenolic' and d.key = 'dielectric_strength' and s.url = 'https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Hexion' and g.grade_code = 'Bakelite PF 2736'), d.id, null, null, null, 'V-0', null, null, null, 'UL 94, 1.5 mm, all colours', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'phenolic' and d.key = 'flammability_rating' and s.url = 'https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf';
-
--- Melopas MF 152 (Raschig)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Raschig' and g.grade_code = 'Melopas MF 152'), d.id, 1.5, 1.7, null, null, 'g/cm³', null, null, 'ISO 1183', s.id, 'Technical data sheet, compression moulding (Q)', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mf' and d.key = 'density' and s.url = 'https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Raschig' and g.grade_code = 'Melopas MF 152'), d.id, 45, 65, null, null, 'MPa', null, null, 'ISO 527; printed as ''tensile strength''', s.id, 'Technical data sheet, compression moulding (Q)', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mf' and d.key = 'tensile_strength_break' and s.url = 'https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Raschig' and g.grade_code = 'Melopas MF 152'), d.id, 5000, 8000, null, null, 'MPa', null, null, 'ISO 527', s.id, 'Technical data sheet, compression moulding (Q)', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mf' and d.key = 'tensile_modulus' and s.url = 'https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Raschig' and g.grade_code = 'Melopas MF 152'), d.id, 80, 110, null, null, 'MPa', null, null, 'ISO 178', s.id, 'Technical data sheet, compression moulding (Q)', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mf' and d.key = 'flexural_strength' and s.url = 'https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Raschig' and g.grade_code = 'Melopas MF 152'), d.id, 8000, 9000, null, null, 'MPa', null, null, 'ISO 178', s.id, 'Technical data sheet, compression moulding (Q)', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mf' and d.key = 'flexural_modulus' and s.url = 'https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Raschig' and g.grade_code = 'Melopas MF 152'), d.id, 1.2, 1.8, null, null, 'kJ/m²', null, null, 'ISO 179/1eA', s.id, 'Technical data sheet, compression moulding (Q)', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mf' and d.key = 'impact_charpy_notched' and s.url = 'https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Raschig' and g.grade_code = 'Melopas MF 152'), d.id, 155, 180, null, null, '°C', null, null, 'ISO 75, HDT A', s.id, 'Technical data sheet, compression moulding (Q)', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mf' and d.key = 'hdt_1_8mpa' and s.url = 'https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Raschig' and g.grade_code = 'Melopas MF 152'), d.id, 1.5, 3.5, null, null, '10⁻⁵/K', null, null, 'ISO 11359-2, 50–100 °C', s.id, 'Technical data sheet, compression moulding (Q)', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mf' and d.key = 'clte' and s.url = 'https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Raschig' and g.grade_code = 'Melopas MF 152'), d.id, 0.4, 0.5, null, null, 'W/(m·K)', null, null, 'ASTM E 1461', s.id, 'Technical data sheet, compression moulding (Q)', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mf' and d.key = 'thermal_conductivity' and s.url = 'https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Raschig' and g.grade_code = 'Melopas MF 152'), d.id, 15, 20, null, null, 'kV/mm', null, null, 'IEC 60243-1', s.id, 'Technical data sheet, compression moulding (Q)', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mf' and d.key = 'dielectric_strength' and s.url = 'https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Raschig' and g.grade_code = 'Melopas MF 152'), d.id, null, null, null, 'V-0', null, null, null, 'UL 94, 1.5 mm', s.id, 'Technical data sheet, compression moulding (Q)', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'mf' and d.key = 'flammability_rating' and s.url = 'https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf';
-
--- Urochem 162 (Chemiplastica)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemiplastica' and g.grade_code = 'Urochem 162'), d.id, null, null, 1.5, null, 'g/cm³', null, null, 'ISO 1183', s.id, 'Technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'uf' and d.key = 'density' and s.url = 'https://knowde.com/stores/chemiplastica/products/urochem-162';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemiplastica' and g.grade_code = 'Urochem 162'), d.id, 80, null, null, null, 'MPa', null, null, 'ISO 178, printed as ''min. 80''', s.id, 'Technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'uf' and d.key = 'flexural_strength' and s.url = 'https://knowde.com/stores/chemiplastica/products/urochem-162';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Chemiplastica' and g.grade_code = 'Urochem 162'), d.id, null, null, null, 'V-0', null, null, null, 'UL 94, thickness not stated', s.id, 'Technical data', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'uf' and d.key = 'flammability_rating' and s.url = 'https://knowde.com/stores/chemiplastica/products/urochem-162';
-
--- BMC A 1000/22 (Polynt)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Polynt' and g.grade_code = 'BMC A 1000/22'), d.id, null, null, 1.8, null, 'g/cm³', null, null, 'ISO 1183', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'bmc' and d.key = 'density' and s.url = 'https://polynt.com/wp-content/uploads/tds/BMC_A_1000-22_EN.PDF';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Polynt' and g.grade_code = 'BMC A 1000/22'), d.id, null, null, 90, null, 'MPa', null, null, 'ISO 14125A', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'bmc' and d.key = 'flexural_strength' and s.url = 'https://polynt.com/wp-content/uploads/tds/BMC_A_1000-22_EN.PDF';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Polynt' and g.grade_code = 'BMC A 1000/22'), d.id, null, null, 9000, null, 'MPa', null, null, 'ISO 14125A', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'bmc' and d.key = 'flexural_modulus' and s.url = 'https://polynt.com/wp-content/uploads/tds/BMC_A_1000-22_EN.PDF';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Polynt' and g.grade_code = 'BMC A 1000/22'), d.id, null, null, null, 'M 80', null, null, null, 'ISO 2039-2', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'bmc' and d.key = 'hardness_rockwell' and s.url = 'https://polynt.com/wp-content/uploads/tds/BMC_A_1000-22_EN.PDF';
-
--- Durostone UPM S1 (Röchling)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Durostone UPM S1'), d.id, null, null, 2.0, null, 'g/cm³', null, null, 'ISO 1183', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'smc' and d.key = 'density' and s.url = 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20S1%20710080%20EN.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Durostone UPM S1'), d.id, null, null, 200, null, 'MPa', null, null, 'ISO 178, perpendicular to lamination', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'smc' and d.key = 'flexural_strength' and s.url = 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20S1%20710080%20EN.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Durostone UPM S1'), d.id, null, null, 15000, null, 'MPa', null, null, 'ISO 178, perpendicular to lamination', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'smc' and d.key = 'flexural_modulus' and s.url = 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20S1%20710080%20EN.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Durostone UPM S1'), d.id, null, null, 120, null, 'MPa', null, null, 'ISO 527, parallel to lamination; printed as ''tensile strength''', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'smc' and d.key = 'tensile_strength_break' and s.url = 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20S1%20710080%20EN.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Durostone UPM S1'), d.id, 1, 2, null, null, '10⁻⁵/K', null, null, 'TMA, parallel to lamination', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'smc' and d.key = 'clte' and s.url = 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20S1%20710080%20EN.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Durostone UPM S1'), d.id, null, null, 13, null, 'kV/mm', null, null, 'IEC 60243, 90 °C under oil, perpendicular', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'smc' and d.key = 'dielectric_strength' and s.url = 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20S1%20710080%20EN.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Durostone UPM S1'), d.id, null, null, 155, null, '°C', null, null, 'temperature index, IEC 60216', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'smc' and d.key = 'continuous_use_temperature' and s.url = 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20S1%20710080%20EN.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Durostone UPM S1'), d.id, null, null, null, 'V-0', null, null, null, 'UL 94, 3 mm', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'smc' and d.key = 'flammability_rating' and s.url = 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20S1%20710080%20EN.pdf';
-
--- Durostone UPM 203 (Röchling)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Durostone UPM 203'), d.id, null, null, 1.85, null, 'g/cm³', null, null, 'ISO 1183', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'gfrp' and d.key = 'density' and s.url = 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20203%20716628%20EN.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Durostone UPM 203'), d.id, null, null, 130, null, 'MPa', null, null, 'ISO 178, perpendicular to lamination', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'gfrp' and d.key = 'flexural_strength' and s.url = 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20203%20716628%20EN.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Durostone UPM 203'), d.id, null, null, 9000, null, 'MPa', null, null, 'ISO 178, perpendicular to lamination', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'gfrp' and d.key = 'flexural_modulus' and s.url = 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20203%20716628%20EN.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Durostone UPM 203'), d.id, null, null, 70, null, 'MPa', null, null, 'ISO 527, parallel to lamination; printed as ''tensile strength''', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'gfrp' and d.key = 'tensile_strength_break' and s.url = 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20203%20716628%20EN.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Durostone UPM 203'), d.id, 1.5, 3, null, null, '10⁻⁵/K', null, null, 'TMA, parallel to lamination', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'gfrp' and d.key = 'clte' and s.url = 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20203%20716628%20EN.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Durostone UPM 203'), d.id, null, null, 12, null, 'kV/mm', null, null, 'IEC 60243, 90 °C under oil, perpendicular', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'gfrp' and d.key = 'dielectric_strength' and s.url = 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20203%20716628%20EN.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Durostone UPM 203'), d.id, null, null, 155, null, '°C', null, null, 'temperature index, IEC 60216', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'gfrp' and d.key = 'continuous_use_temperature' and s.url = 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20203%20716628%20EN.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Röchling' and g.grade_code = 'Durostone UPM 203'), d.id, null, null, null, 'V-0', null, null, null, 'UL 94, 3 mm', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'gfrp' and d.key = 'flammability_rating' and s.url = 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20203%20716628%20EN.pdf';
-
--- TORAYCA T700S / epoxy 130 °C (Toray)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Toray' and g.grade_code = 'TORAYCA T700S / epoxy 130 °C'), d.id, null, null, 2860, null, 'MPa', null, null, 'ASTM D3039, 60 % fibre volume; printed as ''tensile strength''', s.id, 'Composite properties table, metric column', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'cfrp' and d.key = 'tensile_strength_break' and s.url = 'https://www.toraycma.com/wp-content/uploads/T700S-Data-Sheet.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Toray' and g.grade_code = 'TORAYCA T700S / epoxy 130 °C'), d.id, null, null, 134000, null, 'MPa', null, null, 'ASTM D3039, 60 % fibre volume; printed in GPa', s.id, 'Composite properties table, metric column', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'cfrp' and d.key = 'tensile_modulus' and s.url = 'https://www.toraycma.com/wp-content/uploads/T700S-Data-Sheet.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Toray' and g.grade_code = 'TORAYCA T700S / epoxy 130 °C'), d.id, null, null, 1690, null, 'MPa', null, null, 'ASTM D790, 60 % fibre volume', s.id, 'Composite properties table, metric column', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'cfrp' and d.key = 'flexural_strength' and s.url = 'https://www.toraycma.com/wp-content/uploads/T700S-Data-Sheet.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Toray' and g.grade_code = 'TORAYCA T700S / epoxy 130 °C'), d.id, null, null, 120000, null, 'MPa', null, null, 'ASTM D790, 60 % fibre volume; printed in GPa', s.id, 'Composite properties table, metric column', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'cfrp' and d.key = 'flexural_modulus' and s.url = 'https://www.toraycma.com/wp-content/uploads/T700S-Data-Sheet.pdf';
-
--- ELASTOMIT-NR 320A (Optibelt)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Optibelt' and g.grade_code = 'ELASTOMIT-NR 320A'), d.id, null, null, 45, null, 'Shore A', null, null, 'DIN 53505, printed as ''45 ± 5''', s.id, 'Technical datasheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'nr' and d.key = 'hardness_shore_a' and s.url = 'https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-NR-320A-en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Optibelt' and g.grade_code = 'ELASTOMIT-NR 320A'), d.id, null, null, 1.11, null, 'g/cm³', null, null, 'DIN 53479', s.id, 'Technical datasheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'nr' and d.key = 'density' and s.url = 'https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-NR-320A-en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Optibelt' and g.grade_code = 'ELASTOMIT-NR 320A'), d.id, 16.0, null, null, null, 'MPa', null, null, 'DIN 53504, printed as minimum; printed as ''tensile strength''', s.id, 'Technical datasheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'nr' and d.key = 'tensile_strength_break' and s.url = 'https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-NR-320A-en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Optibelt' and g.grade_code = 'ELASTOMIT-NR 320A'), d.id, 600, null, null, null, '%', null, null, 'DIN 53504, printed as minimum', s.id, 'Technical datasheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'nr' and d.key = 'elongation_at_break' and s.url = 'https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-NR-320A-en.pdf';
-
--- ELASTOMIT-CR 475A (Optibelt)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Optibelt' and g.grade_code = 'ELASTOMIT-CR 475A'), d.id, null, null, 65, null, 'Shore A', null, null, 'DIN 53505, printed as ''65 ± 5''', s.id, 'Technical datasheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'cr' and d.key = 'hardness_shore_a' and s.url = 'https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-CR-475A-en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Optibelt' and g.grade_code = 'ELASTOMIT-CR 475A'), d.id, null, null, 1.55, null, 'g/cm³', null, null, 'DIN 53479', s.id, 'Technical datasheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'cr' and d.key = 'density' and s.url = 'https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-CR-475A-en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Optibelt' and g.grade_code = 'ELASTOMIT-CR 475A'), d.id, 9.0, null, null, null, 'MPa', null, null, 'DIN 53504, printed as minimum; printed as ''tensile strength''', s.id, 'Technical datasheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'cr' and d.key = 'tensile_strength_break' and s.url = 'https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-CR-475A-en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Optibelt' and g.grade_code = 'ELASTOMIT-CR 475A'), d.id, 350, null, null, null, '%', null, null, 'DIN 53504, printed as minimum', s.id, 'Technical datasheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'cr' and d.key = 'elongation_at_break' and s.url = 'https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-CR-475A-en.pdf';
-
--- SBR 50.98-01 (Angst+Pfister)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Angst+Pfister' and g.grade_code = 'SBR 50.98-01'), d.id, null, null, 50, null, 'Shore A', null, null, 'DIN ISO 7619-1, printed as ''50 ±5''', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'sbr' and d.key = 'hardness_shore_a' and s.url = 'https://apsoparts.com/media/downloads/asset//std.lang.all/8-/01/SBR_50_98-01.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Angst+Pfister' and g.grade_code = 'SBR 50.98-01'), d.id, null, null, 3, null, 'MPa', null, null, 'DIN 53504; printed as ''tensile strength''', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'sbr' and d.key = 'tensile_strength_break' and s.url = 'https://apsoparts.com/media/downloads/asset//std.lang.all/8-/01/SBR_50_98-01.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Angst+Pfister' and g.grade_code = 'SBR 50.98-01'), d.id, null, null, 250, null, '%', null, null, 'DIN 53504', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'sbr' and d.key = 'elongation_at_break' and s.url = 'https://apsoparts.com/media/downloads/asset//std.lang.all/8-/01/SBR_50_98-01.pdf';
-
--- 72 NBR 872 (Freudenberg Sealing Technologies)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '72 NBR 872'), d.id, null, null, 1.21, null, 'g/cm³', null, null, 'DIN EN ISO 1183-1', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'nbr' and d.key = 'density' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/72%20NBR%20872_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '72 NBR 872'), d.id, null, null, 72, null, 'Shore A', null, null, 'DIN ISO 7619-1, printed as ''Shore''', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'nbr' and d.key = 'hardness_shore_a' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/72%20NBR%20872_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '72 NBR 872'), d.id, null, null, 16.5, null, 'MPa', null, null, 'DIN 53504, S2; printed as ''tensile strength''', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'nbr' and d.key = 'tensile_strength_break' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/72%20NBR%20872_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '72 NBR 872'), d.id, null, null, 295, null, '%', null, null, 'DIN 53504, S2', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'nbr' and d.key = 'elongation_at_break' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/72%20NBR%20872_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '72 NBR 872'), d.id, null, null, -34, null, '°C', null, null, 'DIN 53765 (DSC)', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'nbr' and d.key = 'glass_transition_temperature' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/72%20NBR%20872_en.pdf';
-
--- 75 HNBR 181070 (Freudenberg Sealing Technologies)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '75 HNBR 181070'), d.id, null, null, 1.19, null, 'g/cm³', null, null, 'DIN EN ISO 1183-1', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'hnbr' and d.key = 'density' and s.url = 'https://www.fst.com/-/media/files/material-data-sheets/75%20hnbr%20181070-en_1.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '75 HNBR 181070'), d.id, null, null, 75, null, 'Shore A', null, null, 'DIN ISO 7619-1, printed as ''Shore''', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'hnbr' and d.key = 'hardness_shore_a' and s.url = 'https://www.fst.com/-/media/files/material-data-sheets/75%20hnbr%20181070-en_1.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '75 HNBR 181070'), d.id, null, null, 23.5, null, 'MPa', null, null, 'DIN 53504, S2; printed as ''tensile strength''', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'hnbr' and d.key = 'tensile_strength_break' and s.url = 'https://www.fst.com/-/media/files/material-data-sheets/75%20hnbr%20181070-en_1.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '75 HNBR 181070'), d.id, null, null, 375, null, '%', null, null, 'DIN 53504, S2', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'hnbr' and d.key = 'elongation_at_break' and s.url = 'https://www.fst.com/-/media/files/material-data-sheets/75%20hnbr%20181070-en_1.pdf';
-
--- 75 FKM 585 (Freudenberg Sealing Technologies)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '75 FKM 585'), d.id, null, null, 2.05, null, 'g/cm³', null, null, 'DIN EN ISO 1183-1', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'fkm' and d.key = 'density' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/75%20FKM%20585_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '75 FKM 585'), d.id, null, null, 75, null, 'Shore A', null, null, 'DIN ISO 7619-1, printed as ''Shore''', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'fkm' and d.key = 'hardness_shore_a' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/75%20FKM%20585_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '75 FKM 585'), d.id, null, null, 12.8, null, 'MPa', null, null, 'DIN 53504, S2; printed as ''tensile strength''', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'fkm' and d.key = 'tensile_strength_break' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/75%20FKM%20585_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '75 FKM 585'), d.id, null, null, 225, null, '%', null, null, 'DIN 53504, S2', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'fkm' and d.key = 'elongation_at_break' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/75%20FKM%20585_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '75 FKM 585'), d.id, null, null, -14, null, '°C', null, null, 'DIN 53765 (DSC)', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'fkm' and d.key = 'glass_transition_temperature' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/75%20FKM%20585_en.pdf';
-
--- 70 EPDM EP704808 (Freudenberg Sealing Technologies)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '70 EPDM EP704808'), d.id, null, null, 1.13, null, 'g/cm³', null, null, 'ISO 2781 A', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epdm' and d.key = 'density' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/70%20EPDM%20EP704808_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '70 EPDM EP704808'), d.id, null, null, 70, null, 'Shore A', null, null, 'ASTM D 2240', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epdm' and d.key = 'hardness_shore_a' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/70%20EPDM%20EP704808_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '70 EPDM EP704808'), d.id, null, null, 11.5, null, 'MPa', null, null, 'ISO 37 type 1; printed as ''tensile strength''', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epdm' and d.key = 'tensile_strength_break' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/70%20EPDM%20EP704808_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '70 EPDM EP704808'), d.id, null, null, 380, null, '%', null, null, 'ISO 37 type 1', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epdm' and d.key = 'elongation_at_break' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/70%20EPDM%20EP704808_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '70 EPDM EP704808'), d.id, null, null, 1e06, null, 'Ω·cm', null, null, 'DIN EN IEC 62631-3-1, 23 °C', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'epdm' and d.key = 'volume_resistivity' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/70%20EPDM%20EP704808_en.pdf';
-
--- 70 VMQ S701B (Freudenberg Sealing Technologies)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '70 VMQ S701B'), d.id, null, null, 1.32, null, 'g/cm³', null, null, 'ASTM D297, 23 °C', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'vmq' and d.key = 'density' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/70%20VMQ%20S701B_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '70 VMQ S701B'), d.id, null, null, 69, null, 'Shore A', null, null, 'ASTM D2240, 23 °C', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'vmq' and d.key = 'hardness_shore_a' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/70%20VMQ%20S701B_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '70 VMQ S701B'), d.id, null, null, 6.5, null, 'MPa', null, null, 'ASTM D412, method C, 23 °C; printed as ''tensile strength''', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'vmq' and d.key = 'tensile_strength_break' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/70%20VMQ%20S701B_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '70 VMQ S701B'), d.id, null, null, 221, null, '%', null, null, 'ASTM D412, method C, 23 °C', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'vmq' and d.key = 'elongation_at_break' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/70%20VMQ%20S701B_en.pdf';
-
--- 80 ACM AC808401 (Freudenberg Sealing Technologies)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '80 ACM AC808401'), d.id, null, null, 1.44, null, 'g/cm³', null, null, 'ASTM D792', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'acm' and d.key = 'density' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/80%20ACM%20AC808401_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '80 ACM AC808401'), d.id, null, null, 76, null, 'Shore A', null, null, 'ASTM D2240', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'acm' and d.key = 'hardness_shore_a' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/80%20ACM%20AC808401_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '80 ACM AC808401'), d.id, null, null, 8, null, 'MPa', null, null, 'ASTM D412; printed as ''tensile strength''', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'acm' and d.key = 'tensile_strength_break' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/80%20ACM%20AC808401_en.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Freudenberg Sealing Technologies' and g.grade_code = '80 ACM AC808401'), d.id, null, null, 88, null, '%', null, null, 'ASTM D412', s.id, 'Physical properties, typical value', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'acm' and d.key = 'elongation_at_break' and s.url = 'https://products.fst.com/medialibrary/materialdatasheets/80%20ACM%20AC808401_en.pdf';
-
--- ELASTOSIL LR 3003/60 A/B (Wacker)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Wacker' and g.grade_code = 'ELASTOSIL LR 3003/60 A/B'), d.id, null, null, 60, null, 'Shore A', null, null, 'DIN 53505', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lsr' and d.key = 'hardness_shore_a' and s.url = 'https://protolabs.com/media/vtqhvauu/elastosil-lr-3003-60-a-b.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Wacker' and g.grade_code = 'ELASTOSIL LR 3003/60 A/B'), d.id, null, null, 9.4, null, 'MPa', null, null, 'DIN 53504; printed as ''tensile strength''', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lsr' and d.key = 'tensile_strength_break' and s.url = 'https://protolabs.com/media/vtqhvauu/elastosil-lr-3003-60-a-b.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Wacker' and g.grade_code = 'ELASTOSIL LR 3003/60 A/B'), d.id, null, null, 340, null, '%', null, null, 'DIN 53504', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lsr' and d.key = 'elongation_at_break' and s.url = 'https://protolabs.com/media/vtqhvauu/elastosil-lr-3003-60-a-b.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Wacker' and g.grade_code = 'ELASTOSIL LR 3003/60 A/B'), d.id, null, null, 23, null, 'kV/mm', null, null, 'DIN IEC 243', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lsr' and d.key = 'dielectric_strength' and s.url = 'https://protolabs.com/media/vtqhvauu/elastosil-lr-3003-60-a-b.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Wacker' and g.grade_code = 'ELASTOSIL LR 3003/60 A/B'), d.id, null, null, 5e15, null, 'Ω·cm', null, null, 'DIN IEC 93', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'lsr' and d.key = 'volume_resistivity' and s.url = 'https://protolabs.com/media/vtqhvauu/elastosil-lr-3003-60-a-b.pdf';
-
--- Santoprene 201-73 (Celanese)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Celanese' and g.grade_code = 'Santoprene 201-73'), d.id, null, null, 0.97, null, 'g/cm³', null, null, 'ISO 1183', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpv' and d.key = 'density' and s.url = 'https://quickparts.com/wp-content/uploads/2023/04/santoprene%C2%AE201-73-gb.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Celanese' and g.grade_code = 'Santoprene 201-73'), d.id, null, null, 78, null, 'Shore A', null, null, 'ISO 48-4 / ISO 868, 15 s', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpv' and d.key = 'hardness_shore_a' and s.url = 'https://quickparts.com/wp-content/uploads/2023/04/santoprene%C2%AE201-73-gb.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Celanese' and g.grade_code = 'Santoprene 201-73'), d.id, null, null, 8.8, null, 'MPa', null, null, 'ISO 527-1/-2 or ISO 37 (as printed)', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpv' and d.key = 'tensile_strength_break' and s.url = 'https://quickparts.com/wp-content/uploads/2023/04/santoprene%C2%AE201-73-gb.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Celanese' and g.grade_code = 'Santoprene 201-73'), d.id, null, null, 490, null, '%', null, null, 'ISO 527-1/-2 or ISO 37 (as printed)', s.id, 'Data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpv' and d.key = 'elongation_at_break' and s.url = 'https://quickparts.com/wp-content/uploads/2023/04/santoprene%C2%AE201-73-gb.pdf';
-
--- Hytrel 5526 (DuPont)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'DuPont' and g.grade_code = 'Hytrel 5526'), d.id, null, null, 1.19, null, 'g/cm³', null, null, 'ISO 1183', s.id, 'Table 3, Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpc' and d.key = 'density' and s.url = 'https://www.formerra.com/sites/default/files/2021-07/hytrel-product-reference-guide.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'DuPont' and g.grade_code = 'Hytrel 5526'), d.id, null, null, 51, null, 'Shore D', null, null, 'ISO 868, 15 s', s.id, 'Table 3, Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpc' and d.key = 'hardness_shore_d' and s.url = 'https://www.formerra.com/sites/default/files/2021-07/hytrel-product-reference-guide.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'DuPont' and g.grade_code = 'Hytrel 5526'), d.id, null, null, 200, null, 'MPa', null, null, 'ISO 178', s.id, 'Table 3, Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpc' and d.key = 'flexural_modulus' and s.url = 'https://www.formerra.com/sites/default/files/2021-07/hytrel-product-reference-guide.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'DuPont' and g.grade_code = 'Hytrel 5526'), d.id, null, null, 43, null, 'MPa', null, null, 'ISO 527', s.id, 'Table 3, Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpc' and d.key = 'tensile_strength_break' and s.url = 'https://www.formerra.com/sites/default/files/2021-07/hytrel-product-reference-guide.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'DuPont' and g.grade_code = 'Hytrel 5526'), d.id, null, null, 780, null, '%', null, null, 'ISO 527, nominal', s.id, 'Table 3, Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpc' and d.key = 'elongation_at_break' and s.url = 'https://www.formerra.com/sites/default/files/2021-07/hytrel-product-reference-guide.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'DuPont' and g.grade_code = 'Hytrel 5526'), d.id, null, null, 203, null, '°C', null, null, 'ISO 11357 (DSC)', s.id, 'Table 3, Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpc' and d.key = 'melting_temperature' and s.url = 'https://www.formerra.com/sites/default/files/2021-07/hytrel-product-reference-guide.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'DuPont' and g.grade_code = 'Hytrel 5526'), d.id, null, null, -20, null, '°C', null, null, 'ISO 11357 (DSC)', s.id, 'Table 3, Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'tpc' and d.key = 'glass_transition_temperature' and s.url = 'https://www.formerra.com/sites/default/files/2021-07/hytrel-product-reference-guide.pdf';
-
--- Kraton D1101 A (Kraton)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Kraton' and g.grade_code = 'Kraton D1101 A'), d.id, null, null, 0.94, null, 'g/cm³', null, null, 'ISO 2781 (specific gravity)', s.id, 'Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'sbs' and d.key = 'density' and s.url = 'https://www.knowde.com/stores/kraton/products/kraton-kraton-d1101-a';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Kraton' and g.grade_code = 'Kraton D1101 A'), d.id, null, null, 33, null, 'MPa', null, null, 'ISO 37; printed as ''tensile strength''', s.id, 'Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'sbs' and d.key = 'tensile_strength_break' and s.url = 'https://www.knowde.com/stores/kraton/products/kraton-kraton-d1101-a';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Kraton' and g.grade_code = 'Kraton D1101 A'), d.id, null, null, 880, null, '%', null, null, 'ISO 37', s.id, 'Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'sbs' and d.key = 'elongation_at_break' and s.url = 'https://www.knowde.com/stores/kraton/products/kraton-kraton-d1101-a';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Kraton' and g.grade_code = 'Kraton D1101 A'), d.id, null, null, 72, null, 'Shore A', null, null, 'ISO 868, 30 s', s.id, 'Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'sbs' and d.key = 'hardness_shore_a' and s.url = 'https://www.knowde.com/stores/kraton/products/kraton-kraton-d1101-a';
-
--- Kraton G1650 E (Kraton)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Kraton' and g.grade_code = 'Kraton G1650 E'), d.id, null, null, 0.91, null, 'g/cm³', null, null, 'ISO 2781 (specific gravity)', s.id, 'Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'sebs' and d.key = 'density' and s.url = 'https://knowde.com/stores/kraton/products/kraton-g1650-e';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Kraton' and g.grade_code = 'Kraton G1650 E'), d.id, null, null, 35, null, 'MPa', null, null, 'ISO 37; printed as ''tensile strength''', s.id, 'Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'sebs' and d.key = 'tensile_strength_break' and s.url = 'https://knowde.com/stores/kraton/products/kraton-g1650-e';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'Kraton' and g.grade_code = 'Kraton G1650 E'), d.id, null, null, 500, null, '%', null, null, 'ISO 37', s.id, 'Typical Properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'sebs' and d.key = 'elongation_at_break' and s.url = 'https://knowde.com/stores/kraton/products/kraton-g1650-e';
-
--- ecoflex F Blend C1200 (BASF)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'BASF' and g.grade_code = 'ecoflex F Blend C1200'), d.id, 1.25, 1.27, null, null, 'g/cm³', null, null, 'ISO 1183', s.id, 'Product data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pbat' and d.key = 'density' and s.url = 'https://download.basf.com/p1/8a8082587fd4b608017fd63230bf39c4/en/ecoflex%3Csup%3E%C2%AE%3Csup%3E_F_Blend_C1200_Product_Data_Sheet_English.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'BASF' and g.grade_code = 'ecoflex F Blend C1200'), d.id, 2.7, 4.9, null, null, 'g/10 min', null, null, '190 °C / 2.16 kg, ISO 1133', s.id, 'Product data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pbat' and d.key = 'melt_flow_rate' and s.url = 'https://download.basf.com/p1/8a8082587fd4b608017fd63230bf39c4/en/ecoflex%3Csup%3E%C2%AE%3Csup%3E_F_Blend_C1200_Product_Data_Sheet_English.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'BASF' and g.grade_code = 'ecoflex F Blend C1200'), d.id, 110, 120, null, null, '°C', null, null, 'DSC', s.id, 'Product data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pbat' and d.key = 'melting_temperature' and s.url = 'https://download.basf.com/p1/8a8082587fd4b608017fd63230bf39c4/en/ecoflex%3Csup%3E%C2%AE%3Csup%3E_F_Blend_C1200_Product_Data_Sheet_English.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'BASF' and g.grade_code = 'ecoflex F Blend C1200'), d.id, null, null, 32, null, 'Shore D', null, null, 'ISO 868', s.id, 'Product data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pbat' and d.key = 'hardness_shore_d' and s.url = 'https://download.basf.com/p1/8a8082587fd4b608017fd63230bf39c4/en/ecoflex%3Csup%3E%C2%AE%3Csup%3E_F_Blend_C1200_Product_Data_Sheet_English.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'BASF' and g.grade_code = 'ecoflex F Blend C1200'), d.id, null, null, 91, null, '°C', null, null, 'ISO 306, A/50', s.id, 'Product data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pbat' and d.key = 'vicat_softening' and s.url = 'https://download.basf.com/p1/8a8082587fd4b608017fd63230bf39c4/en/ecoflex%3Csup%3E%C2%AE%3Csup%3E_F_Blend_C1200_Product_Data_Sheet_English.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'BASF' and g.grade_code = 'ecoflex F Blend C1200'), d.id, null, null, 35, null, 'MPa', null, null, 'ISO 527, 50 µm film, machine direction (MD); printed as ''tensile strength''', s.id, 'Product data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pbat' and d.key = 'tensile_strength_break' and s.url = 'https://download.basf.com/p1/8a8082587fd4b608017fd63230bf39c4/en/ecoflex%3Csup%3E%C2%AE%3Csup%3E_F_Blend_C1200_Product_Data_Sheet_English.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'BASF' and g.grade_code = 'ecoflex F Blend C1200'), d.id, null, null, 560, null, '%', null, null, 'ISO 527, 50 µm film, machine direction (MD)', s.id, 'Product data sheet › typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pbat' and d.key = 'elongation_at_break' and s.url = 'https://download.basf.com/p1/8a8082587fd4b608017fd63230bf39c4/en/ecoflex%3Csup%3E%C2%AE%3Csup%3E_F_Blend_C1200_Product_Data_Sheet_English.pdf';
-
--- BioPBS FZ91PM (PTT MCC Biochem)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'PTT MCC Biochem' and g.grade_code = 'BioPBS FZ91PM'), d.id, null, null, 1.26, null, 'g/cm³', null, null, 'ISO 1183', s.id, 'Typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pbs' and d.key = 'density' and s.url = 'https://www.knowde.com/stores/mitsubishi-chemical/products/biopbs-fz91pm-pb';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'PTT MCC Biochem' and g.grade_code = 'BioPBS FZ91PM'), d.id, null, null, 5, null, 'g/10 min', null, null, '190 °C / 2.16 kg, ISO 1133', s.id, 'Typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pbs' and d.key = 'melt_flow_rate' and s.url = 'https://www.knowde.com/stores/mitsubishi-chemical/products/biopbs-fz91pm-pb';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'PTT MCC Biochem' and g.grade_code = 'BioPBS FZ91PM'), d.id, null, null, 115, null, '°C', null, null, 'ISO 3146', s.id, 'Typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pbs' and d.key = 'melting_temperature' and s.url = 'https://www.knowde.com/stores/mitsubishi-chemical/products/biopbs-fz91pm-pb';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'PTT MCC Biochem' and g.grade_code = 'BioPBS FZ91PM'), d.id, null, null, 95, null, '°C', null, null, 'ISO 75-2, 0.45 MPa', s.id, 'Typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pbs' and d.key = 'hdt_0_45mpa' and s.url = 'https://www.knowde.com/stores/mitsubishi-chemical/products/biopbs-fz91pm-pb';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'PTT MCC Biochem' and g.grade_code = 'BioPBS FZ91PM'), d.id, null, null, 650, null, 'MPa', null, null, 'ISO 178', s.id, 'Typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pbs' and d.key = 'flexural_modulus' and s.url = 'https://www.knowde.com/stores/mitsubishi-chemical/products/biopbs-fz91pm-pb';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'PTT MCC Biochem' and g.grade_code = 'BioPBS FZ91PM'), d.id, null, null, 40, null, 'MPa', null, null, 'ISO 178', s.id, 'Typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pbs' and d.key = 'flexural_strength' and s.url = 'https://www.knowde.com/stores/mitsubishi-chemical/products/biopbs-fz91pm-pb';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'PTT MCC Biochem' and g.grade_code = 'BioPBS FZ91PM'), d.id, null, null, 42, null, 'MPa', null, null, 'ISO 527-3, film, machine direction (MD)', s.id, 'Typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pbs' and d.key = 'tensile_strength_break' and s.url = 'https://www.knowde.com/stores/mitsubishi-chemical/products/biopbs-fz91pm-pb';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'PTT MCC Biochem' and g.grade_code = 'BioPBS FZ91PM'), d.id, null, null, 350, null, '%', null, null, 'ISO 527-3, film, machine direction (MD)', s.id, 'Typical properties', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pbs' and d.key = 'elongation_at_break' and s.url = 'https://www.knowde.com/stores/mitsubishi-chemical/products/biopbs-fz91pm-pb';
-
--- PHACT A1000P (CJ Biomaterials)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'CJ Biomaterials' and g.grade_code = 'PHACT A1000P'), d.id, null, null, 1.23, null, 'g/cm³', null, null, 'ASTM D792 (specific gravity)', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pha' and d.key = 'density' and s.url = 'https://plasticker.de/docs/recybase/32154_1742976504.pdf';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, (select g.id from public.polymer_grades g where g.manufacturer = 'CJ Biomaterials' and g.grade_code = 'PHACT A1000P'), d.id, -17, -14, null, null, '°C', null, null, 'DSC, endotherm peak, 10 °C/min', s.id, 'Technical data sheet', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pha' and d.key = 'glass_transition_temperature' and s.url = 'https://plasticker.de/docs/recybase/32154_1742976504.pdf';
-
--- 5. Generic literature values (Tg / Tm)
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, null, d.id, null, null, -63, null, '°C', 'Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.', null, null, s.id, 'Table ''Thermal Transitions of Homopolymers'', row ''cis-Isoprene''', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'nr' and d.key = 'glass_transition_temperature' and s.url = 'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, null, d.id, null, null, 28, null, '°C', 'Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.', null, null, s.id, 'Table ''Thermal Transitions of Homopolymers'', row ''cis-Isoprene''', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'nr' and d.key = 'melting_temperature' and s.url = 'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, null, d.id, null, null, -127, null, '°C', 'Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.', null, null, s.id, 'Table ''Thermal Transitions of Homopolymers'', row ''Dimethylsiloxane''', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'vmq' and d.key = 'glass_transition_temperature' and s.url = 'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, null, d.id, null, null, -40, null, '°C', 'Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.', null, null, s.id, 'Table ''Thermal Transitions of Homopolymers'', row ''Dimethylsiloxane''', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'vmq' and d.key = 'melting_temperature' and s.url = 'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, null, d.id, null, null, 85, null, '°C', 'Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.', null, null, s.id, 'Table ''Thermal Transitions of Homopolymers'', row ''Vinyl alcohol''', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvoh' and d.key = 'glass_transition_temperature' and s.url = 'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, null, d.id, null, null, 220, null, '°C', 'Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.', null, null, s.id, 'Table ''Thermal Transitions of Homopolymers'', row ''Vinyl alcohol''', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvoh' and d.key = 'melting_temperature' and s.url = 'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, null, d.id, null, null, -18, null, '°C', 'Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.', null, null, s.id, 'Table ''Thermal Transitions of Homopolymers'', row ''Vinylidene chloride''', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvdc' and d.key = 'glass_transition_temperature' and s.url = 'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, null, d.id, null, null, 200, null, '°C', 'Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.', null, null, s.id, 'Table ''Thermal Transitions of Homopolymers'', row ''Vinylidene chloride''', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvdc' and d.key = 'melting_temperature' and s.url = 'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers';
-
-insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_temperature_c, test_conditions, source_id, source_locator, verification_status)
-select p.id, null, d.id, null, null, 30, null, '°C', 'Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.', null, null, s.id, 'Table ''Thermal Transitions of Homopolymers'', row ''Vinyl acetate''', 'in_review'
-  from public.polymers p, public.property_definitions d, public.sources s
- where p.slug = 'pvac' and d.key = 'glass_transition_temperature' and s.url = 'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers';
-
--- 6. Check: expect 515 rows from this batch
+-- 4. Values: grade values first, then generic literature values (Tg / Tm, no grade)
+insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, test_method_note, test_conditions, source_id, source_locator, verification_status)
+select p.id, g.id, d.id, v.lo::numeric, v.hi::numeric, v.typ::numeric, v.txt, v.unit, v.note, v.cond, s.id, v.loc, 'in_review'
+from (values
+('lldpe','SABIC','SABIC LLDPE 118WJ','melt_flow_rate',null,null,1.0,null,'g/10 min',null,'190 °C / 2.16 kg, ISO 1133','https://www.polydisteurope.com/assets/uploads/files/SABIC%C2%AE_LLDPE_118WJ_Global_Technical_Data_Sheet.pdf','Data sheet › typical values; film: 30 µm, blow-up ratio 2.5'),
+('lldpe','SABIC','SABIC LLDPE 118WJ','density',null,null,0.918,null,'g/cm³',null,'ASTM D1505','https://www.polydisteurope.com/assets/uploads/files/SABIC%C2%AE_LLDPE_118WJ_Global_Technical_Data_Sheet.pdf','Data sheet › typical values; film: 30 µm, blow-up ratio 2.5'),
+('lldpe','SABIC','SABIC LLDPE 118WJ','tensile_modulus',null,null,160,null,'MPa',null,'ISO 527-3, 30 µm film, machine direction (MD)','https://www.polydisteurope.com/assets/uploads/files/SABIC%C2%AE_LLDPE_118WJ_Global_Technical_Data_Sheet.pdf','Data sheet › typical values; film: 30 µm, blow-up ratio 2.5'),
+('lldpe','SABIC','SABIC LLDPE 118WJ','tensile_strength_break',null,null,37,null,'MPa',null,'ISO 527-3, 30 µm film, machine direction (MD)','https://www.polydisteurope.com/assets/uploads/files/SABIC%C2%AE_LLDPE_118WJ_Global_Technical_Data_Sheet.pdf','Data sheet › typical values; film: 30 µm, blow-up ratio 2.5'),
+('lldpe','SABIC','SABIC LLDPE 118WJ','elongation_at_break',null,null,600,null,'%',null,'ISO 527-3, 30 µm film, machine direction (MD)','https://www.polydisteurope.com/assets/uploads/files/SABIC%C2%AE_LLDPE_118WJ_Global_Technical_Data_Sheet.pdf','Data sheet › typical values; film: 30 µm, blow-up ratio 2.5'),
+('lldpe','SABIC','SABIC LLDPE 118WJ','vicat_softening',null,null,101,null,'°C',null,'ISO 306, VST/A, 10 N','https://www.polydisteurope.com/assets/uploads/files/SABIC%C2%AE_LLDPE_118WJ_Global_Technical_Data_Sheet.pdf','Data sheet › typical values; film: 30 µm, blow-up ratio 2.5'),
+('lldpe','SABIC','SABIC LLDPE 118WJ','melting_temperature',null,null,121,null,'°C',null,'DSC, SABIC method','https://www.polydisteurope.com/assets/uploads/files/SABIC%C2%AE_LLDPE_118WJ_Global_Technical_Data_Sheet.pdf','Data sheet › typical values; film: 30 µm, blow-up ratio 2.5'),
+('lldpe','LyondellBasell','Petrothene GA501022','melt_flow_rate',null,null,1.0,null,'g/10 min',null,'190 °C / 2.16 kg','https://www.lyondellbasell.com/en/polymers/p/Petrothene-GA501022/4088b03c-1194-4a54-8d1d-f8e4e0284fbc','Product page › Typical Properties'),
+('lldpe','LyondellBasell','Petrothene GA501022','density',null,null,0.918,null,'g/cm³',null,'base resin, 23 °C','https://www.lyondellbasell.com/en/polymers/p/Petrothene-GA501022/4088b03c-1194-4a54-8d1d-f8e4e0284fbc','Product page › Typical Properties'),
+('lldpe','LyondellBasell','Petrothene GA501022','tensile_strength_break',null,null,45.5,null,'MPa',null,'film, machine direction (MD), gauge not stated','https://www.lyondellbasell.com/en/polymers/p/Petrothene-GA501022/4088b03c-1194-4a54-8d1d-f8e4e0284fbc','Product page › Typical Properties'),
+('lldpe','LyondellBasell','Petrothene GA501022','elongation_at_break',null,null,580,null,'%',null,'film, machine direction (MD), gauge not stated','https://www.lyondellbasell.com/en/polymers/p/Petrothene-GA501022/4088b03c-1194-4a54-8d1d-f8e4e0284fbc','Product page › Typical Properties'),
+('lldpe','LyondellBasell','Petrothene GA501022','vicat_softening',null,null,107,null,'°C',null,'method not stated','https://www.lyondellbasell.com/en/polymers/p/Petrothene-GA501022/4088b03c-1194-4a54-8d1d-f8e4e0284fbc','Product page › Typical Properties'),
+('pur','Sika','SikaBiresin UR419','density',null,null,1.1,null,'g/cm³',null,'mixed system, printed in kg/l','https://deu.sika.com/dms/getdocument.get/c0ce2a4d-b500-4a1a-870a-810ccc4eed97/sikabiresin-ur419.pdf','Product data sheet › typical product data'),
+('pur','Sika','SikaBiresin UR419','hardness_shore_a',null,null,98,null,'Shore A',null,'ISO 868','https://deu.sika.com/dms/getdocument.get/c0ce2a4d-b500-4a1a-870a-810ccc4eed97/sikabiresin-ur419.pdf','Product data sheet › typical product data'),
+('pur','Sika','SikaBiresin UR419','hardness_shore_d',null,null,54,null,'Shore D',null,'ISO 868','https://deu.sika.com/dms/getdocument.get/c0ce2a4d-b500-4a1a-870a-810ccc4eed97/sikabiresin-ur419.pdf','Product data sheet › typical product data'),
+('pur','Sika','SikaBiresin UR419','tensile_strength_break',null,null,25,null,'MPa',null,'ISO 527; printed as ''tensile strength''','https://deu.sika.com/dms/getdocument.get/c0ce2a4d-b500-4a1a-870a-810ccc4eed97/sikabiresin-ur419.pdf','Product data sheet › typical product data'),
+('pur','Sika','SikaBiresin UR419','elongation_at_break',null,null,320,null,'%',null,'ISO 527','https://deu.sika.com/dms/getdocument.get/c0ce2a4d-b500-4a1a-870a-810ccc4eed97/sikabiresin-ur419.pdf','Product data sheet › typical product data'),
+('pur','Sika','SikaBiresin F40','hardness_shore_d',null,null,84,null,'Shore D',null,'ISO 868','https://deu.sika.com/dms/getdocument.get/8690117d-30c2-4ea5-a2fb-9cc900dd9251/sikabiresin-f40.pdf','Product data sheet › typical product data'),
+('pur','Sika','SikaBiresin F40','tensile_strength_break',null,null,23,null,'MPa',null,'ISO 527; printed as ''tensile strength''','https://deu.sika.com/dms/getdocument.get/8690117d-30c2-4ea5-a2fb-9cc900dd9251/sikabiresin-f40.pdf','Product data sheet › typical product data'),
+('pur','Sika','SikaBiresin F40','tensile_modulus',null,null,4800,null,'MPa',null,'ISO 527','https://deu.sika.com/dms/getdocument.get/8690117d-30c2-4ea5-a2fb-9cc900dd9251/sikabiresin-f40.pdf','Product data sheet › typical product data'),
+('pur','Sika','SikaBiresin F40','flexural_strength',null,null,61,null,'MPa',null,'ISO 178','https://deu.sika.com/dms/getdocument.get/8690117d-30c2-4ea5-a2fb-9cc900dd9251/sikabiresin-f40.pdf','Product data sheet › typical product data'),
+('pur','Sika','SikaBiresin F40','flexural_modulus',null,null,3750,null,'MPa',null,'ISO 178','https://deu.sika.com/dms/getdocument.get/8690117d-30c2-4ea5-a2fb-9cc900dd9251/sikabiresin-f40.pdf','Product data sheet › typical product data'),
+('pur','Sika','SikaBiresin F40','hdt_0_45mpa',null,null,97,null,'°C',null,'ISO 75B; post-cured 24 h at 80 °C','https://deu.sika.com/dms/getdocument.get/8690117d-30c2-4ea5-a2fb-9cc900dd9251/sikabiresin-f40.pdf','Product data sheet › typical product data'),
+('pur','Sika','SikaBiresin F40','glass_transition_temperature',null,null,69,null,'°C',null,'ISO 11359 (TMA)','https://deu.sika.com/dms/getdocument.get/8690117d-30c2-4ea5-a2fb-9cc900dd9251/sikabiresin-f40.pdf','Product data sheet › typical product data'),
+('pur','Sika','SikaBiresin F40','clte',null,null,8.5,null,'10⁻⁵/K',null,'ISO 11359, 15–110 °C','https://deu.sika.com/dms/getdocument.get/8690117d-30c2-4ea5-a2fb-9cc900dd9251/sikabiresin-f40.pdf','Product data sheet › typical product data'),
+('epoxy','Sika','SikaBiresin CR141','glass_transition_temperature',null,null,139,null,'°C',null,'ISO 11357 (DSC)','https://industry.sika.com/content/dam/dms/deaddconst01/m/sikabiresin-cr141.pdf','Product data sheet › typical product data'),
+('epoxy','Sika','SikaBiresin CR141','tensile_strength_break',null,null,78,null,'MPa',null,'ISO 527; printed as ''tensile strength''','https://industry.sika.com/content/dam/dms/deaddconst01/m/sikabiresin-cr141.pdf','Product data sheet › typical product data'),
+('epoxy','Sika','SikaBiresin CR141','tensile_modulus',null,null,3200,null,'MPa',null,'ISO 527','https://industry.sika.com/content/dam/dms/deaddconst01/m/sikabiresin-cr141.pdf','Product data sheet › typical product data'),
+('epoxy','Sika','SikaBiresin CR141','flexural_strength',null,null,145,null,'MPa',null,'ISO 178','https://industry.sika.com/content/dam/dms/deaddconst01/m/sikabiresin-cr141.pdf','Product data sheet › typical product data'),
+('epoxy','Sika','SikaBiresin CR141','flexural_modulus',null,null,3100,null,'MPa',null,'ISO 178','https://industry.sika.com/content/dam/dms/deaddconst01/m/sikabiresin-cr141.pdf','Product data sheet › typical product data'),
+('epoxy','Sika','SikaBiresin CR141','hardness_shore_d',null,null,87,null,'Shore D',null,'ISO 868','https://industry.sika.com/content/dam/dms/deaddconst01/m/sikabiresin-cr141.pdf','Product data sheet › typical product data'),
+('epoxy','Sika','SikaBiresin CR141','hdt_0_45mpa',null,null,137,null,'°C',null,'ISO 75B','https://industry.sika.com/content/dam/dms/deaddconst01/m/sikabiresin-cr141.pdf','Product data sheet › typical product data'),
+('epoxy','Sika','SikaBiresin CR83 / CH83-6','density',null,null,1.15,null,'g/cm³',null,'cured, printed in g/ml','https://industry.sika.com/content/dam/dms/deaddconst01/z/sikabiresin-cr83.pdf','Product data sheet › typical product data, column CH83-6'),
+('epoxy','Sika','SikaBiresin CR83 / CH83-6','glass_transition_temperature',null,null,80,null,'°C',null,'ISO 11357 (DSC)','https://industry.sika.com/content/dam/dms/deaddconst01/z/sikabiresin-cr83.pdf','Product data sheet › typical product data, column CH83-6'),
+('epoxy','Sika','SikaBiresin CR83 / CH83-6','tensile_strength_break',null,null,91,null,'MPa',null,'ISO 527; printed as ''tensile strength''','https://industry.sika.com/content/dam/dms/deaddconst01/z/sikabiresin-cr83.pdf','Product data sheet › typical product data, column CH83-6'),
+('epoxy','Sika','SikaBiresin CR83 / CH83-6','tensile_modulus',null,null,3200,null,'MPa',null,'ISO 527','https://industry.sika.com/content/dam/dms/deaddconst01/z/sikabiresin-cr83.pdf','Product data sheet › typical product data, column CH83-6'),
+('epoxy','Sika','SikaBiresin CR83 / CH83-6','flexural_strength',null,null,134,null,'MPa',null,'ISO 178','https://industry.sika.com/content/dam/dms/deaddconst01/z/sikabiresin-cr83.pdf','Product data sheet › typical product data, column CH83-6'),
+('epoxy','Sika','SikaBiresin CR83 / CH83-6','flexural_modulus',null,null,3350,null,'MPa',null,'ISO 178','https://industry.sika.com/content/dam/dms/deaddconst01/z/sikabiresin-cr83.pdf','Product data sheet › typical product data, column CH83-6'),
+('epoxy','Sika','SikaBiresin CR83 / CH83-6','hardness_shore_d',null,null,85,null,'Shore D',null,'ISO 868','https://industry.sika.com/content/dam/dms/deaddconst01/z/sikabiresin-cr83.pdf','Product data sheet › typical product data, column CH83-6'),
+('epoxy','Sika','SikaBiresin CR83 / CH83-6','hdt_1_8mpa',null,null,79,null,'°C',null,'ISO 75A','https://industry.sika.com/content/dam/dms/deaddconst01/z/sikabiresin-cr83.pdf','Product data sheet › typical product data, column CH83-6'),
+('mdpe','LyondellBasell','Lupolen 3721C','melt_flow_rate',null,null,0.6,null,'g/10 min',null,'190 °C / 5.0 kg','https://www.lyondellbasell.com/en/polymers/p/Lupolen-3721C/5b8aca15-d207-4b6b-ad94-9bd9467ec605','Product page › Typical Properties'),
+('mdpe','LyondellBasell','Lupolen 3721C','density',null,null,0.937,null,'g/cm³','Method not named in the source.',null,'https://www.lyondellbasell.com/en/polymers/p/Lupolen-3721C/5b8aca15-d207-4b6b-ad94-9bd9467ec605','Product page › Typical Properties'),
+('mdpe','LyondellBasell','Lupolen 3721C','tensile_modulus',null,null,700,null,'MPa','Method not named in the source.',null,'https://www.lyondellbasell.com/en/polymers/p/Lupolen-3721C/5b8aca15-d207-4b6b-ad94-9bd9467ec605','Product page › Typical Properties'),
+('mdpe','LyondellBasell','Lupolen 3721C','tensile_strength_yield',null,null,20,null,'MPa','Method not named in the source.',null,'https://www.lyondellbasell.com/en/polymers/p/Lupolen-3721C/5b8aca15-d207-4b6b-ad94-9bd9467ec605','Product page › Typical Properties'),
+('mdpe','LyondellBasell','Lupolen 3721C','vicat_softening',null,null,121,null,'°C',null,'Vicat A/50','https://www.lyondellbasell.com/en/polymers/p/Lupolen-3721C/5b8aca15-d207-4b6b-ad94-9bd9467ec605','Product page › Typical Properties'),
+('mdpe','LyondellBasell','Lupolen 3721C','melting_temperature',null,null,127,null,'°C',null,'peak melting point','https://www.lyondellbasell.com/en/polymers/p/Lupolen-3721C/5b8aca15-d207-4b6b-ad94-9bd9467ec605','Product page › Typical Properties'),
+('eva','LyondellBasell','Ultrathene UE624000','melt_flow_rate',null,null,2.1,null,'g/10 min',null,'''equivalent melt index'', load not stated','https://www.lyondellbasell.com/en/polymers/p/Ultrathene-UE624000/bbec6761-9ce7-4a99-ab26-9354686f9711','Product page › Typical Properties'),
+('eva','LyondellBasell','Ultrathene UE624000','hardness_shore_a',null,null,91,null,'Shore A','Method not named in the source.',null,'https://www.lyondellbasell.com/en/polymers/p/Ultrathene-UE624000/bbec6761-9ce7-4a99-ab26-9354686f9711','Product page › Typical Properties'),
+('eva','LyondellBasell','Ultrathene UE624000','vicat_softening',null,null,61,null,'°C',null,'Vicat A1','https://www.lyondellbasell.com/en/polymers/p/Ultrathene-UE624000/bbec6761-9ce7-4a99-ab26-9354686f9711','Product page › Typical Properties'),
+('eva','LyondellBasell','Ultrathene UE624000','elongation_at_break',null,null,560,null,'%',null,'film, machine direction (MD)','https://www.lyondellbasell.com/en/polymers/p/Ultrathene-UE624000/bbec6761-9ce7-4a99-ab26-9354686f9711','Product page › Typical Properties'),
+('bio-pe','Braskem','SHC7260','melt_flow_rate',null,null,7.2,null,'g/10 min',null,'190 °C / 2.16 kg, ISO 1133','https://fkur.com/wp-content/uploads/SHC7260-enUS-ISO.pdf','Data sheet › control and typical properties, compression-moulded plaque'),
+('bio-pe','Braskem','SHC7260','density',null,null,0.959,null,'g/cm³',null,'ISO 1183-1','https://fkur.com/wp-content/uploads/SHC7260-enUS-ISO.pdf','Data sheet › control and typical properties, compression-moulded plaque'),
+('bio-pe','Braskem','SHC7260','tensile_strength_yield',null,null,30,null,'MPa',null,'ISO 527','https://fkur.com/wp-content/uploads/SHC7260-enUS-ISO.pdf','Data sheet › control and typical properties, compression-moulded plaque'),
+('bio-pe','Braskem','SHC7260','tensile_strength_break',null,null,15,null,'MPa',null,'ISO 527','https://fkur.com/wp-content/uploads/SHC7260-enUS-ISO.pdf','Data sheet › control and typical properties, compression-moulded plaque'),
+('bio-pe','Braskem','SHC7260','elongation_at_break',null,null,220,null,'%',null,'ISO 527','https://fkur.com/wp-content/uploads/SHC7260-enUS-ISO.pdf','Data sheet › control and typical properties, compression-moulded plaque'),
+('bio-pe','Braskem','SHC7260','flexural_modulus',null,null,1340,null,'MPa',null,'ISO 178','https://fkur.com/wp-content/uploads/SHC7260-enUS-ISO.pdf','Data sheet › control and typical properties, compression-moulded plaque'),
+('bio-pe','Braskem','SHC7260','vicat_softening',null,null,126,null,'°C',null,'ISO 306, 10 N','https://fkur.com/wp-content/uploads/SHC7260-enUS-ISO.pdf','Data sheet › control and typical properties, compression-moulded plaque'),
+('bio-pe','Braskem','SHC7260','hdt_0_45mpa',null,null,76,null,'°C',null,'ISO 75, 0.455 MPa','https://fkur.com/wp-content/uploads/SHC7260-enUS-ISO.pdf','Data sheet › control and typical properties, compression-moulded plaque'),
+('pe-x','Uponor','Uponor Aqua PE-Xa pipe','density',null,null,0.938,null,'g/cm³','Method not named in the source.',null,'https://brandportal.uponor.com/m/7f2a7ca3918eecd5/original/TI-Aqua-PEX-piping-system-EN-1135536-v3.pdf','p. 10, section 5.1 Technical specifications'),
+('pe-x','Uponor','Uponor Aqua PE-Xa pipe','tensile_strength_break',19,26,null,null,'MPa',null,'DIN 53455, 20 °C; printed as ''tensile strength''','https://brandportal.uponor.com/m/7f2a7ca3918eecd5/original/TI-Aqua-PEX-piping-system-EN-1135536-v3.pdf','p. 10, section 5.1 Technical specifications'),
+('pe-x','Uponor','Uponor Aqua PE-Xa pipe','tensile_modulus',800,900,null,null,'MPa',null,'DIN 53457, 20 °C','https://brandportal.uponor.com/m/7f2a7ca3918eecd5/original/TI-Aqua-PEX-piping-system-EN-1135536-v3.pdf','p. 10, section 5.1 Technical specifications'),
+('pe-x','Uponor','Uponor Aqua PE-Xa pipe','elongation_at_break',350,550,null,null,'%',null,'DIN 53455, 20 °C','https://brandportal.uponor.com/m/7f2a7ca3918eecd5/original/TI-Aqua-PEX-piping-system-EN-1135536-v3.pdf','p. 10, section 5.1 Technical specifications'),
+('pe-x','Uponor','Uponor Aqua PE-Xa pipe','clte',null,null,14,null,'10⁻⁵/K',null,'DIN 53752, 20 °C','https://brandportal.uponor.com/m/7f2a7ca3918eecd5/original/TI-Aqua-PEX-piping-system-EN-1135536-v3.pdf','p. 10, section 5.1 Technical specifications'),
+('pe-x','Uponor','Uponor Aqua PE-Xa pipe','thermal_conductivity',null,null,0.35,null,'W/(m·K)',null,'DIN 52612, 20 °C','https://brandportal.uponor.com/m/7f2a7ca3918eecd5/original/TI-Aqua-PEX-piping-system-EN-1135536-v3.pdf','p. 10, section 5.1 Technical specifications'),
+('pp-h','Röchling','Polystone P homopolymer EHS natural','density',0.9,null,null,null,'g/cm³',null,'DIN EN ISO 1183-1, printed as ''>0.90''','https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584','Product page › technical data'),
+('pp-h','Röchling','Polystone P homopolymer EHS natural','tensile_strength_yield',30,null,null,null,'MPa',null,'DIN EN ISO 527, printed as ''>30''','https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584','Product page › technical data'),
+('pp-h','Röchling','Polystone P homopolymer EHS natural','elongation_at_break',50,null,null,null,'%',null,'DIN EN ISO 527, printed as ''>50''','https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584','Product page › technical data'),
+('pp-h','Röchling','Polystone P homopolymer EHS natural','tensile_modulus',1500,null,null,null,'MPa',null,'DIN EN ISO 527, printed as ''>1500''','https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584','Product page › technical data'),
+('pp-h','Röchling','Polystone P homopolymer EHS natural','impact_charpy_notched',4,null,null,null,'kJ/m²',null,'DIN EN ISO 179, printed as ''>4''','https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584','Product page › technical data'),
+('pp-h','Röchling','Polystone P homopolymer EHS natural','hardness_shore_d',70,null,null,null,'Shore D',null,'DIN EN ISO 868, printed as ''>70''','https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584','Product page › technical data'),
+('pp-h','Röchling','Polystone P homopolymer EHS natural','melting_temperature',162,167,null,null,'°C',null,'ISO 11357-3','https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584','Product page › technical data'),
+('pp-h','Röchling','Polystone P homopolymer EHS natural','thermal_conductivity',null,null,0.2,null,'W/(m·K)',null,'DIN 52612-1','https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584','Product page › technical data'),
+('pp-h','Röchling','Polystone P homopolymer EHS natural','clte',12,19,null,null,'10⁻⁵/K',null,'DIN 53752','https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584','Product page › technical data'),
+('pp-h','Röchling','Polystone P homopolymer EHS natural','vicat_softening',null,null,90,null,'°C',null,'DIN EN ISO 306, Vicat B','https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584','Product page › technical data'),
+('tpo','LyondellBasell','Hifax CA 12 A','melt_flow_rate',null,null,0.8,null,'g/10 min',null,'230 °C / 2.16 kg','https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd','Product page › Typical Properties'),
+('tpo','LyondellBasell','Hifax CA 12 A','density',null,null,0.88,null,'g/cm³',null,'23 °C, method A','https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd','Product page › Typical Properties'),
+('tpo','LyondellBasell','Hifax CA 12 A','flexural_modulus',null,null,330,null,'MPa','Method not named in the source.',null,'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd','Product page › Typical Properties'),
+('tpo','LyondellBasell','Hifax CA 12 A','tensile_strength_yield',null,null,9,null,'MPa','Method not named in the source.',null,'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd','Product page › Typical Properties'),
+('tpo','LyondellBasell','Hifax CA 12 A','tensile_strength_break',null,null,13,null,'MPa','Method not named in the source.',null,'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd','Product page › Typical Properties'),
+('tpo','LyondellBasell','Hifax CA 12 A','elongation_at_break',null,null,550,null,'%','Method not named in the source.',null,'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd','Product page › Typical Properties'),
+('tpo','LyondellBasell','Hifax CA 12 A','impact_charpy_notched',null,null,70,null,'kJ/m²',null,'23 °C','https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd','Product page › Typical Properties'),
+('tpo','LyondellBasell','Hifax CA 12 A','hardness_shore_d',null,null,36,null,'Shore D','Method not named in the source.',null,'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd','Product page › Typical Properties'),
+('tpo','LyondellBasell','Hifax CA 12 A','vicat_softening',null,null,78,null,'°C',null,'Vicat A50','https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd','Product page › Typical Properties'),
+('tpo','LyondellBasell','Hifax CA 12 A','hdt_0_45mpa',null,null,50,null,'°C',null,'0.45 MPa, unannealed','https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd','Product page › Typical Properties'),
+('tpo','LyondellBasell','Hifax CA 12 A','melting_temperature',null,null,163,null,'°C','Method not named in the source.',null,'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd','Product page › Typical Properties'),
+('poe','Borealis','Queo 7007LA','density',null,null,0.87,null,'g/cm³',null,'ISO 1183-1','https://www.borealisgroup.com/storage/Datasheets/7007LA-PDS-REG_WORLD-EN-V4-PDS-WORLD-53860-PDS_QUEO%207007LA_4_12022024.pdf','Product data sheet › physical properties'),
+('poe','Borealis','Queo 7007LA','melt_flow_rate',null,null,6.6,null,'g/10 min',null,'190 °C / 2.16 kg, ISO 1133-1','https://www.borealisgroup.com/storage/Datasheets/7007LA-PDS-REG_WORLD-EN-V4-PDS-WORLD-53860-PDS_QUEO%207007LA_4_12022024.pdf','Product data sheet › physical properties'),
+('poe','Borealis','Queo 7007LA','flexural_modulus',null,null,8,null,'MPa',null,'ISO 527-1 (as printed), moulded plaque','https://www.borealisgroup.com/storage/Datasheets/7007LA-PDS-REG_WORLD-EN-V4-PDS-WORLD-53860-PDS_QUEO%207007LA_4_12022024.pdf','Product data sheet › physical properties'),
+('poe','Borealis','Queo 7007LA','tensile_strength_break',null,null,6,null,'MPa',null,'ISO 527','https://www.borealisgroup.com/storage/Datasheets/7007LA-PDS-REG_WORLD-EN-V4-PDS-WORLD-53860-PDS_QUEO%207007LA_4_12022024.pdf','Product data sheet › physical properties'),
+('poe','Borealis','Queo 7007LA','elongation_at_break',400,null,null,null,'%',null,'ISO 527-1, printed as ''>400''','https://www.borealisgroup.com/storage/Datasheets/7007LA-PDS-REG_WORLD-EN-V4-PDS-WORLD-53860-PDS_QUEO%207007LA_4_12022024.pdf','Product data sheet › physical properties'),
+('poe','Borealis','Queo 7007LA','melting_temperature',null,null,60,null,'°C',null,'ISO 11357-3','https://www.borealisgroup.com/storage/Datasheets/7007LA-PDS-REG_WORLD-EN-V4-PDS-WORLD-53860-PDS_QUEO%207007LA_4_12022024.pdf','Product data sheet › physical properties'),
+('poe','Borealis','Queo 7007LA','vicat_softening',null,null,35,null,'°C',null,'ISO 306, A50, 10 N','https://www.borealisgroup.com/storage/Datasheets/7007LA-PDS-REG_WORLD-EN-V4-PDS-WORLD-53860-PDS_QUEO%207007LA_4_12022024.pdf','Product data sheet › physical properties'),
+('poe','Borealis','Queo 7007LA','hardness_shore_a',null,null,71,null,'Shore A',null,'ISO 868','https://www.borealisgroup.com/storage/Datasheets/7007LA-PDS-REG_WORLD-EN-V4-PDS-WORLD-53860-PDS_QUEO%207007LA_4_12022024.pdf','Product data sheet › physical properties'),
+('lft','SABIC','STAMAX 30YM240','density',null,null,1.12,null,'g/cm³',null,'ISO 1183','https://plasticker.de/docs/recybase/34087_1758022473.pdf','Data sheet › typical values, injection-moulded, 23 °C'),
+('lft','SABIC','STAMAX 30YM240','tensile_modulus',null,null,6650,null,'MPa',null,'ISO 527/1B','https://plasticker.de/docs/recybase/34087_1758022473.pdf','Data sheet › typical values, injection-moulded, 23 °C'),
+('lft','SABIC','STAMAX 30YM240','tensile_strength_break',null,null,110,null,'MPa',null,'ISO 527/1B; printed as ''tensile strength''','https://plasticker.de/docs/recybase/34087_1758022473.pdf','Data sheet › typical values, injection-moulded, 23 °C'),
+('lft','SABIC','STAMAX 30YM240','elongation_at_break',null,null,2.3,null,'%',null,'ISO 527/1B','https://plasticker.de/docs/recybase/34087_1758022473.pdf','Data sheet › typical values, injection-moulded, 23 °C'),
+('lft','SABIC','STAMAX 30YM240','flexural_modulus',null,null,5900,null,'MPa',null,'ISO 178','https://plasticker.de/docs/recybase/34087_1758022473.pdf','Data sheet › typical values, injection-moulded, 23 °C'),
+('lft','SABIC','STAMAX 30YM240','flexural_strength',null,null,147,null,'MPa',null,'ISO 178','https://plasticker.de/docs/recybase/34087_1758022473.pdf','Data sheet › typical values, injection-moulded, 23 °C'),
+('lft','SABIC','STAMAX 30YM240','impact_charpy_notched',null,null,19,null,'kJ/m²',null,'ISO 179/1eA, 23 °C','https://plasticker.de/docs/recybase/34087_1758022473.pdf','Data sheet › typical values, injection-moulded, 23 °C'),
+('lft','SABIC','STAMAX 30YM240','hdt_1_8mpa',null,null,156,null,'°C',null,'ISO 75/A, 1.80 MPa','https://plasticker.de/docs/recybase/34087_1758022473.pdf','Data sheet › typical values, injection-moulded, 23 °C'),
+('lft','SABIC','STAMAX 30YM240','clte',null,null,4.1,null,'10⁻⁵/K',null,'ASTM D 696, 23–80 °C','https://plasticker.de/docs/recybase/34087_1758022473.pdf','Data sheet › typical values, injection-moulded, 23 °C'),
+('pvc-u','Röchling','Trovidur PVC-U grey','density',null,null,1.45,null,'g/cm³',null,'DIN EN ISO 1183-1','https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf','Technical data sheet'),
+('pvc-u','Röchling','Trovidur PVC-U grey','tensile_strength_yield',null,null,45,null,'MPa',null,'DIN EN ISO 527','https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf','Technical data sheet'),
+('pvc-u','Röchling','Trovidur PVC-U grey','elongation_at_break',null,null,15,null,'%',null,'DIN EN ISO 527','https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf','Technical data sheet'),
+('pvc-u','Röchling','Trovidur PVC-U grey','tensile_modulus',null,null,3000,null,'MPa',null,'DIN EN ISO 527','https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf','Technical data sheet'),
+('pvc-u','Röchling','Trovidur PVC-U grey','impact_charpy_notched',null,null,2,null,'kJ/m²',null,'DIN EN ISO 179','https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf','Technical data sheet'),
+('pvc-u','Röchling','Trovidur PVC-U grey','hardness_shore_d',null,null,79,null,'Shore D',null,'DIN EN ISO 868','https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf','Technical data sheet'),
+('pvc-u','Röchling','Trovidur PVC-U grey','thermal_conductivity',null,null,0.2,null,'W/(m·K)',null,'DIN 52612-1','https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf','Technical data sheet'),
+('pvc-u','Röchling','Trovidur PVC-U grey','clte',null,null,8,null,'10⁻⁵/K',null,'DIN 53752','https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf','Technical data sheet'),
+('pvc-u','Röchling','Trovidur PVC-U grey','continuous_use_temperature',null,null,60,null,'°C',null,'upper end of ''service temperature, long term 0…60 °C''','https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf','Technical data sheet'),
+('pvc-u','Röchling','Trovidur PVC-U grey','volume_resistivity',null,null,1e15,null,'Ω·cm',null,'DIN EN 62631-3-1','https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf','Technical data sheet'),
+('pvc-u','Röchling','Trovidur PVC-U grey','flammability_rating',null,null,null,'V-0',null,null,'UL 94, 3 mm and 6 mm','https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf','Technical data sheet'),
+('cpvc','Röchling','Trovidur PHT','density',null,null,1.64,null,'g/cm³',null,'DIN EN ISO 1183-1','https://roechling.com/industrial/materials/thermoplastics/industrial-plastics/pvc-c/trovidur-pht-591021','Product page › technical data'),
+('cpvc','Röchling','Trovidur PHT','tensile_strength_yield',null,null,60,null,'MPa',null,'DIN EN ISO 527','https://roechling.com/industrial/materials/thermoplastics/industrial-plastics/pvc-c/trovidur-pht-591021','Product page › technical data'),
+('cpvc','Röchling','Trovidur PHT','elongation_at_break',null,null,15,null,'%',null,'DIN EN ISO 527','https://roechling.com/industrial/materials/thermoplastics/industrial-plastics/pvc-c/trovidur-pht-591021','Product page › technical data'),
+('cpvc','Röchling','Trovidur PHT','tensile_modulus',null,null,3000,null,'MPa',null,'DIN EN ISO 527','https://roechling.com/industrial/materials/thermoplastics/industrial-plastics/pvc-c/trovidur-pht-591021','Product page › technical data'),
+('cpvc','Röchling','Trovidur PHT','impact_charpy_notched',null,null,6,null,'kJ/m²',null,'DIN EN ISO 179','https://roechling.com/industrial/materials/thermoplastics/industrial-plastics/pvc-c/trovidur-pht-591021','Product page › technical data'),
+('cpvc','Röchling','Trovidur PHT','hardness_shore_d',null,null,82,null,'Shore D',null,'DIN EN ISO 868','https://roechling.com/industrial/materials/thermoplastics/industrial-plastics/pvc-c/trovidur-pht-591021','Product page › technical data'),
+('cpvc','Röchling','Trovidur PHT','thermal_conductivity',null,null,0.13,null,'W/(m·K)',null,'DIN 52612-1','https://roechling.com/industrial/materials/thermoplastics/industrial-plastics/pvc-c/trovidur-pht-591021','Product page › technical data'),
+('cpvc','Röchling','Trovidur PHT','vicat_softening',null,null,107,null,'°C',null,'DIN EN ISO 306, Vicat B','https://roechling.com/industrial/materials/thermoplastics/industrial-plastics/pvc-c/trovidur-pht-591021','Product page › technical data'),
+('pvc-p','Angst+Pfister','PVC 63.323-01','density',null,null,1.3,null,'g/cm³','Method not named in the source.',null,'https://www.apsoparts.com/media/downloads/asset//std.lang.all/3-/01/PVC_63_323-01.pdf','Data sheet'),
+('pvc-p','Angst+Pfister','PVC 63.323-01','hardness_shore_a',null,null,60,null,'Shore A',null,'ISO 868, printed as ''60 ±2''','https://www.apsoparts.com/media/downloads/asset//std.lang.all/3-/01/PVC_63_323-01.pdf','Data sheet'),
+('pvc-p','Angst+Pfister','PVC 63.323-01','tensile_strength_break',9,null,null,null,'MPa',null,'ISO 527, printed as ''≥ 9''; printed as ''tensile strength''','https://www.apsoparts.com/media/downloads/asset//std.lang.all/3-/01/PVC_63_323-01.pdf','Data sheet'),
+('pvc-p','Angst+Pfister','PVC 63.323-01','elongation_at_break',250,null,null,null,'%',null,'ISO 527, printed as ''≥ 250''','https://www.apsoparts.com/media/downloads/asset//std.lang.all/3-/01/PVC_63_323-01.pdf','Data sheet'),
+('pvc-p','Angst+Pfister','PVC 63.323-01','continuous_use_temperature',null,null,50,null,'°C',null,'maximum operating temperature, long term (no standard stated)','https://www.apsoparts.com/media/downloads/asset//std.lang.all/3-/01/PVC_63_323-01.pdf','Data sheet'),
+('asa','INEOS Styrolution','Luran S 757R','density',null,null,1.07,null,'g/cm³',null,'ISO 1183','https://plasticker.de/docs/recybase/35956_1735808178.pdf','Technical data sheet'),
+('asa','INEOS Styrolution','Luran S 757R','tensile_modulus',null,null,2600,null,'MPa',null,'ISO 527','https://plasticker.de/docs/recybase/35956_1735808178.pdf','Technical data sheet'),
+('asa','INEOS Styrolution','Luran S 757R','tensile_strength_yield',null,null,56,null,'MPa',null,'ISO 527, 23 °C','https://plasticker.de/docs/recybase/35956_1735808178.pdf','Technical data sheet'),
+('asa','INEOS Styrolution','Luran S 757R','elongation_at_break',null,null,8,null,'%',null,'ISO 527, nominal, 23 °C','https://plasticker.de/docs/recybase/35956_1735808178.pdf','Technical data sheet'),
+('asa','INEOS Styrolution','Luran S 757R','flexural_strength',null,null,80,null,'MPa',null,'ISO 178, 23 °C','https://plasticker.de/docs/recybase/35956_1735808178.pdf','Technical data sheet'),
+('asa','INEOS Styrolution','Luran S 757R','impact_charpy_notched',null,null,12,null,'kJ/m²',null,'ISO 179/1eA, 23 °C','https://plasticker.de/docs/recybase/35956_1735808178.pdf','Technical data sheet'),
+('asa','INEOS Styrolution','Luran S 757R','vicat_softening',null,null,98,null,'°C',null,'ISO 306, B/50','https://plasticker.de/docs/recybase/35956_1735808178.pdf','Technical data sheet'),
+('asa','INEOS Styrolution','Luran S 757R','hdt_1_8mpa',null,null,97,null,'°C',null,'ISO 75, annealed 4 h at 80 °C','https://plasticker.de/docs/recybase/35956_1735808178.pdf','Technical data sheet'),
+('asa','INEOS Styrolution','Luran S 757R','hdt_0_45mpa',null,null,101,null,'°C',null,'ISO 75, annealed 4 h at 80 °C','https://plasticker.de/docs/recybase/35956_1735808178.pdf','Technical data sheet'),
+('asa','INEOS Styrolution','Luran S 757R','thermal_conductivity',null,null,0.17,null,'W/(m·K)',null,'DIN 52612-1','https://plasticker.de/docs/recybase/35956_1735808178.pdf','Technical data sheet'),
+('asa','INEOS Styrolution','Luran S 757R','clte',8,11,null,null,'10⁻⁵/K',null,'ISO 11359','https://plasticker.de/docs/recybase/35956_1735808178.pdf','Technical data sheet'),
+('asa','INEOS Styrolution','Luran S 757R','volume_resistivity',null,null,1e14,null,'Ω·cm',null,'IEC 62631-3-1','https://plasticker.de/docs/recybase/35956_1735808178.pdf','Technical data sheet'),
+('asa','INEOS Styrolution','Luran S 757R','flammability_rating',null,null,null,'HB',null,null,'IEC 60695-11-10, 1.5 mm','https://plasticker.de/docs/recybase/35956_1735808178.pdf','Technical data sheet'),
+('san','INEOS Styrolution','Luran 368R','tensile_modulus',null,null,3700,null,'MPa',null,'ISO 527, 23 °C','https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf','p. 8, Luran table'),
+('san','INEOS Styrolution','Luran 368R','elongation_at_break',null,null,3,null,'%',null,'ISO 527, 23 °C','https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf','p. 8, Luran table'),
+('san','INEOS Styrolution','Luran 368R','impact_charpy_notched',null,null,2,null,'kJ/m²',null,'ISO 179/1eA, 23 °C','https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf','p. 8, Luran table'),
+('san','INEOS Styrolution','Luran 368R','vicat_softening',null,null,106,null,'°C',null,'ISO 306, B/50','https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf','p. 8, Luran table'),
+('hips','INEOS Styrolution','Styrolution PS 454N','tensile_modulus',null,null,2200,null,'MPa',null,'ISO 527, 23 °C','https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf','p. 62, HIPS table'),
+('hips','INEOS Styrolution','Styrolution PS 454N','elongation_at_break',null,null,25,null,'%',null,'ISO 527, 23 °C','https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf','p. 62, HIPS table'),
+('hips','INEOS Styrolution','Styrolution PS 454N','impact_charpy_notched',null,null,8,null,'kJ/m²',null,'ISO 179/1eA, 23 °C','https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf','p. 62, HIPS table'),
+('hips','INEOS Styrolution','Styrolution PS 454N','vicat_softening',null,null,82,null,'°C',null,'ISO 306, B/50','https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf','p. 62, HIPS table'),
+('gpps','INEOS Styrolution','Styrolution PS 165N/L','tensile_modulus',null,null,3300,null,'MPa',null,'ISO 527, 23 °C','https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf','p. 58, GPPS table'),
+('gpps','INEOS Styrolution','Styrolution PS 165N/L','flexural_strength',null,null,86,null,'MPa',null,'ISO 178, 23 °C','https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf','p. 58, GPPS table'),
+('gpps','INEOS Styrolution','Styrolution PS 165N/L','vicat_softening',null,null,89,null,'°C',null,'ISO 306, B/50','https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf','p. 58, GPPS table'),
+('eps','Saint-Gobain Isover','Isover EPS 100','density',0.018,0.02,null,null,'g/cm³',null,'EN ISO 29470, indicative; printed in kg/m³','https://www.isover.cz/dokumenty/technicke-listy/tl-isover-eps-100-en.pdf','Technical sheet'),
+('eps','Saint-Gobain Isover','Isover EPS 100','thermal_conductivity',null,null,0.037,null,'W/(m·K)',null,'declared value λD, EN 12667','https://www.isover.cz/dokumenty/technicke-listy/tl-isover-eps-100-en.pdf','Technical sheet'),
+('eps','Saint-Gobain Isover','Isover EPS 100','continuous_use_temperature',null,null,80,null,'°C',null,'maximum temperature for use (no standard stated)','https://www.isover.cz/dokumenty/technicke-listy/tl-isover-eps-100-en.pdf','Technical sheet'),
+('xps','BASF','Styrodur 3035 CS','thermal_conductivity',0.034,0.038,null,null,'W/(m·K)',null,'declared value λD, DIN EN 13164, 50–200 mm board','https://www.backtoearth.co.uk/wp-content/uploads/2023/10/styrodur_technical_data.pdf','Technical data table, column 3035 CS'),
+('xps','BASF','Styrodur 3035 CS','clte',null,null,8,null,'10⁻⁵/K',null,'DIN 53752, longitudinal','https://www.backtoearth.co.uk/wp-content/uploads/2023/10/styrodur_technical_data.pdf','Technical data table, column 3035 CS'),
+('xps','BASF','Styrodur 3035 CS','continuous_use_temperature',null,null,75,null,'°C',null,'application temperature limit, DIN EN 14706','https://www.backtoearth.co.uk/wp-content/uploads/2023/10/styrodur_technical_data.pdf','Technical data table, column 3035 CS'),
+('petg','Eastman','Eastar 6763','density',null,null,1.27,null,'g/cm³',null,'ASTM D 792 (specific gravity)','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763','Technical data sheet, injection-moulded'),
+('petg','Eastman','Eastar 6763','tensile_strength_yield',null,null,50,null,'MPa',null,'ISO 527','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763','Technical data sheet, injection-moulded'),
+('petg','Eastman','Eastar 6763','tensile_strength_break',null,null,28,null,'MPa',null,'ISO 527','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763','Technical data sheet, injection-moulded'),
+('petg','Eastman','Eastar 6763','elongation_at_break',null,null,100,null,'%',null,'ISO 527','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763','Technical data sheet, injection-moulded'),
+('petg','Eastman','Eastar 6763','flexural_modulus',null,null,2000,null,'MPa',null,'ISO 178','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763','Technical data sheet, injection-moulded'),
+('petg','Eastman','Eastar 6763','flexural_strength',null,null,68,null,'MPa',null,'ISO 178','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763','Technical data sheet, injection-moulded'),
+('petg','Eastman','Eastar 6763','impact_izod_notched',null,null,6.2,null,'kJ/m²',null,'ISO 180, 23 °C','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763','Technical data sheet, injection-moulded'),
+('petg','Eastman','Eastar 6763','hdt_0_45mpa',null,null,70,null,'°C',null,'ASTM D 648, 0.455 MPa','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763','Technical data sheet, injection-moulded'),
+('petg','Eastman','Eastar 6763','hdt_1_8mpa',null,null,64,null,'°C',null,'ASTM D 648, 1.82 MPa','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763','Technical data sheet, injection-moulded'),
+('petg','Eastman','Eastar 6763','vicat_softening',null,null,85,null,'°C',null,'ASTM D 1525','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763','Technical data sheet, injection-moulded'),
+('petg','Eastman','Eastar 6763','glass_transition_temperature',null,null,80,null,'°C',null,'DSC','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763','Technical data sheet, injection-moulded'),
+('petg','Eastman','Eastar 6763','thermal_conductivity',null,null,0.21,null,'W/(m·K)',null,'ASTM C 177','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763','Technical data sheet, injection-moulded'),
+('petg','Eastman','Eastar 6763','dielectric_strength',null,null,16,null,'kV/mm',null,'ASTM D 149, short time','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763','Technical data sheet, injection-moulded'),
+('petg','Eastman','Eastar 6763','volume_resistivity',null,null,1e15,null,'Ω·cm',null,'ASTM D 257','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763','Technical data sheet, injection-moulded'),
+('apet','Oadby Plastics','A-PET sheet (Oadby)','density',null,null,1.33,null,'g/cm³',null,'ISO 1183-1','https://www.oadbyplastics.co.uk/wp-content/uploads/2025/11/A-PET-Product-Datasheet.pdf','Product datasheet'),
+('apet','Oadby Plastics','A-PET sheet (Oadby)','tensile_modulus',null,null,2400,null,'MPa',null,'ISO 527-2','https://www.oadbyplastics.co.uk/wp-content/uploads/2025/11/A-PET-Product-Datasheet.pdf','Product datasheet'),
+('apet','Oadby Plastics','A-PET sheet (Oadby)','flexural_modulus',null,null,2400,null,'MPa',null,'ISO 178','https://www.oadbyplastics.co.uk/wp-content/uploads/2025/11/A-PET-Product-Datasheet.pdf','Product datasheet'),
+('apet','Oadby Plastics','A-PET sheet (Oadby)','impact_charpy_notched',null,null,4,null,'kJ/m²',null,'ISO 179-1/1eA','https://www.oadbyplastics.co.uk/wp-content/uploads/2025/11/A-PET-Product-Datasheet.pdf','Product datasheet'),
+('apet','Oadby Plastics','A-PET sheet (Oadby)','vicat_softening',null,null,70,null,'°C',null,'ISO 306, B/50','https://www.oadbyplastics.co.uk/wp-content/uploads/2025/11/A-PET-Product-Datasheet.pdf','Product datasheet'),
+('apet','Oadby Plastics','A-PET sheet (Oadby)','thermal_conductivity',null,null,0.2,null,'W/(m·K)',null,'ISO 22007-1, 23 °C','https://www.oadbyplastics.co.uk/wp-content/uploads/2025/11/A-PET-Product-Datasheet.pdf','Product datasheet'),
+('apet','Oadby Plastics','A-PET sheet (Oadby)','dielectric_strength',null,null,17,null,'kV/mm',null,'IEC 60243-1','https://www.oadbyplastics.co.uk/wp-content/uploads/2025/11/A-PET-Product-Datasheet.pdf','Product datasheet'),
+('apet','Oadby Plastics','A-PET sheet (Oadby)','continuous_use_temperature',null,null,65,null,'°C',null,'maximum service temperature, long term (no standard stated)','https://www.oadbyplastics.co.uk/wp-content/uploads/2025/11/A-PET-Product-Datasheet.pdf','Product datasheet'),
+('pc-pbt','Covestro','Makroblend UT6007','density',null,null,1.2,null,'g/cm³',null,'ISO 1183-1, 23 °C','https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625','Product page › property data table'),
+('pc-pbt','Covestro','Makroblend UT6007','tensile_modulus',null,null,2200,null,'MPa',null,'ISO 527-1,-2, 1 mm/min','https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625','Product page › property data table'),
+('pc-pbt','Covestro','Makroblend UT6007','tensile_strength_yield',null,null,60,null,'MPa',null,'ISO 527-1,-2, 50 mm/min','https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625','Product page › property data table'),
+('pc-pbt','Covestro','Makroblend UT6007','elongation_at_break',50,null,null,null,'%',null,'nominal, printed as ''>50''','https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625','Product page › property data table'),
+('pc-pbt','Covestro','Makroblend UT6007','flexural_modulus',null,null,2150,null,'MPa',null,'ISO 178, 2 mm/min','https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625','Product page › property data table'),
+('pc-pbt','Covestro','Makroblend UT6007','impact_charpy_notched',null,null,60,null,'kJ/m²',null,'ISO 179-1/1eA, 23 °C','https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625','Product page › property data table'),
+('pc-pbt','Covestro','Makroblend UT6007','hdt_0_45mpa',null,null,110,null,'°C',null,'ISO 75-1,-2','https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625','Product page › property data table'),
+('pc-pbt','Covestro','Makroblend UT6007','hdt_1_8mpa',null,null,85,null,'°C',null,'ISO 75-1,-2','https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625','Product page › property data table'),
+('pc-pbt','Covestro','Makroblend UT6007','vicat_softening',null,null,126,null,'°C',null,'ISO 306, 50 N, 120 °C/h','https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625','Product page › property data table'),
+('pc-pbt','Covestro','Makroblend UT6007','clte',null,null,9,null,'10⁻⁵/K',null,'23–55 °C, parallel and normal','https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625','Product page › property data table'),
+('pc-pbt','Covestro','Makroblend UT6007','thermal_conductivity',null,null,0.2,null,'W/(m·K)','Method not named in the source.',null,'https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625','Product page › property data table'),
+('pc-pbt','Covestro','Makroblend UT6007','dielectric_strength',null,null,30,null,'kV/mm',null,'1 mm','https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625','Product page › property data table'),
+('pc-pbt','Covestro','Makroblend UT6007','flammability_rating',null,null,null,'HB',null,null,'UL 94, 1.6 mm (Covestro test)','https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625','Product page › property data table'),
+('coc','TOPAS Advanced Polymers','TOPAS 6013M-07','density',null,null,1.02,null,'g/cm³',null,'ISO 1183','https://topas.com/wp-content/uploads/2023/05/TDS-6013M-07_e.pdf','Technical data sheet'),
+('coc','TOPAS Advanced Polymers','TOPAS 6013M-07','tensile_modulus',null,null,2900,null,'MPa',null,'ISO 527-3 (as printed), 1 mm/min','https://topas.com/wp-content/uploads/2023/05/TDS-6013M-07_e.pdf','Technical data sheet'),
+('coc','TOPAS Advanced Polymers','TOPAS 6013M-07','tensile_strength_break',null,null,63,null,'MPa',null,'ISO 527-3 (as printed), 5 mm/min','https://topas.com/wp-content/uploads/2023/05/TDS-6013M-07_e.pdf','Technical data sheet'),
+('coc','TOPAS Advanced Polymers','TOPAS 6013M-07','elongation_at_break',null,null,2.6,null,'%',null,'ISO 527-3 (as printed), 5 mm/min','https://topas.com/wp-content/uploads/2023/05/TDS-6013M-07_e.pdf','Technical data sheet'),
+('coc','TOPAS Advanced Polymers','TOPAS 6013M-07','impact_charpy_notched',null,null,1.7,null,'kJ/m²',null,'ISO 179/1eA, 23 °C','https://topas.com/wp-content/uploads/2023/05/TDS-6013M-07_e.pdf','Technical data sheet'),
+('coc','TOPAS Advanced Polymers','TOPAS 6013M-07','glass_transition_temperature',null,null,142,null,'°C',null,'ISO 11357-1,-2, 20 °C/min','https://topas.com/wp-content/uploads/2023/05/TDS-6013M-07_e.pdf','Technical data sheet'),
+('coc','TOPAS Advanced Polymers','TOPAS 6013M-07','hdt_0_45mpa',null,null,130,null,'°C',null,'ISO 75-1,-2','https://topas.com/wp-content/uploads/2023/05/TDS-6013M-07_e.pdf','Technical data sheet'),
+('evoh','Kuraray','EVAL F101B','melt_flow_rate',null,null,1.6,null,'g/10 min',null,'190 °C / 2.16 kg, ISO 1133','https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf','Technical data sheet'),
+('evoh','Kuraray','EVAL F101B','density',null,null,1.19,null,'g/cm³',null,'ISO 1183-3','https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf','Technical data sheet'),
+('evoh','Kuraray','EVAL F101B','melting_temperature',null,null,183,null,'°C',null,'ISO 11357','https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf','Technical data sheet'),
+('evoh','Kuraray','EVAL F101B','glass_transition_temperature',null,null,60,null,'°C',null,'ISO 11357','https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf','Technical data sheet'),
+('evoh','Kuraray','EVAL F101B','vicat_softening',null,null,172,null,'°C',null,'ISO 306','https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf','Technical data sheet'),
+('evoh','Kuraray','EVAL F101B','tensile_strength_break',null,null,34,null,'MPa',null,'ISO 527, dry, 23 °C','https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf','Technical data sheet'),
+('evoh','Kuraray','EVAL F101B','elongation_at_break',null,null,15,null,'%',null,'ISO 527, dry, 23 °C','https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf','Technical data sheet'),
+('evoh','Kuraray','EVAL F101B','tensile_modulus',null,null,4500,null,'MPa',null,'ISO 527, dry, 23 °C','https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf','Technical data sheet'),
+('evoh','Kuraray','EVAL F101B','flexural_modulus',null,null,4300,null,'MPa',null,'ISO 178, dry, 23 °C','https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf','Technical data sheet'),
+('pvb','Eastman','Saflex Clear RB','density',null,null,1.07,null,'g/cm³',null,'ASTM D792 (specific gravity), 23 °C','https://saflex-vanceva.eastman.com/content/dam/saflex/product-pages/saflex-clear/ai-arch-4321_saflex_clear_product_bulletin.pdf','Product bulletin › typical properties'),
+('pvb','Eastman','Saflex Clear RB','tensile_strength_break',null,null,25,null,'MPa',null,'ISO 527-3, 23 °C, 50 % RH, 50 mm/min; printed as ''tensile strength''','https://saflex-vanceva.eastman.com/content/dam/saflex/product-pages/saflex-clear/ai-arch-4321_saflex_clear_product_bulletin.pdf','Product bulletin › typical properties'),
+('pvb','Eastman','Saflex Clear RB','elongation_at_break',null,null,266,null,'%',null,'ISO 527-3, 23 °C, 50 % RH, 50 mm/min','https://saflex-vanceva.eastman.com/content/dam/saflex/product-pages/saflex-clear/ai-arch-4321_saflex_clear_product_bulletin.pdf','Product bulletin › typical properties'),
+('pvb','Eastman','Saflex Clear RB','hardness_shore_d',null,null,52,null,'Shore D',null,'ASTM D2240, sheets stacked to 12.5 mm','https://saflex-vanceva.eastman.com/content/dam/saflex/product-pages/saflex-clear/ai-arch-4321_saflex_clear_product_bulletin.pdf','Product bulletin › typical properties'),
+('pvb','Eastman','Saflex Clear RB','clte',null,null,15.5,null,'10⁻⁵/K',null,'ASTM D831 (as printed), 30–100 °C','https://saflex-vanceva.eastman.com/content/dam/saflex/product-pages/saflex-clear/ai-arch-4321_saflex_clear_product_bulletin.pdf','Product bulletin › typical properties'),
+('ca','Eastman','Tenite Acetate 105E1R26033','density',null,null,1.27,null,'g/cm³',null,'ASTM D 792 (specific gravity)','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp','Technical data sheet, 23 °C, 50 % RH'),
+('ca','Eastman','Tenite Acetate 105E1R26033','tensile_strength_yield',null,null,26.2,null,'MPa',null,'ASTM D 638','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp','Technical data sheet, 23 °C, 50 % RH'),
+('ca','Eastman','Tenite Acetate 105E1R26033','tensile_strength_break',null,null,29.6,null,'MPa',null,'ASTM D 638','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp','Technical data sheet, 23 °C, 50 % RH'),
+('ca','Eastman','Tenite Acetate 105E1R26033','elongation_at_break',null,null,30,null,'%',null,'ASTM D 638','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp','Technical data sheet, 23 °C, 50 % RH'),
+('ca','Eastman','Tenite Acetate 105E1R26033','flexural_modulus',null,null,1655,null,'MPa',null,'ASTM D 790','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp','Technical data sheet, 23 °C, 50 % RH'),
+('ca','Eastman','Tenite Acetate 105E1R26033','impact_izod_notched',null,null,219,null,'J/m',null,'ASTM D 256, 23 °C','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp','Technical data sheet, 23 °C, 50 % RH'),
+('ca','Eastman','Tenite Acetate 105E1R26033','hdt_0_45mpa',null,null,74,null,'°C',null,'ASTM D 648, 0.455 MPa, conditioned 4 h at 70 °C','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp','Technical data sheet, 23 °C, 50 % RH'),
+('ca','Eastman','Tenite Acetate 105E1R26033','hdt_1_8mpa',null,null,63,null,'°C',null,'ASTM D 648, 1.82 MPa, conditioned 4 h at 70 °C','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp','Technical data sheet, 23 °C, 50 % RH'),
+('ca','Eastman','Tenite Acetate 105E1R26033','water_absorption_24h',null,null,2.3,null,'%',null,'ASTM D 570, 24 h immersion','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp','Technical data sheet, 23 °C, 50 % RH'),
+('ca','Eastman','Tenite Acetate 105E1R26033','thermal_conductivity',0.17,0.33,null,null,'W/(m·K)',null,'ASTM C 177','https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp','Technical data sheet, 23 °C, 50 % RH'),
+('pa11','Arkema','Rilsan BMNO','density',null,null,1.03,null,'g/cm³',null,'ISO 1183-1, 23 °C','https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf','Technical data sheet'),
+('pa11','Arkema','Rilsan BMNO','tensile_modulus',null,null,1280,null,'MPa',null,'ISO 527-1/-2, 23 °C, conditioned','https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf','Technical data sheet'),
+('pa11','Arkema','Rilsan BMNO','tensile_strength_yield',null,null,41,null,'MPa',null,'ISO 527-1/-2, 23 °C, conditioned','https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf','Technical data sheet'),
+('pa11','Arkema','Rilsan BMNO','tensile_strength_break',null,null,58,null,'MPa',null,'ISO 527-1/-2, 23 °C, conditioned','https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf','Technical data sheet'),
+('pa11','Arkema','Rilsan BMNO','flexural_modulus',null,null,1140,null,'MPa',null,'ISO 178, 23 °C, conditioned','https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf','Technical data sheet'),
+('pa11','Arkema','Rilsan BMNO','impact_charpy_notched',null,null,8.3,null,'kJ/m²',null,'ISO 179 1eA, 23 °C, conditioned','https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf','Technical data sheet'),
+('pa11','Arkema','Rilsan BMNO','hardness_shore_d',null,null,68,null,'Shore D',null,'ISO 868, 15 s, conditioned','https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf','Technical data sheet'),
+('pa11','Arkema','Rilsan BMNO','hdt_0_45mpa',null,null,145,null,'°C',null,'ISO 75-1/-2','https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf','Technical data sheet'),
+('pa11','Arkema','Rilsan BMNO','hdt_1_8mpa',null,null,50,null,'°C',null,'ISO 75-1/-2','https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf','Technical data sheet'),
+('pa11','Arkema','Rilsan BMNO','melting_temperature',null,null,189,null,'°C',null,'ISO 11357-1/-3, 10 °C/min','https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf','Technical data sheet'),
+('pa11','Arkema','Rilsan BMNO','water_absorption_saturation',null,null,1.9,null,'%',null,'ISO 62, 23 °C, immersion to equilibrium','https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf','Technical data sheet'),
+('pa11','Arkema','Rilsan BMNO','flammability_rating',null,null,null,'HB',null,null,'IEC 60695-11-10, 0.8 mm','https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf','Technical data sheet'),
+('pa610','Evonik','VESTAMID Terra HS16','density',null,null,1.06,null,'g/cm³',null,'ISO 1183','https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf','Property table, column HS16'),
+('pa610','Evonik','VESTAMID Terra HS16','melting_temperature',null,null,223,null,'°C',null,'ISO 11357 (DSC)','https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf','Property table, column HS16'),
+('pa610','Evonik','VESTAMID Terra HS16','glass_transition_temperature',null,null,48,null,'°C',null,'ISO 11357 (DSC)','https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf','Property table, column HS16'),
+('pa610','Evonik','VESTAMID Terra HS16','vicat_softening',null,null,196,null,'°C',null,'ISO 306, B, 50 N','https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf','Property table, column HS16'),
+('pa610','Evonik','VESTAMID Terra HS16','tensile_strength_yield',null,null,61,null,'MPa',null,'ISO 527','https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf','Property table, column HS16'),
+('pa610','Evonik','VESTAMID Terra HS16','tensile_modulus',null,null,2100,null,'MPa',null,'ISO 527','https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf','Property table, column HS16'),
+('pa610','Evonik','VESTAMID Terra HS16','impact_charpy_notched',null,null,6,null,'kJ/m²',null,'ISO 179/1eA, 23 °C','https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf','Property table, column HS16'),
+('pa1010','Evonik','VESTAMID Terra DS16','density',null,null,1.05,null,'g/cm³',null,'ISO 1183','https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf','Property table, column DS16'),
+('pa1010','Evonik','VESTAMID Terra DS16','melting_temperature',null,null,200,null,'°C',null,'ISO 11357 (DSC)','https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf','Property table, column DS16'),
+('pa1010','Evonik','VESTAMID Terra DS16','glass_transition_temperature',null,null,37,null,'°C',null,'ISO 11357 (DSC)','https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf','Property table, column DS16'),
+('pa1010','Evonik','VESTAMID Terra DS16','vicat_softening',null,null,171,null,'°C',null,'ISO 306, B, 50 N','https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf','Property table, column DS16'),
+('pa1010','Evonik','VESTAMID Terra DS16','tensile_strength_yield',null,null,54,null,'MPa',null,'ISO 527','https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf','Property table, column DS16'),
+('pa1010','Evonik','VESTAMID Terra DS16','tensile_modulus',null,null,1700,null,'MPa',null,'ISO 527','https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf','Property table, column DS16'),
+('pa1010','Evonik','VESTAMID Terra DS16','impact_charpy_notched',null,null,7,null,'kJ/m²',null,'ISO 179/1eA, 23 °C','https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf','Property table, column DS16'),
+('pa612','Evonik','VESTAMID D18','density',null,null,1.06,null,'g/cm³',null,'ISO 1183, dry','https://knowde.com/stores/evonik/products/vestamid-d18','Technical data, dry'),
+('pa612','Evonik','VESTAMID D18','elongation_at_break',null,null,190,null,'%',null,'ISO 527, nominal, dry','https://knowde.com/stores/evonik/products/vestamid-d18','Technical data, dry'),
+('pa612','Evonik','VESTAMID D18','melting_temperature',null,null,215,null,'°C',null,'ISO 11357-1/-3; printed as 419 °F','https://knowde.com/stores/evonik/products/vestamid-d18','Technical data, dry'),
+('pa612','Evonik','VESTAMID D18','hdt_1_8mpa',null,null,60,null,'°C',null,'ISO 75-1/-2; printed as 140 °F','https://knowde.com/stores/evonik/products/vestamid-d18','Technical data, dry'),
+('pa612','Evonik','VESTAMID D18','hdt_0_45mpa',null,null,140,null,'°C',null,'ISO 75-1/-2; printed as 284 °F','https://knowde.com/stores/evonik/products/vestamid-d18','Technical data, dry'),
+('pa612','Evonik','VESTAMID D18','vicat_softening',null,null,180,null,'°C',null,'ISO 306, B, 50 N, 50 K/h; printed as 356 °F','https://knowde.com/stores/evonik/products/vestamid-d18','Technical data, dry'),
+('pa46','Röchling','Sustamid 46','density',null,null,1.18,null,'g/cm³',null,'DIN EN ISO 1183-1','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTAMID 46'),
+('pa46','Röchling','Sustamid 46','tensile_strength_yield',null,null,95,null,'MPa',null,'DIN EN ISO 527','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTAMID 46'),
+('pa46','Röchling','Sustamid 46','elongation_at_break',null,null,30,null,'%',null,'DIN EN ISO 527','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTAMID 46'),
+('pa46','Röchling','Sustamid 46','tensile_modulus',null,null,3100,null,'MPa',null,'DIN EN ISO 527','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTAMID 46'),
+('pa46','Röchling','Sustamid 46','impact_charpy_notched',null,null,6,null,'kJ/m²',null,'DIN EN ISO 179 (Charpy)','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTAMID 46'),
+('pa46','Röchling','Sustamid 46','hardness_shore_d',null,null,84,null,'Shore D',null,'DIN EN ISO 868','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTAMID 46'),
+('pa46','Röchling','Sustamid 46','thermal_conductivity',null,null,0.3,null,'W/(m·K)',null,'DIN 52612','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTAMID 46'),
+('pa46','Röchling','Sustamid 46','clte',null,null,8,null,'10⁻⁵/K',null,'DIN 53752','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTAMID 46'),
+('pa46','Röchling','Sustamid 46','continuous_use_temperature',null,null,135,null,'°C',null,'service temperature, long term (no standard stated)','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTAMID 46'),
+('pa46','Röchling','Sustamid 46','hdt_1_8mpa',null,null,160,null,'°C',null,'DIN EN ISO 75, method A','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTAMID 46'),
+('pa46','Röchling','Sustamid 46','volume_resistivity',null,null,1e15,null,'Ω·cm',null,'IEC 60093','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTAMID 46'),
+('pa46','Röchling','Sustamid 46','dielectric_strength',null,null,22,null,'kV/mm',null,'IEC 60243','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTAMID 46'),
+('pa46','Röchling','Sustamid 46','melting_temperature',null,null,295,null,'°C',null,'ISO 11357-3','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTAMID 46'),
+('ppa','EMS-GRIVORY','Grivory HTV-5H1 natural','density',null,null,1.65,null,'g/cm³',null,'ISO 1183','https://plasticker.de/docs/recybase/943_1765271983.pdf','Technical data sheet, dry'),
+('ppa','EMS-GRIVORY','Grivory HTV-5H1 natural','tensile_modulus',null,null,18000,null,'MPa',null,'ISO 527, 1 mm/min, dry','https://plasticker.de/docs/recybase/943_1765271983.pdf','Technical data sheet, dry'),
+('ppa','EMS-GRIVORY','Grivory HTV-5H1 natural','tensile_strength_break',null,null,250,null,'MPa',null,'ISO 527, 5 mm/min, dry','https://plasticker.de/docs/recybase/943_1765271983.pdf','Technical data sheet, dry'),
+('ppa','EMS-GRIVORY','Grivory HTV-5H1 natural','elongation_at_break',null,null,2,null,'%',null,'ISO 527, 5 mm/min, dry','https://plasticker.de/docs/recybase/943_1765271983.pdf','Technical data sheet, dry'),
+('ppa','EMS-GRIVORY','Grivory HTV-5H1 natural','impact_charpy_notched',null,null,11,null,'kJ/m²',null,'ISO 179/1eA, 23 °C, dry','https://plasticker.de/docs/recybase/943_1765271983.pdf','Technical data sheet, dry'),
+('ppa','EMS-GRIVORY','Grivory HTV-5H1 natural','melting_temperature',null,null,325,null,'°C',null,'ISO 11357 (DSC)','https://plasticker.de/docs/recybase/943_1765271983.pdf','Technical data sheet, dry'),
+('ppa','EMS-GRIVORY','Grivory HTV-5H1 natural','hdt_1_8mpa',null,null,285,null,'°C',null,'ISO 75, HDT/A','https://plasticker.de/docs/recybase/943_1765271983.pdf','Technical data sheet, dry'),
+('ppa','EMS-GRIVORY','Grivory HTV-5H1 natural','continuous_use_temperature',null,null,150,null,'°C',null,'maximum usage temperature, long term, ISO 2578','https://plasticker.de/docs/recybase/943_1765271983.pdf','Technical data sheet, dry'),
+('ppa','EMS-GRIVORY','Grivory HTV-5H1 natural','dielectric_strength',null,null,35,null,'kV/mm',null,'IEC 60243-1','https://plasticker.de/docs/recybase/943_1765271983.pdf','Technical data sheet, dry'),
+('ppa','EMS-GRIVORY','Grivory HTV-5H1 natural','volume_resistivity',null,null,1e13,null,'Ω·cm',null,'IEC 60093','https://plasticker.de/docs/recybase/943_1765271983.pdf','Technical data sheet, dry'),
+('ppa','EMS-GRIVORY','Grivory HTV-5H1 natural','flammability_rating',null,null,null,'HB',null,null,'UL 94, 0.8 mm','https://plasticker.de/docs/recybase/943_1765271983.pdf','Technical data sheet, dry'),
+('pom-c','Röchling','Sustarin C','density',null,null,1.41,null,'g/cm³',null,'DIN EN ISO 1183-1','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN C'),
+('pom-c','Röchling','Sustarin C','tensile_strength_yield',null,null,67,null,'MPa',null,'DIN EN ISO 527','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN C'),
+('pom-c','Röchling','Sustarin C','elongation_at_break',null,null,30,null,'%',null,'DIN EN ISO 527','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN C'),
+('pom-c','Röchling','Sustarin C','tensile_modulus',null,null,2800,null,'MPa',null,'DIN EN ISO 527','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN C'),
+('pom-c','Röchling','Sustarin C','impact_charpy_notched',null,null,6,null,'kJ/m²',null,'DIN EN ISO 179 (Charpy)','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN C'),
+('pom-c','Röchling','Sustarin C','hardness_shore_d',null,null,81,null,'Shore D',null,'DIN EN ISO 868','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN C'),
+('pom-c','Röchling','Sustarin C','thermal_conductivity',null,null,0.31,null,'W/(m·K)',null,'DIN 52612','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN C'),
+('pom-c','Röchling','Sustarin C','clte',null,null,11,null,'10⁻⁵/K',null,'DIN 53752','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN C'),
+('pom-c','Röchling','Sustarin C','continuous_use_temperature',null,null,100,null,'°C',null,'service temperature, long term (no standard stated)','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN C'),
+('pom-c','Röchling','Sustarin C','hdt_1_8mpa',null,null,110,null,'°C',null,'DIN EN ISO 75, method A','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN C'),
+('pom-c','Röchling','Sustarin C','volume_resistivity',null,null,1e13,null,'Ω·cm',null,'IEC 60093','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN C'),
+('pom-c','Röchling','Sustarin C','dielectric_strength',null,null,40,null,'kV/mm',null,'IEC 60243','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN C'),
+('pom-c','Röchling','Sustarin C','melting_temperature',null,null,165,null,'°C',null,'ISO 11357-3','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN C'),
+('pom-h','Röchling','Sustarin H','density',null,null,1.42,null,'g/cm³',null,'DIN EN ISO 1183-1','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN H'),
+('pom-h','Röchling','Sustarin H','tensile_strength_yield',null,null,75,null,'MPa',null,'DIN EN ISO 527','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN H'),
+('pom-h','Röchling','Sustarin H','elongation_at_break',null,null,30,null,'%',null,'DIN EN ISO 527','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN H'),
+('pom-h','Röchling','Sustarin H','tensile_modulus',null,null,3200,null,'MPa',null,'DIN EN ISO 527','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN H'),
+('pom-h','Röchling','Sustarin H','impact_charpy_notched',null,null,10,null,'kJ/m²',null,'DIN EN ISO 179 (Charpy)','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN H'),
+('pom-h','Röchling','Sustarin H','hardness_shore_d',null,null,83,null,'Shore D',null,'DIN EN ISO 868','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN H'),
+('pom-h','Röchling','Sustarin H','thermal_conductivity',null,null,0.31,null,'W/(m·K)',null,'DIN 52612','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN H'),
+('pom-h','Röchling','Sustarin H','clte',null,null,10,null,'10⁻⁵/K',null,'DIN 53752','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN H'),
+('pom-h','Röchling','Sustarin H','continuous_use_temperature',null,null,90,null,'°C',null,'service temperature, long term (no standard stated)','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN H'),
+('pom-h','Röchling','Sustarin H','hdt_1_8mpa',null,null,110,null,'°C',null,'DIN EN ISO 75, method A','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN H'),
+('pom-h','Röchling','Sustarin H','volume_resistivity',null,null,1e15,null,'Ω·cm',null,'IEC 60093','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN H'),
+('pom-h','Röchling','Sustarin H','dielectric_strength',null,null,25,null,'kV/mm',null,'IEC 60243','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN H'),
+('pom-h','Röchling','Sustarin H','melting_temperature',null,null,175,null,'°C',null,'ISO 11357-3','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTARIN H'),
+('mppe','SABIC','NORYL 731S','density',null,null,1.08,null,'g/cm³',null,'ASTM D 792 (specific gravity)','https://protolabs.com/media/55plxdm1/noryl-731s.pdf','Data sheet › typical property values'),
+('mppe','SABIC','NORYL 731S','tensile_strength_yield',null,null,58,null,'MPa',null,'ASTM D 638, type I, 50 mm/min','https://protolabs.com/media/55plxdm1/noryl-731s.pdf','Data sheet › typical property values'),
+('mppe','SABIC','NORYL 731S','elongation_at_break',null,null,30,null,'%',null,'ASTM D 638, type I, 50 mm/min','https://protolabs.com/media/55plxdm1/noryl-731s.pdf','Data sheet › typical property values'),
+('mppe','SABIC','NORYL 731S','flexural_strength',null,null,93,null,'MPa',null,'ASTM D 790, at yield, 1.3 mm/min','https://protolabs.com/media/55plxdm1/noryl-731s.pdf','Data sheet › typical property values'),
+('mppe','SABIC','NORYL 731S','flexural_modulus',null,null,2420,null,'MPa',null,'ASTM D 790, 1.3 mm/min','https://protolabs.com/media/55plxdm1/noryl-731s.pdf','Data sheet › typical property values'),
+('mppe','SABIC','NORYL 731S','impact_izod_notched',null,null,208,null,'J/m',null,'ASTM D 256, 23 °C','https://protolabs.com/media/55plxdm1/noryl-731s.pdf','Data sheet › typical property values'),
+('mppe','SABIC','NORYL 731S','hdt_1_8mpa',null,null,117,null,'°C',null,'ASTM D 648, 1.82 MPa, 3.2 mm, unannealed','https://protolabs.com/media/55plxdm1/noryl-731s.pdf','Data sheet › typical property values'),
+('mppe','SABIC','NORYL 731S','water_absorption_24h',null,null,0.06,null,'%',null,'ASTM D 570, 23 °C, 24 h','https://protolabs.com/media/55plxdm1/noryl-731s.pdf','Data sheet › typical property values'),
+('mppe','SABIC','NORYL 731S','flammability_rating',null,null,null,'HB',null,null,'UL 94, 1.5 mm','https://protolabs.com/media/55plxdm1/noryl-731s.pdf','Data sheet › typical property values'),
+('pesu','Röchling','Sustason PES','density',null,null,1.37,null,'g/cm³',null,'DIN EN ISO 1183-1','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTASON PES'),
+('pesu','Röchling','Sustason PES','tensile_strength_yield',null,null,90,null,'MPa',null,'DIN EN ISO 527','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTASON PES'),
+('pesu','Röchling','Sustason PES','elongation_at_break',null,null,15,null,'%',null,'DIN EN ISO 527','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTASON PES'),
+('pesu','Röchling','Sustason PES','tensile_modulus',null,null,2700,null,'MPa',null,'DIN EN ISO 527','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTASON PES'),
+('pesu','Röchling','Sustason PES','impact_charpy_notched',null,null,7,null,'kJ/m²',null,'DIN EN ISO 179 (Charpy)','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTASON PES'),
+('pesu','Röchling','Sustason PES','hardness_shore_d',null,null,85,null,'Shore D',null,'DIN EN ISO 868','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTASON PES'),
+('pesu','Röchling','Sustason PES','thermal_conductivity',null,null,0.18,null,'W/(m·K)',null,'DIN 52612','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTASON PES'),
+('pesu','Röchling','Sustason PES','clte',null,null,5.5,null,'10⁻⁵/K',null,'DIN 53752','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTASON PES'),
+('pesu','Röchling','Sustason PES','continuous_use_temperature',null,null,180,null,'°C',null,'service temperature, long term (no standard stated)','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTASON PES'),
+('pesu','Röchling','Sustason PES','hdt_1_8mpa',null,null,200,null,'°C',null,'DIN EN ISO 75, method A','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTASON PES'),
+('pesu','Röchling','Sustason PES','volume_resistivity',null,null,1e18,null,'Ω·cm',null,'IEC 60093','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTASON PES'),
+('pesu','Röchling','Sustason PES','dielectric_strength',null,null,25,null,'kV/mm',null,'IEC 60243','https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf','Engineering plastics tables, row SUSTASON PES'),
+('lcp','Celanese','Vectra E130i','density',null,null,1.61,null,'g/cm³',null,'ISO 1183','https://protolabs.com/media/30lixavj/vectra-e130i.pdf','Data sheet'),
+('lcp','Celanese','Vectra E130i','elongation_at_break',null,null,1.6,null,'%',null,'ISO 527-2/5','https://protolabs.com/media/30lixavj/vectra-e130i.pdf','Data sheet'),
+('lcp','Celanese','Vectra E130i','hardness_rockwell',null,null,null,'M 71',null,null,'ISO 2039-2','https://protolabs.com/media/30lixavj/vectra-e130i.pdf','Data sheet'),
+('lcp','Celanese','Vectra E130i','melting_temperature',null,null,335,null,'°C',null,'ISO 11357-3, 10 °C/min; printed as 635 °F','https://protolabs.com/media/30lixavj/vectra-e130i.pdf','Data sheet'),
+('lcp','Celanese','Vectra E130i','hdt_1_8mpa',null,null,270,null,'°C',null,'ISO 75-2/A, unannealed; printed as 518 °F','https://protolabs.com/media/30lixavj/vectra-e130i.pdf','Data sheet'),
+('lcp','Celanese','Vectra E130i','volume_resistivity',null,null,1e15,null,'Ω·cm',null,'IEC 62631-3-1','https://protolabs.com/media/30lixavj/vectra-e130i.pdf','Data sheet'),
+('lcp','Celanese','Vectra E130i','flammability_rating',null,null,null,'V-0',null,null,'UL 94, 0.2 mm','https://protolabs.com/media/30lixavj/vectra-e130i.pdf','Data sheet'),
+('pai','Syensqo','Torlon 4203L','density',null,null,1.42,null,'g/cm³',null,'ASTM D 792 (specific gravity)','https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf','Technical data sheet › typical properties'),
+('pai','Syensqo','Torlon 4203L','water_absorption_24h',null,null,0.33,null,'%',null,'ASTM D 570, 24 h','https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf','Technical data sheet › typical properties'),
+('pai','Syensqo','Torlon 4203L','tensile_modulus',null,null,4480,null,'MPa',null,'ASTM D 638, type I','https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf','Technical data sheet › typical properties'),
+('pai','Syensqo','Torlon 4203L','tensile_strength_break',null,null,152,null,'MPa',null,'ASTM D 638, type I; printed as ''tensile strength''','https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf','Technical data sheet › typical properties'),
+('pai','Syensqo','Torlon 4203L','elongation_at_break',null,null,7.6,null,'%',null,'ASTM D 638, type I','https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf','Technical data sheet › typical properties'),
+('pai','Syensqo','Torlon 4203L','flexural_modulus',null,null,5030,null,'MPa',null,'ASTM D 790, 23 °C','https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf','Technical data sheet › typical properties'),
+('pai','Syensqo','Torlon 4203L','flexural_strength',null,null,241,null,'MPa',null,'ASTM D 790, 23 °C','https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf','Technical data sheet › typical properties'),
+('pai','Syensqo','Torlon 4203L','impact_izod_notched',null,null,140,null,'J/m',null,'ASTM D 256','https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf','Technical data sheet › typical properties'),
+('pai','Syensqo','Torlon 4203L','hdt_1_8mpa',null,null,278,null,'°C',null,'ASTM D 648, 1.8 MPa, unannealed','https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf','Technical data sheet › typical properties'),
+('pai','Syensqo','Torlon 4203L','glass_transition_temperature',null,null,277,null,'°C',null,'DSC, onset, second heat','https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf','Technical data sheet › typical properties'),
+('pai','Syensqo','Torlon 4203L','thermal_conductivity',null,null,0.26,null,'W/(m·K)',null,'ASTM C 177','https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf','Technical data sheet › typical properties'),
+('pai','Syensqo','Torlon 4203L','volume_resistivity',null,null,2e17,null,'Ω·cm',null,'ASTM D 257','https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf','Technical data sheet › typical properties'),
+('pai','Syensqo','Torlon 4203L','dielectric_strength',null,null,23,null,'kV/mm',null,'ASTM D 149','https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf','Technical data sheet › typical properties'),
+('fep','Chemours','Teflon FEP film','density',null,null,2.15,null,'g/cm³',null,'ASTM D1505','https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540','Properties bulletin › typical property table'),
+('fep','Chemours','Teflon FEP film','tensile_strength_break',null,null,21,null,'MPa',null,'ASTM D882, 0.025 mm film, 25 °C','https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540','Properties bulletin › typical property table'),
+('fep','Chemours','Teflon FEP film','elongation_at_break',null,null,300,null,'%',null,'ASTM D882, 0.025 mm film, 25 °C','https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540','Properties bulletin › typical property table'),
+('fep','Chemours','Teflon FEP film','tensile_modulus',null,null,480,null,'MPa',null,'ASTM D882, 0.025 mm film, 25 °C','https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540','Properties bulletin › typical property table'),
+('fep','Chemours','Teflon FEP film','melting_temperature',260,280,null,null,'°C',null,'ASTM D3418 (DTA)','https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540','Properties bulletin › typical property table'),
+('fep','Chemours','Teflon FEP film','thermal_conductivity',null,null,0.195,null,'W/(m·K)',null,'Cenco-Fitch','https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540','Properties bulletin › typical property table'),
+('fep','Chemours','Teflon FEP film','hdt_0_45mpa',null,null,70,null,'°C',null,'ASTM D648, tensile bars, 0.46 N/mm²','https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540','Properties bulletin › typical property table'),
+('fep','Chemours','Teflon FEP film','hdt_1_8mpa',null,null,51,null,'°C',null,'ASTM D648, tensile bars, 1.82 N/mm²','https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540','Properties bulletin › typical property table'),
+('fep','Chemours','Teflon FEP film','continuous_use_temperature',null,null,205,null,'°C',null,'upper continuous service temperature','https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540','Properties bulletin › typical property table'),
+('pfa','Chemours','Teflon PFA film','density',null,null,2.15,null,'g/cm³',null,'ASTM D1505','https://www.teflon.com/es/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf','Properties bulletin › Table 2'),
+('pfa','Chemours','Teflon PFA film','tensile_strength_break',null,null,21,null,'MPa',null,'ASTM D882, 0.05 mm film, 25 °C','https://www.teflon.com/es/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf','Properties bulletin › Table 2'),
+('pfa','Chemours','Teflon PFA film','elongation_at_break',null,null,300,null,'%',null,'ASTM D882, 0.05 mm film, 25 °C','https://www.teflon.com/es/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf','Properties bulletin › Table 2'),
+('pfa','Chemours','Teflon PFA film','tensile_modulus',null,null,480,null,'MPa',null,'ASTM D882, 0.05 mm film, 25 °C','https://www.teflon.com/es/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf','Properties bulletin › Table 2'),
+('pfa','Chemours','Teflon PFA film','melting_temperature',302,310,null,null,'°C',null,'ASTM D3418','https://www.teflon.com/es/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf','Properties bulletin › Table 2'),
+('pfa','Chemours','Teflon PFA film','thermal_conductivity',null,null,0.195,null,'W/(m·K)',null,'Cenco-Fitch','https://www.teflon.com/es/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf','Properties bulletin › Table 2'),
+('pfa','Chemours','Teflon PFA film','continuous_use_temperature',null,null,260,null,'°C',null,'upper continuous service temperature','https://www.teflon.com/es/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf','Properties bulletin › Table 2'),
+('pfa','Chemours','Teflon PFA film','dielectric_strength',null,null,260,null,'kV/mm',null,'ASTM D149, 0.025 mm film, 23 °C, 60 Hz','https://www.teflon.com/es/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf','Properties bulletin › Table 2'),
+('etfe','AGC','Fluon ETFE C-88AXP','density',null,null,1.73,null,'g/cm³',null,'ASTM D-792 (specific gravity)','https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf','Table 18, column C-88AXP'),
+('etfe','AGC','Fluon ETFE C-88AXP','melt_flow_rate',9.0,12.0,null,null,'g/10 min',null,'ASTM D-3159, 297 °C / 5 kg','https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf','Table 18, column C-88AXP'),
+('etfe','AGC','Fluon ETFE C-88AXP','melting_temperature',null,null,260,null,'°C','Method not named in the source.',null,'https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf','Table 18, column C-88AXP'),
+('etfe','AGC','Fluon ETFE C-88AXP','tensile_strength_break',null,null,48,null,'MPa',null,'ASTM D-638; printed as ''tensile strength''','https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf','Table 18, column C-88AXP'),
+('etfe','AGC','Fluon ETFE C-88AXP','elongation_at_break',null,null,415,null,'%',null,'ASTM D-638','https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf','Table 18, column C-88AXP'),
+('etfe','AGC','Fluon ETFE C-88AXP','flexural_modulus',null,null,890,null,'MPa',null,'ASTM D-790','https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf','Table 18, column C-88AXP'),
+('etfe','AGC','Fluon ETFE C-88AXP','flexural_strength',null,null,25,null,'MPa',null,'ASTM D-790','https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf','Table 18, column C-88AXP'),
+('etfe','AGC','Fluon ETFE C-88AXP','hardness_shore_d',null,null,67,null,'Shore D',null,'ASTM D-2240','https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf','Table 18, column C-88AXP'),
+('etfe','AGC','Fluon ETFE C-88AXP','clte',null,null,9.4,null,'10⁻⁵/K',null,'ASTM D-696','https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf','Table 18, column C-88AXP'),
+('unsaturated-polyester','Scott Bader','Crystic 400PA','tensile_strength_break',null,null,55,null,'MPa',null,'BS 2782; printed as ''tensile strength''','https://a.storyblok.com/f/329344/x/c2cb2f18eb/crystic-400pa-english.pdf','Typical properties of cured unfilled casting'),
+('unsaturated-polyester','Scott Bader','Crystic 400PA','tensile_modulus',null,null,4400,null,'MPa',null,'BS 2782','https://a.storyblok.com/f/329344/x/c2cb2f18eb/crystic-400pa-english.pdf','Typical properties of cured unfilled casting'),
+('unsaturated-polyester','Scott Bader','Crystic 400PA','elongation_at_break',null,null,2.0,null,'%',null,'BS 2782','https://a.storyblok.com/f/329344/x/c2cb2f18eb/crystic-400pa-english.pdf','Typical properties of cured unfilled casting'),
+('unsaturated-polyester','Scott Bader','Crystic 400PA','hdt_1_8mpa',null,null,63,null,'°C',null,'BS 2782, 1.80 MPa; cured 24 h 20 °C, 5 h 80 °C, 3 h 120 °C','https://a.storyblok.com/f/329344/x/c2cb2f18eb/crystic-400pa-english.pdf','Typical properties of cured unfilled casting'),
+('vinyl-ester','INEOS Composites (Ashland)','Derakane Signia 411','density',null,null,1.13,null,'g/cm³',null,'ISO 1183, printed without unit','https://ashland.com/file_source/Ashland/links/DERAKANE%20SIGNIA%e2%84%a2%20411%20TDS.pdf','Typical casting properties, 25 °C'),
+('vinyl-ester','INEOS Composites (Ashland)','Derakane Signia 411','tensile_strength_break',null,null,86,null,'MPa',null,'ISO 527; printed as ''tensile strength''','https://ashland.com/file_source/Ashland/links/DERAKANE%20SIGNIA%e2%84%a2%20411%20TDS.pdf','Typical casting properties, 25 °C'),
+('vinyl-ester','INEOS Composites (Ashland)','Derakane Signia 411','tensile_modulus',null,null,3100,null,'MPa',null,'ISO 527','https://ashland.com/file_source/Ashland/links/DERAKANE%20SIGNIA%e2%84%a2%20411%20TDS.pdf','Typical casting properties, 25 °C'),
+('vinyl-ester','INEOS Composites (Ashland)','Derakane Signia 411','flexural_strength',null,null,150,null,'MPa',null,'ISO 178','https://ashland.com/file_source/Ashland/links/DERAKANE%20SIGNIA%e2%84%a2%20411%20TDS.pdf','Typical casting properties, 25 °C'),
+('vinyl-ester','INEOS Composites (Ashland)','Derakane Signia 411','flexural_modulus',null,null,3400,null,'MPa',null,'ISO 178','https://ashland.com/file_source/Ashland/links/DERAKANE%20SIGNIA%e2%84%a2%20411%20TDS.pdf','Typical casting properties, 25 °C'),
+('vinyl-ester','INEOS Composites (Ashland)','Derakane Signia 411','hdt_1_8mpa',null,null,105,null,'°C',null,'ISO 75, max. stress 1.8 MPa','https://ashland.com/file_source/Ashland/links/DERAKANE%20SIGNIA%e2%84%a2%20411%20TDS.pdf','Typical casting properties, 25 °C'),
+('phenolic','Hexion','Bakelite PF 2736','density',null,null,1.57,null,'g/cm³',null,'ISO 1183, 23 °C','https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf','Technical data sheet'),
+('phenolic','Hexion','Bakelite PF 2736','tensile_strength_break',null,null,50,null,'MPa',null,'ISO 527-1/2, 5 mm/min; printed as ''tensile strength''','https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf','Technical data sheet'),
+('phenolic','Hexion','Bakelite PF 2736','tensile_modulus',null,null,10000,null,'MPa',null,'ISO 527-1/2, 1 mm/min','https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf','Technical data sheet'),
+('phenolic','Hexion','Bakelite PF 2736','flexural_strength',null,null,95,null,'MPa',null,'ISO 178, 2 mm/min','https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf','Technical data sheet'),
+('phenolic','Hexion','Bakelite PF 2736','flexural_modulus',null,null,9000,null,'MPa',null,'ISO 178','https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf','Technical data sheet'),
+('phenolic','Hexion','Bakelite PF 2736','impact_charpy_notched',null,null,1.3,null,'kJ/m²',null,'ISO 179-1/eA, 23 °C','https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf','Technical data sheet'),
+('phenolic','Hexion','Bakelite PF 2736','volume_resistivity',null,null,1e12,null,'Ω·cm',null,'IEC 60093','https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf','Technical data sheet'),
+('phenolic','Hexion','Bakelite PF 2736','dielectric_strength',null,null,20,null,'kV/mm',null,'IEC 60243-1, 1 mm, short term, in transformer oil','https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf','Technical data sheet'),
+('phenolic','Hexion','Bakelite PF 2736','flammability_rating',null,null,null,'V-0',null,null,'UL 94, 1.5 mm, all colours','https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf','Technical data sheet'),
+('mf','Raschig','Melopas MF 152','density',1.5,1.7,null,null,'g/cm³',null,'ISO 1183','https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf','Technical data sheet, compression moulding (Q)'),
+('mf','Raschig','Melopas MF 152','tensile_strength_break',45,65,null,null,'MPa',null,'ISO 527; printed as ''tensile strength''','https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf','Technical data sheet, compression moulding (Q)'),
+('mf','Raschig','Melopas MF 152','tensile_modulus',5000,8000,null,null,'MPa',null,'ISO 527','https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf','Technical data sheet, compression moulding (Q)'),
+('mf','Raschig','Melopas MF 152','flexural_strength',80,110,null,null,'MPa',null,'ISO 178','https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf','Technical data sheet, compression moulding (Q)'),
+('mf','Raschig','Melopas MF 152','flexural_modulus',8000,9000,null,null,'MPa',null,'ISO 178','https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf','Technical data sheet, compression moulding (Q)'),
+('mf','Raschig','Melopas MF 152','impact_charpy_notched',1.2,1.8,null,null,'kJ/m²',null,'ISO 179/1eA','https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf','Technical data sheet, compression moulding (Q)'),
+('mf','Raschig','Melopas MF 152','hdt_1_8mpa',155,180,null,null,'°C',null,'ISO 75, HDT A','https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf','Technical data sheet, compression moulding (Q)'),
+('mf','Raschig','Melopas MF 152','clte',1.5,3.5,null,null,'10⁻⁵/K',null,'ISO 11359-2, 50–100 °C','https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf','Technical data sheet, compression moulding (Q)'),
+('mf','Raschig','Melopas MF 152','thermal_conductivity',0.4,0.5,null,null,'W/(m·K)',null,'ASTM E 1461','https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf','Technical data sheet, compression moulding (Q)'),
+('mf','Raschig','Melopas MF 152','dielectric_strength',15,20,null,null,'kV/mm',null,'IEC 60243-1','https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf','Technical data sheet, compression moulding (Q)'),
+('mf','Raschig','Melopas MF 152','flammability_rating',null,null,null,'V-0',null,null,'UL 94, 1.5 mm','https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf','Technical data sheet, compression moulding (Q)'),
+('uf','Chemiplastica','Urochem 162','density',null,null,1.5,null,'g/cm³',null,'ISO 1183','https://knowde.com/stores/chemiplastica/products/urochem-162','Technical data'),
+('uf','Chemiplastica','Urochem 162','flexural_strength',80,null,null,null,'MPa',null,'ISO 178, printed as ''min. 80''','https://knowde.com/stores/chemiplastica/products/urochem-162','Technical data'),
+('uf','Chemiplastica','Urochem 162','flammability_rating',null,null,null,'V-0',null,null,'UL 94, thickness not stated','https://knowde.com/stores/chemiplastica/products/urochem-162','Technical data'),
+('bmc','Polynt','BMC A 1000/22','density',null,null,1.8,null,'g/cm³',null,'ISO 1183','https://polynt.com/wp-content/uploads/tds/BMC_A_1000-22_EN.PDF','Technical data sheet'),
+('bmc','Polynt','BMC A 1000/22','flexural_strength',null,null,90,null,'MPa',null,'ISO 14125A','https://polynt.com/wp-content/uploads/tds/BMC_A_1000-22_EN.PDF','Technical data sheet'),
+('bmc','Polynt','BMC A 1000/22','flexural_modulus',null,null,9000,null,'MPa',null,'ISO 14125A','https://polynt.com/wp-content/uploads/tds/BMC_A_1000-22_EN.PDF','Technical data sheet'),
+('bmc','Polynt','BMC A 1000/22','hardness_rockwell',null,null,null,'M 80',null,null,'ISO 2039-2','https://polynt.com/wp-content/uploads/tds/BMC_A_1000-22_EN.PDF','Technical data sheet'),
+('smc','Röchling','Durostone UPM S1','density',null,null,2.0,null,'g/cm³',null,'ISO 1183','https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20S1%20710080%20EN.pdf','Technical data sheet'),
+('smc','Röchling','Durostone UPM S1','flexural_strength',null,null,200,null,'MPa',null,'ISO 178, perpendicular to lamination','https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20S1%20710080%20EN.pdf','Technical data sheet'),
+('smc','Röchling','Durostone UPM S1','flexural_modulus',null,null,15000,null,'MPa',null,'ISO 178, perpendicular to lamination','https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20S1%20710080%20EN.pdf','Technical data sheet'),
+('smc','Röchling','Durostone UPM S1','tensile_strength_break',null,null,120,null,'MPa',null,'ISO 527, parallel to lamination; printed as ''tensile strength''','https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20S1%20710080%20EN.pdf','Technical data sheet'),
+('smc','Röchling','Durostone UPM S1','clte',1,2,null,null,'10⁻⁵/K',null,'TMA, parallel to lamination','https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20S1%20710080%20EN.pdf','Technical data sheet'),
+('smc','Röchling','Durostone UPM S1','dielectric_strength',null,null,13,null,'kV/mm',null,'IEC 60243, 90 °C under oil, perpendicular','https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20S1%20710080%20EN.pdf','Technical data sheet'),
+('smc','Röchling','Durostone UPM S1','continuous_use_temperature',null,null,155,null,'°C',null,'temperature index, IEC 60216','https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20S1%20710080%20EN.pdf','Technical data sheet'),
+('smc','Röchling','Durostone UPM S1','flammability_rating',null,null,null,'V-0',null,null,'UL 94, 3 mm','https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20S1%20710080%20EN.pdf','Technical data sheet'),
+('gfrp','Röchling','Durostone UPM 203','density',null,null,1.85,null,'g/cm³',null,'ISO 1183','https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20203%20716628%20EN.pdf','Technical data sheet'),
+('gfrp','Röchling','Durostone UPM 203','flexural_strength',null,null,130,null,'MPa',null,'ISO 178, perpendicular to lamination','https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20203%20716628%20EN.pdf','Technical data sheet'),
+('gfrp','Röchling','Durostone UPM 203','flexural_modulus',null,null,9000,null,'MPa',null,'ISO 178, perpendicular to lamination','https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20203%20716628%20EN.pdf','Technical data sheet'),
+('gfrp','Röchling','Durostone UPM 203','tensile_strength_break',null,null,70,null,'MPa',null,'ISO 527, parallel to lamination; printed as ''tensile strength''','https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20203%20716628%20EN.pdf','Technical data sheet'),
+('gfrp','Röchling','Durostone UPM 203','clte',1.5,3,null,null,'10⁻⁵/K',null,'TMA, parallel to lamination','https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20203%20716628%20EN.pdf','Technical data sheet'),
+('gfrp','Röchling','Durostone UPM 203','dielectric_strength',null,null,12,null,'kV/mm',null,'IEC 60243, 90 °C under oil, perpendicular','https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20203%20716628%20EN.pdf','Technical data sheet'),
+('gfrp','Röchling','Durostone UPM 203','continuous_use_temperature',null,null,155,null,'°C',null,'temperature index, IEC 60216','https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20203%20716628%20EN.pdf','Technical data sheet'),
+('gfrp','Röchling','Durostone UPM 203','flammability_rating',null,null,null,'V-0',null,null,'UL 94, 3 mm','https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20203%20716628%20EN.pdf','Technical data sheet'),
+('cfrp','Toray','TORAYCA T700S / epoxy 130 °C','tensile_strength_break',null,null,2860,null,'MPa',null,'ASTM D3039, 60 % fibre volume; printed as ''tensile strength''','https://www.toraycma.com/wp-content/uploads/T700S-Data-Sheet.pdf','Composite properties table, metric column'),
+('cfrp','Toray','TORAYCA T700S / epoxy 130 °C','tensile_modulus',null,null,134000,null,'MPa',null,'ASTM D3039, 60 % fibre volume; printed in GPa','https://www.toraycma.com/wp-content/uploads/T700S-Data-Sheet.pdf','Composite properties table, metric column'),
+('cfrp','Toray','TORAYCA T700S / epoxy 130 °C','flexural_strength',null,null,1690,null,'MPa',null,'ASTM D790, 60 % fibre volume','https://www.toraycma.com/wp-content/uploads/T700S-Data-Sheet.pdf','Composite properties table, metric column'),
+('cfrp','Toray','TORAYCA T700S / epoxy 130 °C','flexural_modulus',null,null,120000,null,'MPa',null,'ASTM D790, 60 % fibre volume; printed in GPa','https://www.toraycma.com/wp-content/uploads/T700S-Data-Sheet.pdf','Composite properties table, metric column'),
+('nr','Optibelt','ELASTOMIT-NR 320A','hardness_shore_a',null,null,45,null,'Shore A',null,'DIN 53505, printed as ''45 ± 5''','https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-NR-320A-en.pdf','Technical datasheet'),
+('nr','Optibelt','ELASTOMIT-NR 320A','density',null,null,1.11,null,'g/cm³',null,'DIN 53479','https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-NR-320A-en.pdf','Technical datasheet'),
+('nr','Optibelt','ELASTOMIT-NR 320A','tensile_strength_break',16.0,null,null,null,'MPa',null,'DIN 53504, printed as minimum; printed as ''tensile strength''','https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-NR-320A-en.pdf','Technical datasheet'),
+('nr','Optibelt','ELASTOMIT-NR 320A','elongation_at_break',600,null,null,null,'%',null,'DIN 53504, printed as minimum','https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-NR-320A-en.pdf','Technical datasheet'),
+('cr','Optibelt','ELASTOMIT-CR 475A','hardness_shore_a',null,null,65,null,'Shore A',null,'DIN 53505, printed as ''65 ± 5''','https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-CR-475A-en.pdf','Technical datasheet'),
+('cr','Optibelt','ELASTOMIT-CR 475A','density',null,null,1.55,null,'g/cm³',null,'DIN 53479','https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-CR-475A-en.pdf','Technical datasheet'),
+('cr','Optibelt','ELASTOMIT-CR 475A','tensile_strength_break',9.0,null,null,null,'MPa',null,'DIN 53504, printed as minimum; printed as ''tensile strength''','https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-CR-475A-en.pdf','Technical datasheet'),
+('cr','Optibelt','ELASTOMIT-CR 475A','elongation_at_break',350,null,null,null,'%',null,'DIN 53504, printed as minimum','https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-CR-475A-en.pdf','Technical datasheet'),
+('sbr','Angst+Pfister','SBR 50.98-01','hardness_shore_a',null,null,50,null,'Shore A',null,'DIN ISO 7619-1, printed as ''50 ±5''','https://apsoparts.com/media/downloads/asset//std.lang.all/8-/01/SBR_50_98-01.pdf','Data sheet'),
+('sbr','Angst+Pfister','SBR 50.98-01','tensile_strength_break',null,null,3,null,'MPa',null,'DIN 53504; printed as ''tensile strength''','https://apsoparts.com/media/downloads/asset//std.lang.all/8-/01/SBR_50_98-01.pdf','Data sheet'),
+('sbr','Angst+Pfister','SBR 50.98-01','elongation_at_break',null,null,250,null,'%',null,'DIN 53504','https://apsoparts.com/media/downloads/asset//std.lang.all/8-/01/SBR_50_98-01.pdf','Data sheet'),
+('nbr','Freudenberg Sealing Technologies','72 NBR 872','density',null,null,1.21,null,'g/cm³',null,'DIN EN ISO 1183-1','https://products.fst.com/medialibrary/materialdatasheets/72%20NBR%20872_en.pdf','Physical properties, typical value'),
+('nbr','Freudenberg Sealing Technologies','72 NBR 872','hardness_shore_a',null,null,72,null,'Shore A',null,'DIN ISO 7619-1, printed as ''Shore''','https://products.fst.com/medialibrary/materialdatasheets/72%20NBR%20872_en.pdf','Physical properties, typical value'),
+('nbr','Freudenberg Sealing Technologies','72 NBR 872','tensile_strength_break',null,null,16.5,null,'MPa',null,'DIN 53504, S2; printed as ''tensile strength''','https://products.fst.com/medialibrary/materialdatasheets/72%20NBR%20872_en.pdf','Physical properties, typical value'),
+('nbr','Freudenberg Sealing Technologies','72 NBR 872','elongation_at_break',null,null,295,null,'%',null,'DIN 53504, S2','https://products.fst.com/medialibrary/materialdatasheets/72%20NBR%20872_en.pdf','Physical properties, typical value'),
+('nbr','Freudenberg Sealing Technologies','72 NBR 872','glass_transition_temperature',null,null,-34,null,'°C',null,'DIN 53765 (DSC)','https://products.fst.com/medialibrary/materialdatasheets/72%20NBR%20872_en.pdf','Physical properties, typical value'),
+('hnbr','Freudenberg Sealing Technologies','75 HNBR 181070','density',null,null,1.19,null,'g/cm³',null,'DIN EN ISO 1183-1','https://www.fst.com/-/media/files/material-data-sheets/75%20hnbr%20181070-en_1.pdf','Physical properties, typical value'),
+('hnbr','Freudenberg Sealing Technologies','75 HNBR 181070','hardness_shore_a',null,null,75,null,'Shore A',null,'DIN ISO 7619-1, printed as ''Shore''','https://www.fst.com/-/media/files/material-data-sheets/75%20hnbr%20181070-en_1.pdf','Physical properties, typical value'),
+('hnbr','Freudenberg Sealing Technologies','75 HNBR 181070','tensile_strength_break',null,null,23.5,null,'MPa',null,'DIN 53504, S2; printed as ''tensile strength''','https://www.fst.com/-/media/files/material-data-sheets/75%20hnbr%20181070-en_1.pdf','Physical properties, typical value'),
+('hnbr','Freudenberg Sealing Technologies','75 HNBR 181070','elongation_at_break',null,null,375,null,'%',null,'DIN 53504, S2','https://www.fst.com/-/media/files/material-data-sheets/75%20hnbr%20181070-en_1.pdf','Physical properties, typical value'),
+('fkm','Freudenberg Sealing Technologies','75 FKM 585','density',null,null,2.05,null,'g/cm³',null,'DIN EN ISO 1183-1','https://products.fst.com/medialibrary/materialdatasheets/75%20FKM%20585_en.pdf','Physical properties, typical value'),
+('fkm','Freudenberg Sealing Technologies','75 FKM 585','hardness_shore_a',null,null,75,null,'Shore A',null,'DIN ISO 7619-1, printed as ''Shore''','https://products.fst.com/medialibrary/materialdatasheets/75%20FKM%20585_en.pdf','Physical properties, typical value'),
+('fkm','Freudenberg Sealing Technologies','75 FKM 585','tensile_strength_break',null,null,12.8,null,'MPa',null,'DIN 53504, S2; printed as ''tensile strength''','https://products.fst.com/medialibrary/materialdatasheets/75%20FKM%20585_en.pdf','Physical properties, typical value'),
+('fkm','Freudenberg Sealing Technologies','75 FKM 585','elongation_at_break',null,null,225,null,'%',null,'DIN 53504, S2','https://products.fst.com/medialibrary/materialdatasheets/75%20FKM%20585_en.pdf','Physical properties, typical value'),
+('fkm','Freudenberg Sealing Technologies','75 FKM 585','glass_transition_temperature',null,null,-14,null,'°C',null,'DIN 53765 (DSC)','https://products.fst.com/medialibrary/materialdatasheets/75%20FKM%20585_en.pdf','Physical properties, typical value'),
+('epdm','Freudenberg Sealing Technologies','70 EPDM EP704808','density',null,null,1.13,null,'g/cm³',null,'ISO 2781 A','https://products.fst.com/medialibrary/materialdatasheets/70%20EPDM%20EP704808_en.pdf','Physical properties, typical value'),
+('epdm','Freudenberg Sealing Technologies','70 EPDM EP704808','hardness_shore_a',null,null,70,null,'Shore A',null,'ASTM D 2240','https://products.fst.com/medialibrary/materialdatasheets/70%20EPDM%20EP704808_en.pdf','Physical properties, typical value'),
+('epdm','Freudenberg Sealing Technologies','70 EPDM EP704808','tensile_strength_break',null,null,11.5,null,'MPa',null,'ISO 37 type 1; printed as ''tensile strength''','https://products.fst.com/medialibrary/materialdatasheets/70%20EPDM%20EP704808_en.pdf','Physical properties, typical value'),
+('epdm','Freudenberg Sealing Technologies','70 EPDM EP704808','elongation_at_break',null,null,380,null,'%',null,'ISO 37 type 1','https://products.fst.com/medialibrary/materialdatasheets/70%20EPDM%20EP704808_en.pdf','Physical properties, typical value'),
+('epdm','Freudenberg Sealing Technologies','70 EPDM EP704808','volume_resistivity',null,null,1e06,null,'Ω·cm',null,'DIN EN IEC 62631-3-1, 23 °C','https://products.fst.com/medialibrary/materialdatasheets/70%20EPDM%20EP704808_en.pdf','Physical properties, typical value'),
+('vmq','Freudenberg Sealing Technologies','70 VMQ S701B','density',null,null,1.32,null,'g/cm³',null,'ASTM D297, 23 °C','https://products.fst.com/medialibrary/materialdatasheets/70%20VMQ%20S701B_en.pdf','Physical properties, typical value'),
+('vmq','Freudenberg Sealing Technologies','70 VMQ S701B','hardness_shore_a',null,null,69,null,'Shore A',null,'ASTM D2240, 23 °C','https://products.fst.com/medialibrary/materialdatasheets/70%20VMQ%20S701B_en.pdf','Physical properties, typical value'),
+('vmq','Freudenberg Sealing Technologies','70 VMQ S701B','tensile_strength_break',null,null,6.5,null,'MPa',null,'ASTM D412, method C, 23 °C; printed as ''tensile strength''','https://products.fst.com/medialibrary/materialdatasheets/70%20VMQ%20S701B_en.pdf','Physical properties, typical value'),
+('vmq','Freudenberg Sealing Technologies','70 VMQ S701B','elongation_at_break',null,null,221,null,'%',null,'ASTM D412, method C, 23 °C','https://products.fst.com/medialibrary/materialdatasheets/70%20VMQ%20S701B_en.pdf','Physical properties, typical value'),
+('acm','Freudenberg Sealing Technologies','80 ACM AC808401','density',null,null,1.44,null,'g/cm³',null,'ASTM D792','https://products.fst.com/medialibrary/materialdatasheets/80%20ACM%20AC808401_en.pdf','Physical properties, typical value'),
+('acm','Freudenberg Sealing Technologies','80 ACM AC808401','hardness_shore_a',null,null,76,null,'Shore A',null,'ASTM D2240','https://products.fst.com/medialibrary/materialdatasheets/80%20ACM%20AC808401_en.pdf','Physical properties, typical value'),
+('acm','Freudenberg Sealing Technologies','80 ACM AC808401','tensile_strength_break',null,null,8,null,'MPa',null,'ASTM D412; printed as ''tensile strength''','https://products.fst.com/medialibrary/materialdatasheets/80%20ACM%20AC808401_en.pdf','Physical properties, typical value'),
+('acm','Freudenberg Sealing Technologies','80 ACM AC808401','elongation_at_break',null,null,88,null,'%',null,'ASTM D412','https://products.fst.com/medialibrary/materialdatasheets/80%20ACM%20AC808401_en.pdf','Physical properties, typical value'),
+('lsr','Wacker','ELASTOSIL LR 3003/60 A/B','hardness_shore_a',null,null,60,null,'Shore A',null,'DIN 53505','https://protolabs.com/media/vtqhvauu/elastosil-lr-3003-60-a-b.pdf','Data sheet'),
+('lsr','Wacker','ELASTOSIL LR 3003/60 A/B','tensile_strength_break',null,null,9.4,null,'MPa',null,'DIN 53504; printed as ''tensile strength''','https://protolabs.com/media/vtqhvauu/elastosil-lr-3003-60-a-b.pdf','Data sheet'),
+('lsr','Wacker','ELASTOSIL LR 3003/60 A/B','elongation_at_break',null,null,340,null,'%',null,'DIN 53504','https://protolabs.com/media/vtqhvauu/elastosil-lr-3003-60-a-b.pdf','Data sheet'),
+('lsr','Wacker','ELASTOSIL LR 3003/60 A/B','dielectric_strength',null,null,23,null,'kV/mm',null,'DIN IEC 243','https://protolabs.com/media/vtqhvauu/elastosil-lr-3003-60-a-b.pdf','Data sheet'),
+('lsr','Wacker','ELASTOSIL LR 3003/60 A/B','volume_resistivity',null,null,5e15,null,'Ω·cm',null,'DIN IEC 93','https://protolabs.com/media/vtqhvauu/elastosil-lr-3003-60-a-b.pdf','Data sheet'),
+('tpv','Celanese','Santoprene 201-73','density',null,null,0.97,null,'g/cm³',null,'ISO 1183','https://quickparts.com/wp-content/uploads/2023/04/santoprene%C2%AE201-73-gb.pdf','Data sheet'),
+('tpv','Celanese','Santoprene 201-73','hardness_shore_a',null,null,78,null,'Shore A',null,'ISO 48-4 / ISO 868, 15 s','https://quickparts.com/wp-content/uploads/2023/04/santoprene%C2%AE201-73-gb.pdf','Data sheet'),
+('tpv','Celanese','Santoprene 201-73','tensile_strength_break',null,null,8.8,null,'MPa',null,'ISO 527-1/-2 or ISO 37 (as printed)','https://quickparts.com/wp-content/uploads/2023/04/santoprene%C2%AE201-73-gb.pdf','Data sheet'),
+('tpv','Celanese','Santoprene 201-73','elongation_at_break',null,null,490,null,'%',null,'ISO 527-1/-2 or ISO 37 (as printed)','https://quickparts.com/wp-content/uploads/2023/04/santoprene%C2%AE201-73-gb.pdf','Data sheet'),
+('tpc','DuPont','Hytrel 5526','density',null,null,1.19,null,'g/cm³',null,'ISO 1183','https://www.formerra.com/sites/default/files/2021-07/hytrel-product-reference-guide.pdf','Table 3, Typical Properties'),
+('tpc','DuPont','Hytrel 5526','hardness_shore_d',null,null,51,null,'Shore D',null,'ISO 868, 15 s','https://www.formerra.com/sites/default/files/2021-07/hytrel-product-reference-guide.pdf','Table 3, Typical Properties'),
+('tpc','DuPont','Hytrel 5526','flexural_modulus',null,null,200,null,'MPa',null,'ISO 178','https://www.formerra.com/sites/default/files/2021-07/hytrel-product-reference-guide.pdf','Table 3, Typical Properties'),
+('tpc','DuPont','Hytrel 5526','tensile_strength_break',null,null,43,null,'MPa',null,'ISO 527','https://www.formerra.com/sites/default/files/2021-07/hytrel-product-reference-guide.pdf','Table 3, Typical Properties'),
+('tpc','DuPont','Hytrel 5526','elongation_at_break',null,null,780,null,'%',null,'ISO 527, nominal','https://www.formerra.com/sites/default/files/2021-07/hytrel-product-reference-guide.pdf','Table 3, Typical Properties'),
+('tpc','DuPont','Hytrel 5526','melting_temperature',null,null,203,null,'°C',null,'ISO 11357 (DSC)','https://www.formerra.com/sites/default/files/2021-07/hytrel-product-reference-guide.pdf','Table 3, Typical Properties'),
+('tpc','DuPont','Hytrel 5526','glass_transition_temperature',null,null,-20,null,'°C',null,'ISO 11357 (DSC)','https://www.formerra.com/sites/default/files/2021-07/hytrel-product-reference-guide.pdf','Table 3, Typical Properties'),
+('sbs','Kraton','Kraton D1101 A','density',null,null,0.94,null,'g/cm³',null,'ISO 2781 (specific gravity)','https://www.knowde.com/stores/kraton/products/kraton-kraton-d1101-a','Typical Properties'),
+('sbs','Kraton','Kraton D1101 A','tensile_strength_break',null,null,33,null,'MPa',null,'ISO 37; printed as ''tensile strength''','https://www.knowde.com/stores/kraton/products/kraton-kraton-d1101-a','Typical Properties'),
+('sbs','Kraton','Kraton D1101 A','elongation_at_break',null,null,880,null,'%',null,'ISO 37','https://www.knowde.com/stores/kraton/products/kraton-kraton-d1101-a','Typical Properties'),
+('sbs','Kraton','Kraton D1101 A','hardness_shore_a',null,null,72,null,'Shore A',null,'ISO 868, 30 s','https://www.knowde.com/stores/kraton/products/kraton-kraton-d1101-a','Typical Properties'),
+('sebs','Kraton','Kraton G1650 E','density',null,null,0.91,null,'g/cm³',null,'ISO 2781 (specific gravity)','https://knowde.com/stores/kraton/products/kraton-g1650-e','Typical Properties'),
+('sebs','Kraton','Kraton G1650 E','tensile_strength_break',null,null,35,null,'MPa',null,'ISO 37; printed as ''tensile strength''','https://knowde.com/stores/kraton/products/kraton-g1650-e','Typical Properties'),
+('sebs','Kraton','Kraton G1650 E','elongation_at_break',null,null,500,null,'%',null,'ISO 37','https://knowde.com/stores/kraton/products/kraton-g1650-e','Typical Properties'),
+('pbat','BASF','ecoflex F Blend C1200','density',1.25,1.27,null,null,'g/cm³',null,'ISO 1183','https://download.basf.com/p1/8a8082587fd4b608017fd63230bf39c4/en/ecoflex%3Csup%3E%C2%AE%3Csup%3E_F_Blend_C1200_Product_Data_Sheet_English.pdf','Product data sheet › typical properties'),
+('pbat','BASF','ecoflex F Blend C1200','melt_flow_rate',2.7,4.9,null,null,'g/10 min',null,'190 °C / 2.16 kg, ISO 1133','https://download.basf.com/p1/8a8082587fd4b608017fd63230bf39c4/en/ecoflex%3Csup%3E%C2%AE%3Csup%3E_F_Blend_C1200_Product_Data_Sheet_English.pdf','Product data sheet › typical properties'),
+('pbat','BASF','ecoflex F Blend C1200','melting_temperature',110,120,null,null,'°C',null,'DSC','https://download.basf.com/p1/8a8082587fd4b608017fd63230bf39c4/en/ecoflex%3Csup%3E%C2%AE%3Csup%3E_F_Blend_C1200_Product_Data_Sheet_English.pdf','Product data sheet › typical properties'),
+('pbat','BASF','ecoflex F Blend C1200','hardness_shore_d',null,null,32,null,'Shore D',null,'ISO 868','https://download.basf.com/p1/8a8082587fd4b608017fd63230bf39c4/en/ecoflex%3Csup%3E%C2%AE%3Csup%3E_F_Blend_C1200_Product_Data_Sheet_English.pdf','Product data sheet › typical properties'),
+('pbat','BASF','ecoflex F Blend C1200','vicat_softening',null,null,91,null,'°C',null,'ISO 306, A/50','https://download.basf.com/p1/8a8082587fd4b608017fd63230bf39c4/en/ecoflex%3Csup%3E%C2%AE%3Csup%3E_F_Blend_C1200_Product_Data_Sheet_English.pdf','Product data sheet › typical properties'),
+('pbat','BASF','ecoflex F Blend C1200','tensile_strength_break',null,null,35,null,'MPa',null,'ISO 527, 50 µm film, machine direction (MD); printed as ''tensile strength''','https://download.basf.com/p1/8a8082587fd4b608017fd63230bf39c4/en/ecoflex%3Csup%3E%C2%AE%3Csup%3E_F_Blend_C1200_Product_Data_Sheet_English.pdf','Product data sheet › typical properties'),
+('pbat','BASF','ecoflex F Blend C1200','elongation_at_break',null,null,560,null,'%',null,'ISO 527, 50 µm film, machine direction (MD)','https://download.basf.com/p1/8a8082587fd4b608017fd63230bf39c4/en/ecoflex%3Csup%3E%C2%AE%3Csup%3E_F_Blend_C1200_Product_Data_Sheet_English.pdf','Product data sheet › typical properties'),
+('pbs','PTT MCC Biochem','BioPBS FZ91PM','density',null,null,1.26,null,'g/cm³',null,'ISO 1183','https://www.knowde.com/stores/mitsubishi-chemical/products/biopbs-fz91pm-pb','Typical properties'),
+('pbs','PTT MCC Biochem','BioPBS FZ91PM','melt_flow_rate',null,null,5,null,'g/10 min',null,'190 °C / 2.16 kg, ISO 1133','https://www.knowde.com/stores/mitsubishi-chemical/products/biopbs-fz91pm-pb','Typical properties'),
+('pbs','PTT MCC Biochem','BioPBS FZ91PM','melting_temperature',null,null,115,null,'°C',null,'ISO 3146','https://www.knowde.com/stores/mitsubishi-chemical/products/biopbs-fz91pm-pb','Typical properties'),
+('pbs','PTT MCC Biochem','BioPBS FZ91PM','hdt_0_45mpa',null,null,95,null,'°C',null,'ISO 75-2, 0.45 MPa','https://www.knowde.com/stores/mitsubishi-chemical/products/biopbs-fz91pm-pb','Typical properties'),
+('pbs','PTT MCC Biochem','BioPBS FZ91PM','flexural_modulus',null,null,650,null,'MPa',null,'ISO 178','https://www.knowde.com/stores/mitsubishi-chemical/products/biopbs-fz91pm-pb','Typical properties'),
+('pbs','PTT MCC Biochem','BioPBS FZ91PM','flexural_strength',null,null,40,null,'MPa',null,'ISO 178','https://www.knowde.com/stores/mitsubishi-chemical/products/biopbs-fz91pm-pb','Typical properties'),
+('pbs','PTT MCC Biochem','BioPBS FZ91PM','tensile_strength_break',null,null,42,null,'MPa',null,'ISO 527-3, film, machine direction (MD)','https://www.knowde.com/stores/mitsubishi-chemical/products/biopbs-fz91pm-pb','Typical properties'),
+('pbs','PTT MCC Biochem','BioPBS FZ91PM','elongation_at_break',null,null,350,null,'%',null,'ISO 527-3, film, machine direction (MD)','https://www.knowde.com/stores/mitsubishi-chemical/products/biopbs-fz91pm-pb','Typical properties'),
+('pha','CJ Biomaterials','PHACT A1000P','density',null,null,1.23,null,'g/cm³',null,'ASTM D792 (specific gravity)','https://plasticker.de/docs/recybase/32154_1742976504.pdf','Technical data sheet'),
+('pha','CJ Biomaterials','PHACT A1000P','glass_transition_temperature',-17,-14,null,null,'°C',null,'DSC, endotherm peak, 10 °C/min','https://plasticker.de/docs/recybase/32154_1742976504.pdf','Technical data sheet'),
+('nr',null,null,'glass_transition_temperature',null,null,-63,null,'°C','Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.',null,'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers','Table ''Thermal Transitions of Homopolymers'', row ''cis-Isoprene'''),
+('nr',null,null,'melting_temperature',null,null,28,null,'°C','Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.',null,'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers','Table ''Thermal Transitions of Homopolymers'', row ''cis-Isoprene'''),
+('vmq',null,null,'glass_transition_temperature',null,null,-127,null,'°C','Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.',null,'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers','Table ''Thermal Transitions of Homopolymers'', row ''Dimethylsiloxane'''),
+('vmq',null,null,'melting_temperature',null,null,-40,null,'°C','Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.',null,'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers','Table ''Thermal Transitions of Homopolymers'', row ''Dimethylsiloxane'''),
+('pvoh',null,null,'glass_transition_temperature',null,null,85,null,'°C','Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.',null,'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers','Table ''Thermal Transitions of Homopolymers'', row ''Vinyl alcohol'''),
+('pvoh',null,null,'melting_temperature',null,null,220,null,'°C','Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.',null,'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers','Table ''Thermal Transitions of Homopolymers'', row ''Vinyl alcohol'''),
+('pvdc',null,null,'glass_transition_temperature',null,null,-18,null,'°C','Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.',null,'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers','Table ''Thermal Transitions of Homopolymers'', row ''Vinylidene chloride'''),
+('pvdc',null,null,'melting_temperature',null,null,200,null,'°C','Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.',null,'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers','Table ''Thermal Transitions of Homopolymers'', row ''Vinylidene chloride'''),
+('pvac',null,null,'glass_transition_temperature',null,null,30,null,'°C','Literature value, most commonly reported (Sigma-Aldrich compilation); varies with molecular weight, tacticity, thermal history and method.',null,'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers','Table ''Thermal Transitions of Homopolymers'', row ''Vinyl acetate''')
+) v(slug, mfr, code, key, lo, hi, typ, txt, unit, note, cond, url, loc)
+join public.polymers p on p.slug = v.slug
+join public.property_definitions d on d.key = v.key
+join public.sources s on s.url = v.url
+left join public.polymer_grades g on g.manufacturer = v.mfr and g.grade_code = v.code
+where v.code is null or g.id is not null;
+
+-- 5. Check: expect 515 rows from this batch
 select count(*) as batch_rows from public.polymer_properties
  where source_id in (select id from public.sources where url in ('https://www.polydisteurope.com/assets/uploads/files/SABIC%C2%AE_LLDPE_118WJ_Global_Technical_Data_Sheet.pdf', 'https://www.lyondellbasell.com/en/polymers/p/Petrothene-GA501022/4088b03c-1194-4a54-8d1d-f8e4e0284fbc', 'https://deu.sika.com/dms/getdocument.get/c0ce2a4d-b500-4a1a-870a-810ccc4eed97/sikabiresin-ur419.pdf', 'https://deu.sika.com/dms/getdocument.get/8690117d-30c2-4ea5-a2fb-9cc900dd9251/sikabiresin-f40.pdf', 'https://industry.sika.com/content/dam/dms/deaddconst01/m/sikabiresin-cr141.pdf', 'https://industry.sika.com/content/dam/dms/deaddconst01/z/sikabiresin-cr83.pdf', 'https://www.lyondellbasell.com/en/polymers/p/Lupolen-3721C/5b8aca15-d207-4b6b-ad94-9bd9467ec605', 'https://www.lyondellbasell.com/en/polymers/p/Ultrathene-UE624000/bbec6761-9ce7-4a99-ab26-9354686f9711', 'https://fkur.com/wp-content/uploads/SHC7260-enUS-ISO.pdf', 'https://brandportal.uponor.com/m/7f2a7ca3918eecd5/original/TI-Aqua-PEX-piping-system-EN-1135536-v3.pdf', 'https://www.roechling.com/industrial/materials/thermoplastics/industrial-plastics/pp-h/polystone-p-homopolymer-ehs-natural-718584', 'https://www.lyondellbasell.com/en/polymers/p/Hifax-CA-12-A/08d99d15-41ac-4a65-84d1-e7710d0460cd', 'https://www.borealisgroup.com/storage/Datasheets/7007LA-PDS-REG_WORLD-EN-V4-PDS-WORLD-53860-PDS_QUEO%207007LA_4_12022024.pdf', 'https://plasticker.de/docs/recybase/34087_1758022473.pdf', 'https://www.roechling.com/fileadmin/assets/Trovidur%C2%AE%20PVC-U%20grey%20%E2%80%93%20Technical%20Data%20Sheet%20(EN).pdf', 'https://roechling.com/industrial/materials/thermoplastics/industrial-plastics/pvc-c/trovidur-pht-591021', 'https://www.apsoparts.com/media/downloads/asset//std.lang.all/3-/01/PVC_63_323-01.pdf', 'https://plasticker.de/docs/recybase/35956_1735808178.pdf', 'https://www.ineos.com/contentassets/dba2e2eb06594d74b59c041e265fe507/2026_styrenics_product_presentation_emea_rev_august2026.pdf', 'https://www.isover.cz/dokumenty/technicke-listy/tl-isover-eps-100-en.pdf', 'https://www.backtoearth.co.uk/wp-content/uploads/2023/10/styrodur_technical_data.pdf', 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71040786&pn=Eastar+Copolyester+6763', 'https://www.oadbyplastics.co.uk/wp-content/uploads/2025/11/A-PET-Product-Datasheet.pdf', 'https://solutions.covestro.com/en/products/makroblend/makroblend-ut6007_000000000000953625', 'https://topas.com/wp-content/uploads/2023/05/TDS-6013M-07_e.pdf', 'https://eval.kuraray.com/wp-content/uploads/2021/11/tds_eval__f101b.pdf', 'https://saflex-vanceva.eastman.com/content/dam/saflex/product-pages/saflex-clear/ai-arch-4321_saflex_clear_product_bulletin.pdf', 'https://productcatalog.eastman.com/tds/ProdDatasheet.aspx?product=71003292&pn=Tenite+Acetate+105E1R26033++-+Clear+-+Trsp', 'https://hpp.arkema.com/assets/arkema/TDS_RILSAN%C2%AE%20BMNO_en_WW.pdf', 'https://products.evonik.com/assets/32/47/VESTAMID_Terra_EN_EN_243247.pdf', 'https://knowde.com/stores/evonik/products/vestamid-d18', 'https://www.roechling.com/fileadmin/downloads/Roechling_Industrial/Brochures/EN/Material_properties-DE-EN-FR.pdf', 'https://plasticker.de/docs/recybase/943_1765271983.pdf', 'https://protolabs.com/media/55plxdm1/noryl-731s.pdf', 'https://protolabs.com/media/30lixavj/vectra-e130i.pdf', 'https://drakeplastics.com/wp-content/uploads/2025/05/Torlon-4203L-PAI.pdf', 'https://www.teflon.com/en/-/media/files/teflon/teflon-fep-film-properties-bulletin.pdf?rev=d2270463995548c1a469d15955828540', 'https://www.teflon.com/es/-/media/files/teflon/teflon-pfa-properties-bulletin.pdf', 'https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf', 'https://a.storyblok.com/f/329344/x/c2cb2f18eb/crystic-400pa-english.pdf', 'https://ashland.com/file_source/Ashland/links/DERAKANE%20SIGNIA%e2%84%a2%20411%20TDS.pdf', 'https://www.okw.com/fr/PF-(UL-94-V-0)/RW_Bakelite_PF2736_en.pdf', 'https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152.pdf', 'https://knowde.com/stores/chemiplastica/products/urochem-162', 'https://polynt.com/wp-content/uploads/tds/BMC_A_1000-22_EN.PDF', 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20S1%20710080%20EN.pdf', 'https://www.roechling.com/fileadmin/assets/Technical%20Data%20Sheet%20Durostone%C2%AE%20UPM%20203%20716628%20EN.pdf', 'https://www.toraycma.com/wp-content/uploads/T700S-Data-Sheet.pdf', 'https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-NR-320A-en.pdf', 'https://www.optibelt.com/fileadmin/pdf/datenblaetter/optibelt-ELASTOMIT-CR-475A-en.pdf', 'https://apsoparts.com/media/downloads/asset//std.lang.all/8-/01/SBR_50_98-01.pdf', 'https://products.fst.com/medialibrary/materialdatasheets/72%20NBR%20872_en.pdf', 'https://www.fst.com/-/media/files/material-data-sheets/75%20hnbr%20181070-en_1.pdf', 'https://products.fst.com/medialibrary/materialdatasheets/75%20FKM%20585_en.pdf', 'https://products.fst.com/medialibrary/materialdatasheets/70%20EPDM%20EP704808_en.pdf', 'https://products.fst.com/medialibrary/materialdatasheets/70%20VMQ%20S701B_en.pdf', 'https://products.fst.com/medialibrary/materialdatasheets/80%20ACM%20AC808401_en.pdf', 'https://protolabs.com/media/vtqhvauu/elastosil-lr-3003-60-a-b.pdf', 'https://quickparts.com/wp-content/uploads/2023/04/santoprene%C2%AE201-73-gb.pdf', 'https://www.formerra.com/sites/default/files/2021-07/hytrel-product-reference-guide.pdf', 'https://www.knowde.com/stores/kraton/products/kraton-kraton-d1101-a', 'https://knowde.com/stores/kraton/products/kraton-g1650-e', 'https://download.basf.com/p1/8a8082587fd4b608017fd63230bf39c4/en/ecoflex%3Csup%3E%C2%AE%3Csup%3E_F_Blend_C1200_Product_Data_Sheet_English.pdf', 'https://www.knowde.com/stores/mitsubishi-chemical/products/biopbs-fz91pm-pb', 'https://plasticker.de/docs/recybase/32154_1742976504.pdf')) or id in (select pp.id from public.polymer_properties pp join public.polymers p on p.id = pp.polymer_id join public.property_definitions d on d.id = pp.property_id join public.sources s on s.id = pp.source_id where s.url = 'https://www.sigmaaldrich.com/TR/en/technical-documents/technical-article/materials-science-and-engineering/polymer-synthesis/thermal-transitions-of-homopolymers' and pp.grade_id is null and (p.slug, d.key) in (('nr', 'glass_transition_temperature'), ('nr', 'melting_temperature'), ('vmq', 'glass_transition_temperature'), ('vmq', 'melting_temperature'), ('pvoh', 'glass_transition_temperature'), ('pvoh', 'melting_temperature'), ('pvdc', 'glass_transition_temperature'), ('pvdc', 'melting_temperature'), ('pvac', 'glass_transition_temperature')));
 commit;

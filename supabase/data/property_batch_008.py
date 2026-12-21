@@ -416,6 +416,25 @@ Left out on purpose:
   * Melt and mould temperatures, drying and shrinkage: handled with the processing data, not here.
 """
 
+def values_sql(rows):
+    """One insert for many rows (b1.value_sql repeats the whole statement per row, too large for the SQL Editor here).
+    rows: (slug, manufacturer, grade code, key, value, unit, note, conditions, source url, locator)"""
+    q, num = b1.q, b1.num
+    out = []
+    for slug, mfr, code, key, val, unit, note, cond, url, loc in rows:
+        lo = hi = typ = txt = None
+        if isinstance(val, tuple): lo, hi = val
+        elif isinstance(val, str): txt = val
+        else: typ = val
+        out.append(f"({q(slug)},{q(mfr)},{q(code)},{q(key)},{num(lo)},{num(hi)},{num(typ)},{q(txt)},{q(unit)},{q(note)},{q(cond)},{q(url)},{q(loc)})")
+    return ("insert into public.polymer_properties (polymer_id, grade_id, property_id, value_min, value_max, value_typical, value_text, unit, "
+            "test_method_note, test_conditions, source_id, source_locator, verification_status)\n"
+            "select p.id, g.id, d.id, v.lo::numeric, v.hi::numeric, v.typ::numeric, v.txt, v.unit, v.note, v.cond, s.id, v.loc, 'in_review'\nfrom (values\n"
+            + ",\n".join(out) + "\n) v(slug, mfr, code, key, lo, hi, typ, txt, unit, note, cond, url, loc)\n"
+            "join public.polymers p on p.slug = v.slug\njoin public.property_definitions d on d.key = v.key\njoin public.sources s on s.url = v.url\n"
+            "left join public.polymer_grades g on g.manufacturer = v.mfr and g.grade_code = v.code\n"
+            "where v.code is null or g.id is not null;\n")
+
 def main():
     q = b1.q
     out = [f"""-- =====================================================================
@@ -446,20 +465,17 @@ begin;
                    f" where p.slug = {q(slug)} and s.url = {q(s['url'])}\n"
                    f"on conflict (manufacturer, grade_code) do update set description = excluded.description, filler_summary = excluded.filler_summary, "
                    f"tds_source_id = excluded.tds_source_id, status = 'published';\n")
-    out.append("-- 4. Grade values")
-    n = 0
+    out.append("-- 4. Values: grade values first, then generic literature values (Tg / Tm, no grade)")
+    data = []
     for slug, mfr, _, code, _, s, loc, rows in GRADES:
-        out.append(f"-- {code} ({mfr})")
         for short, val, cond in rows:
             key, unit = P[short]
             note = "Method not named in the source." if cond is None else None
-            out.append(b1.value_sql(slug, key, val, unit, cond, None, s["url"], loc, (mfr, code), note))
-            n += 1
-    out.append("-- 5. Generic literature values (Tg / Tm)")
+            data.append((slug, mfr, code, key, val, unit, note, cond, s["url"], loc))
     for slug, key, val, row in GENERIC:
-        out.append(b1.value_sql(slug, key, val, "°C", None, None, b1.SIGMA["url"], f"Table 'Thermal Transitions of Homopolymers', row '{row}'", None, b1.SIG_NOTE))
-        n += 1
-    out.append(f"""-- 6. Check: expect {n} rows from this batch
+        data.append((slug, None, None, key, val, "°C", b1.SIG_NOTE, None, b1.SIGMA["url"], f"Table 'Thermal Transitions of Homopolymers', row '{row}'"))
+    out.append(values_sql(data))
+    out.append(f"""-- 5. Check: expect {len(data)} rows from this batch
 select count(*) as batch_rows from public.polymer_properties
  where source_id in (select id from public.sources where url in ({urls})) or id in ({generic_ids});
 commit;
