@@ -659,6 +659,161 @@ CalcResult shapeMass(Json input) {
   return CalcOk({'volume': volume, 'mass': mass, 'totalMass': total}, steps);
 }
 
+// ------------------------------------------------------------------ injection moulding: clamp force / cooling time / part cost
+// No material data, machine rates or "typical" pressures are built in: every such value is a user input.
+CalcResult clampForce(Json input) {
+  final v = _V();
+  final p = v.positive('cavityPressure', input['cavityPressure']);
+  final runner = v.nonNegative('runnerArea', input['runnerArea'] ?? 0);
+  final margin = v.nonNegative('marginPercent', input['marginPercent'] ?? 0);
+  if (input['mode'] == 'required_force') {
+    final part = v.positive('partArea', input['partArea']);
+    final cav = v.positive('cavities', input['cavities']);
+    if (cav != null && cav != cav.roundToDouble()) v.push('cavities', 'must_be_integer');
+    if (!v.ok) return v.fail();
+    final area = part! * cav! + runner!;
+    final opening = p! * area / 10;
+    final force = opening * (1 + margin! / 100);
+    final tonnes = convertValue('force', force, 'kN', 'kgf') / 1000;
+    return CalcOk({'totalArea': area, 'openingForce': opening, 'clampForce': force, 'clampForceTonnes': tonnes, 'maxCavities': null}, [
+      CalcStep('calc.clamp.step.total_area', '${fmt(part)} × ${fmt(cav)} + ${fmt(runner)}', area, 'cm²'),
+      CalcStep('calc.clamp.step.opening_force', '${fmt(p)} × ${fmt(area)} / 10', opening, 'kN'),
+      CalcStep('calc.clamp.step.with_margin', '${fmt(opening)} × (1 + ${fmt(margin)}/100)', force, 'kN'),
+      CalcStep('calc.clamp.step.tonnes', '${fmt(force)} / 9.80665', tonnes, 'tf'),
+    ]);
+  }
+  final force = v.positive('clampForce', input['clampForce']);
+  final part = input['partArea'] == null ? null : v.positive('partArea', input['partArea']);
+  if (!v.ok) return v.fail();
+  final usable = force! / (1 + margin! / 100);
+  final maxArea = usable * 10 / p!;
+  final steps = <CalcStep>[
+    CalcStep('calc.clamp.step.usable_force', '${fmt(force)} / (1 + ${fmt(margin)}/100)', usable, 'kN'),
+    CalcStep('calc.clamp.step.max_area', '${fmt(usable)} × 10 / ${fmt(p)}', maxArea, 'cm²'),
+  ];
+  double? maxCavities;
+  if (part != null) {
+    maxCavities = math.max(0.0, ((maxArea - runner!) / part + 1e-9).floorToDouble());
+    steps.add(CalcStep('calc.clamp.step.max_cavities', '⌊(${fmt(maxArea)} − ${fmt(runner)}) / ${fmt(part)}⌋', maxCavities));
+  }
+  return CalcOk({
+    'totalArea': maxArea,
+    'openingForce': usable,
+    'clampForce': force,
+    'clampForceTonnes': convertValue('force', force, 'kN', 'kgf') / 1000,
+    'maxCavities': maxCavities,
+  }, steps);
+}
+
+// First zero of the Bessel function J0, and J1 at that zero (cylinder solution).
+const _besselJ0Zero = 2.404825557695773;
+const _j1AtZero = 0.5191474972894669;
+
+/// Highest (Te − Tw)/(Tm − Tw) for which the first-term cooling formulas are accepted (see molding.ts).
+const coolingMaxRatio = 0.5;
+
+/// First-term solution of 1-D transient conduction; mm, mm²/s, °C, s. See molding.ts for the equations.
+CalcResult coolingTime(Json input) {
+  final v = _V();
+  final plate = input['shape'] == 'plate';
+  final sizeKey = plate ? 'thickness' : 'diameter';
+  final size = v.positive(sizeKey, input[sizeKey]);
+  final tm = v.number('meltTemp', input['meltTemp']);
+  final tw = v.number('mouldTemp', input['mouldTemp']);
+  final te = v.number('ejectionTemp', input['ejectionTemp']);
+  final direct = input['alphaSource'] == 'direct';
+  double? a, k, rho, cp;
+  if (direct) {
+    a = v.positive('diffusivity', input['diffusivity']);
+  } else {
+    k = v.positive('conductivity', input['conductivity']);
+    rho = v.positive('meltDensity', input['meltDensity']);
+    cp = v.positive('specificHeat', input['specificHeat']);
+  }
+  if (tm != null && tw != null && te != null) {
+    if (!(te > tw && te < tm)) {
+      v.push('ejectionTemp', 'ejection_not_between');
+    } else if ((te - tw) / (tm - tw) > coolingMaxRatio + 1e-9) {
+      v.push('ejectionTemp', 'outside_formula_range');
+    }
+  }
+  if (!v.ok) return v.fail();
+  final steps = <CalcStep>[];
+  final double alpha;
+  if (direct) {
+    alpha = a!;
+  } else {
+    alpha = k! / (rho! * cp!);
+    steps.add(CalcStep('calc.cooling.step.diffusivity', '${fmt(k)} / (${fmt(rho)} × ${fmt(cp)})', alpha, 'mm²/s'));
+  }
+  final theta = (te! - tw!) / (tm! - tw);
+  steps.add(CalcStep('calc.cooling.step.ratio', '(${fmt(te)} − ${fmt(tw)}) / (${fmt(tm)} − ${fmt(tw)})', theta));
+  final centre = input['criterion'] == 'centre';
+  const b = _besselJ0Zero;
+  final c = plate
+      ? (centre ? 4 / math.pi : 8 / (math.pi * math.pi))
+      : (centre ? 2 / (b * _j1AtZero) : 4 / (b * b));
+  final denom = plate ? math.pi * math.pi : 4 * b * b;
+  final time = size! * size / (denom * alpha) * math.log(c / theta);
+  steps.add(CalcStep(
+    plate ? 'calc.cooling.step.plate' : 'calc.cooling.step.cylinder',
+    '${fmt(size)}² / (${plate ? 'π²' : denom.toStringAsPrecision(5)} × ${fmt(alpha)}) × ln(${c.toStringAsPrecision(5)} / ${fmt(theta)})',
+    time,
+    's',
+  ));
+  return CalcOk({'coolingTime': time, 'diffusivity': alpha, 'temperatureRatio': theta}, steps);
+}
+
+/// Direct manufacturing cost per good part. Overhead, profit, tax and setup are not included.
+CalcResult partCost(Json input) {
+  final v = _V();
+  final pm = v.positive('partMass', input['partMass']);
+  final cav = v.positive('cavities', input['cavities']);
+  if (cav != null && cav != cav.roundToDouble()) v.push('cavities', 'must_be_integer');
+  final runner = v.nonNegative('runnerMass', input['runnerMass'] ?? 0);
+  final reuse = v.percent('runnerReusePercent', input['runnerReusePercent'] ?? 0, allowZero: true);
+  final price = v.nonNegative('materialPrice', input['materialPrice']);
+  final cycle = v.positive('cycleTime', input['cycleTime']);
+  final machine = v.nonNegative('machineRate', input['machineRate']);
+  final labour = v.nonNegative('labourRate', input['labourRate'] ?? 0);
+  final scrapPct = v.percent('scrapPercent', input['scrapPercent'] ?? 0, allowZero: true, allow100: false);
+  final mouldCost = v.nonNegative('mouldCost', input['mouldCost'] ?? 0);
+  double? qty;
+  if (input['quantity'] != null) {
+    qty = v.positive('quantity', input['quantity']);
+  } else if (mouldCost != null && mouldCost > 0) {
+    v.push('quantity', 'required');
+  }
+  final other = v.nonNegative('otherCost', input['otherCost'] ?? 0);
+  if (!v.ok) return v.fail();
+  final massPerPart = pm! + runner! * (1 - reuse! / 100) / cav!;
+  final material = massPerPart / 1000 * price!;
+  final process = (machine! + labour!) * cycle! / 3600 / cav;
+  final scrap = (material + process) / (1 - scrapPct! / 100) - (material + process);
+  final mould = qty != null ? mouldCost! / qty : 0.0;
+  final total = material + process + scrap + mould + other!;
+  final perHour = 3600 / cycle * cav * (1 - scrapPct / 100);
+  return CalcOk({
+    'material': material,
+    'process': process,
+    'scrap': scrap,
+    'mould': mould,
+    'other': other,
+    'total': total,
+    'goodPartsPerHour': perHour,
+    'machineHours': qty == null ? null : qty / perHour,
+    'orderTotal': qty == null ? null : total * qty,
+  }, [
+    CalcStep('calc.cost.step.mass_per_part', '${fmt(pm)} + ${fmt(runner)} × (1 − ${fmt(reuse)}/100) / ${fmt(cav)}', massPerPart, 'g'),
+    CalcStep('calc.cost.step.material', '${fmt(massPerPart)} / 1000 × ${fmt(price)}', material),
+    CalcStep('calc.cost.step.process', '(${fmt(machine)} + ${fmt(labour)}) × ${fmt(cycle)} / 3600 / ${fmt(cav)}', process),
+    CalcStep('calc.cost.step.scrap', '(${fmt(material)} + ${fmt(process)}) × ${fmt(scrapPct)} / (100 − ${fmt(scrapPct)})', scrap),
+    if (mouldCost! > 0) CalcStep('calc.cost.step.mould', '${fmt(mouldCost)} / ${fmt(qty!)}', mould),
+    CalcStep('calc.cost.step.total', [material, process, scrap, mould, other].map(fmt).join(' + '), total),
+    CalcStep('calc.cost.step.parts_per_hour', '3600 / ${fmt(cycle)} × ${fmt(cav)} × (1 − ${fmt(scrapPct)}/100)', perHour),
+  ]);
+}
+
 /// Dispatch table used by the shared-vector tests and the calculator screens.
 final Map<String, CalcResult Function(Json)> engine = {
   'normalizeComposition': normalizeComposition,
@@ -679,4 +834,7 @@ final Map<String, CalcResult Function(Json)> engine = {
   'scrapRate': scrapRate,
   'partWeight': partWeight,
   'shapeMass': shapeMass,
+  'clampForce': clampForce,
+  'coolingTime': coolingTime,
+  'partCost': partCost,
 };

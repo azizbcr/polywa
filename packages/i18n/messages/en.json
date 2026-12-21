@@ -123,7 +123,9 @@
     "unit_mismatch": "Provide exactly two of the three values",
     "unknown_unit": "Unknown unit",
     "must_be_integer": "Must be a whole number",
-    "inner_exceeds_outer": "Inner diameter must be smaller than the outer diameter"
+    "inner_exceeds_outer": "Inner diameter must be smaller than the outer diameter",
+    "ejection_not_between": "Must lie between the mould and melt temperatures",
+    "outside_formula_range": "Too close to the melt temperature: the formula is not reliable here"
   },
   "calc": {
     "title": "Engineering calculators",
@@ -133,7 +135,8 @@
       "color": "Colour & masterbatch",
       "production": "Production",
       "process_qc": "Process & QC",
-      "units": "Units"
+      "units": "Units",
+      "injection": "Injection moulding"
     },
     "fields": {
       "batchMass": "Batch mass",
@@ -198,7 +201,36 @@
       "diameter": "Diameter",
       "outerDiameter": "Outer diameter",
       "innerDiameter": "Inner diameter",
-      "pieces": "Number of pieces"
+      "pieces": "Number of pieces",
+      "machineClampForce": "Machine clamp force",
+      "partArea": "Projected area of one part",
+      "runnerArea": "Projected area of the runner",
+      "pressureUnit": "Pressure unit",
+      "cavityPressure": "Mean cavity pressure",
+      "marginPercent": "Safety reserve",
+      "wallThickness": "Thickest wall",
+      "meltTemp": "Melt temperature",
+      "mouldTemp": "Mould wall temperature",
+      "ejectionTemp": "Ejection temperature",
+      "criterion": "What must reach the ejection temperature",
+      "criterionCentre": "Centre of the wall (longer, safer)",
+      "criterionAverage": "Average through the wall",
+      "alphaSource": "Thermal diffusivity",
+      "alphaDirect": "I know the value",
+      "alphaFromK": "Calculate from conductivity, density and heat capacity",
+      "diffusivity": "Thermal diffusivity α",
+      "conductivity": "Thermal conductivity",
+      "processDensity": "Melt density",
+      "specificHeat": "Specific heat capacity",
+      "currency": "Currency",
+      "materialPrice": "Material price",
+      "cycleTime": "Cycle time",
+      "machineRate": "Machine hourly rate",
+      "labourRate": "Labour hourly rate for this machine",
+      "runnerReusePercent": "Runner fed back as regrind",
+      "mouldCost": "Mould cost",
+      "goodQuantity": "Good parts to be made",
+      "otherCost": "Other cost per part (packaging, inserts…)"
     },
     "modes": {
       "analyse": "Analyse masses",
@@ -219,7 +251,11 @@
       "from_volume": "From volume × density",
       "sheet": "Sheet / plate",
       "rod": "Rod",
-      "tube": "Tube"
+      "tube": "Tube",
+      "required_force": "Force needed for a mould",
+      "max_area": "What a machine can hold",
+      "plate": "Flat wall",
+      "cylinder": "Solid cylinder (boss, pin, runner)"
     },
     "outputs": {
       "density": "Theoretical density",
@@ -264,7 +300,23 @@
       "runnerPercent": "Runner share of shot",
       "shots": "Shots needed",
       "materialMass": "Material needed (before scrap)",
-      "pieceMass": "Mass per piece"
+      "pieceMass": "Mass per piece",
+      "clampForce": "Clamp force needed",
+      "clampForceTonnes": "In metric tonnes",
+      "projectedArea": "Total projected area",
+      "maxProjectedArea": "Largest total projected area",
+      "maxCavities": "Cavities that fit",
+      "coolingTime": "Cooling time",
+      "diffusivity": "Thermal diffusivity α",
+      "costTotal": "Cost per good part",
+      "costMaterial": "Material",
+      "costProcess": "Machine and labour",
+      "costScrap": "Scrap",
+      "costMould": "Mould share",
+      "costOther": "Other",
+      "goodPartsPerHour": "Good parts per hour",
+      "machineHours": "Machine time for the order",
+      "orderTotal": "Cost of the whole order"
     },
     "steps": {
       "mix": {
@@ -380,6 +432,36 @@
           "mass": "Mass = V × ρ",
           "total": "Total = mass × pieces"
         }
+      },
+      "clamp": {
+        "step": {
+          "total_area": "Total area = part × cavities + runner",
+          "opening_force": "Opening force = pressure (MPa) × area (cm²) / 10",
+          "with_margin": "With safety reserve",
+          "tonnes": "kN → tonne-force",
+          "usable_force": "Usable force after the reserve",
+          "max_area": "Area = force (kN) × 10 / pressure (MPa)",
+          "max_cavities": "Cavities = ⌊(area − runner) / part⌋"
+        }
+      },
+      "cooling": {
+        "step": {
+          "diffusivity": "α = k / (ρ × cp)",
+          "ratio": "θ = (T_ejection − T_mould) / (T_melt − T_mould)",
+          "plate": "t = s² / (π² α) × ln(C / θ)",
+          "cylinder": "t = D² / (23.13 α) × ln(C / θ)"
+        }
+      },
+      "cost": {
+        "step": {
+          "mass_per_part": "Material per part, including lost runner",
+          "material": "Material cost",
+          "process": "Machine and labour cost",
+          "scrap": "Cost of scrapped parts",
+          "mould": "Mould share = mould / quantity",
+          "total": "Total = material + process + scrap + mould + other",
+          "parts_per_hour": "Good parts per hour"
+        }
       }
     },
     "quantities": {
@@ -484,6 +566,24 @@
         "title": "Sheet, rod & tube weight",
         "description": "Mass of a sheet, rod or tube from its dimensions and density.",
         "formula": "Sheet V = L × W × T; rod V = π/4 × D² × L; tube V = π/4 × (D² − d²) × L; m = V × ρ. Nominal dimensions, no tolerances."
+      },
+      "clamp-force": {
+        "title": "Clamp force",
+        "description": "Clamp force a mould needs, or the projected area a machine can hold closed.",
+        "formula": "F = p × A; A = part × cavities + runner, projected onto the parting plane. 1 MPa × 1 cm² = 0.1 kN.",
+        "note": "Use the pressure inside the cavity, not the injection pressure at the machine. It depends on the material, wall thickness and flow length; take it from a mould-filling analysis, a cavity sensor or your supplier. The result is an average over the area and ignores side-action forces."
+      },
+      "cooling-time": {
+        "title": "Cooling time",
+        "description": "Time from the end of filling until the part is stiff enough to eject.",
+        "formula": "t = s² / (π² α) × ln(C / θ); C = 4/π at the centre, 8/π² for the average. Cylinder: t = D² / (23.13 α) × ln(C / θ); C = 1.602 at the centre, 0.692 for the average. θ = (T_ejection − T_mould) / (T_melt − T_mould).",
+        "note": "First-term solution of one-dimensional heat conduction with both faces at a constant mould temperature. It leaves out the heat released by crystallisation as a separate term, uneven cooling and air gaps, so treat it as a first estimate and set the real time on the machine. It is not used when θ is above 0.5. Take α, the melt and mould temperatures and the ejection temperature from the data sheet of your grade. Further reading: “Calculating cooling times for polymer injection moulding”, Proc. IMechE Part B 217(5), 2003, 709–713."
+      },
+      "part-cost": {
+        "title": "Part cost",
+        "description": "Cost per good injection-moulded part: material, machine, labour, scrap and mould share.",
+        "formula": "Cost = (material + machine and labour) / (1 − scrap) + mould / quantity + other; material = (part + lost runner / cavities) × price; machine and labour = hourly rates × cycle / 3600 / cavities.",
+        "note": "Direct manufacturing cost only: overhead, profit, tax, setup and start-up material are not included. Scrapped parts are assumed to be thrown away with their material. Enter every price in the same currency; no exchange rate is applied."
       }
     }
   },

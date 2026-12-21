@@ -123,7 +123,9 @@
     "unit_mismatch": "Üç değerden tam olarak ikisini girin",
     "unknown_unit": "Bilinmeyen birim",
     "must_be_integer": "Tam sayı olmalı",
-    "inner_exceeds_outer": "İç çap dış çaptan küçük olmalı"
+    "inner_exceeds_outer": "İç çap dış çaptan küçük olmalı",
+    "ejection_not_between": "Kalıp ve eriyik sıcaklığının arasında olmalı",
+    "outside_formula_range": "Eriyik sıcaklığına çok yakın: formül bu aralıkta güvenilir değil"
   },
   "calc": {
     "title": "Mühendislik hesaplayıcıları",
@@ -133,7 +135,8 @@
       "color": "Renk ve masterbatch",
       "production": "Üretim",
       "process_qc": "Proses ve kalite kontrol",
-      "units": "Birimler"
+      "units": "Birimler",
+      "injection": "Enjeksiyon"
     },
     "fields": {
       "batchMass": "Parti kütlesi",
@@ -198,7 +201,36 @@
       "diameter": "Çap",
       "outerDiameter": "Dış çap",
       "innerDiameter": "İç çap",
-      "pieces": "Adet"
+      "pieces": "Adet",
+      "machineClampForce": "Makinenin kapama kuvveti",
+      "partArea": "Bir parçanın izdüşüm alanı",
+      "runnerArea": "Yolluğun izdüşüm alanı",
+      "pressureUnit": "Basınç birimi",
+      "cavityPressure": "Ortalama göz içi basıncı",
+      "marginPercent": "Emniyet payı",
+      "wallThickness": "En kalın et kalınlığı",
+      "meltTemp": "Eriyik sıcaklığı",
+      "mouldTemp": "Kalıp yüzey sıcaklığı",
+      "ejectionTemp": "Çıkarma sıcaklığı",
+      "criterion": "Çıkarma sıcaklığına inmesi gereken yer",
+      "criterionCentre": "Et kalınlığının ortası (daha uzun, daha güvenli)",
+      "criterionAverage": "Kesit ortalaması",
+      "alphaSource": "Isıl yayınım katsayısı",
+      "alphaDirect": "Değeri biliyorum",
+      "alphaFromK": "Isı iletkenliği, yoğunluk ve özgül ısıdan hesapla",
+      "diffusivity": "Isıl yayınım katsayısı α",
+      "conductivity": "Isı iletkenliği",
+      "processDensity": "Eriyik yoğunluğu",
+      "specificHeat": "Özgül ısı",
+      "currency": "Para birimi",
+      "materialPrice": "Malzeme fiyatı",
+      "cycleTime": "Çevrim süresi",
+      "machineRate": "Makine saat ücreti",
+      "labourRate": "Bu makineye düşen işçilik saat ücreti",
+      "runnerReusePercent": "Kırılıp geri kullanılan yolluk",
+      "mouldCost": "Kalıp maliyeti",
+      "goodQuantity": "Üretilecek sağlam parça adedi",
+      "otherCost": "Parça başına diğer gider (ambalaj, insert…)"
     },
     "modes": {
       "analyse": "Kütleleri analiz et",
@@ -219,7 +251,11 @@
       "from_volume": "Hacim × yoğunluktan",
       "sheet": "Levha / plaka",
       "rod": "Çubuk",
-      "tube": "Boru"
+      "tube": "Boru",
+      "required_force": "Kalıp için gereken kuvvet",
+      "max_area": "Makinenin taşıyabileceği alan",
+      "plate": "Düz et",
+      "cylinder": "Dolu silindir (bos, pim, yolluk)"
     },
     "outputs": {
       "density": "Teorik yoğunluk",
@@ -264,7 +300,23 @@
       "runnerPercent": "Yolluğun baskıdaki payı",
       "shots": "Gereken baskı sayısı",
       "materialMass": "Gereken malzeme (fire hariç)",
-      "pieceMass": "Adet başına kütle"
+      "pieceMass": "Adet başına kütle",
+      "clampForce": "Gereken kapama kuvveti",
+      "clampForceTonnes": "Ton cinsinden",
+      "projectedArea": "Toplam izdüşüm alanı",
+      "maxProjectedArea": "En büyük toplam izdüşüm alanı",
+      "maxCavities": "Sığan göz sayısı",
+      "coolingTime": "Soğuma süresi",
+      "diffusivity": "Isıl yayınım katsayısı α",
+      "costTotal": "Sağlam parça başına maliyet",
+      "costMaterial": "Malzeme",
+      "costProcess": "Makine ve işçilik",
+      "costScrap": "Fire",
+      "costMould": "Kalıp payı",
+      "costOther": "Diğer",
+      "goodPartsPerHour": "Saatte sağlam parça",
+      "machineHours": "Sipariş için makine süresi",
+      "orderTotal": "Siparişin toplam maliyeti"
     },
     "steps": {
       "mix": {
@@ -380,6 +432,36 @@
           "mass": "Kütle = V × ρ",
           "total": "Toplam = kütle × adet"
         }
+      },
+      "clamp": {
+        "step": {
+          "total_area": "Toplam alan = parça × göz + yolluk",
+          "opening_force": "Açma kuvveti = basınç (MPa) × alan (cm²) / 10",
+          "with_margin": "Emniyet payıyla",
+          "tonnes": "kN → ton-kuvvet",
+          "usable_force": "Emniyet payından sonra kullanılabilir kuvvet",
+          "max_area": "Alan = kuvvet (kN) × 10 / basınç (MPa)",
+          "max_cavities": "Göz = ⌊(alan − yolluk) / parça⌋"
+        }
+      },
+      "cooling": {
+        "step": {
+          "diffusivity": "α = k / (ρ × cp)",
+          "ratio": "θ = (T_çıkarma − T_kalıp) / (T_eriyik − T_kalıp)",
+          "plate": "t = s² / (π² α) × ln(C / θ)",
+          "cylinder": "t = D² / (23,13 α) × ln(C / θ)"
+        }
+      },
+      "cost": {
+        "step": {
+          "mass_per_part": "Kaybolan yolluk dahil parça başına malzeme",
+          "material": "Malzeme maliyeti",
+          "process": "Makine ve işçilik maliyeti",
+          "scrap": "Fire parçaların maliyeti",
+          "mould": "Kalıp payı = kalıp / adet",
+          "total": "Toplam = malzeme + işleme + fire + kalıp + diğer",
+          "parts_per_hour": "Saatte sağlam parça"
+        }
       }
     },
     "quantities": {
@@ -484,6 +566,24 @@
         "title": "Levha, çubuk ve boru ağırlığı",
         "description": "Ölçüleri ve yoğunluğundan levha, çubuk veya borunun kütlesi.",
         "formula": "Levha V = U × G × K; çubuk V = π/4 × D² × U; boru V = π/4 × (D² − d²) × U; m = V × ρ. Nominal ölçüler, tolerans yok."
+      },
+      "clamp-force": {
+        "title": "Kapama kuvveti",
+        "description": "Bir kalıbın istediği kapama kuvveti veya makinenin kapalı tutabileceği izdüşüm alanı.",
+        "formula": "F = p × A; A = parça × göz + yolluk, kalıp ayrım yüzeyine izdüşüm. 1 MPa × 1 cm² = 0,1 kN.",
+        "note": "Makinedeki enjeksiyon basıncını değil, göz içindeki basıncı girin. Bu değer malzemeye, et kalınlığına ve akış yoluna göre değişir; dolum analizinden, göz içi basınç sensöründen veya malzeme tedarikçinizden alın. Sonuç alan üzerinde ortalamadır, maça kuvvetlerini içermez."
+      },
+      "cooling-time": {
+        "title": "Soğuma süresi",
+        "description": "Dolumun bitişinden parçanın kalıptan çıkacak kadar sertleşmesine kadar geçen süre.",
+        "formula": "t = s² / (π² α) × ln(C / θ); orta için C = 4/π, ortalama için 8/π². Silindir: t = D² / (23,13 α) × ln(C / θ); orta için C = 1,602, ortalama için 0,692. θ = (T_çıkarma − T_kalıp) / (T_eriyik − T_kalıp).",
+        "note": "İki yüzü sabit kalıp sıcaklığında olan tek boyutlu ısı iletiminin ilk terim çözümüdür. Kristalleşme ısısını ayrı bir terim olarak almaz, dengesiz soğumayı ve hava boşluğunu hesaba katmaz; ilk tahmin olarak kullanın, gerçek süreyi makinede ayarlayın. θ 0,5’in üzerindeyse hesap yapılmaz. α değerini, eriyik, kalıp ve çıkarma sıcaklıklarını kullandığınız malzemenin veri sayfasından alın. İleri okuma: “Calculating cooling times for polymer injection moulding”, Proc. IMechE Part B 217(5), 2003, 709–713."
+      },
+      "part-cost": {
+        "title": "Parça maliyeti",
+        "description": "Sağlam enjeksiyon parçası başına maliyet: malzeme, makine, işçilik, fire ve kalıp payı.",
+        "formula": "Maliyet = (malzeme + makine ve işçilik) / (1 − fire) + kalıp / adet + diğer; malzeme = (parça + kaybolan yolluk / göz) × fiyat; makine ve işçilik = saat ücretleri × çevrim / 3600 / göz.",
+        "note": "Yalnızca doğrudan üretim maliyetidir: genel gider, kâr, vergi, kalıp bağlama ve ilk ayar malzemesi dahil değildir. Fire parçaların malzemesiyle birlikte atıldığı varsayılır. Tüm fiyatları aynı para biriminde girin; kur çevrimi yapılmaz."
       }
     }
   },
