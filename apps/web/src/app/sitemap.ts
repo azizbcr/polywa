@@ -44,6 +44,7 @@ export function sitemapPaths(): PagePath[] {
     ...QUALITY_CASES.map((c) => `/quality/cases/${c.slug}` as const),
     '/glossary',
     '/editorial',
+    '/privacy',
     '/trade-names',
     ...GLOSSARY.map((g) => `/glossary/${g.slug}` as const),
   ];
