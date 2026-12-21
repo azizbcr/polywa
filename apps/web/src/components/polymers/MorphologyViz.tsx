@@ -3,7 +3,19 @@
 import { useEffect, useRef, useState } from 'react';
 
 export type MorphKind = 'semi' | 'amorph' | 'thermoset' | 'elastomer' | 'tpe';
-export type MorphLabels = { title: string; lead: string; a: string; b: string; captionA: string; captionB: string; follow?: string };
+export type MorphLabels = {
+  title: string;
+  lead: string;
+  a: string;
+  b: string;
+  captionA: string;
+  captionB: string;
+  follow?: string;
+  /** Slider name ("Temperature" / "Stretch"). */
+  slider?: string;
+  /** What the chains are doing below, around and above the transition (semi-crystalline and amorphous only). */
+  phases?: [string, string, string];
+};
 
 /*
  * "A look inside": a small bead-spring simulation of polymer chains drawn on a canvas.
@@ -56,7 +68,6 @@ type Model = {
   sigma: (p: number) => number;
   under?: (c: CanvasRenderingContext2D, m: Model, p: number) => void;
   over?: (c: CanvasRenderingContext2D, m: Model, p: number) => void;
-  tick?: { at: number; label: string };
 };
 
 /** Collects beads and bonds while a model is being laid out. */
@@ -316,7 +327,6 @@ function buildSemi(): Model {
         c.restore();
       }
     },
-    tick: { at: 0.55, label: 'Tm' },
   });
 }
 
@@ -334,7 +344,7 @@ function buildAmorph(): Model {
   });
   const m = b.model({
     hook(m, p) {
-      const k = 0.3 * Math.max(0, 1 - p / 0.5);
+      const k = 0.3 * Math.min(1, Math.max(0, (0.5 - p) / 0.12)); // the glass gives way over a short span below Tg
       const follow = 1 - k / 0.3;
       for (let i = 0; i < m.n; i++) {
         m.AK[i] = k;
@@ -344,7 +354,6 @@ function buildAmorph(): Model {
       }
     },
     sigma: (p) => 0.06 + 0.8 * p,
-    tick: { at: 0.5, label: 'Tg' },
   });
   // relax the raw walks a little as a melt, then freeze that state as the glass
   settle(m, 1, 320);
@@ -765,17 +774,29 @@ function build(kind: MorphKind): Model {
 }
 
 /**
+ * Where the transition sits on the slider: the band is where the simulation changes (lamellae melting from
+ * the edges, or the glass letting go) and `at` is the marked temperature. Schematic, no scale.
+ */
+const MARKS: Partial<Record<MorphKind, { label: string; at: number; band: [number, number] }>> = {
+  semi: { label: 'Tm', at: 0.55, band: [0.3, 0.8] },
+  amorph: { label: 'Tg', at: 0.5, band: [0.38, 0.5] },
+};
+
+/**
  * How the chains of this polymer sit, and what heating (or, for rubbers, stretching) does to them, as a live
- * bead-spring simulation. The orange chain is one molecule to follow.
+ * bead-spring simulation. A slider sets the temperature (or stretch); crossing Tg / Tm changes what the chains do.
+ * The orange chain is one molecule to follow.
  */
 export function MorphologyViz({ kind, labels }: { kind: MorphKind; labels: MorphLabels }) {
-  const [on, setOn] = useState(false);
+  const [target, setTarget] = useState(0);
   const stretchy = kind === 'elastomer' || kind === 'tpe';
+  const mark = MARKS[kind];
   const canvas = useRef<HTMLCanvasElement>(null);
   const bar = useRef<HTMLDivElement>(null);
-  const target = useRef(0);
-  target.current = on ? 1 : 0;
-  const [tick, setTick] = useState<Model['tick']>();
+  const goal = useRef(0);
+  goal.current = target;
+  // 0 below the band, 1 inside it, 2 past it; follows the simulated value, not the slider, so it flips as the chains do
+  const [phase, setPhase] = useState(0);
 
   useEffect(() => {
     const cv = canvas.current;
@@ -783,14 +804,14 @@ export function MorphologyViz({ kind, labels }: { kind: MorphKind; labels: Morph
     const ctx = cv.getContext('2d');
     if (!ctx) return;
     const m = build(kind);
-    setTick(m.tick);
     let p = 0;
     let raf = 0;
     let visible = true;
     let last = performance.now();
     let settledAt = -1;
+    let ph = 0;
     const heat = !stretchy;
-    const rate = stretchy ? 0.9 : 0.2; // progress per second: heating is slow, a pull is quick
+    const rate = stretchy ? 0.9 : 0.35; // progress per second: heating takes a while, a pull is quick
 
     const resize = () => {
       const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -806,9 +827,9 @@ export function MorphologyViz({ kind, labels }: { kind: MorphKind; labels: Morph
       const dt = Math.min(0.05, (now - last) / 1000);
       last = now;
       if (!visible) return;
-      const t = target.current;
+      const t = goal.current;
       if (calm()) {
-        // no motion: jump to the end state once and hold a still picture
+        // no motion: jump to the chosen state and hold a still picture
         if (settledAt !== t) {
           p = t;
           settle(m, p, 260);
@@ -823,6 +844,10 @@ export function MorphologyViz({ kind, labels }: { kind: MorphKind; labels: Morph
         draw(ctx, m, p, heat);
       }
       if (bar.current) bar.current.style.transform = `scaleX(${p})`;
+      if (mark) {
+        const next = p < mark.band[0] ? 0 : p < mark.band[1] ? 1 : 2;
+        if (next !== ph) setPhase((ph = next));
+      }
     };
     resize();
     const ro = new ResizeObserver(resize);
@@ -838,39 +863,74 @@ export function MorphologyViz({ kind, labels }: { kind: MorphKind; labels: Morph
       ro.disconnect();
       io.disconnect();
     };
-  }, [kind, stretchy]);
+  }, [kind, stretchy, mark]);
 
-  const hot = on && !stretchy;
+  // caption: before/after the transition for heated kinds, rest/stretched for rubbers
+  const after = mark ? phase === 2 : target >= 0.5;
+  const pct = (v: number) => `${v * 100}%`;
+  const chip = mark && labels.phases ? labels.phases[phase] : undefined;
   return (
     <figure className="mv overflow-hidden rounded-2xl border border-white/10 bg-[#16191D]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
         <p className="font-display text-lg font-bold text-white">{labels.title}</p>
         <div className="flex gap-1.5" role="group" aria-label={labels.title}>
-          {[false, true].map((v) => (
+          {[0, 1].map((v) => (
             <button
-              key={String(v)}
+              key={v}
               type="button"
-              aria-pressed={on === v}
-              onClick={() => setOn(v)}
-              className={`rounded-sm border px-3 py-1 text-sm transition ${on === v ? (v ? 'border-[#F0A030] bg-[#F0A030]/15 text-[#F5B544]' : 'border-teal bg-teal/15 text-teal') : 'border-white/10 text-white/70 hover:border-white/30 hover:text-white'}`}
+              aria-pressed={target === v}
+              onClick={() => setTarget(v)}
+              className={`rounded-sm border px-3 py-1 text-sm transition ${target === v ? (v ? 'border-[#F0A030] bg-[#F0A030]/15 text-[#F5B544]' : 'border-teal bg-teal/15 text-teal') : 'border-white/10 text-white/70 hover:border-white/30 hover:text-white'}`}
             >
               {v ? labels.b : labels.a}
             </button>
           ))}
         </div>
       </div>
-      <div className="relative h-1 bg-white/5" aria-hidden="true">
-        <div ref={bar} className={`absolute inset-0 origin-left ${stretchy ? 'bg-teal/70' : 'bg-gradient-to-r from-[#F0A030] to-[#FF6A1A]'}`} style={{ transform: 'scaleX(0)' }} />
-        {tick && (
-          <span className="absolute top-0 h-full w-px bg-white/60" style={{ left: `${tick.at * 100}%` }}>
-            <span className={`absolute left-1 top-1.5 rounded-sm bg-[#16191D]/85 px-1 font-mono text-[10px] ${hot ? 'text-white/80' : 'text-white/45'}`}>{tick.label}</span>
-          </span>
+      <div className="relative">
+        <canvas ref={canvas} role="img" aria-label={`${labels.title}: ${after ? labels.captionB : labels.captionA}`} className="block aspect-[600/260] w-full" />
+        {chip && (
+          <p
+            key={phase}
+            aria-live="polite"
+            className={`mv-cap pointer-events-none absolute left-3 top-3 rounded-sm border px-2 py-1 font-mono text-[11px] sm:text-xs ${phase === 0 ? 'border-teal/50 bg-[#16191D]/85 text-teal' : phase === 1 ? 'border-[#F0A030]/60 bg-[#16191D]/85 text-[#F5B544]' : 'border-[#FF6A1A]/70 bg-[#FF6A1A]/15 text-[#FFB27A]'}`}
+          >
+            {chip}
+          </p>
         )}
       </div>
-      <canvas ref={canvas} role="img" aria-label={`${labels.title}: ${on ? labels.captionB : labels.captionA}`} className="block aspect-[600/260] w-full" />
+      <div className="border-t border-white/10 px-4 pb-2 pt-3 sm:px-5">
+        <div className="relative h-7">
+          {/* track: band where the change happens, the marked temperature, and how far the material has got */}
+          <div className="absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
+            {mark && <div className="absolute inset-y-0 bg-white/15" style={{ left: pct(mark.band[0]), width: pct(mark.band[1] - mark.band[0]) }} />}
+            <div ref={bar} className={`absolute inset-0 origin-left ${stretchy ? 'bg-teal/80' : 'bg-gradient-to-r from-[#F0A030] to-[#FF6A1A]'}`} style={{ transform: 'scaleX(0)' }} />
+          </div>
+          {mark && (
+            <span className="absolute top-0 h-full w-px bg-white/70" style={{ left: pct(mark.at) }} aria-hidden="true">
+              <span className={`absolute -top-0.5 left-1.5 font-mono text-[11px] ${phase === 2 ? 'text-[#FFB27A]' : 'text-white/60'}`}>{mark.label}</span>
+            </span>
+          )}
+          <input
+            type="range"
+            min={0}
+            max={1}
+            step={0.01}
+            value={target}
+            onChange={(e) => setTarget(Number(e.target.value))}
+            aria-label={labels.slider ?? labels.title}
+            aria-valuetext={chip ?? (after ? labels.b : labels.a)}
+            className="mv-range absolute inset-0 h-full w-full cursor-pointer"
+          />
+        </div>
+        <div className="flex justify-between font-mono text-[11px] text-white/45" aria-hidden="true">
+          <span>{labels.a}</span>
+          {labels.slider && <span>{labels.slider} →</span>}
+        </div>
+      </div>
       <figcaption className="border-t border-white/10 bg-[#16191D]/80 p-4 sm:p-5">
-        <p key={String(on)} className="mv-cap max-w-[56ch] text-base leading-relaxed text-white/85">
-          {on ? labels.captionB : labels.captionA}
+        <p key={String(after)} className="mv-cap max-w-[56ch] text-base leading-relaxed text-white/85">
+          {after ? labels.captionB : labels.captionA}
         </p>
         <p className="mt-2 text-xs text-white/45">
           {labels.follow && (
@@ -891,4 +951,10 @@ const CSS = `
 .mv .mv-cap{animation:mv-cap .35s ease-out}
 @keyframes mv-cap{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 html.calm-motion .mv .mv-cap{animation:none}
+.mv .mv-range{-webkit-appearance:none;appearance:none;background:transparent;margin:0}
+.mv .mv-range::-webkit-slider-runnable-track{background:transparent;height:100%}
+.mv .mv-range::-moz-range-track{background:transparent}
+.mv .mv-range::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:4px;border-radius:50%;background:#fff;border:3px solid #F0A030;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+.mv .mv-range::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #F0A030;box-shadow:0 1px 6px rgba(0,0,0,.5)}
+.mv .mv-range:focus-visible{outline:2px solid #F0A030;outline-offset:2px;border-radius:4px}
 `;

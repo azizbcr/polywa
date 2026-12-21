@@ -138,6 +138,8 @@ export default async function GlossaryTermPage({ params }: Params) {
                   captionA: tpol(`morph.${morph}.cold` as 'morph.semi.cold'),
                   captionB: tpol(`morph.${morph}.hot` as 'morph.semi.hot'),
                   follow: tpol('morph.follow'),
+                  slider: stretchy ? tpol('morph.strain') : tpol('morph.temperature'),
+                  phases: morph === 'semi' || morph === 'amorph' ? ([tpol(`morph.phase.${morph}.below` as 'morph.phase.semi.below'), tpol(`morph.phase.${morph}.band` as 'morph.phase.semi.band'), tpol(`morph.phase.${morph}.above` as 'morph.phase.semi.above')] as [string, string, string]) : undefined,
                 }}
               />
             )}
