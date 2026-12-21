@@ -187,6 +187,8 @@ export default async function PolymerPage({ params }: Params) {
               captionA: t(`morph.${kind}.cold` as 'morph.semi.cold'),
               captionB: t(`morph.${kind}.hot` as 'morph.semi.hot'),
               follow: t('morph.follow'),
+              slider: stretchy ? t('morph.strain') : t('morph.temperature'),
+              phases: kind === 'semi' || kind === 'amorph' ? ([t(`morph.phase.${kind}.below` as 'morph.phase.semi.below'), t(`morph.phase.${kind}.band` as 'morph.phase.semi.band'), t(`morph.phase.${kind}.above` as 'morph.phase.semi.above')] as [string, string, string]) : undefined,
             }}
           />
         </section>
