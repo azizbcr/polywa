@@ -6,6 +6,7 @@ export { TEST_STANDARDS, getTestStandards, PREP_STANDARDS, SPECIMEN_PREP_STEPS, 
 export type { StandardRef, StandardBody, TestStandards, PrepStep } from './test-standards';
 export { POLYMER_OVERVIEWS } from './polymers';
 export { POLYMER_INDEX, POLYMER_CATEGORIES } from './polymer-index';
+export { POLYMER_TOP, POLYMER_COMMON, usageTier, usageRank, type UsageTier } from './polymer-usage';
 export { POLYMER_TIPS } from './tips';
 export { RECOMMENDER_NEEDS, POLYMER_FITS, POLYMER_FIT_REASONS, CORE_POLYMERS, APPLICATION_PRESETS, RECOMMENDER_WORDS, EXAMPLE_QUERIES, recommend, parseNeeds, parseQuery, tradeOffs, unmatchedWords, NEED_PROPERTIES } from './recommender';
 export type { RecommendResult, FitReason, GradeHint, ApplicationPreset, ParsedQuery, QueryTerm } from './recommender';
