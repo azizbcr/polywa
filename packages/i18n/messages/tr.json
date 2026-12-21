@@ -711,7 +711,31 @@
         "density": "Yoğunluk"
       }
     },
-    "tradeNames": "Ticari adlar"
+    "tradeNames": "Ticari adlar",
+    "sheet": {
+      "title": "İşleme değerleri",
+      "lead": "Her kaynağın verdiği başlangıç değerleri yan yana. Makinendeki tipin teknik föyü her zaman önce gelir.",
+      "reactiveLead": "Bu malzeme termoplastik gibi eritilip dondurulmaz, kalıpta kürlenir. Değerler aşağıdaki örnek ürünler içindir.",
+      "melt": "Eriyik sıcaklığı",
+      "materialTemp": "Malzeme sıcaklığı",
+      "mould": "Kalıp sıcaklığı",
+      "dryTemp": "Kurutma sıcaklığı",
+      "dryTime": "Kurutma süresi",
+      "moisture": "İşleme öncesi nem",
+      "shrinkage": "Kalıp çekmesi",
+      "need": {
+        "if-damp": "Yalnızca nemlendiyse",
+        "no": "Genellikle gerekmez"
+      },
+      "grade": "Örnek tip",
+      "guide": "Genel rehber",
+      "hours": "sa",
+      "notGiven": "Verilmemiş",
+      "source": "Kaynak",
+      "converted": "°F’tan çevrildi",
+      "checked": "Kaynaklar {date} tarihinde okundu.",
+      "unreviewed": "Bu değerler henüz editör onayından geçmedi."
+    }
   },
   "auth": {
     "signIn": "Giriş yap",

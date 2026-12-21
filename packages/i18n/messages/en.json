@@ -711,7 +711,31 @@
         "density": "Density"
       }
     },
-    "tradeNames": "Trade names"
+    "tradeNames": "Trade names",
+    "sheet": {
+      "title": "Processing values",
+      "lead": "Starting points printed by each source, side by side. The data sheet of the grade in your machine always comes first.",
+      "reactiveLead": "This material is not melted and frozen like a thermoplastic, it cures in the mould. The values are for the example products below.",
+      "melt": "Melt temperature",
+      "materialTemp": "Material temperature",
+      "mould": "Mould temperature",
+      "dryTemp": "Drying temperature",
+      "dryTime": "Drying time",
+      "moisture": "Moisture before processing",
+      "shrinkage": "Mould shrinkage",
+      "need": {
+        "if-damp": "Only if damp",
+        "no": "Usually not needed"
+      },
+      "grade": "Example grade",
+      "guide": "General guide",
+      "hours": "h",
+      "notGiven": "Not given",
+      "source": "Source",
+      "converted": "Converted from °F",
+      "checked": "Sources read on {date}.",
+      "unreviewed": "An editor has not approved these values yet."
+    }
   },
   "auth": {
     "signIn": "Sign in",
