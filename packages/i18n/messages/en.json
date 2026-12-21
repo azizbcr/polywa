@@ -627,7 +627,8 @@
     "haveAccount": "Already have an account?",
     "or": "or",
     "error": "Sign-in failed: {message}",
-    "passwordHint": "At least 8 characters"
+    "passwordHint": "At least 8 characters",
+    "privacyNote": "When you create an account, we store your email address and the name you enter. Details: <link>privacy notice (KVKK)</link>."
   },
   "admin": {
     "title": "Administration",
@@ -1440,7 +1441,8 @@
     "note": "Values are for orientation. Always confirm with the current datasheet of the grade you buy.",
     "markets": "Applications",
     "editorial": "How we work",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "privacy": "Privacy"
   },
   "markets": {
     "title": "Applications",
@@ -2896,6 +2898,150 @@
       "high": "Mismatched",
       "where": "Calibrator, cooling and haul-off",
       "whereText": "A haul-off that does not match output draws the product thinner or thicker; uneven calibrator cooling makes it oval."
+    }
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "What personal data Polywa keeps, why, and where. This is the information notice required by Article 10 of the Turkish Personal Data Protection Law No. 6698 (KVKK).",
+    "metaDesc": "The personal data Polywa collects, why and on what legal basis, transfers abroad, cookies, and your rights under the Turkish data protection law (KVKK).",
+    "updated": "Last updated: 22 December 2026",
+    "facts": [
+      [
+        "No account needed",
+        "The library, calculators, comparison and recommender work without one."
+      ],
+      [
+        "No ads or tracking",
+        "The site has no advertising, visitor analytics or tracking cookies."
+      ],
+      [
+        "Your data is not sold",
+        "It goes only to the service providers that run the site."
+      ]
+    ],
+    "controller": {
+      "title": "Data controller",
+      "text": "The person below is the controller of the personal data processed on this site. Write to this address with any question or request about your data.",
+      "name": "Name",
+      "mail": "Email"
+    },
+    "data": {
+      "title": "What we process and why",
+      "lead": "We receive data electronically, when you fill in a form or when your browser connects to the site.",
+      "what": "Data",
+      "why": "Purpose",
+      "basis": "Legal basis",
+      "keep": "Kept",
+      "items": [
+        {
+          "title": "Account",
+          "what": "Email address, a one-way hash of your password, a display name if you enter one, language, and sign-up and sign-in times. The session record also holds your IP address and browser details.",
+          "why": "To open the account, confirm your email, sign you in and keep the account secure.",
+          "basis": "Setting up and performing the membership contract (KVKK Art. 5/2‑c); legitimate interest in account security (Art. 5/2‑f).",
+          "keep": "Until your account is deleted."
+        },
+        {
+          "title": "Formulations saved to your account",
+          "what": "The formulation’s name, description, components, percentages, notes and earlier versions.",
+          "why": "To keep your work and let you open it on another device.",
+          "basis": "Performing the membership contract (Art. 5/2‑c).",
+          "keep": "Until you delete the formulation or your account is deleted."
+        },
+        {
+          "title": "CV download form",
+          "what": "The name you enter when downloading the CV on the developer’s /azizbicer page, a company name if you add one, the chosen language, browser details and the time.",
+          "why": "To see who downloaded the CV.",
+          "basis": "Legitimate interest of the controller (Art. 5/2‑f).",
+          "keep": "Until the record is deleted. There is no automatic deletion period; you can ask for your record to be removed."
+        },
+        {
+          "title": "Connection logs",
+          "what": "IP address, browser details, and the address and time of the page opened. A word typed in the search box is part of that page address.",
+          "why": "To deliver the page to you, find errors and protect the site from abuse.",
+          "basis": "Legitimate interest of the controller (Art. 5/2‑f).",
+          "keep": "For as long as our host, Vercel, keeps its logs. We keep no separate copy."
+        },
+        {
+          "title": "Emails you send us",
+          "what": "Your name, email address and message. The contact form does not store the message on the site; it opens it in your own mail app.",
+          "why": "To answer you and correct the error you reported.",
+          "basis": "Legitimate interest of the controller (Art. 5/2‑f); legal obligation for data protection requests (Art. 5/2‑ç).",
+          "keep": "Until the matter is closed; records of formal requests, for the statutory periods."
+        }
+      ]
+    },
+    "device": {
+      "title": "Cookies and data on your device",
+      "lead": "The site uses only the cookies it needs to work. Data in local storage stays in your browser and is not sent to us; clearing the site data in your browser removes all of it.",
+      "items": [
+        [
+          "Session cookie (sb-…-auth-token)",
+          "Created only when you sign in, and keeps you signed in. It is removed when you sign out; otherwise it lasts up to 400 days."
+        ],
+        [
+          "Language cookie (NEXT_LOCALE)",
+          "Remembers the language you chose. It is removed when you close the browser."
+        ],
+        [
+          "Local storage: preferences",
+          "Light or dark theme and unit system; on the /azizbicer page, the language, the wallpaper and the name you typed in the CV form."
+        ],
+        [
+          "Local storage: your work",
+          "Formulations saved without signing in, and the quality control form. Clearing your browser data deletes these too."
+        ]
+      ]
+    },
+    "transfer": {
+      "title": "Who receives the data, and where",
+      "lead": "The site relies on the service providers below. Their servers are abroad, so your data is processed outside Türkiye. Beyond these, we share data with no one except where an authority makes a lawful request.",
+      "items": [
+        [
+          "Vercel",
+          "Hosts the site. Server functions run in the USA (Washington, D.C.). It processes connection logs and data passing through forms."
+        ],
+        [
+          "Supabase",
+          "The database and account system. It stores account details, saved formulations and CV download records, and sends confirmation and sign-in emails."
+        ],
+        [
+          "Unsplash and Pexels",
+          "Some photographs load directly from these sites. Because your browser connects to them, they see your IP address and browser details."
+        ],
+        [
+          "Google",
+          "The typeface on the /azizbicer page loads from Google Fonts. Emails you send us also arrive in Gmail."
+        ]
+      ]
+    },
+    "rights": {
+      "title": "Your rights",
+      "lead": "Under Article 11 of the KVKK you can ask the controller to:",
+      "items": [
+        "Tell you whether your personal data is processed and, if so, give you information about it",
+        "Tell you the purpose of processing and whether the data is used for that purpose",
+        "Tell you which third parties, in Türkiye or abroad, received the data",
+        "Correct incomplete or inaccurate data",
+        "Delete or destroy the data under the conditions set by the law",
+        "Notify the third parties who received the data of a correction or deletion",
+        "Consider your objection to an adverse result produced solely by automated analysis",
+        "Compensate you for damage caused by unlawful processing"
+      ]
+    },
+    "apply": {
+      "title": "How to make a request",
+      "steps": [
+        "If you have an account, write from its email address. To have the account and every record tied to it deleted, an email to the same address is enough.",
+        "A formal KVKK request must be in Turkish and include your name and surname, your Turkish ID number (or nationality and passport number), a postal address for notices, and what you are asking for. Please do not send a copy of your ID.",
+        "You will get an answer within 30 days at the latest, as a rule free of charge.",
+        "If there is no answer, the answer is insufficient or the request is refused, you can complain to the Personal Data Protection Board within 30 days of learning the answer, and in any case within 60 days of your request."
+      ],
+      "write": "Write an email",
+      "board": "Personal Data Protection Authority"
+    },
+    "changes": {
+      "title": "Changes",
+      "text": "When the data the site collects changes, this notice is updated and the date at the top changes with it."
     }
   }
 }
