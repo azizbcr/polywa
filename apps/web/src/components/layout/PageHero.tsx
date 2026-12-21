@@ -16,7 +16,7 @@ export function PageHero({ photo, title, lead, position = '50% 50%', back }: { p
         alt=""
         fetchPriority="high"
         style={{ objectPosition: position }}
-        className="absolute inset-0 size-full object-cover"
+        className="kb absolute inset-0 size-full object-cover"
       />
       <span aria-hidden className="absolute inset-0 bg-[linear-gradient(90deg,rgb(22_25_29/0.92)_0%,rgb(22_25_29/0.78)_45%,rgb(22_25_29/0.45))] max-sm:bg-[rgb(22_25_29/0.8)]" />
       <div className="relative mx-auto flex min-h-[14rem] max-w-6xl flex-col justify-center px-4 py-10 sm:min-h-[18rem] lg:px-8 lg:py-14">

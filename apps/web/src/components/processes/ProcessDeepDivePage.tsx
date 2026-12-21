@@ -53,7 +53,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
   return (
     <article className="space-y-16">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img {...heroImg(HERO_PHOTOS[guide.slug] ?? 'productionLine')} alt="" className="absolute inset-0 size-full object-cover opacity-40" />
+        <img {...heroImg(HERO_PHOTOS[guide.slug] ?? 'productionLine')} alt="" className="kb absolute inset-0 size-full object-cover opacity-40" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(95deg,rgb(22_25_29/0.97)_30%,rgb(22_25_29/0.6))]" />
         <div className="relative mx-auto max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
           <Link href="/processes" className="text-sm text-teal hover:underline">← {t('title')}</Link>

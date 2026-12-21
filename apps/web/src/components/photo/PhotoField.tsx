@@ -2,12 +2,13 @@ import type { PhotoKey } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
 import { Reveal } from '@/components/brand/Reveal';
 import { Photo } from './Photo';
+import { LoopVideo } from './LoopVideo';
 
-export interface FieldTile { key: string; photo: PhotoKey; title: string; body: string; href: string; position?: string }
+export interface FieldTile { key: string; photo: PhotoKey; title: string; body: string; href: string; position?: string; video?: string }
 
 /**
- * Home "from the floor" mosaic: five places on a plastics site, each a photograph that opens the section
- * covering it. Desktop: one tall tile on the left, four on a 2x2 grid to its right. Phones: one column.
+ * Home "from the floor" mosaic: five places on a plastics site, each a short silent loop (photo underneath
+ * as the fallback) that opens the section covering it. Desktop: one tall tile on the left, four on a 2x2 grid to its right. Phones: one column.
  */
 export function PhotoField({ tiles }: { tiles: FieldTile[] }) {
   return (
@@ -15,13 +16,17 @@ export function PhotoField({ tiles }: { tiles: FieldTile[] }) {
       {tiles.map((t, i) => (
         <li key={t.key} className={i === 0 ? 'sm:col-span-2 lg:col-span-2 lg:row-span-2' : ''}>
           <Link href={t.href} className="group relative flex h-full min-h-[17rem] overflow-hidden rounded-sm bg-ink text-white lg:min-h-[19rem]">
-            <Photo
-              photo={t.photo}
-              sizes={i === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw'}
-              widths={i === 0 ? [640, 960, 1400, 2000] : [480, 720, 1000]}
-              position={t.position}
-              className="photo-img absolute inset-0 size-full object-cover"
-            />
+            {t.video ? (
+              <LoopVideo src={`/video/${t.video}.mp4`} poster={`/video/${t.video}.jpg`} className="photo-img absolute inset-0 size-full object-cover" />
+            ) : (
+              <Photo
+                photo={t.photo}
+                sizes={i === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw'}
+                widths={i === 0 ? [640, 960, 1400, 2000] : [480, 720, 1000]}
+                position={t.position}
+                className="photo-img kb absolute inset-0 size-full object-cover"
+              />
+            )}
             <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(20_23_26/0)_25%,rgb(20_23_26/0.55)_55%,rgb(20_23_26/0.92))]" />
             <span className="relative mt-auto block p-5 lg:p-6">
               <span className="font-mono text-xs text-[#F7782A]">0{i + 1}</span>

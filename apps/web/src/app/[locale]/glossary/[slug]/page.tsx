@@ -91,7 +91,7 @@ export default async function GlossaryTermPage({ params }: Params) {
     <article className="space-y-10">
       <JsonLd data={termLd} />
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img {...heroImg(photo)} alt="" className="absolute inset-0 size-full object-cover opacity-40" />
+        <img {...heroImg(photo)} alt="" className="kb absolute inset-0 size-full object-cover opacity-40" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(22_25_29/0.97)_40%,rgb(22_25_29/0.8))]" />
         <div className="relative mx-auto max-w-6xl px-4 py-10 lg:px-8 lg:py-14">
           <Link href="/glossary" className="inline-block text-sm text-teal hover:underline">← {t('title')}</Link>

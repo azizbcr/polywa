@@ -2193,14 +2193,14 @@
         }
       },
       "log": {
-        "title": "Bir vardiyada altı soru.",
-        "lead": "Laboratuvarda ve hatta her gün sorulan sorular. Her birinin karşısında, Polywa'da onu cevaplayan araç; formülü ve dayandığı standartla.",
+        "title": "Polimerle çalışanların sorduğu altı soru.",
+        "lead": "Mühendis, öğrenci, kalite ya da Ar-Ge: polimerle uğraşan herkesin bir gün karşısına çıkan sorular. Her birinin karşısında, Polywa'da onu cevaplayan araç; formülü ve dayandığı standartla.",
         "open": "aracı aç",
-        "note": "Saatler ve sahneler örnektir. Araçlar uygulamada ve bu sitede gerçekten var.",
+        "note": "Sorular örnektir. Araçlar uygulamada ve bu sitede gerçekten var.",
         "entries": [
           {
-            "time": "07:40",
-            "where": "Giriş kalite",
+            "time": "01",
+            "where": "Kalite mühendisi",
             "q": "Yeni lot geldi. Sertifika var ama kabul mü, red mi?",
             "tool": "Gelen lot kontrol formu",
             "a": "Tedarikçi, lot numarası ve tarih; her kontrol için kendi sonucun ve uygun / uygun değil işareti; sonunda kabul, beklet ya da reddet. Form telefonda saklanır, sınır değerleri sen girersin.",
@@ -2208,9 +2208,9 @@
             "href": "/recycling/qc-form"
           },
           {
-            "time": "09:15",
-            "where": "Laboratuvar",
-            "q": "MFI cihazından üç kesit aldım. Sonuç kaç g/10 dk?",
+            "time": "02",
+            "where": "Öğrenci, laboratuvar dersi",
+            "q": "MFI deneyinde üç kesit aldım. Sonuç kaç g/10 dk?",
             "tool": "MFR hesaplayıcı",
             "a": "Kesit kütlelerini ve kesim aralığını gir; ortalama kütle ve MFR ara adımlarıyla gelir. MVR ve eriyik yoğunluğundan dönüşüm de var.",
             "formula": "MFR = 600 × m̄ / t",
@@ -2218,9 +2218,9 @@
             "href": "/calculators/mfr"
           },
           {
-            "time": "11:30",
-            "where": "Laboratuvar",
-            "q": "Kül fırından çıktı. Talk oranı kaç?",
+            "time": "03",
+            "where": "Malzeme mühendisi",
+            "q": "Kül testi bitti. Malzemede ne kadar talk var?",
             "tool": "Kül tayini ve dolgu hesabı",
             "a": "Kroze hazırlığından desikatöre kadar kül testinin adımları ve sık yapılan hatalar; dolgu yüzdesi ve phr hesabı yanında.",
             "formula": "kül % = m_kül / m_numune × 100",
@@ -2228,9 +2228,9 @@
             "href": "/test-methods/ash-content"
           },
           {
-            "time": "13:50",
-            "where": "Proses",
-            "q": "PA6 kurutucudan çıktı. İçinde ne kadar nem kaldı?",
+            "time": "04",
+            "where": "Proses mühendisi",
+            "q": "PA6'yı kuruttum. İçinde ne kadar nem kaldı?",
             "tool": "Nem hesaplayıcı",
             "a": "Kurutma öncesi ve sonrası kütleden yaş ve kuru bazda nem, ppm olarak da. Hedef neme inmek için uzaklaştırılacak su ayrı bir hesapta.",
             "formula": "nem % = (m₁ − m₂) / m₁ × 100",
@@ -2238,16 +2238,16 @@
             "href": "/calculators/moisture"
           },
           {
-            "time": "15:20",
-            "where": "Üretim",
+            "time": "05",
+            "where": "Üretim mühendisi",
             "q": "Parçada çöküntü izi var. Kalıptan mı, malzemeden mi?",
             "tool": "Üretim hataları rehberi",
             "a": "Enjeksiyon ve ekstrüzyonun {defects} hatası, her biri canlandırmayla: nasıl oluşur, nerede görülür, önce neye bakılır. Nedenler proses, kalıp ve malzeme diye ayrılır.",
             "href": "/processes/troubleshooting"
           },
           {
-            "time": "17:05",
-            "where": "Ar-Ge",
+            "time": "06",
+            "where": "Ar-Ge ve teknik satış",
             "q": "Müşteri PC/ABS yerine daha ucuz bir seçenek soruyor.",
             "tool": "Malzeme önerici ve karşılaştırma",
             "a": "İhtiyaçları seç (darbe, ısı, kimyasal, şeffaflık), adaylar gerekçeleriyle gelsin; sonra iki ila dört polimeri kaynaklı değerleriyle yan yana koy.",
@@ -2259,7 +2259,7 @@
         "kicker": "Sahadan",
         "title": "Her bölüm hattın bir köşesinden çıkar.",
         "lead": "Makine başı, laboratuvar, giriş kalite, geri dönüşüm sahası. Polywa'daki bilgi bu yerlerde sorulan sorulara göre dizildi.",
-        "note": "Fotoğraflar temsilidir · Unsplash",
+        "note": "Videolar ve fotoğraflar temsilidir · Pexels, Unsplash",
         "tiles": {
           "injection": {
             "title": "Enjeksiyon makinesi başı",
@@ -2365,7 +2365,7 @@
         ]
       },
       "band": {
-        "caption": "Bir üretim hattı. Fotoğraflar temsilidir · Unsplash"
+        "caption": "PET şişe balyaları, bir geri dönüşüm tesisinin deposunda. Görüntü temsilidir · Pexels"
       },
       "readout": {
         "title": "Kütüphanede şu an",

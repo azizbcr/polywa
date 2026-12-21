@@ -31,7 +31,7 @@ const COUNTS = {
 };
 
 /**
- * Home, three acts: the DSC hero (what Polywa is, in one image), one shift's questions and the tools that
+ * Home, three acts: the DSC hero (what Polywa is, in one image), the questions people who work with polymers ask and the tools that
  * answer them (why it exists), and the app itself told by scrolling (what is inside). Then the readout of
  * what the library holds and the site index.
  */
@@ -46,19 +46,19 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const log = (t.raw('log.entries') as LogEntry[]).map((e) => ({ ...e, a: fill(e.a) }));
   const chapters = (t.raw('story.chapters') as Chapter[]).map((c) => ({ ...c, title: fill(c.title), body: fill(c.body) }));
   const field: FieldTile[] = ([
-    ['injection', 'injectionOperator', '/processes/injection-molding', '50% 40%'],
-    ['extrusion', 'corrugatedPipes', '/processes/extrusion', undefined],
-    ['lab', 'labScientist', '/test-methods', '60% 50%'],
-    ['quality', 'caliper', '/quality', undefined],
-    ['recycling', 'petBales', '/recycling', undefined],
-  ] as const).map(([key, photo, href, position]) => ({ key, photo, href, position, title: t(`field.tiles.${key}.title`), body: t(`field.tiles.${key}.body`) }));
+    ['injection', 'injectionOperator', '/processes/injection-molding', '50% 40%', 'inject'],
+    ['extrusion', 'corrugatedPipes', '/processes/extrusion', undefined, 'extrude'],
+    ['lab', 'labScientist', '/test-methods', '60% 50%', 'lab'],
+    ['quality', 'caliper', '/quality', undefined, 'quality'],
+    ['recycling', 'petBales', '/recycling', undefined, 'recycle'],
+  ] as const).map(([key, photo, href, position, video]) => ({ key, photo, href, position, video, title: t(`field.tiles.${key}.title`), body: t(`field.tiles.${key}.body`) }));
   const h2 = 'font-display text-[2.25rem] font-extrabold leading-[1.02] text-fg lg:text-[3.5rem]';
 
   return (
     <div className="space-y-24 lg:space-y-36">
       <HeroDsc copy={hero} />
 
-      {/* Act 2: a shift's questions. Header is split: claim left, how to read the log right. */}
+      {/* Act 2: six questions people ask. Header is split: claim left, how to read the log right. */}
       <section aria-labelledby="log-h">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
           <h2 id="log-h" className={`wide ${h2}`}>{t('log.title')}</h2>
@@ -96,7 +96,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      <PhotoBand photo="lineBright" caption={t('band.caption')} tall />
+      <PhotoBand photo="petBales" video="band" caption={t('band.caption')} tall />
 
       {/* Readout: what the library holds, rolled in like counters on a test machine. Real counts only. */}
       <section aria-labelledby="ro-h" className="mx-[calc(50%-50vw)] border-y border-border bg-surface">

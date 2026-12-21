@@ -120,7 +120,7 @@ export default async function PolymerPage({ params }: Params) {
   return (
     <article className="handoff space-y-16">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img {...heroImg(FAMILY_PHOTOS[entry?.category ?? ''] ?? 'granules')} alt="" className="absolute inset-0 size-full object-cover opacity-40" />
+        <img {...heroImg(FAMILY_PHOTOS[entry?.category ?? ''] ?? 'granules')} alt="" className="kb absolute inset-0 size-full object-cover opacity-40" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(95deg,rgb(22_25_29/0.97)_35%,rgb(22_25_29/0.62))]" />
         <div className="relative mx-auto max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
           <nav aria-label="breadcrumb" className="text-sm">
