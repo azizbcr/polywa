@@ -1519,11 +1519,11 @@
       "tag": "Gümüş çizgi"
     },
     "jetting-flow-marks": {
-      "title": "Jetting nasıl oluşur",
+      "title": "Jetleme nasıl oluşur",
       "defect": "Küçük bir girişten yüksek hızla gelen eriyik, düzgün bir cephe gibi yayılmak yerine yılan gibi fışkırır",
       "cool": "Eriyiğin geri kalanı soğumuş yılanın etrafını doldurur ama onunla tam kaynaşamaz",
       "eject": "Girişin yakınında yüzeyde dalgalı, solucan gibi bir iz kalır",
-      "tag": "Jetting"
+      "tag": "Jetleme"
     },
     "brittle-parts": {
       "title": "Kırılgan parça nasıl oluşur",
