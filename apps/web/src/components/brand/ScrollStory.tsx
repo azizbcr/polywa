@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import { PhoneFrame } from './PhoneFrame';
+import { PhoneDemo } from './PhoneDemo';
+import { PHONE_DEMOS, demoKey } from './phoneDemos';
 
 export interface Chapter {
   no: string;
@@ -18,16 +20,19 @@ export interface Chapter {
 
 /**
  * Feature story told by scrolling. Desktop: the phone stays pinned on the right while the chapters scroll
- * past on the left; the screen inside swaps with a short vertical wipe when a chapter crosses the middle
- * of the viewport, and a scale on the left marks progress. Phones: each chapter carries its own screen
- * (pinning a phone inside a phone helps nobody).
+ * past on the left; when a chapter crosses the middle of the viewport its screen pushes in like a new page
+ * of the app, and a scale on the left marks progress. Inside, each chapter's screen plays a short loop of
+ * the real app (scroll, tap, next page; PhoneDemo + phoneDemos.ts). Phones: each chapter carries its own
+ * phone, which plays while it is on screen (pinning a phone inside a phone helps nobody).
  */
 export function ScrollStory({ chapters }: { chapters: Chapter[] }) {
   const [active, setActive] = useState(0);
+  const [prev, setPrev] = useState(-1);
+  const go = (i: number) => setActive((a) => { if (a !== i) setPrev(a); return i; });
   const refs = useRef<(HTMLElement | null)[]>([]);
   useEffect(() => {
     const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
+      for (const e of entries) if (e.isIntersecting) go(Number((e.target as HTMLElement).dataset.i));
     }, { rootMargin: '-45% 0px -45% 0px' });
     refs.current.forEach((r) => r && io.observe(r));
     return () => io.disconnect();
@@ -68,7 +73,9 @@ export function ScrollStory({ chapters }: { chapters: Chapter[] }) {
               <span className="link-rule">{c.cta}</span> <span className="arr" aria-hidden>→</span>
             </Link>
             <div className="mx-auto mt-10 w-[62vw] max-w-[280px] lg:hidden">
-              <PhoneFrame src={c.img} alt={c.alt} top={c.top} sizes="62vw" />
+              <PhoneFrame src={c.img} alt={c.alt} top={c.top} sizes="62vw">
+                {PHONE_DEMOS[demoKey(c.img)] && <PhoneDemo demo={PHONE_DEMOS[demoKey(c.img)]!} alt={c.alt} playing />}
+              </PhoneFrame>
             </div>
           </section>
         ))}
@@ -76,16 +83,27 @@ export function ScrollStory({ chapters }: { chapters: Chapter[] }) {
       {/* pinned phone (desktop) */}
       <div className="hidden lg:block">
         <div className="sticky top-[max(6rem,calc(50vh-19rem))]">
-          <div className="relative">
-            <PhoneFrame src={chapters[0]!.img} alt="" top={chapters[active]!.top} sizes="288px" className="invisible" />
-            <div className="absolute inset-0">
-              {chapters.map((c, i) => (
-                <div key={c.no} className="story-screen absolute inset-0" data-on={i === active ? '' : undefined} aria-hidden={i !== active}>
-                  <PhoneFrame src={c.img} alt={c.alt} top={c.top} sizes="288px" />
+          <PhoneFrame src={chapters[0]!.img} alt="" top={chapters[active]!.top} sizes="288px">
+            {chapters.map((c, i) => {
+              const demo = PHONE_DEMOS[demoKey(c.img)];
+              return (
+                <div
+                  key={c.no}
+                  className="story-screen"
+                  data-pos={i === active ? 'on' : i < active ? 'past' : 'next'}
+                  // Scrolling back up: the page being left slides out on top, like the app's back gesture.
+                  style={i === prev && prev > active ? { zIndex: 2 } : undefined}
+                  aria-hidden={i !== active}
+                >
+                  {demo ? (
+                    <PhoneDemo demo={demo} alt={c.alt} playing={i === active} load={Math.abs(i - active) <= 1} />
+                  ) : (
+                    <img src={c.img} alt={c.alt} className="absolute inset-0 h-full w-full object-cover object-top" />
+                  )}
                 </div>
-              ))}
-            </div>
-          </div>
+              );
+            })}
+          </PhoneFrame>
           <p className="mt-4 text-center font-mono text-xs text-fg-muted">{chapters[active]!.no} · {chapters[active]!.title}</p>
         </div>
       </div>
