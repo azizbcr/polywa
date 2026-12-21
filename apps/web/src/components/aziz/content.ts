@@ -192,7 +192,7 @@ const tr: Copy = {
     },
   ],
   education: [
-    { role: 'Polimer Malzeme Mühendisliği, lisans', org: 'Bursa Teknik Üniversitesi', when: 'Eylül 2020 – Şubat 2025', where: 'Bursa', li: ['Bölümün %30’u İngilizce.', 'Bitirme projesi: TÜBİTAK 2209-B çalışmasının devamı.', 'Kalıp tasarımı dersleri ve projeleri (SolidWorks, akademik düzeyde).'] },
+    { role: 'Polimer Malzeme Mühendisliği, lisans', org: 'Bursa Teknik Üniversitesi', when: 'Eylül 2020 – Şubat 2025', where: 'Bursa', li: ['Bölümün %30’u İngilizce.', 'Bitirme projesi (AA): TÜBİTAK 2209-B çalışmasının devamı.', 'Kalıp tasarımı dersleri ve projeleri (SolidWorks, akademik düzeyde).', 'İşletmede Mesleki Eğitim (bir dönem, 27 AKTS): AA.', 'İki yaz stajı (20’şer iş günü).', 'Öne çıkan dersler: Polymer Chemistry, Polymer Physics, Polymer Processing, Polymer Rheology, Polymeric Composites, Rubber Materials, Polimer Katkıları, Polimerik Malzemelerde Test ve Analiz, Kalite Kontrol, Plastik Parça Tasarımı ve Uygulamaları, Kalıp Tasarımı, Coatings and Lamination, Malzeme Bilimi.'] },
     { role: 'İngilizce Hazırlık', org: 'Bursa Teknik Üniversitesi', when: 'Eylül 2019 – Haziran 2020', where: 'Bursa', li: ['98/100 ile tamamladım.'] },
   ],
   skills: [
@@ -386,7 +386,7 @@ const en: Copy = {
     },
   ],
   education: [
-    { role: 'B.Sc. Polymer Materials Engineering', org: 'Bursa Technical University', when: 'Sep 2020 – Feb 2025', where: 'Bursa', li: ['30% of the programme taught in English.', 'Graduation project: continuation of the TÜBİTAK 2209-B study.', 'Mould design courses and projects (SolidWorks, academic level).'] },
+    { role: 'B.Sc. Polymer Materials Engineering', org: 'Bursa Technical University', when: 'Sep 2020 – Feb 2025', where: 'Bursa', li: ['30% of the programme taught in English.', 'Graduation project (AA): continuation of the TÜBİTAK 2209-B study.', 'Mould design courses and projects (SolidWorks, academic level).', 'Vocational Qualification in Business (one semester, 27 ECTS): AA.', 'Two summer internships (20 work days each).', 'Selected courses: Polymer Chemistry, Polymer Physics, Polymer Processing, Polymer Rheology, Polymeric Composites, Rubber Materials, Polymer Additives, Testing in Polymeric Materials, Quality Control, Plastic Part Design and Applications, Mould Design, Coatings and Lamination, Materials Science.'] },
     { role: 'English Preparatory Programme', org: 'Bursa Technical University', when: 'Sep 2019 – Jun 2020', where: 'Bursa', li: ['Completed with 98/100.'] },
   ],
   skills: [
