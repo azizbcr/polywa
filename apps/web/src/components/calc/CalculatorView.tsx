@@ -44,7 +44,7 @@ export function CalculatorView({ calcKey }: { calcKey: string }) {
     }
   }
 
-  const visible = (f: FieldDef) => !f.modes || f.modes.includes(mode);
+  const visible = (f: FieldDef) => (!f.modes || f.modes.includes(mode)) && !(f.kind === 'number' && f.when && values[f.when.field] !== f.when.is);
   const set = (name: string, value: FormValues[string]) => setValues((v) => {
     const next = { ...v, [name]: value };
     // keep unit selections valid when the converter's quantity changes
@@ -80,7 +80,7 @@ export function CalculatorView({ calcKey }: { calcKey: string }) {
     setTimeout(() => setCopied(false), 1500);
   };
 
-  const unitOf = (f: FieldDef) => (f.kind === 'number' ? f.unit ?? (f.unitFrom ? String(values[f.unitFrom] ?? '') : '') : '');
+  const unitOf = (f: FieldDef) => (f.kind === 'number' ? f.unit ?? (f.unitFrom ? `${String(values[f.unitFrom] ?? '')}${f.unitSuffix ?? ''}` : '') : '');
   const errText = (id: string) => (errors.has(id) ? t(`errors.${errors.get(id)}` as 'errors.required') : null);
 
   return (
@@ -312,6 +312,7 @@ export function CalculatorView({ calcKey }: { calcKey: string }) {
         <div className="border-t border-border pt-5 text-sm">
           <h2 className="font-display text-lg font-semibold text-fg">{t('common.formula')}</h2>
           <p className="mt-2 text-fg">{tl(`calc.items.${calcKey}.formula`)}</p>
+          {t.has(`calc.items.${calcKey}.note` as 'calc.title') && <p className="mt-3 leading-relaxed text-fg-muted">{tl(`calc.items.${calcKey}.note`)}</p>}
         </div>
       </section>
     </div>

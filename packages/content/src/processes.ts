@@ -23,7 +23,7 @@ export const PROCESSES: ProcessGuide[] = [
       tr: ['Eksik baskı, çapak ve çökme izleri', 'Düzensiz et kalınlığı veya soğumadan kaynaklı çarpılma', 'Delik ve insertlerin çevresinde birleşme izleri', 'Yüksek kalıp maliyeti: ancak yüksek adette amorti olur'],
     },
     typicalPolymers: ['pp', 'abs', 'pa6', 'pa66', 'pc', 'pom', 'pbt', 'hdpe', 'ps', 'pmma', 'tpe', 'peek'],
-    relatedCalculators: ['shrinkage', 'masterbatch', 'moisture', 'batch'],
+    relatedCalculators: ['clamp-force', 'cooling-time', 'part-cost', 'part-weight', 'shrinkage', 'moisture', 'masterbatch', 'batch'],
   },
   {
     slug: 'extrusion', review: 'reviewed',
