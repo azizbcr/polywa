@@ -2636,31 +2636,13 @@
     },
     "about": {
       "metaTitle": "About: why Polywa exists and who builds it",
-      "metaDesc": "Polywa grew out of small tools written in the quality lab of a polymer plant. Built by Aziz Ahmet Biçer, polymer materials engineer and quality engineer.",
+      "metaDesc": "Polywa gathers sourced material, processing, testing and quality knowledge for engineers, students and industry professionals who work with polymers. Built by Aziz Ahmet Biçer, polymer materials engineer and quality engineer.",
       "kicker": "About",
       "title": "An app that grew out of a notebook.",
       "origin": {
-        "p1": "The first lines of Polywa were written in a plant laboratory, next to records kept in a notebook. MFI, density and ash results from four extrusion lines went onto paper every shift, and the same sums were redone by hand every day.",
-        "p2": "First came small tools for that lab:",
-        "tools": [
-          {
-            "name": "Ash / filler log",
-            "body": "Ash measurements moved from the notebook to the computer; ash and filler content are calculated automatically, with a warning when furnace time is up."
-          },
-          {
-            "name": "DSC analysis",
-            "body": "A helper that works out polymer type and blend ratio from peak temperature and enthalpy."
-          },
-          {
-            "name": "Pallet tracking",
-            "body": "PP pallet numbers moved to one shared list on the plant's computers."
-          },
-          {
-            "name": "Blend work order",
-            "body": "Customer, lot and pallet numbers of the rows picked in the production sheet go into the work order automatically."
-          }
-        ],
-        "p3": "Polywa takes the same approach from one plant to the whole industry: answer the questions that come back every shift with their formula, units and standard, and put material knowledge in your pocket together with its source."
+        "p1": "Polywa started next to a lab notebook. MFI, density and ash results went onto paper every day, and the same sums were redone by hand every day. The questions never changed; the answers were scattered across books, datasheets and standards.",
+        "p2": "Polywa puts those answers in one place, with their sources:",
+        "p3": "The aim is simple: answer the questions that come back every day with their formula, units and standard, and put material knowledge in your pocket together with its source."
       },
       "rules": {
         "title": "Three rules the data follows.",
@@ -2682,7 +2664,7 @@
       "person": {
         "kicker": "Developer",
         "job": "Quality Engineer · Polymer Materials Engineer",
-        "p1": "Polymer Materials Engineering graduate of Bursa Technical University. Since October 2025 he has run lab testing, incoming quality control and process monitoring for four extrusion lines at a plant producing PP and engineering plastics, working with recycled PP, PA and ABS and with talc- and glass-fibre-reinforced grades.",
+        "p1": "Polymer Materials Engineering graduate of Bursa Technical University. Since October 2025 he has worked as a quality engineer at a plant producing PP and engineering plastics, on lab testing, incoming quality control and process monitoring.",
         "p2": "He checks incoming PP for foreign polymers (PE, PA) by DSC before it is released to production. As an undergraduate he led a TÜBİTAK 2209-B project on PC/ABS composites, studied with SEM, DSC, TGA, FTIR, tensile and impact tests.",
         "stdTitle": "Standards he uses every day"
       },

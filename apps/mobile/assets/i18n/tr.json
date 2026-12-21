@@ -2636,31 +2636,13 @@
     },
     "about": {
       "metaTitle": "Hakkında: Polywa neden var, kim geliştiriyor",
-      "metaDesc": "Polywa, bir polimer fabrikasının kalite laboratuvarında yazılan küçük araçlardan doğdu. Geliştirici Aziz Ahmet Biçer, polimer malzeme mühendisi ve kalite mühendisi.",
+      "metaDesc": "Polywa, polimerle çalışan mühendisler, öğrenciler ve sektör profesyonelleri için kaynaklı malzeme, üretim, test ve kalite bilgisi. Geliştirici Aziz Ahmet Biçer, polimer malzeme mühendisi ve kalite mühendisi.",
       "kicker": "Hakkında",
       "title": "Defterden doğan bir uygulama.",
       "origin": {
-        "p1": "Polywa'nın ilk satırları bir fabrika laboratuvarında, defterle tutulan kayıtların yanında yazıldı. Dört ekstrüzyon hattının MFI, yoğunluk ve kül sonuçları her vardiya kâğıda geçiyor, aynı hesaplar her gün elle yeniden yapılıyordu.",
-        "p2": "Önce o laboratuvar için küçük araçlar çıktı:",
-        "tools": [
-          {
-            "name": "Kül / dolgu takibi",
-            "body": "Defterdeki kül ölçümleri bilgisayara taşındı; kül ve dolgu oranı kendiliğinden hesaplanıyor, fırın süresi dolunca uyarıyor."
-          },
-          {
-            "name": "DSC analizi",
-            "body": "Pik sıcaklığı ve entalpiden polimer türünü ve karışım oranını hesaplayan bir yardımcı."
-          },
-          {
-            "name": "Palet takibi",
-            "body": "PP paletlerinin numaraları, fabrikadaki bilgisayarlarda ortak bir listeye taşındı."
-          },
-          {
-            "name": "Karışım iş emri",
-            "body": "Üretim tablosundan seçilen satırların müşteri, lot ve palet numaraları iş emrine kendiliğinden aktarılıyor."
-          }
-        ],
-        "p3": "Polywa aynı yaklaşımı tek bir fabrikadan bütün sektöre taşıyor: her vardiyada tekrar eden soruları formülü, birimi ve standardıyla cevaplamak; malzeme bilgisini kaynağıyla birlikte cebe koymak."
+        "p1": "Polywa bir laboratuvar defterinin yanında başladı. MFI, yoğunluk ve kül sonuçları her gün kâğıda geçiyor, aynı hesaplar her gün elle yeniden yapılıyordu. Sorular hep aynıydı; cevaplar kitaplara, ürün föylerine ve standartlara dağılmıştı.",
+        "p2": "Polywa bu cevapları tek yerde, kaynağıyla toplar:",
+        "p3": "Hedef basit: her gün tekrar eden soruları formülü, birimi ve standardıyla cevaplamak; malzeme bilgisini kaynağıyla birlikte cebe koymak."
       },
       "rules": {
         "title": "Verinin uyduğu üç kural.",
@@ -2682,7 +2664,7 @@
       "person": {
         "kicker": "Geliştirici",
         "job": "Kalite Mühendisi · Polimer Malzeme Mühendisi",
-        "p1": "Bursa Teknik Üniversitesi Polimer Malzeme Mühendisliği mezunu. Ekim 2025'ten beri PP ve mühendislik plastikleri üreten bir fabrikada dört ekstrüzyon hattının laboratuvar testlerini, giriş kalite kontrolünü ve süreç takibini yürütüyor; geri dönüştürülmüş PP, PA, ABS ile talk ve cam elyaf takviyeli malzemelerle çalışıyor.",
+        "p1": "Bursa Teknik Üniversitesi Polimer Malzeme Mühendisliği mezunu. Ekim 2025'ten beri PP ve mühendislik plastikleri üreten bir fabrikada kalite mühendisi; laboratuvar testleri, giriş kalite kontrolü ve süreç takibiyle uğraşıyor.",
         "p2": "Gelen PP hammaddesinde yabancı polimer (PE, PA) kontaminasyonunu üretim onayından önce DSC ile doğruluyor. Lisans döneminde TÜBİTAK 2209-B projesinin yürütücüsü olarak PC/ABS kompozitlerini SEM, DSC, TGA, FTIR, çekme ve darbe testleriyle inceledi.",
         "stdTitle": "Her gün kullandığı standartlar"
       },
