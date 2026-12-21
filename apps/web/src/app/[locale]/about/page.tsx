@@ -4,6 +4,8 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { Reveal } from '@/components/brand/Reveal';
 import { publicEnv } from '@/lib/env';
 import { PhotoBand } from '@/components/photo/PhotoBand';
+import { Link } from '@/i18n/navigation';
+import { PROCESS_DEFECTS, TEST_METHODS } from '@polywa/content';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -12,6 +14,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 interface Milestone { y: number; m: number; label: string; body: string }
+
+/** What Polywa covers, listed under the origin story. Titles and one-liners come from the shared `sections` copy. */
+const ABOUT_SECTIONS: { key: string; href: string; count?: number }[] = [
+  { key: 'library', href: '/materials' },
+  { key: 'processes', href: '/processes' },
+  { key: 'troubleshooting', href: '/processes/troubleshooting', count: PROCESS_DEFECTS.length },
+  { key: 'testing', href: '/test-methods', count: TEST_METHODS.length },
+  { key: 'quality', href: '/quality' },
+  { key: 'tools', href: '/tools' },
+];
 
 /**
  * /about: why Polywa exists and who builds it. Character: an engineer's notebook, long-form and
@@ -24,6 +36,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('brand.about');
+  const ts = await getTranslations('sections');
   const steps = t.raw('timeline.items') as Milestone[];
   const y0 = 2019;
   const y1 = 2027;
@@ -59,10 +72,12 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <p className="first-letter:float-left first-letter:mr-3 first-letter:font-display first-letter:text-[4.5rem] first-letter:font-extrabold first-letter:leading-[0.8] first-letter:text-primary">{t('origin.p1')}</p>
           <p className="text-fg-muted">{t('origin.p2')}</p>
           <ul className="divide-y divide-border border-y border-border text-base">
-            {(t.raw('origin.tools') as { name: string; body: string }[]).map((x) => (
-              <li key={x.name} className="grid grid-cols-[minmax(0,1fr)] gap-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
-                <span className="font-display font-bold text-fg">{x.name}</span>
-                <span className="text-fg-muted">{x.body}</span>
+            {ABOUT_SECTIONS.map((x) => (
+              <li key={x.key}>
+                <Link href={x.href} className="group/row grid grid-cols-[minmax(0,1fr)] gap-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-6">
+                  <span className="font-display font-bold text-fg transition-colors group-hover/row:text-primary">{ts(`items.${x.key}.title`)}</span>
+                  <span className="text-fg-muted">{ts(`items.${x.key}.body`, { count: x.count ?? 0 })}</span>
+                </Link>
               </li>
             ))}
           </ul>
