@@ -53,6 +53,11 @@ export function AuthForm({ mode }: { mode: 'sign-in' | 'sign-up' }) {
         <input type="password" required minLength={8} autoComplete={mode === 'sign-in' ? 'current-password' : 'new-password'} value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} />
         {mode === 'sign-up' && <span className="text-xs text-fg-muted">{t('passwordHint')}</span>}
       </label>
+      {mode === 'sign-up' && (
+        <p className="text-sm leading-relaxed text-fg-muted">
+          {t.rich('privacyNote', { link: (c) => <Link href="/privacy" className="text-primary underline underline-offset-2">{c}</Link> })}
+        </p>
+      )}
       {message && <p role="status" className={`text-sm ${message.tone === 'ok' ? 'text-success' : 'text-danger'}`}>{message.text}</p>}
       <ProgressButton busy={busy} className="w-full rounded-sm bg-primary px-4 py-2 text-sm font-medium text-on-primary disabled:opacity-50">{mode === 'sign-in' ? t('signIn') : t('signUp')}</ProgressButton>
       {mode === 'sign-in' && (
