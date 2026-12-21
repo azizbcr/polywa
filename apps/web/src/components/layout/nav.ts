@@ -33,6 +33,7 @@ export const SECTION_GROUPS = [
     { key: 'polymers', href: '/polymers', count: 'materials' },
     { key: 'markets', href: '/markets', count: 'markets' },
     { key: 'tradeNames', href: '/trade-names', count: 'tradeNames' },
+    { key: 'chemicalResistance', href: '/chemical-resistance' },
     { key: 'additives', href: '/additives', count: 'additives' },
     { key: 'recycling', href: '/recycling' },
   ] },
