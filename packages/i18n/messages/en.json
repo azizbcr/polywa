@@ -2111,8 +2111,8 @@
         "body": "{count} tests: instrument, standard, specimen and conditioning"
       },
       "burnTest": {
-        "title": "Burn Test",
-        "subtitle": "Plastic identification guide",
+        "title": "Plastic ID",
+        "subtitle": "Identify a plastic step by step from burn observations",
         "body": "Identify an unknown plastic step by step from its flame, smoke, smell and drips"
       },
       "quality": {

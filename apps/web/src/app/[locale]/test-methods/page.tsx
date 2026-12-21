@@ -40,7 +40,7 @@ export default async function TestEquipmentPage({ params }: { params: Promise<{ 
         </span>
         <span aria-hidden className="shrink-0 text-xl text-teal">→</span>
       </Link>
-      <Link href="/burn-test" className="group flex flex-col gap-1 rounded-md border-2 border-primary p-5 transition-colors hover:bg-surface-muted sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <Link href="/plastic-id" className="group flex flex-col gap-1 rounded-md border-2 border-primary p-5 transition-colors hover:bg-surface-muted sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <span>
           <span className="block font-display text-xl font-bold text-fg">{ts('items.burnTest.title')} · {ts('items.burnTest.subtitle')}</span>
           <span className="mt-1 block text-sm leading-snug text-fg-muted">{ts('items.burnTest.body')}</span>

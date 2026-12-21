@@ -9,11 +9,11 @@ import { Cite } from '@/components/burn-test/Cite';
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'sections' });
-  return pageMeta(locale, '/burn-test', { title: `${t('items.burnTest.title')} · ${t('items.burnTest.subtitle')}`, description: t('items.burnTest.body') });
+  return pageMeta(locale, '/plastic-id', { title: `${t('items.burnTest.title')} · ${t('items.burnTest.subtitle')}`, description: t('items.burnTest.body') });
 }
 
 /**
- * /burn-test: identify an unknown plastic from burn test observations. Every technical statement comes from
+ * /plastic-id: identify an unknown plastic from burn test observations. Single unfilled polymers only. Every technical statement comes from
  * BURN_SOURCES (aziz's list); the data lives in packages/content/src/burn-test.ts.
  */
 export default async function BurnTestPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -53,15 +53,6 @@ export default async function BurnTestPage({ params }: { params: Promise<{ local
           <p className="mt-1 text-fg-muted">{tr ? 'Numuneyi yak, gördüğünü seç. Her adımda tek soru var; gözlemleyemediğin şeyi "Emin değilim" ile geç, puanı etkilemez.' : 'Burn the sample and pick what you see. One question per step; skip anything you could not observe with "Not sure", it does not count.'}</p>
         </div>
         <BurnWizard locale={locale} />
-      </section>
-
-      <section aria-labelledby="bt-fillers" className="rounded-md bg-[#16191D] p-5 text-white sm:p-7">
-        <h2 id="bt-fillers" className="font-display text-2xl font-bold">{tr ? 'Dolgu ve katkı uyarıları' : 'Fillers and additives'}<Cite n={[2]} className="[&_a]:text-teal" /></h2>
-        <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-          {BURN_TEXT.fillers[locale].map((s) => (
-            <li key={s} className="border-l-2 border-teal pl-4 leading-relaxed text-white/85">{s}</li>
-          ))}
-        </ul>
       </section>
 
       <section aria-labelledby="bt-table" className="space-y-4">

@@ -101,8 +101,7 @@ export function BurnSceneSvg({ scene, className = '' }: { scene: Scene; classNam
         {/* tongs + sample strip */}
         <path d="M6 46 L30 49 M6 54 L30 51" stroke="#5B6470" strokeWidth="2" strokeLinecap="round" />
         <g className={scene.extra === 'softens' ? 'bt-sag' : undefined} style={{ transformOrigin: '30px 50px' }}>
-          <rect x="28" y="47.5" width={tipX - 28} height="5" rx="1" fill={scene.extra === 'ash' ? '#6E737A' : '#D9DCE0'} />
-          {scene.extra === 'ash' && <path d={`M40 48 h24 M44 50 h20 M42 52 h22`} stroke="#9CA1A8" strokeWidth="0.8" strokeDasharray="2 1.5" />}
+          <rect x="28" y="47.5" width={tipX - 28} height="5" rx="1" fill="#D9DCE0" />
           {scene.drip === 'chars' && <ellipse cx={tipX} cy={tipY} rx="4.5" ry="3.5" fill="#1F1A16" stroke="#3A2E22" />}
         </g>
         {showFlame && (

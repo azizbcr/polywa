@@ -1,7 +1,8 @@
 import type { Bi } from './types';
 
 /**
- * Burn test ("Yakma Testi") identification guide.
+ * Plastic identification ("Plastik Tanıma") from burn test observations. Single, unfilled polymers only:
+ * aziz (2026-12-21) asked not to try to identify filled/blended/FR materials.
  *
  * SOURCE RULE (aziz, 2026-12-21): every technical statement on the page comes only from BURN_SOURCES below.
  * The polymer records (density, burn behaviour, Tm/Tg, source numbers) are aziz's data, copied as given:
@@ -14,7 +15,7 @@ export type BurnQuestionKey = 'float' | 'ignite' | 'remove' | 'drip' | 'flame' |
 /** What the little scene on an option card shows. */
 export type BurnScene =
   | { kind: 'float'; floats: boolean }
-  | { kind: 'flame'; flame?: 'blueYellow' | 'brightSooty' | 'greenEdge' | 'invisibleBlue' | 'none' | 'small'; smoke?: 'whiteLittle' | 'blackSoot' | 'little' | 'whiteSharp'; drip?: 'burningDrips' | 'dullDrips' | 'chars'; selfExt?: boolean; extra?: 'crackle' | 'ash' | 'softens' };
+  | { kind: 'flame'; flame?: 'blueYellow' | 'brightSooty' | 'greenEdge' | 'invisibleBlue' | 'none' | 'small'; smoke?: 'whiteLittle' | 'blackSoot' | 'little' | 'whiteSharp'; drip?: 'burningDrips' | 'dullDrips' | 'chars'; selfExt?: boolean; extra?: 'crackle' | 'softens' };
 
 export interface BurnOption {
   key: string;
@@ -152,7 +153,6 @@ export const BURN_QUESTIONS: BurnQuestion[] = [
     hint: { tr: 'İsteğe bağlı, birden fazla seçebilirsin.', en: 'Optional, pick any that apply.' },
     options: [
       { key: 'crackle', label: { tr: 'Çıtırdama sesi', en: 'Crackling sound' }, scene: { kind: 'flame', flame: 'brightSooty', extra: 'crackle' } },
-      { key: 'ash', label: { tr: 'Söndükten sonra kül veya iskelet kalıyor', en: 'Ash or a skeleton is left after it goes out' }, scene: { kind: 'flame', flame: 'none', extra: 'ash' } },
       { key: 'softens', label: { tr: 'Yumuşayıp uzuyor', en: 'Softens and stretches' }, scene: { kind: 'flame', flame: 'brightSooty', extra: 'softens' } },
     ],
   },
@@ -305,8 +305,8 @@ export const BURN_POLYMERS: BurnPolymer[] = [
 /** Fixed page copy (aziz's brief). */
 export const BURN_TEXT = {
   intro: {
-    tr: 'Yakma testi, bilinmeyen bir plastik parçasını küçük bir numuneyi yakıp alevini, dumanını, kokusunu ve damlamasını gözlemleyerek tanımaya çalışan hızlı bir yöntemdir. Sahada çok işe yarar ve doğru yönü gösterir, ama sonucu ön tanıdır. Katkılar ve dolgular davranışı değiştirebileceği için kesin tanımlama laboratuvar analiziyle yapılmalıdır.',
-    en: 'The burn test is a quick way to identify an unknown plastic: you burn a small sample and watch its flame, smoke, smell and dripping. It is handy on the shop floor and points you in the right direction, but the result is only tentative. Additives and fillers can change the behaviour, so a firm identification needs laboratory analysis.',
+    tr: 'Yakma testi, bilinmeyen bir plastik parçasını küçük bir numuneyi yakıp alevini, dumanını, kokusunu ve damlamasını gözlemleyerek tanımaya çalışan hızlı bir yöntemdir. Sahada çok işe yarar ve doğru yönü gösterir, ama sonucu ön tanıdır. Bu rehber dolgusuz, tek polimerli malzemeler içindir; katkılı veya karışık malzemelerde sonuç yanıltıcı olabilir, kesin tanımlama için laboratuvar analizi gerekir.',
+    en: 'The burn test is a quick way to identify an unknown plastic: you burn a small sample and watch its flame, smoke, smell and dripping. It is handy on the shop floor and points you in the right direction, but the result is only tentative. This guide is for unfilled, single-polymer material; with additives or blends the result can mislead, and a firm identification needs laboratory analysis.',
   },
   safety: {
     tr: [
@@ -320,20 +320,6 @@ export const BURN_TEXT = {
       'Do not sniff the smoke directly; once the flame is fully out, waft it towards you with your hand.',
       'PVC, POM, PTFE and PU fumes are harmful; do not breathe them for long.',
       'Work over a non-flammable surface because of burning drips, and keep a way to put out a fire close by.',
-    ],
-  },
-  fillers: {
-    tr: [
-      'Alev geciktirici katkılı malzemeler (ör. FR-PP) kendiliğinden sönebilir ve PVC gibi davranabilir.',
-      'Talk, kalsit veya cam elyaf dolgulu malzemede yanma sonrası belirgin kül ya da iskelet kalır; yoğunluk artar, PP bile batabilir.',
-      'Blendler ve geri dönüşüm malzemeleri karışık sonuç verebilir.',
-      'Pigment ve renk, duman ve alev görünümünü değiştirebilir.',
-    ],
-    en: [
-      'Flame-retarded grades (e.g. FR-PP) can go out by themselves and behave like PVC.',
-      'Talc, calcite or glass-fibre filled material leaves clear ash or a skeleton after burning; density goes up and even PP can sink.',
-      'Blends and recycled material can give mixed results.',
-      'Pigments and colour can change how the smoke and flame look.',
     ],
   },
   tableNote: {
@@ -355,8 +341,6 @@ export interface BurnScore {
   percent: number;
 }
 
-const PE_PP = new Set(['ldpe', 'hdpe', 'pp']);
-
 function scoreOne(p: BurnPolymer, answers: BurnAnswers, skip?: BurnQuestionKey) {
   let score = 0;
   let max = 0;
@@ -366,8 +350,8 @@ function scoreOne(p: BurnPolymer, answers: BurnAnswers, skip?: BurnQuestionKey) 
     if (a === undefined || a === 'unsure') continue;
     const e = p.expect[q.key];
     if (q.multi) {
-      // Extra observations only add evidence; "ash" points at fillers and is handled as a warning.
-      for (const k of (Array.isArray(a) ? a : [a]).filter((k) => k !== 'ash')) {
+      // Extra observations only add evidence.
+      for (const k of Array.isArray(a) ? a : [a]) {
         max += 2 * q.weight;
         if (e?.full.includes(k)) score += 2 * q.weight;
         else if (e?.partial?.includes(k)) score += q.weight;
@@ -391,18 +375,4 @@ export function scoreBurnTest(answers: BurnAnswers): BurnScore[] {
     const percent = max === 0 ? 0 : Math.round((Math.max(0, score) / max) * 100);
     return { polymer, score, max, percent };
   }).sort((a, b) => b.percent - a.percent || b.score - a.score);
-}
-
-export type BurnWarning = 'filledPolyolefin' | 'flameRetardant' | 'ash';
-
-/** Automatic filler/additive hints for the result screen. */
-export function burnWarnings(answers: BurnAnswers): BurnWarning[] {
-  const out: BurnWarning[] = [];
-  const ranked = (skip: BurnQuestionKey) =>
-    BURN_POLYMERS.map((p) => ({ p, ...scoreOne(p, answers, skip) })).sort((a, b) => b.score / (b.max || 1) - a.score / (a.max || 1))[0]!;
-  if (answers.float === 'sinks' && PE_PP.has(ranked('float').p.slug)) out.push('filledPolyolefin');
-  if (answers.remove === 'selfExt' && PE_PP.has(ranked('remove').p.slug)) out.push('flameRetardant');
-  const extra = answers.extra;
-  if (Array.isArray(extra) ? extra.includes('ash') : extra === 'ash') out.push('ash');
-  return out;
 }

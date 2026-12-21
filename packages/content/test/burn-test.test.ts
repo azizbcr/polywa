@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BURN_POLYMERS, BURN_QUESTIONS, BURN_SOURCES, scoreBurnTest, burnWarnings, POLYMER_OVERVIEWS } from '../src';
+import { BURN_POLYMERS, BURN_QUESTIONS, BURN_SOURCES, scoreBurnTest, POLYMER_OVERVIEWS } from '../src';
 
 const pe = { float: 'floats', ignite: 'easy', remove: 'continues', drip: 'burningDrips', flame: 'blueYellow', smoke: 'whiteLittle', smell: 'candle' } as const;
 
@@ -31,8 +31,4 @@ describe('burn test guide', () => {
     expect(scoreBurnTest({ float: 'sinks', flame: 'invisibleBlue', smell: 'formaldehyde' })[0]!.polymer.slug).toBe('pom');
   });
 
-  it('a sinking sample that otherwise looks like PE/PP raises the filler warning', () => {
-    expect(burnWarnings({ ...pe, float: 'sinks' })).toContain('filledPolyolefin');
-    expect(burnWarnings(pe)).toEqual([]);
-  });
 });
