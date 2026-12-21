@@ -16,6 +16,7 @@ export function sitemapPaths(): PagePath[] {
     '/polymers',
     ...POLYMER_INDEX.map((p) => `/polymers/${p.slug}` as const),
     '/test-methods',
+    '/burn-test',
     '/test-methods/specimen-preparation',
     ...TEST_METHODS.map((m) => `/test-methods/${m.slug}` as const),
     '/markets',

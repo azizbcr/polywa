@@ -2110,6 +2110,11 @@
         "title": "Test cihazları",
         "body": "{count} test: cihaz, standart, numune ve koşullandırma"
       },
+      "burnTest": {
+        "title": "Yakma Testi",
+        "subtitle": "Plastik Malzeme Tanıma Rehberi",
+        "body": "Bilinmeyen plastiği alev, duman, koku ve damlamadan adım adım tanı"
+      },
       "quality": {
         "title": "Kalite",
         "body": "ISO 9001, IATF 16949, 8D, FMEA ve SPC örnek vakalarla"
