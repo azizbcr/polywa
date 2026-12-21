@@ -15,7 +15,7 @@ export type BurnQuestionKey = 'float' | 'ignite' | 'remove' | 'drip' | 'flame' |
 /** What the little scene on an option card shows. */
 export type BurnScene =
   | { kind: 'float'; floats: boolean }
-  | { kind: 'flame'; flame?: 'blueYellow' | 'brightSooty' | 'greenEdge' | 'invisibleBlue' | 'none' | 'small'; smoke?: 'whiteLittle' | 'blackSoot' | 'little' | 'whiteSharp'; drip?: 'burningDrips' | 'dullDrips' | 'chars'; selfExt?: boolean; extra?: 'crackle' | 'softens' };
+  | { kind: 'flame'; flame?: 'blueYellow' | 'brightSooty' | 'greenEdge' | 'invisibleBlue' | 'none' | 'small'; smoke?: 'whiteLittle' | 'blackSoot' | 'little' | 'whiteSharp'; drip?: 'burningDrips' | 'dullDrips' | 'chars'; selfExt?: boolean; pulled?: boolean; extra?: 'crackle' | 'softens' };
 
 export interface BurnOption {
   key: string;
@@ -97,8 +97,8 @@ export const BURN_QUESTIONS: BurnQuestion[] = [
     key: 'remove', weight: 2, distinctive: true,
     title: { tr: 'Alevden çekince ne oluyor?', en: 'What happens when you take it out of the flame?' },
     options: [
-      { key: 'continues', label: { tr: 'Yanmaya devam ediyor', en: 'Keeps burning' }, scene: { kind: 'flame', flame: 'blueYellow' } },
-      { key: 'selfExt', label: { tr: 'Kendiliğinden sönüyor', en: 'Goes out by itself' }, scene: { kind: 'flame', flame: 'blueYellow', selfExt: true } },
+      { key: 'continues', label: { tr: 'Yanmaya devam ediyor', en: 'Keeps burning' }, scene: { kind: 'flame', flame: 'blueYellow', pulled: true } },
+      { key: 'selfExt', label: { tr: 'Kendiliğinden sönüyor', en: 'Goes out by itself' }, scene: { kind: 'flame', flame: 'blueYellow', pulled: true, selfExt: true } },
     ],
   },
   {
