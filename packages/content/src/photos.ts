@@ -84,6 +84,9 @@ export const PHOTOS = {
   windTurbine: u('photo-1619697101606-7c092a8e6281', 'DzCY1gDGomw'),
   planeWing: u('photo-1603277103691-756354934c2d', 'UyvVGKtNuig'),
   carBodyLine: u('photo-1777383975764-bec6f5cabf00', 'EyqUxJuOb1Q'),
+  // Defect pages: where the defect forms (2026-12-21)
+  feedHopper: u('photo-1652785099864-1c6fd016c950', 'XE9-M_-2Qms'),
+  extruderHead: u('photo-1768737180431-9b986c7dd1e2', 'Ib71Uju1v5w'),
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof PHOTOS;
