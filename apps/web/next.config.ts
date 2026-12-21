@@ -16,6 +16,12 @@ const config: NextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
+  async redirects() {
+    return [
+      { source: '/:locale(tr|en)/burn-test', destination: '/:locale/plastic-id', permanent: true },
+      { source: '/burn-test', destination: '/plastic-id', permanent: true },
+    ];
+  },
 };
 
 export default withNextIntl(config);

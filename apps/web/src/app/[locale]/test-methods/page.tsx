@@ -19,12 +19,13 @@ export default async function TestEquipmentPage({ params }: { params: Promise<{ 
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('testing2');
+  const ts = await getTranslations('sections');
   const tm = await getTranslations('testing');
   const groups = ORDER.map((c) => ({ c, items: TEST_METHODS.filter((m) => m.category === c) })).filter((g) => g.items.length);
 
   return (
     <div className="space-y-10">
-      <PageHero photo="testLab" title={t('title')} lead={t('subtitle')} />
+      <PageHero photo="labScientist" title={t('title')} lead={t('subtitle')} />
       <nav aria-label={t('title')} className="-mx-4 flex gap-x-6 gap-y-2 overflow-x-auto border-y border-border px-4 py-3 text-sm [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0">
         {groups.map(({ c, items }) => (
           <a key={c} href={`#cat-${c}`} className="shrink-0 font-medium text-fg hover:text-primary">
@@ -38,6 +39,13 @@ export default async function TestEquipmentPage({ params }: { params: Promise<{ 
           <span className="mt-1 block text-sm leading-snug text-white/80">{tm('prepGuideLead')}</span>
         </span>
         <span aria-hidden className="shrink-0 text-xl text-teal">→</span>
+      </Link>
+      <Link href="/plastic-id" className="group flex flex-col gap-1 rounded-md border-2 border-primary p-5 transition-colors hover:bg-surface-muted sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <span>
+          <span className="block font-display text-xl font-bold text-fg">{ts('items.burnTest.title')} · {ts('items.burnTest.subtitle')}</span>
+          <span className="mt-1 block text-sm leading-snug text-fg-muted">{ts('items.burnTest.body')}</span>
+        </span>
+        <span aria-hidden className="shrink-0 text-xl text-primary">→</span>
       </Link>
       {groups.map(({ c, items }) => (
         <section key={c} id={`cat-${c}`} aria-labelledby={`cat-${c}-h`} className="scroll-mt-24">

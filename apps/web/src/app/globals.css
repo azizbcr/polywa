@@ -300,10 +300,18 @@ html.calm-motion .dsc-fill { animation: none; background-position: 0 0; }
 html.calm-motion .dsc-pen { display: none; }
 @media (forced-colors: active) { .dsc-fill { background: none; color: CanvasText; } }
 
-/* Scroll story (components/brand/ScrollStory): the pinned phone swaps screens with a vertical wipe. */
-.story-screen { clip-path: inset(0 0 100% 0); transition: clip-path var(--dur-3) var(--ease-out); }
-.story-screen[data-on] { clip-path: inset(0); z-index: 1; }
-@media (prefers-reduced-motion: reduce) { .story-screen { transition: opacity var(--dur-2) linear; clip-path: none; opacity: 0; } .story-screen[data-on] { opacity: 1; } }
+/* Scroll story (components/brand/ScrollStory): the pinned phone keeps its frame; inside it, the next chapter's
+   screen pushes in from the right like a new page (from the left when scrolling back up). */
+.story-screen { position: absolute; inset: 0; transform: translate3d(100%, 0, 0); visibility: hidden; transition: transform var(--dur-3) var(--ease-out), visibility 0s linear var(--dur-3); }
+.story-screen[data-pos="past"] { transform: translate3d(-28%, 0, 0); }
+.story-screen[data-pos="on"] { transform: none; visibility: visible; z-index: 1; transition: transform var(--dur-3) var(--ease-out), visibility 0s; }
+@media (prefers-reduced-motion: reduce) {
+  .story-screen, .story-screen[data-pos="past"] { transform: none; opacity: 0; transition: opacity var(--dur-2) linear, visibility 0s linear var(--dur-2); }
+  .story-screen[data-pos="on"] { opacity: 1; transition: opacity var(--dur-2) linear, visibility 0s; }
+}
+/* PhoneDemo: 1 app point = var(--u); dimmed layer on the page a push covers. */
+.phone-demo { --u: calc(100cqw / 390); }
+.phone-demo-scr::after { content: ""; position: absolute; inset: 0; z-index: 3; background: #000; opacity: var(--dim, 0); pointer-events: none; }
 
 /* Cross-document view transition to the personal page (/azizbicer opts in too; shared name cv-window). */
 @view-transition { navigation: auto; }
@@ -316,3 +324,51 @@ html.calm-motion [data-in] > .recorder-line { transition: none; }
 .axis-line { transform: scaleX(0); transform-origin: left; }
 [data-in] .axis-line { transform: scaleX(1); transition: transform 1.4s var(--ease-in-out); }
 html.calm-motion [data-in] .axis-line { transition: none; }
+
+/* Photographs (components/photo): when the figure scrolls in, each picture settles from a slight zoom and
+   its frame opens from an inset. Never fully hidden, so a page without JS still shows every photo. */
+.photo-wipe .photo-img { transform: scale(1.06); clip-path: inset(6% 6% 6% 6%); transition: transform var(--dur-4) var(--ease-out), clip-path var(--dur-4) var(--ease-out); }
+.photo-wipe[data-in] .photo-img { transform: scale(1); clip-path: inset(0 0 0 0); }
+.photo-wipe[data-in] li:nth-child(2) .photo-img { transition-delay: 80ms; }
+.photo-wipe[data-in] li:nth-child(3) .photo-img { transition-delay: 160ms; }
+.photo-wipe[data-in] li:nth-child(4) .photo-img { transition-delay: 240ms; }
+.photo-wipe[data-in] li:nth-child(5) .photo-img { transition-delay: 320ms; }
+.photo-wipe[data-in] .group:hover .photo-img { transform: scale(1.03); transition-delay: 0ms; transition-duration: var(--dur-3); }
+html.calm-motion .photo-wipe .photo-img { transform: none; clip-path: none; transition: none; }
+
+/* Slow push-in on photographs (Ken Burns): uses the separate `scale` property so it composes with the
+   reveal's transform, and runs on the compositor. Stops only under the site's calm-motion switch. */
+@keyframes kb { from { scale: 1; } to { scale: 1.09; } }
+.kb { animation: kb 24s ease-in-out infinite alternate; will-change: scale; }
+html.calm-motion .kb { animation: none; }
+
+/* Home site index (components/brand/SiteIndex). Scroll-in: the group's heavy rule draws, then each row's
+   rule is ruled in turn and its text wipes in behind it (--g group, --i row in group). Hover/focus on wide
+   screens: an ink panel with the section's photo wipes across the row; text turns white, arrow slides in.
+   Teaching-style motion: plays under reduced motion like the readout; html.calm-motion shows the end state. */
+.sidx { --sd: calc(var(--g, 0) * 140ms); }
+.sidx-rule, .sidx-line { transform: scaleX(0); transform-origin: left; }
+.sidx-title, .sidx-body { clip-path: inset(0 100% 0 0); }
+.sidx[data-in] .sidx-rule { transform: scaleX(1); transition: transform 0.9s var(--ease-in-out) var(--sd); }
+.sidx[data-in] .sidx-line { transform: scaleX(1); transition: transform 0.7s var(--ease-out) calc(var(--sd) + 250ms + var(--i) * 80ms); }
+.sidx[data-in] .sidx-title, .sidx[data-in] .sidx-body { clip-path: inset(0 -1rem 0 0); transition: clip-path 0.7s var(--ease-out) calc(var(--sd) + 320ms + var(--i) * 80ms), color var(--dur-2), translate var(--dur-2) var(--ease-out); }
+.sidx[data-in] .sidx-body { transition-delay: calc(var(--sd) + 420ms + var(--i) * 80ms), 0s, 0s; }
+.sidx-row:has(.sidx-link:hover) .sidx-line { background: var(--pw-primary, currentColor); }
+.sidx-arr { display: inline-block; transition: opacity var(--dur-2), translate var(--dur-2) var(--ease-out); }
+.sidx-link:active { background: var(--pw-surface, transparent); }
+@media (min-width: 1024px) {
+  .sidx-arr { opacity: 0; translate: -0.5rem 0; }
+  .sidx-panel { clip-path: inset(0 100% 0 0); transition: clip-path var(--dur-3) var(--ease-out); }
+  .sidx-photo { scale: 1.12; transition: scale 1.2s var(--ease-out); }
+  .sidx-n, .sidx-body { transition: color var(--dur-2); }
+  .sidx-link:hover .sidx-panel, .sidx-link:focus-visible .sidx-panel { clip-path: inset(0); }
+  .sidx-link:hover .sidx-photo, .sidx-link:focus-visible .sidx-photo { scale: 1; }
+  .sidx-link:hover .sidx-title, .sidx-link:focus-visible .sidx-title { color: #fff; translate: 0.5rem 0; }
+  .sidx-link:hover .sidx-arr, .sidx-link:focus-visible .sidx-arr { opacity: 1; translate: 0 0; color: #F7782A; }
+  .sidx-link:hover .sidx-n, .sidx-link:focus-visible .sidx-n { color: #F7782A; }
+  .sidx-link:hover .sidx-body, .sidx-link:focus-visible .sidx-body { color: rgb(255 255 255 / 0.82); translate: 0.5rem 0; }
+  .sidx-link:active { background: transparent; }
+}
+html.calm-motion .sidx-rule, html.calm-motion .sidx-line { transform: none; transition: none; }
+html.calm-motion .sidx-title, html.calm-motion .sidx-body { clip-path: none; }
+html.calm-motion .sidx-photo { scale: 1; }

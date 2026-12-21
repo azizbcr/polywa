@@ -2,13 +2,15 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { GLOSSARY, POLYMER_INDEX, PROCESS_DEFECTS, TEST_METHODS } from '@polywa/content';
 import { CALCULATORS } from '@polywa/calc';
 import { Link } from '@/i18n/navigation';
-import { SectionIndex } from '@/components/layout/SectionIndex';
+import { SiteIndex } from '@/components/brand/SiteIndex';
 import { pageMeta } from '@/lib/seo';
 import { HeroDsc, type HeroCopy } from '@/components/brand/HeroDsc';
 import { FieldLog, type LogEntry } from '@/components/brand/FieldLog';
 import { ScrollStory, type Chapter } from '@/components/brand/ScrollStory';
 import { Reveal } from '@/components/brand/Reveal';
 import { Odometer } from '@/components/brand/Odometer';
+import { PhotoField, type FieldTile } from '@/components/photo/PhotoField';
+import { PhotoBand } from '@/components/photo/PhotoBand';
 
 export const revalidate = 3600;
 
@@ -29,7 +31,7 @@ const COUNTS = {
 };
 
 /**
- * Home, three acts: the DSC hero (what Polywa is, in one image), one shift's questions and the tools that
+ * Home, three acts: the DSC hero (what Polywa is, in one image), the questions people who work with polymers ask and the tools that
  * answer them (why it exists), and the app itself told by scrolling (what is inside). Then the readout of
  * what the library holds and the site index.
  */
@@ -43,13 +45,20 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const fill = (s: string) => s.replace(/\{(\w+)\}/g, (m, k: string) => (k in COUNTS ? String(COUNTS[k as keyof typeof COUNTS]) : m));
   const log = (t.raw('log.entries') as LogEntry[]).map((e) => ({ ...e, a: fill(e.a) }));
   const chapters = (t.raw('story.chapters') as Chapter[]).map((c) => ({ ...c, title: fill(c.title), body: fill(c.body) }));
+  const field: FieldTile[] = ([
+    ['injection', 'injectionOperator', '/processes/injection-molding', '50% 40%', 'inject'],
+    ['extrusion', 'corrugatedPipes', '/processes/extrusion', undefined, 'extrude'],
+    ['lab', 'labScientist', '/test-methods', '60% 50%', 'lab'],
+    ['quality', 'caliper', '/quality', undefined, 'quality'],
+    ['recycling', 'petBales', '/recycling', undefined, 'recycle'],
+  ] as const).map(([key, photo, href, position, video]) => ({ key, photo, href, position, video, title: t(`field.tiles.${key}.title`), body: t(`field.tiles.${key}.body`) }));
   const h2 = 'font-display text-[2.25rem] font-extrabold leading-[1.02] text-fg lg:text-[3.5rem]';
 
   return (
     <div className="space-y-24 lg:space-y-36">
       <HeroDsc copy={hero} />
 
-      {/* Act 2: a shift's questions. Header is split: claim left, how to read the log right. */}
+      {/* Act 2: six questions people ask. Header is split: claim left, how to read the log right. */}
       <section aria-labelledby="log-h">
         <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
           <h2 id="log-h" className={`wide ${h2}`}>{t('log.title')}</h2>
@@ -59,6 +68,21 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <FieldLog entries={log} open={t('log.open')} />
         </div>
         <p className="mt-4 border-t border-border pt-4 font-mono text-xs text-fg-muted">{t('log.note')}</p>
+      </section>
+
+      {/* From the floor: the places the sections come from, as photographs that open them. */}
+      <section aria-labelledby="field-h">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+          <div>
+            <p className="font-mono text-sm text-fg-muted">{t('field.kicker')}</p>
+            <h2 id="field-h" className={`wide mt-3 ${h2}`}>{t('field.title')}</h2>
+          </div>
+          <p className="max-w-[48ch] text-lead leading-relaxed text-fg-muted">{t('field.lead')}</p>
+        </div>
+        <div className="mt-12">
+          <PhotoField tiles={field} />
+        </div>
+        <p className="mt-4 border-t border-border pt-4 font-mono text-xs text-fg-muted">{t('field.note')}</p>
       </section>
 
       {/* Act 3: what is inside the app, by scrolling. */}
@@ -71,6 +95,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <ScrollStory chapters={chapters} />
         </div>
       </section>
+
+      <PhotoBand photo="petBales" video="band" caption={t('band.caption')} tall />
 
       {/* Readout: what the library holds, rolled in like counters on a test machine. Real counts only. */}
       <section aria-labelledby="ro-h" className="mx-[calc(50%-50vw)] border-y border-border bg-surface">
@@ -99,7 +125,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <p className="max-w-[48ch] text-lead leading-relaxed text-fg-muted">{t('index.lead')}</p>
         </div>
         <div className="mt-10">
-          <SectionIndex variant="page" />
+          <SiteIndex />
         </div>
       </section>
 

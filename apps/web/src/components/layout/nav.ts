@@ -40,6 +40,7 @@ export const SECTION_GROUPS = [
     { key: 'processes', href: '/processes', count: 'processes' },
     { key: 'troubleshooting', href: '/processes/troubleshooting', count: 'defects' },
     { key: 'testing', href: '/test-methods', count: 'tests' },
+    { key: 'burnTest', href: '/plastic-id' },
     { key: 'quality', href: '/quality' },
   ] },
   { key: 'tools', items: [
@@ -61,6 +62,7 @@ export const STRIP = [
   { key: 'processes', href: '/processes', from: 'md' },
   { key: 'troubleshooting', href: '/processes/troubleshooting', from: 'lg' },
   { key: 'testing', href: '/test-methods', from: 'lg' },
+  { key: 'burnTest', href: '/plastic-id', from: 'xl' },
   { key: 'quality', href: '/quality', from: 'xl' },
   { key: 'about', href: '/about', from: 'xl' },
 ] as const;

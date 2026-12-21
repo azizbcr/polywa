@@ -7,7 +7,12 @@ import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
 import { TermText } from '@/components/content/TermText';
 import { ANIMATED_DEFECTS, MouldingDefectAnimation, type MouldingDefect } from '@/components/defects/MouldingDefectAnimation';
-import { defectAnimLabels, extrusionAnimLabels } from '@/components/defects/labels';
+import { defectAnimLabels, defectLabLabels, extrusionAnimLabels } from '@/components/defects/labels';
+import { CLOSEUP_DEFECTS, DefectCloseup, type CloseupDefect } from '@/components/defects/DefectCloseup';
+import { DefectLab } from '@/components/defects/DefectLab';
+import { DEFECT_LAB } from '@/components/defects/defectLab';
+import { LoopVideo } from '@/components/photo/LoopVideo';
+import { Photo } from '@/components/photo/Photo';
 import { EXTRUSION_ANIMATED, ExtrusionDefectAnimation, type ExtrusionDefect } from '@/components/defects/ExtrusionDefectAnimation';
 import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
@@ -46,12 +51,18 @@ export default async function DefectPage({ params }: Params) {
   const siblings = PROCESS_DEFECTS.filter((x) => x.process === d.process && x.slug !== d.slug);
   const testName = (s: string) => pick(TEST_METHODS.find((m) => m.slug === s)!.name, locale);
   const termName = (s: string) => pick(GLOSSARY.find((g) => g.slug === s)!.term, locale);
-  const photo = d.process === 'extrusion' ? 'productionLine' : 'moldingLine';
+  const photo = d.process === 'extrusion' ? 'corrugatedPipesRed' : 'moldedParts';
   const variant = ANIMATED_DEFECTS.find((v) => v === d.slug) as MouldingDefect | undefined;
   const xVariant = EXTRUSION_ANIMATED.find((v) => v === d.slug) as ExtrusionDefect | undefined;
   const hasAnim = Boolean(variant || xVariant);
   const animLabels = variant ? await defectAnimLabels(variant) : null;
   const xLabels = xVariant ? await extrusionAnimLabels(xVariant) : null;
+  const labVariant = CLOSEUP_DEFECTS.find((v) => v === d.slug) as CloseupDefect | undefined;
+  const lab = labVariant ? DEFECT_LAB[labVariant] : null;
+  const labLabels = labVariant ? await defectLabLabels(labVariant) : null;
+  const tl = await getTranslations('defectLab.common');
+  const tv = labVariant ? await getTranslations(`defectLab.${labVariant}` as 'defectLab.flash') : null;
+  const isCloseup = (slug: string): slug is CloseupDefect => (CLOSEUP_DEFECTS as readonly string[]).includes(slug);
   // Each section links a term once, so a reader who jumps straight to "what to try" still gets the help.
   const seenBy: Record<string, Set<string>> = {};
   const seenFor = (id: string) => (seenBy[id[0]] ??= new Set<string>([d.slug]));
@@ -61,7 +72,7 @@ export default async function DefectPage({ params }: Params) {
   return (
     <article className="space-y-12">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img {...heroImg(photo)} alt="" className="absolute inset-0 size-full object-cover opacity-25" />
+        <img {...heroImg(photo)} alt="" className="kb absolute inset-0 size-full object-cover opacity-40" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(22_25_29/0.97)_35%,rgb(22_25_29/0.75))]" />
         <div className={`relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:px-8 lg:py-14 ${hasAnim ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center' : ''}`}>
           <div>
@@ -81,6 +92,31 @@ export default async function DefectPage({ params }: Params) {
           )}
         </div>
       </header>
+
+      {labVariant && lab && labLabels && tv && (
+        <section aria-labelledby="lab" className="grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+          <div>
+            <h2 id="lab" className="font-display text-2xl font-bold text-fg">{tl('title')}</h2>
+            <p className="mt-1 text-fg-muted">{tl('lead')}</p>
+            <div className="mt-5"><DefectLab variant={labVariant} up={lab.up} labels={labLabels} /></div>
+          </div>
+          <figure>
+            <h2 className="font-display text-2xl font-bold text-fg">{tl('whereTitle')}</h2>
+            <div className="relative mt-5 aspect-[4/3] overflow-hidden rounded-lg border border-border bg-ink">
+              {lab.video ? (
+                <LoopVideo src={`/video/${lab.video}.mp4`} poster={`/video/${lab.video}.jpg`} className="size-full object-cover" />
+              ) : lab.photo ? (
+                <Photo photo={lab.photo} sizes="(min-width: 1024px) 40vw, 100vw" widths={[480, 800, 1200]} className="kb size-full object-cover" />
+              ) : null}
+              <span className="absolute left-3 top-3 rounded-sm bg-ink/85 px-2 py-1 text-xs font-semibold text-white">{tv('where')}</span>
+            </div>
+            <figcaption className="mt-3 space-y-2">
+              <p className="text-base leading-relaxed text-fg">{tv('whereText')}</p>
+              <p className="text-xs text-fg-muted">{tl('whereNote')}</p>
+            </figcaption>
+          </figure>
+        </section>
+      )}
 
       <section aria-labelledby="symptoms" className="grid gap-6 lg:grid-cols-[14rem_1fr]">
         <h2 id="symptoms" className="font-display text-2xl font-bold text-fg">{t('symptoms')}</h2>
@@ -142,9 +178,10 @@ export default async function DefectPage({ params }: Params) {
         <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {siblings.map((x) => (
             <li key={x.slug}>
-              <Link href={`/processes/troubleshooting/${x.slug}`} className="block h-full rounded-lg border border-border bg-surface p-4 hover:border-primary">
-                <span className="block font-display font-bold text-fg">{pick(x.name, locale)}</span>
-                <span className="mt-1 line-clamp-2 block text-sm text-fg-muted">{pick(x.symptoms, locale)[0]}</span>
+              <Link href={`/processes/troubleshooting/${x.slug}`} className="block h-full overflow-hidden rounded-lg border border-border bg-surface hover:border-primary">
+                {isCloseup(x.slug) && <DefectCloseup variant={x.slug} s={0.85} id={`o-${x.slug}`} />}
+                <span className="block px-4 pt-3 font-display font-bold text-fg">{pick(x.name, locale)}</span>
+                <span className="mt-1 line-clamp-2 block px-4 pb-4 text-sm text-fg-muted">{pick(x.symptoms, locale)[0]}</span>
               </Link>
             </li>
           ))}

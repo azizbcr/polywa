@@ -6,6 +6,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { LIBRARY } from '@/components/library/library';
 import { LibraryTable, type LibCopy } from '@/components/library/LibraryTable';
 import { Scale } from '@/components/library/Scale';
+import { PhotoTriptych } from '@/components/photo/PhotoBand';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -49,6 +50,15 @@ export default async function MaterialsPage({ params }: { params: Promise<{ loca
           <p className="border-l-2 border-steel pl-3 text-sm leading-relaxed text-fg-muted">{t('review')}</p>
         </div>
       </header>
+
+      <PhotoTriptych
+        items={[
+          { photo: 'masterbatch', caption: t('photos.pellets') },
+          { photo: 'moldedParts', caption: t('photos.parts') },
+          { photo: 'crates', caption: t('photos.product') },
+        ]}
+        note={t('photos.note')}
+      />
 
       <section aria-label={t('scalesLabel')} className="grid grid-cols-[minmax(0,1fr)] gap-12 border-t-2 border-fg pt-8">
         <Scale title={t('scaleRho')} unit="g/cm³ · ISO 1183" min={0.85} max={1.5} step={0.05} label={0.1} marks={rhoMarks} note={t('scaleNote')} />

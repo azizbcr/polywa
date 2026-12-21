@@ -539,6 +539,21 @@
       "hot": "Heat it",
       "relaxed": "At rest",
       "stretched": "Stretch it",
+      "follow": "The orange line is one chain; follow it.",
+      "temperature": "Temperature",
+      "strain": "Stretch",
+      "phase": {
+        "semi": {
+          "below": "Below Tm: crystals intact",
+          "band": "Around Tm: lamellae melting from the edges",
+          "above": "Past Tm: a melt, chains free"
+        },
+        "amorph": {
+          "below": "Below Tg: glassy, chains frozen",
+          "band": "Around Tg: chains loosening",
+          "above": "Past Tg: chains mobile, material soft"
+        }
+      },
       "semi": {
         "cold": "Part of the chains fold into ordered crystal layers (lamellae); the amorphous regions between them are linked by tie chains. The crystals give stiffness and chemical resistance, but the volume drops as they form, so shrinkage is high.",
         "hot": "Above the melting temperature the crystals dissolve and all chains slide past each other as random coils. Melting is sharp, so the melt turns runny at once and freezes quickly."
@@ -1153,7 +1168,21 @@
     "all": "All",
     "count": "{count} polymers",
     "empty": "No polymer matches your search.",
-    "fallback": "Showing the built-in list; the database is not reachable right now."
+    "fallback": "Showing the built-in list; the database is not reachable right now.",
+    "kicker": "{count} polymers · 6 families · ordered by how widely used",
+    "lead": "First the plastics met on the shop floor every day, then the common families and grades. Specialist types chosen for one particular job sit at the bottom; all of them are here and searchable.",
+    "orderNote": "The order is editorial: not a market statistic, but how often each one turns up in production.",
+    "band": "Coloured plastic pellets · Representative photo · Pexels",
+    "topTitle": "Most used",
+    "topLead": "From packaging to cars, the sixteen materials almost every engineer meets.",
+    "usedFor": "Where it is used",
+    "commonTitle": "Widely used",
+    "commonLead": "Sub-types of the main families, engineering and high-performance plastics, rubbers.",
+    "rareTitle": "Specialist and rarely used",
+    "rareLead": "Types chosen for a particular job and seldom seen in everyday production.",
+    "rareShow": "Show {count} polymers",
+    "rareHide": "Close the list",
+    "topTag": "Most used"
   },
   "testing2": {
     "title": "Test equipment",
@@ -1833,7 +1862,37 @@
     "mapSpecimen": "Specimen",
     "mapTests": "Tests",
     "standardsUsed": "Standards for this step",
-    "back": "Test equipment"
+    "back": "Test equipment",
+    "drawings": {
+      "title": "The specimens, dimensioned",
+      "lead": "Drawn to scale; every figure is the nominal value from the standard. For tolerances and the full set of dimensions, see the standard itself.",
+      "mm": "mm",
+      "overall": "overall length",
+      "parallel": "narrow parallel section",
+      "gauge": "gauge length",
+      "grips": "between grips",
+      "narrow": "narrow width",
+      "ends": "end width",
+      "thickness": "thickness",
+      "topView": "TOP",
+      "sideView": "SIDE",
+      "gripZone": "grip zone",
+      "flow": "flow direction (lengthwise)",
+      "square": "square plates · thickness drawn 3× larger",
+      "b2": "B2",
+      "isoA1": "ISO 527-2 type 1A = ISO 20753 type A1 (tensile bar)",
+      "isoA1Caption": "Strain is measured over the central 75 mm gauge length; the bar is clamped with 115 mm between the grips. The hatched ends sit in the grips and are not measured. Thickness 4 mm, narrow section 10 mm, ends 20 mm.",
+      "astm": "ASTM D638 type I",
+      "astmCaption": "The most common bar in the American standard: 165 mm overall, 50 mm gauge length, 13 mm narrow section. Thickness can be up to 7 mm; the side view only shows the shape.",
+      "b2Title": "B2 bar: cut from the middle of A1",
+      "b2Caption": "The flexural, Izod, Charpy and HDT bar is cut from the 80 mm narrow section of A1: 80 × 10 × 4 mm.",
+      "dTitle": "D1 / D2 square plates",
+      "dCaption": "Square plates 1 mm and 2 mm thick, for puncture impact and similar tests.",
+      "radiusNote": "The fillet radius shapes the drawing; its value is not printed.",
+      "sources": "Where the dimensions were checked",
+      "tensileLink": "Dimensioned tensile bar drawing",
+      "scale": "drawn to scale · mm"
+    }
   },
   "quality": {
     "title": "Quality management",
@@ -2110,6 +2169,11 @@
         "title": "Test methods",
         "body": "{count} tests: instrument, standard, specimen and conditioning"
       },
+      "burnTest": {
+        "title": "Plastic ID",
+        "subtitle": "Identify a plastic step by step from burn observations",
+        "body": "Identify an unknown plastic step by step from its flame, smoke, smell and drips"
+      },
       "quality": {
         "title": "Quality",
         "body": "ISO 9001, IATF 16949, 8D, FMEA and SPC with worked cases"
@@ -2193,14 +2257,14 @@
         }
       },
       "log": {
-        "title": "Six questions in one shift.",
-        "lead": "Questions asked every day in the lab and on the line. Next to each, the Polywa tool that answers it, with its formula and the standard behind it.",
+        "title": "Six questions people who work with polymers ask.",
+        "lead": "Engineer, student, quality or R&D: questions everyone who works with polymers runs into one day. Next to each, the Polywa tool that answers it, with its formula and the standard behind it.",
         "open": "open the tool",
-        "note": "Times and scenes are examples. The tools exist in the app and on this site.",
+        "note": "The questions are examples. The tools really exist in the app and on this site.",
         "entries": [
           {
-            "time": "07:40",
-            "where": "Incoming QC",
+            "time": "01",
+            "where": "Quality engineer",
             "q": "A new lot arrived. It has a certificate, but do we accept it?",
             "tool": "Incoming lot QC form",
             "a": "Supplier, lot number and date; your own result and a pass / fail mark for each check; then accept, hold or reject. The form stays on the phone and you set the limits.",
@@ -2208,9 +2272,9 @@
             "href": "/recycling/qc-form"
           },
           {
-            "time": "09:15",
-            "where": "Lab",
-            "q": "I took three cut-offs on the MFI tester. What is it in g/10 min?",
+            "time": "02",
+            "where": "Student, lab class",
+            "q": "I took three cut-offs in the MFI lab. What is the result in g/10 min?",
             "tool": "MFR calculator",
             "a": "Enter the cut masses and the cut interval; mean mass and MFR come with the steps. Conversion from MVR and melt density is there too.",
             "formula": "MFR = 600 × m̄ / t",
@@ -2218,9 +2282,9 @@
             "href": "/calculators/mfr"
           },
           {
-            "time": "11:30",
-            "where": "Lab",
-            "q": "The ash is out of the furnace. How much talc is in it?",
+            "time": "03",
+            "where": "Materials engineer",
+            "q": "The ash test is done. How much talc is in the material?",
             "tool": "Ash test and filler maths",
             "a": "The steps of the ash test from crucible preparation to the desiccator, with the usual mistakes; filler percentage and phr maths next to it.",
             "formula": "ash % = m_ash / m_sample × 100",
@@ -2228,9 +2292,9 @@
             "href": "/test-methods/ash-content"
           },
           {
-            "time": "13:50",
-            "where": "Process",
-            "q": "PA6 is out of the dryer. How much moisture is left?",
+            "time": "04",
+            "where": "Process engineer",
+            "q": "I dried the PA6. How much moisture is left?",
             "tool": "Moisture calculator",
             "a": "Moisture on wet and dry basis from the mass before and after drying, also in ppm. The water to remove to reach a target is a separate calculation.",
             "formula": "moisture % = (m₁ − m₂) / m₁ × 100",
@@ -2238,22 +2302,50 @@
             "href": "/calculators/moisture"
           },
           {
-            "time": "15:20",
-            "where": "Production",
+            "time": "05",
+            "where": "Production engineer",
             "q": "There is a sink mark on the part. Mould or material?",
             "tool": "Production defects guide",
             "a": "{defects} injection moulding and extrusion defects, each animated: how it forms, where it shows, what to check first. Causes split into process, mould and material.",
             "href": "/processes/troubleshooting"
           },
           {
-            "time": "17:05",
-            "where": "R&D",
+            "time": "06",
+            "where": "R&D and technical sales",
             "q": "The customer wants something cheaper than PC/ABS.",
             "tool": "Material recommender and comparison",
             "a": "Pick the needs (impact, heat, chemicals, transparency) and get candidates with reasons; then put two to four polymers side by side with sourced values.",
             "href": "/recommend"
           }
         ]
+      },
+      "field": {
+        "kicker": "From the floor",
+        "title": "Every section starts somewhere on the line.",
+        "lead": "The machine side, the lab, incoming inspection, the recycling yard. Polywa is ordered by the questions asked in these places.",
+        "note": "Representative videos and photographs · Pexels, Unsplash",
+        "tiles": {
+          "injection": {
+            "title": "At the injection machine",
+            "body": "Flash, sink marks, short shots. The questions asked when a part leaves the mould, and what to adjust."
+          },
+          "extrusion": {
+            "title": "On the extrusion line",
+            "body": "Pipe, profile, film. Line problems from die lines to surging."
+          },
+          "lab": {
+            "title": "In the test lab",
+            "body": "MFI, tensile, impact, DSC. Which standard, which specimen, which conditions."
+          },
+          "quality": {
+            "title": "Incoming inspection",
+            "body": "Measure, record, decide. Control plans, SPC and worked cases."
+          },
+          "recycling": {
+            "title": "In the recycling yard",
+            "body": "From bale to pellet. rPET, rPP, rHDPE and the problems recycling brings."
+          }
+        }
       },
       "story": {
         "kicker": "Inside the app",
@@ -2336,6 +2428,9 @@
           }
         ]
       },
+      "band": {
+        "caption": "Bales of PET bottles in a recycling plant warehouse. Representative footage · Pexels"
+      },
       "readout": {
         "title": "In the library right now",
         "note": "Counted from the site's own content.",
@@ -2349,7 +2444,8 @@
       },
       "index": {
         "title": "The whole site.",
-        "lead": "Every section of the app is open on the web too. Look around here before you install it."
+        "lead": "Every section of the app is open on the web too. Look around here before you install it.",
+        "count": "{n} sections"
       },
       "end": {
         "title": "Take it to the shop floor on your phone.",
@@ -2469,7 +2565,8 @@
       "more": {
         "short": "more calculators",
         "title": "{count} more calculators"
-      }
+      },
+      "band": "Calculations happen at the machine: the control panel and process settings. Representative photographs · Unsplash"
     },
     "materials": {
       "metaTitle": "Materials library: MFI, Tm, Tg and density, sourced",
@@ -2529,35 +2626,23 @@
         "todo": "[TO BE FILLED]: no sourced grade for this family yet. Talc- and CaCO₃-filled PP and similar systems will be added once read from a maker's datasheet."
       },
       "all": "All polymer identities: {count} polymers.",
-      "allCta": "Go to the polymer list"
+      "allCta": "Go to the polymer list",
+      "photos": {
+        "pellets": "Pellets: where the library starts",
+        "parts": "Moulded part",
+        "product": "Product in use",
+        "note": "Representative photographs · Unsplash"
+      }
     },
     "about": {
       "metaTitle": "About: why Polywa exists and who builds it",
-      "metaDesc": "Polywa grew out of small tools written in the quality lab of a polymer plant. Built by Aziz Ahmet Biçer, polymer materials engineer and quality engineer.",
+      "metaDesc": "Polywa gathers sourced material, processing, testing and quality knowledge for engineers, students and industry professionals who work with polymers. Built by Aziz Ahmet Biçer, polymer materials engineer and quality engineer.",
       "kicker": "About",
       "title": "An app that grew out of a notebook.",
       "origin": {
-        "p1": "The first lines of Polywa were written in a plant laboratory, next to records kept in a notebook. MFI, density and ash results from four extrusion lines went onto paper every shift, and the same sums were redone by hand every day.",
-        "p2": "First came small tools for that lab:",
-        "tools": [
-          {
-            "name": "Ash / filler log",
-            "body": "Ash measurements moved from the notebook to the computer; ash and filler content are calculated automatically, with a warning when furnace time is up."
-          },
-          {
-            "name": "DSC analysis",
-            "body": "A helper that works out polymer type and blend ratio from peak temperature and enthalpy."
-          },
-          {
-            "name": "Pallet tracking",
-            "body": "PP pallet numbers moved to one shared list on the plant's computers."
-          },
-          {
-            "name": "Blend work order",
-            "body": "Customer, lot and pallet numbers of the rows picked in the production sheet go into the work order automatically."
-          }
-        ],
-        "p3": "Polywa takes the same approach from one plant to the whole industry: answer the questions that come back every shift with their formula, units and standard, and put material knowledge in your pocket together with its source."
+        "p1": "Polywa started next to a lab notebook. MFI, density and ash results went onto paper every day, and the same sums were redone by hand every day. The questions never changed; the answers were scattered across books, datasheets and standards.",
+        "p2": "Polywa puts those answers in one place, with their sources:",
+        "p3": "The aim is simple: answer the questions that come back every day with their formula, units and standard, and put material knowledge in your pocket together with its source."
       },
       "rules": {
         "title": "Three rules the data follows.",
@@ -2579,7 +2664,7 @@
       "person": {
         "kicker": "Developer",
         "job": "Quality Engineer · Polymer Materials Engineer",
-        "p1": "Polymer Materials Engineering graduate of Bursa Technical University. Since October 2025 he has run lab testing, incoming quality control and process monitoring for four extrusion lines at a plant producing PP and engineering plastics, working with recycled PP, PA and ABS and with talc- and glass-fibre-reinforced grades.",
+        "p1": "Polymer Materials Engineering graduate of Bursa Technical University. Since October 2025 he has worked as a quality engineer at a plant producing PP and engineering plastics, on lab testing, incoming quality control and process monitoring.",
         "p2": "He checks incoming PP for foreign polymers (PE, PA) by DSC before it is released to production. As an undergraduate he led a TÜBİTAK 2209-B project on PC/ABS composites, studied with SEM, DSC, TGA, FTIR, tensile and impact tests.",
         "stdTitle": "Standards he uses every day"
       },
@@ -2629,7 +2714,8 @@
         "body": "Experience, projects, education and CV, in windows that open like a desktop. Turkish and English.",
         "aria": "Open Aziz Ahmet Biçer's personal page",
         "window": "About me"
-      }
+      },
+      "band": "A polymer lab: days spent with DSC, FTIR and the microscope. Representative photographs · Unsplash"
     },
     "download": {
       "metaTitle": "Download and contact",
@@ -2678,6 +2764,133 @@
           "need": "Add your name and a message."
         }
       }
+    }
+  },
+  "defectLab": {
+    "common": {
+      "title": "Move the setting, watch the defect",
+      "lead": "Good part on the left, your setting on the right. Move the slider: the defect grows or disappears.",
+      "good": "Good part",
+      "yours": "Your setting",
+      "s0": "Good",
+      "s1": "Borderline",
+      "s2": "Defective",
+      "note": "Qualitative: it shows the direction only, not values. The right setting depends on material, mould and machine; change one thing at a time.",
+      "whereTitle": "Where the defect forms",
+      "whereNote": "Representative image: it shows where the defect forms, not the defect itself.",
+      "preview": "Close-up preview"
+    },
+    "short-shot": {
+      "param": "Injection speed and pressure",
+      "low": "Low",
+      "high": "High",
+      "where": "Mould cavity: end of flow and thin ribs",
+      "whereText": "If the melt front freezes before it reaches the far end of the cavity or the thin ribs, the part stays incomplete."
+    },
+    "flash": {
+      "param": "Switch-over to holding",
+      "low": "Early",
+      "high": "Late",
+      "where": "Parting line, ejector pins and slides",
+      "whereText": "The faces where the mould halves meet and the gaps around moving parts; melt seeps out here when pressure beats the clamp."
+    },
+    "sink-marks": {
+      "param": "Holding pressure and time",
+      "low": "Low",
+      "high": "High",
+      "where": "Thick sections: under ribs and bosses",
+      "whereText": "Thick areas cool last; if the gate freezes early the shrinkage is not packed out and the opposite face sinks."
+    },
+    "warpage": {
+      "param": "Temperature difference between mould halves",
+      "low": "Small",
+      "high": "Large",
+      "where": "Cooling channels in the mould",
+      "whereText": "When mould halves or regions run at different temperatures, the part shrinks unevenly and bows after ejection."
+    },
+    "weld-lines": {
+      "param": "Melt temperature",
+      "low": "Low",
+      "high": "High",
+      "where": "Behind holes and obstacles",
+      "whereText": "The melt splits around a hole and meets again behind it; cold fronts fuse poorly."
+    },
+    "burn-marks": {
+      "param": "Injection speed at the end of fill",
+      "low": "Slow",
+      "high": "Fast",
+      "where": "End of flow, blind corners and vents",
+      "whereText": "Air that cannot escape and is compressed fast heats up and scorches the melt, usually in the last corner to fill."
+    },
+    "splay": {
+      "param": "Moisture in the pellets (drying)",
+      "low": "Dry",
+      "high": "Wet",
+      "where": "Dryer and feed hopper",
+      "whereText": "Hygroscopic grades (PA, PC, PET, PBT, ABS) that are not dried turn their moisture into steam in the barrel, leaving silver streaks."
+    },
+    "jetting-flow-marks": {
+      "param": "Injection speed at the start",
+      "low": "Slow",
+      "high": "Fast",
+      "where": "Gate and the open cavity in front of it",
+      "whereText": "Melt that shoots through a small gate into open cavity without touching a wall leaves a snake-like trail."
+    },
+    "brittle-parts": {
+      "param": "Melt temperature and residence time",
+      "low": "Low, short",
+      "high": "High, long",
+      "where": "Screw, barrel and dryer",
+      "whereText": "Melt that is too hot, waits too long or is wet degrades; chains get shorter and the part turns brittle."
+    },
+    "black-specks-molding": {
+      "param": "Time the barrel sits hot",
+      "low": "Short",
+      "high": "Long",
+      "where": "Screw, check ring, nozzle and hot runner",
+      "whereText": "Material stuck in dead spots degrades, then breaks off in flakes and is carried into the part."
+    },
+    "melt-fracture": {
+      "param": "Output rate",
+      "low": "Low",
+      "high": "High",
+      "where": "Die exit",
+      "whereText": "When shear stress at the die wall exceeds what the melt can take, first fine sharkskin, then gross distortion appears."
+    },
+    "die-lines": {
+      "param": "Build-up on the die lips",
+      "low": "Clean",
+      "high": "Heavy",
+      "where": "Die lips",
+      "whereText": "A nick, build-up or drool at the die lips draws a line along the product, always in the same place."
+    },
+    "surging": {
+      "param": "Uneven feeding (fines, mixed pellets, much regrind)",
+      "low": "Little",
+      "high": "A lot",
+      "where": "Feed throat and hopper",
+      "whereText": "When the hopper bridges or pellet sizes mix, the screw is fed unevenly; pressure and size rise and fall."
+    },
+    "bubbles-extrusion": {
+      "param": "Moisture in the material",
+      "low": "Dry",
+      "high": "Wet",
+      "where": "Drying, feeding and vacuum vent",
+      "whereText": "If moisture and volatiles are not removed by drying or the barrel vent, bubbles stay in the product."
+    },
+    "gels": {
+      "param": "Material held in dead spots (degraded)",
+      "low": "Little",
+      "high": "A lot",
+      "where": "Dead spots in screw, barrel and die",
+      "whereText": "Material that stays too long cross-links or degrades and comes out as small lumps with a tail in the film."
+    },
+    "dimensions-off": {
+      "param": "Mismatch between haul-off speed and output",
+      "low": "Matched",
+      "high": "Mismatched",
+      "where": "Calibrator, cooling and haul-off",
+      "whereText": "A haul-off that does not match output draws the product thinner or thicker; uneven calibrator cooling makes it oval."
     }
   }
 }

@@ -34,7 +34,7 @@ const TEST_FOR: Record<string, AnimatedTest> = {
 
 const MORPH_FOR: Record<string, MorphKind> = { amorphous: 'amorph', 'semi-crystalline': 'semi', crystallinity: 'semi', spherulite: 'semi', elastomer: 'elastomer', 'cross-linking': 'thermoset', thermoset: 'thermoset', vulcanization: 'elastomer', curing: 'thermoset' };
 const PROCESS_FOR: Record<string, string> = { 'injection-molding': 'injection-molding', gate: 'injection-molding', 'hot-runner': 'injection-molding', cushion: 'injection-molding', 'back-pressure': 'injection-molding', 'switch-over': 'injection-molding', 'ejector-pin': 'injection-molding', extruder: 'extrusion', 'screw-l-d': 'extrusion', 'die-swell': 'extrusion', 'draw-down': 'extrusion', compounding: 'twin-screw-compounding', masterbatch: 'twin-screw-compounding' };
-const PHOTO_FOR: Record<string, PhotoKey> = { polymer_science: 'molecule', thermal: 'testLab', rheology: 'granules', additives: 'masterbatch', processing: 'moldingLine', recycling: 'recyclingBales', testing: 'testLab', quality: 'productionLine' };
+const PHOTO_FOR: Record<string, PhotoKey> = { polymer_science: 'molecule', thermal: 'testLab', rheology: 'granules', additives: 'masterbatch', processing: 'injectionOperator', recycling: 'petBales', testing: 'labScientist', quality: 'caliper' };
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => GLOSSARY.map((g) => ({ locale, slug: g.slug })));
@@ -91,7 +91,7 @@ export default async function GlossaryTermPage({ params }: Params) {
     <article className="space-y-10">
       <JsonLd data={termLd} />
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img {...heroImg(photo)} alt="" className="absolute inset-0 size-full object-cover opacity-20" />
+        <img {...heroImg(photo)} alt="" className="kb absolute inset-0 size-full object-cover opacity-40" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(22_25_29/0.97)_40%,rgb(22_25_29/0.8))]" />
         <div className="relative mx-auto max-w-6xl px-4 py-10 lg:px-8 lg:py-14">
           <Link href="/glossary" className="inline-block text-sm text-teal hover:underline">← {t('title')}</Link>
@@ -137,6 +137,9 @@ export default async function GlossaryTermPage({ params }: Params) {
                   b: stretchy ? tpol('morph.stretched') : tpol('morph.hot'),
                   captionA: tpol(`morph.${morph}.cold` as 'morph.semi.cold'),
                   captionB: tpol(`morph.${morph}.hot` as 'morph.semi.hot'),
+                  follow: tpol('morph.follow'),
+                  slider: stretchy ? tpol('morph.strain') : tpol('morph.temperature'),
+                  phases: morph === 'semi' || morph === 'amorph' ? ([tpol(`morph.phase.${morph}.below` as 'morph.phase.semi.below'), tpol(`morph.phase.${morph}.band` as 'morph.phase.semi.band'), tpol(`morph.phase.${morph}.above` as 'morph.phase.semi.above')] as [string, string, string]) : undefined,
                 }}
               />
             )}

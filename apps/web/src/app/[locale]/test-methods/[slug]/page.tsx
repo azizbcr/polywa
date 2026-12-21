@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ADDITIVES, PROCESS_DEFECTS, TEST_METHODS, getTestMethod, getTestStandards } from '@polywa/content';
+import { BarFigure, TensileBarFigure } from '@/components/testing/SpecimenSheet';
 import { StandardsList } from '@/components/testing/StandardsList';
 import { routing } from '@/i18n/routing';
 import { Link } from '@/i18n/navigation';
@@ -48,7 +49,7 @@ export default async function TestMethodPage({ params }: Params) {
   return (
     <article className="space-y-12">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img {...heroImg('testLab')} alt="" className="absolute inset-0 size-full object-cover opacity-25" />
+        <img {...heroImg(m.category === 'analytical' ? 'microscope' : m.category === 'mechanical' ? 'testingMachine' : m.category === 'thermal' ? 'labBench' : 'testLab')} alt="" className="kb absolute inset-0 size-full object-cover opacity-40" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(22_25_29/0.97)_35%,rgb(22_25_29/0.75))]" />
         <div className={`relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:px-8 lg:py-14 ${anim ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center' : ''}`}>
           <div>
@@ -118,6 +119,8 @@ export default async function TestMethodPage({ params }: Params) {
                   </li>
                 ))}
               </ol>
+              {slug === 'tensile' && <TensileBarFigure />}
+              {['flexural', 'izod', 'charpy', 'hdt'].includes(slug) && <BarFigure />}
               <div className="rounded-lg border border-border bg-surface p-4">
                 <h3 className="text-sm font-semibold text-fg">{t('conditioning')}</h3>
                 <ul className="mt-2 space-y-1.5 text-base leading-relaxed text-fg">

@@ -120,7 +120,7 @@ export default async function PolymerPage({ params }: Params) {
   return (
     <article className="handoff space-y-16">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img {...heroImg(FAMILY_PHOTOS[entry?.category ?? ''] ?? 'granules')} alt="" className="absolute inset-0 size-full object-cover opacity-30" />
+        <img {...heroImg(FAMILY_PHOTOS[entry?.category ?? ''] ?? 'granules')} alt="" className="kb absolute inset-0 size-full object-cover opacity-40" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(95deg,rgb(22_25_29/0.97)_35%,rgb(22_25_29/0.62))]" />
         <div className="relative mx-auto max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
           <nav aria-label="breadcrumb" className="text-sm">
@@ -186,6 +186,9 @@ export default async function PolymerPage({ params }: Params) {
               b: stretchy ? t('morph.stretched') : t('morph.hot'),
               captionA: t(`morph.${kind}.cold` as 'morph.semi.cold'),
               captionB: t(`morph.${kind}.hot` as 'morph.semi.hot'),
+              follow: t('morph.follow'),
+              slider: stretchy ? t('morph.strain') : t('morph.temperature'),
+              phases: kind === 'semi' || kind === 'amorph' ? ([t(`morph.phase.${kind}.below` as 'morph.phase.semi.below'), t(`morph.phase.${kind}.band` as 'morph.phase.semi.band'), t(`morph.phase.${kind}.above` as 'morph.phase.semi.above')] as [string, string, string]) : undefined,
             }}
           />
         </section>

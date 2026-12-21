@@ -139,20 +139,6 @@ const tr: Copy = {
       shots: [],
     },
     {
-      id: 'pallet', group: 'plant', name: 'Palet ve Lot Takip', tag: 'Fabrika içi uygulama · Burpol', when: '2025 –',
-      problem: 'PP sevkiyatlarında son giden palet numarası Not Defteri’nde elle tutuluyordu.',
-      did: ['Ortak klasörden çalışan küçük bir takip uygulaması yazdım.', 'Tarih bazlı lot kuralı: yeni lotta sayaç 1’den başlıyor.'],
-      changed: ['Fabrikadaki bütün bilgisayarlar aynı listeyi görüyor.', `Etkisi: ${TODO}`],
-      shots: [],
-    },
-    {
-      id: 'blend', group: 'plant', name: 'Karışım İş Emri Otomasyonu', tag: 'Excel otomasyonu · Burpol', when: '2025 –',
-      problem: 'Karışım iş emri formu üretim Excel’inden elle kopyala-yapıştırla dolduruluyordu.',
-      did: ['Seçilip kopyalanan satırlardan formu dolduran bir otomasyon kurdum.', 'Müşteri, lot ve palet numaraları kendiliğinden yazılıyor; kg yapıştırılan palet sayısından hesaplanıyor.', 'Form siyah-beyaz yazdırmaya göre düzenlendi.'],
-      changed: ['Elle kopyala-yapıştır adımı kalktı.', `Form başına kazanılan süre: ${TODO}`],
-      shots: [],
-    },
-    {
       id: 'tubitak', group: 'rnd', name: 'TÜBİTAK 2209-B', tag: 'Ar-Ge projesi · proje yürütücüsü', when: '2023 – 2025',
       problem: 'Keten tohumu yağının PC/ABS sistemlerin özelliklerine etkisi. Amaç, PC/ABS parçaların işlenebilirliğini ve enerji verimliliğini artırmaktı.',
       did: ['Projeyi yürütücü olarak planladım ve deneyleri tasarladım.', 'SEM ile yüzey morfolojisi, DSC ve TGA ile termal davranış, FTIR ile kimyasal yapı, çekme ve darbe testleriyle mekanik performans inceledim.', 'Demo Plastik’teki staj döneminde başladı, bitirme projesi olarak sürdü.'],
@@ -344,20 +330,6 @@ const en: Copy = {
       problem: 'The quality lab kept its ash and filler measurements in a paper notebook.',
       did: ['I wrote a single-file app that works offline.', 'Ash % = (after burning − empty crucible) / sample × 100 is calculated as you type.', 'Shifts are told apart by row colour; furnace time turns yellow at 35–40 min and red above 40 min.', 'A machine filter (M1, M2 …) narrows past measurements.'],
       changed: ['Measurements moved from paper to the computer and can be searched back.', `Effect (errors, time): ${TODO}`],
-      shots: [],
-    },
-    {
-      id: 'pallet', group: 'plant', name: 'Pallet and Lot Tracker', tag: 'In-house tool · Burpol', when: '2025 –',
-      problem: 'For PP shipments, the last pallet number shipped was kept by hand in Notepad.',
-      did: ['I wrote a small tracker that runs from a shared folder.', 'Date-based lot rule: the counter restarts at 1 for a new lot.'],
-      changed: ['Every computer in the plant sees the same list.', `Effect: ${TODO}`],
-      shots: [],
-    },
-    {
-      id: 'blend', group: 'plant', name: 'Blend Work Order Automation', tag: 'Excel automation · Burpol', when: '2025 –',
-      problem: 'The blend work order form was filled in by copy-pasting from the production spreadsheet.',
-      did: ['I built an automation that fills the form from the rows you copy.', 'Customer, lot and pallet numbers are written for you; kg follows from the number of pallets pasted.', 'The layout is made for black-and-white printing.'],
-      changed: ['The manual copy-paste step is gone.', `Time saved per form: ${TODO}`],
       shots: [],
     },
     {

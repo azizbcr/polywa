@@ -1,12 +1,14 @@
 import Image from 'next/image';
+import type { ReactNode } from 'react';
 
 /**
  * A phone drawn in CSS around a real screenshot of the Polywa app (Flutter build, captured at 390×844 pt,
  * 2x; files in public/app/). No image of a device: the bezel, island and status bar are markup, so the
- * frame stays crisp at any size and follows the theme. `top` is the colour of the app bar so the
+ * frame stays crisp at any size and follows the theme. `children`, when given, replace the screenshot
+ * (the scroll story puts a live PhoneDemo there). `top` is the colour of the app bar so the
  * status bar blends into it, like on a real phone.
  */
-export function PhoneFrame({ src, alt, top = '#B94207', time = '07:40', priority = false, sizes = '(min-width: 1024px) 320px, 70vw', className = '' }: {
+export function PhoneFrame({ src, alt, top = '#B94207', time = '07:40', priority = false, sizes = '(min-width: 1024px) 320px, 70vw', className = '', children }: {
   src: string;
   alt: string;
   top?: string;
@@ -14,6 +16,7 @@ export function PhoneFrame({ src, alt, top = '#B94207', time = '07:40', priority
   priority?: boolean;
   sizes?: string;
   className?: string;
+  children?: ReactNode;
 }) {
   const light = top.toLowerCase() === '#ffffff' || top.toLowerCase() === '#f3f4f6';
   return (
@@ -29,7 +32,7 @@ export function PhoneFrame({ src, alt, top = '#B94207', time = '07:40', priority
         </div>
         <div aria-hidden className="absolute left-1/2 top-[1.1%] z-20 h-[3.3%] w-[30%] -translate-x-1/2 rounded-full bg-[#0B0C0E]" />
         <div className="absolute inset-x-0 bottom-0 top-[4.6%]">
-          <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />
+          {children ?? <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover object-top" />}
         </div>
       </div>
     </div>

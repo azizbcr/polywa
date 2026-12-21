@@ -18,7 +18,7 @@ export default async function CalculatorsPage({ params }: { params: Promise<{ lo
   const t = await getTranslations('calc');
   return (
     <div className="space-y-10">
-      <PageHero photo="gears" title={t('title')} lead={t('subtitle')} />
+      <PageHero photo="controlPanel" title={t('title')} lead={t('subtitle')} />
       <div className="grid gap-x-12 gap-y-10 lg:grid-cols-2">
         {GROUPS.map((g) => (
           <section key={g} aria-labelledby={`g-${g}`}>
