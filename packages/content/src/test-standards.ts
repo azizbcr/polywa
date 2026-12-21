@@ -585,3 +585,29 @@ export const SPECIMEN_MAP: { specimen: Bi<string>; tests: string[] }[] = [
   { specimen: { en: 'Flat plaques or pieces', tr: 'Düz plaka veya parçalar' }, tests: ['shore-a', 'shore-d', 'vicat', 'water-absorption', 'color-measurement', 'dma'] },
   { specimen: { en: 'Small cut pieces or granules', tr: 'Küçük kesilmiş parçalar veya granül' }, tests: ['density', 'dsc', 'tga', 'ash-content', 'ftir', 'mfi-mfr', 'moisture-content', 'rheology'] },
 ];
+
+/**
+ * Nominal dimensions (mm) used to draw the specimens on the specimen guide and the tensile page.
+ * Only values stated by the standard and confirmed in two independent places are listed here;
+ * the fillet radius is drawn but not labelled because we could not confirm it for the current editions.
+ * - ISO 527-2 type 1A = ISO 20753 type A1 (ISO 20753:2023 table 1): Shimadzu ISO 527 specification page
+ *   (l3 170, l1 80, L0 75, b1 10, b2 20, h 4, L 115) and Instron ISO 527-2 page (b1 10, h 4, preferred L0 75).
+ * - ASTM D638 type I: Shimadzu ASTM D638 page (165, 57, 50, 13, 19, 115) and Instron ASTM D638 page
+ *   (165, 57, 50, 13, 19, thickness ≤ 7).
+ * - ISO B2 bar 80 × 10 × 4 and D1/D2 plate thicknesses: see PREP_STANDARDS / SPECIMEN_PREP_STEPS above.
+ */
+export type SpecimenDims = { overall: number; parallel: number; gauge: number; narrow: number; ends: number; grips: number; thickness: string };
+export const SPECIMEN_GEOMETRY = {
+  isoA1: { overall: 170, parallel: 80, gauge: 75, narrow: 10, ends: 20, grips: 115, thickness: '4' },
+  astmTypeI: { overall: 165, parallel: 57, gauge: 50, narrow: 13, ends: 19, grips: 115, thickness: '≤ 7' },
+  isoB2: { length: 80, width: 10, thickness: 4 },
+  isoD: { d1: 1, d2: 2 },
+} as const satisfies { isoA1: SpecimenDims; astmTypeI: SpecimenDims; isoB2: object; isoD: object };
+
+/** Where the drawn dimensions were checked (spec pages of test-machine makers; standards themselves are paywalled). */
+export const SPECIMEN_GEOMETRY_SOURCES = [
+  { label: 'Shimadzu: ISO 527 specimen specs', url: 'https://ssi.shimadzu.com/products/materials-testing/uni-ttm-system/tensile-test-methods-for-plastics-iso-527-and-jis-k-7161/spec.html' },
+  { label: 'Instron: ISO 527-2', url: 'https://www.instron.com/en/testing-solutions/iso-527-2' },
+  { label: 'Shimadzu: ASTM D638 specimen specs', url: 'https://www.shimadzu.com/an/products/materials-testing/uni-ttm-system/tensile-test-methods-for-plastics-astm-d638/spec.html' },
+  { label: 'Instron: ASTM D638', url: 'https://www.instron.com/en/testing-solutions/astm-standards/astm-d638' },
+] as const;

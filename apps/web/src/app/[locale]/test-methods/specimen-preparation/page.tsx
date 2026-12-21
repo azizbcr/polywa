@@ -5,6 +5,7 @@ import { pick } from '@/lib/content/locale';
 import { pageMeta } from '@/lib/seo';
 import { PageHero } from '@/components/layout/PageHero';
 import { StandardsList } from '@/components/testing/StandardsList';
+import { SpecimenSheet } from '@/components/testing/SpecimenSheet';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -36,6 +37,9 @@ export default async function SpecimenPrepPage({ params }: { params: Promise<{ l
                   <li key={x} className="flex max-w-[56ch] gap-3 text-base leading-relaxed text-fg"><span aria-hidden className="mt-[0.6em] size-1.5 shrink-0 bg-primary" /><span>{x}</span></li>
                 ))}
               </ul>
+              {s.key === 'geometry' && (
+                <a href="#drawings" className="inline-block text-sm font-medium text-teal hover:underline">{t('drawings.title')} ↓</a>
+              )}
               {s.standards.length > 0 && (
                 <div>
                   <h3 className="mb-2 text-sm font-semibold text-fg-muted">{t('standardsUsed')}</h3>
@@ -46,6 +50,8 @@ export default async function SpecimenPrepPage({ params }: { params: Promise<{ l
           </li>
         ))}
       </ol>
+
+      <SpecimenSheet />
 
       <section aria-labelledby="map-h" className="rounded-xl border border-border bg-surface p-5 sm:p-6">
         <h2 id="map-h" className="font-display text-xl font-bold text-fg sm:text-2xl">{t('mapTitle')}</h2>
