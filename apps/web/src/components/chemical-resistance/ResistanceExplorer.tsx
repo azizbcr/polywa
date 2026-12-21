@@ -49,8 +49,15 @@ const TEXT = {
 
 const LEGEND: ResistanceVerdict[] = ['resistant', 'limited', 'depends', 'not', 'none'];
 const sourceNo = (id: string) => RESISTANCE_SOURCES.findIndex((s) => s.id === id) + 1;
-/** "conc." and "sat." are the sources' own abbreviations; only the word is translated, never the number. */
-const concLabel = (c: string, locale: Locale) => (locale === 'tr' ? c.replace('conc.', 'derişik').replace('sat.', 'doygun') : c.replace('conc.', 'concentrated').replace('sat.', 'saturated'));
+/** The sources' own words for strength; only the word is translated, never the number. */
+const CONC_WORDS: Record<string, { en: string; tr: string }> = {
+  'conc.': { en: 'concentrated', tr: 'derişik' },
+  'dil.': { en: 'dilute', tr: 'seyreltik' },
+  'sat.': { en: 'saturated', tr: 'doygun' },
+  pure: { en: 'pure', tr: 'saf' },
+  glacial: { en: 'glacial', tr: 'susuz (glasiyel)' },
+};
+const concLabel = (c: string, locale: Locale) => CONC_WORDS[c]?.[locale] ?? (locale === 'tr' ? c.replace(/(\d[\d.–]*)%/, '%$1').replace('.', ',') : c);
 const plainFormula = (f = '') => f.replace(/[₀-₉]/g, (d) => String(d.charCodeAt(0) - 0x2080));
 
 export function ResistanceExplorer({ locale, polymers }: { locale: Locale; polymers: PolymerOption[] }) {
