@@ -727,7 +727,8 @@
     "haveAccount": "Zaten hesabınız var mı?",
     "or": "veya",
     "error": "Giriş başarısız: {message}",
-    "passwordHint": "En az 8 karakter"
+    "passwordHint": "En az 8 karakter",
+    "privacyNote": "Hesap açtığınızda e-posta adresiniz ve yazdığınız ad saklanır. Ayrıntılar: <link>Gizlilik ve KVKK aydınlatma metni</link>."
   },
   "admin": {
     "title": "Yönetim",
@@ -1453,6 +1454,7 @@
     "none": "“{q}” için sonuç yok.",
     "more": "ve {count} sonuç daha",
     "kinds": {
+      "chemical": "Kimyasal dayanım",
       "polymer": "Polimerler",
       "calculator": "Hesaplayıcılar",
       "test": "Test cihazları",
@@ -1539,7 +1541,8 @@
     "note": "Değerler yön göstermek içindir. Satın aldığınız kalitenin güncel veri sayfasıyla mutlaka doğrulayın.",
     "markets": "Uygulama alanları",
     "editorial": "Nasıl çalışıyoruz",
-    "faq": "Sık sorulan sorular"
+    "faq": "Sık sorulan sorular",
+    "privacy": "Gizlilik ve KVKK"
   },
   "markets": {
     "title": "Uygulama alanları",
@@ -1617,11 +1620,11 @@
       "tag": "Gümüş çizgi"
     },
     "jetting-flow-marks": {
-      "title": "Jetting nasıl oluşur",
+      "title": "Jetleme nasıl oluşur",
       "defect": "Küçük bir girişten yüksek hızla gelen eriyik, düzgün bir cephe gibi yayılmak yerine yılan gibi fışkırır",
       "cool": "Eriyiğin geri kalanı soğumuş yılanın etrafını doldurur ama onunla tam kaynaşamaz",
       "eject": "Girişin yakınında yüzeyde dalgalı, solucan gibi bir iz kalır",
-      "tag": "Jetting"
+      "tag": "Jetleme"
     },
     "brittle-parts": {
       "title": "Kırılgan parça nasıl oluşur",
@@ -2268,6 +2271,10 @@
       "testing": {
         "title": "Test cihazları",
         "body": "{count} test: cihaz, standart, numune ve koşullandırma"
+      },
+      "chemicalResistance": {
+        "title": "Kimyasal dayanım",
+        "body": "Polimeri ve kimyasalı seç: aseton, benzin, asit ya da kostiğe dayanır mı, kaynağıyla gör"
       },
       "burnTest": {
         "title": "Plastik Tanıma",
@@ -2991,6 +2998,150 @@
       "high": "Uyumsuz",
       "where": "Kalibrasyon, soğutma ve çekici",
       "whereText": "Çekici debiye uymazsa ürün incelir veya kalınlaşır; kalibratörde dengesiz soğutma ovallik yapar."
+    }
+  },
+  "privacy": {
+    "title": "Gizlilik ve KVKK",
+    "lead": "Polywa’nın hangi kişisel veriyi, neden ve nerede tuttuğu. 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 10. maddesi kapsamında aydınlatma metnidir.",
+    "metaDesc": "Polywa’nın topladığı kişisel veriler, işleme amaçları, hukuki sebepleri, yurt dışı aktarımı, çerezler ve KVKK 11. madde haklarınız.",
+    "updated": "Son güncelleme: 22 Aralık 2026",
+    "facts": [
+      [
+        "Hesapsız kullanım",
+        "Kütüphane, hesaplayıcılar, karşılaştırma ve önerici hesap istemez."
+      ],
+      [
+        "Reklam ve izleme yok",
+        "Sitede reklam, ziyaret analizi veya izleme çerezi bulunmaz."
+      ],
+      [
+        "Veriniz satılmaz",
+        "Veriler yalnızca siteyi çalıştıran hizmet sağlayıcılara gider."
+      ]
+    ],
+    "controller": {
+      "title": "Veri sorumlusu",
+      "text": "Bu sitede işlenen kişisel verilerin veri sorumlusu aşağıdaki kişidir. Verilerinizle ilgili her soru ve başvuru için bu adrese yazabilirsiniz.",
+      "name": "Ad",
+      "mail": "E-posta"
+    },
+    "data": {
+      "title": "Hangi veriyi, neden işliyoruz",
+      "lead": "Verileri siz bir form doldurduğunuzda veya tarayıcınız siteye bağlandığında elektronik ortamda alıyoruz.",
+      "what": "Veri",
+      "why": "Amaç",
+      "basis": "Hukuki sebep",
+      "keep": "Saklama",
+      "items": [
+        {
+          "title": "Üye hesabı",
+          "what": "E-posta adresi, şifrenin geri döndürülemeyen özeti, isterseniz yazdığınız görünen ad, dil tercihi, kayıt ve giriş zamanları. Oturum kaydında IP adresi ve tarayıcı bilgisi de bulunur.",
+          "why": "Hesabı açmak, e-postanızı doğrulamak, giriş yapmanızı sağlamak ve hesabı korumak.",
+          "basis": "Üyelik sözleşmesinin kurulması ve ifası (KVKK m. 5/2‑c); hesap güvenliği için meşru menfaat (m. 5/2‑f).",
+          "keep": "Hesabınız silinene kadar."
+        },
+        {
+          "title": "Hesabınıza kaydettiğiniz formülasyonlar",
+          "what": "Formülasyonun adı, açıklaması, bileşenleri, oranları, notları ve önceki sürümleri.",
+          "why": "Çalışmanızı saklamak ve başka bir cihazdan açabilmeniz.",
+          "basis": "Üyelik sözleşmesinin ifası (m. 5/2‑c).",
+          "keep": "Siz formülasyonu silene veya hesabınız silinene kadar."
+        },
+        {
+          "title": "CV indirme formu",
+          "what": "Geliştiricinin /azizbicer sayfasında CV’yi indirirken yazdığınız ad, isterseniz şirket adı, seçilen dil, tarayıcı bilgisi ve indirme zamanı.",
+          "why": "CV’yi kimlerin indirdiğini görmek.",
+          "basis": "Veri sorumlusunun meşru menfaati (m. 5/2‑f).",
+          "keep": "Kayıt silinene kadar. Otomatik silme süresi yoktur; isterseniz kaydınızı sildirebilirsiniz."
+        },
+        {
+          "title": "Bağlantı kayıtları",
+          "what": "IP adresi, tarayıcı bilgisi, açılan sayfanın adresi ve zamanı. Arama kutusuna yazdığınız sözcük de sayfa adresinde yer alır.",
+          "why": "Sayfayı size iletmek, hataları bulmak ve siteyi kötüye kullanıma karşı korumak.",
+          "basis": "Veri sorumlusunun meşru menfaati (m. 5/2‑f).",
+          "keep": "Barındırma sağlayıcısı Vercel’in kayıt süresi kadar. Ayrı bir kopya tutmuyoruz."
+        },
+        {
+          "title": "Bize yazdığınız e-postalar",
+          "what": "Adınız, e-posta adresiniz ve mesajınız. İletişim formu mesajı sitede saklamaz, kendi e-posta uygulamanızda açar.",
+          "why": "Mesajınızı yanıtlamak ve bildirdiğiniz hatayı düzeltmek.",
+          "basis": "Veri sorumlusunun meşru menfaati (m. 5/2‑f); KVKK başvurularında hukuki yükümlülük (m. 5/2‑ç).",
+          "keep": "Konu kapanana kadar; başvuru kayıtları, yasal süreler boyunca."
+        }
+      ]
+    },
+    "device": {
+      "title": "Çerezler ve cihazınızda kalanlar",
+      "lead": "Sitede yalnızca çalışması için gereken çerezler var. Yerel depolamadaki bilgiler tarayıcınızda durur ve bize gönderilmez; tarayıcınızın site verilerini temizleyerek hepsini silebilirsiniz.",
+      "items": [
+        [
+          "Oturum çerezi (sb-…-auth-token)",
+          "Yalnızca üye girişi yaptığınızda oluşur ve oturumunuzu açık tutar. Çıkış yaptığınızda silinir; çıkış yapmazsanız en fazla 400 gün kalır."
+        ],
+        [
+          "Dil çerezi (NEXT_LOCALE)",
+          "Seçtiğiniz dili hatırlar. Tarayıcıyı kapattığınızda silinir."
+        ],
+        [
+          "Yerel depolama: tercihler",
+          "Açık veya koyu tema, birim sistemi; /azizbicer sayfasında dil, duvar kâğıdı ve CV formuna yazdığınız ad."
+        ],
+        [
+          "Yerel depolama: çalışmalarınız",
+          "Giriş yapmadan kaydettiğiniz formülasyonlar ve kalite kontrol formu. Tarayıcı verisini silerseniz bunlar da silinir."
+        ]
+      ]
+    },
+    "transfer": {
+      "title": "Kimlere ve nereye aktarılıyor",
+      "lead": "Site aşağıdaki hizmet sağlayıcılarla çalışır. Sunucuları yurt dışında olduğu için verileriniz Türkiye dışında işlenir. Bunların dışında, yetkili kurumların hukuka uygun talepleri hariç kimseyle veri paylaşmıyoruz.",
+      "items": [
+        [
+          "Vercel",
+          "Siteyi barındırır. Sunucu işlemleri ABD’de (Washington, D.C.) çalışır. Bağlantı kayıtlarını ve formlardan geçen verileri işler."
+        ],
+        [
+          "Supabase",
+          "Veritabanı ve üyelik sistemi. Hesap bilgilerini, kayıtlı formülasyonları ve CV indirme kayıtlarını saklar; doğrulama ve giriş e-postalarını gönderir."
+        ],
+        [
+          "Unsplash ve Pexels",
+          "Fotoğrafların bir kısmı doğrudan bu sitelerden yüklenir. Tarayıcınız bağlandığı için IP adresinizi ve tarayıcı bilginizi görürler."
+        ],
+        [
+          "Google",
+          "/azizbicer sayfasındaki yazı tipi Google Fonts’tan yüklenir. Bize gönderdiğiniz e-postalar da Gmail’e ulaşır."
+        ]
+      ]
+    },
+    "rights": {
+      "title": "Haklarınız",
+      "lead": "KVKK’nın 11. maddesine göre veri sorumlusuna başvurarak şunları isteyebilirsiniz:",
+      "items": [
+        "Kişisel verinizin işlenip işlenmediğini öğrenmek ve işlendiyse bilgi almak",
+        "İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek",
+        "Yurt içinde veya yurt dışında verinin aktarıldığı üçüncü kişileri bilmek",
+        "Eksik veya yanlış verinin düzeltilmesini istemek",
+        "Kanundaki şartlar çerçevesinde verinin silinmesini veya yok edilmesini istemek",
+        "Düzeltme ve silme işlemlerinin, verinin aktarıldığı üçüncü kişilere bildirilmesini istemek",
+        "Yalnızca otomatik sistemlerle yapılan analiz sonucu aleyhinize çıkan bir sonuca itiraz etmek",
+        "Kanuna aykırı işleme nedeniyle zarara uğradıysanız zararın giderilmesini istemek"
+      ]
+    },
+    "apply": {
+      "title": "Nasıl başvurursunuz",
+      "steps": [
+        "Hesabınız varsa kayıtlı e-posta adresinizden yazın. Hesabınızı ve ona bağlı bütün kayıtları sildirmek için de aynı adrese yazmanız yeterli.",
+        "Resmî KVKK başvurusunda adınız, soyadınız, T.C. kimlik numaranız (yabancıysanız uyruğunuz ve pasaport numaranız), tebligat adresiniz ve talebiniz bulunmalıdır. Kimlik fotokopisi göndermeyin.",
+        "Başvurunuz en geç 30 gün içinde, kural olarak ücretsiz sonuçlandırılır.",
+        "Yanıt gelmezse, yetersiz kalırsa veya talebiniz reddedilirse, yanıtı öğrendiğiniz günden itibaren 30 gün, her durumda başvurudan itibaren 60 gün içinde Kişisel Verileri Koruma Kurulu’na şikâyette bulunabilirsiniz."
+      ],
+      "write": "E-posta yazın",
+      "board": "Kişisel Verileri Koruma Kurumu"
+    },
+    "changes": {
+      "title": "Değişiklikler",
+      "text": "Sitenin topladığı veri değiştiğinde bu metin de güncellenir ve üstteki tarih değişir."
     }
   }
 }
