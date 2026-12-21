@@ -1168,7 +1168,21 @@
     "all": "Tümü",
     "count": "{count} polimer",
     "empty": "Aramana uyan polimer yok.",
-    "fallback": "Yerleşik liste gösteriliyor; veritabanına şu an ulaşılamıyor."
+    "fallback": "Yerleşik liste gösteriliyor; veritabanına şu an ulaşılamıyor.",
+    "kicker": "{count} polimer · 6 aile · kullanım yaygınlığına göre sıralı",
+    "lead": "Önce sahada her gün karşılaşılan plastikler, sonra yaygın aileler ve grade’ler. Belirli bir iş için seçilen özel türler en altta; hepsi burada, aramayla da bulunur.",
+    "orderNote": "Sıralama editoryaldir: pazar istatistiği değil, üretimde ne kadar sık karşılaşıldığına göre.",
+    "band": "Renkli plastik granüller · Fotoğraf temsilidir · Pexels",
+    "topTitle": "En çok kullanılanlar",
+    "topLead": "Ambalajdan otomotive, neredeyse her mühendisin karşılaştığı on altı malzeme.",
+    "usedFor": "Nerede kullanılır",
+    "commonTitle": "Yaygın kullanılanlar",
+    "commonLead": "Ana ailelerin alt türleri, mühendislik ve yüksek performans plastikleri, kauçuklar.",
+    "rareTitle": "Özel ve az kullanılanlar",
+    "rareLead": "Belirli bir iş için seçilen, günlük üretimde nadir görülen türler.",
+    "rareShow": "{count} polimeri göster",
+    "rareHide": "Listeyi kapat",
+    "topTag": "Çok kullanılan"
   },
   "testing2": {
     "title": "Test cihazları",

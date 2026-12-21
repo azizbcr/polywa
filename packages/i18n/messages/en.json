@@ -1168,7 +1168,21 @@
     "all": "All",
     "count": "{count} polymers",
     "empty": "No polymer matches your search.",
-    "fallback": "Showing the built-in list; the database is not reachable right now."
+    "fallback": "Showing the built-in list; the database is not reachable right now.",
+    "kicker": "{count} polymers · 6 families · ordered by how widely used",
+    "lead": "First the plastics met on the shop floor every day, then the common families and grades. Specialist types chosen for one particular job sit at the bottom; all of them are here and searchable.",
+    "orderNote": "The order is editorial: not a market statistic, but how often each one turns up in production.",
+    "band": "Coloured plastic pellets · Representative photo · Pexels",
+    "topTitle": "Most used",
+    "topLead": "From packaging to cars, the sixteen materials almost every engineer meets.",
+    "usedFor": "Where it is used",
+    "commonTitle": "Widely used",
+    "commonLead": "Sub-types of the main families, engineering and high-performance plastics, rubbers.",
+    "rareTitle": "Specialist and rarely used",
+    "rareLead": "Types chosen for a particular job and seldom seen in everyday production.",
+    "rareShow": "Show {count} polymers",
+    "rareHide": "Close the list",
+    "topTag": "Most used"
   },
   "testing2": {
     "title": "Test equipment",
