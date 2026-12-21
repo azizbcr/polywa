@@ -9,6 +9,8 @@ import { FieldLog, type LogEntry } from '@/components/brand/FieldLog';
 import { ScrollStory, type Chapter } from '@/components/brand/ScrollStory';
 import { Reveal } from '@/components/brand/Reveal';
 import { Odometer } from '@/components/brand/Odometer';
+import { PhotoField, type FieldTile } from '@/components/photo/PhotoField';
+import { PhotoBand } from '@/components/photo/PhotoBand';
 
 export const revalidate = 3600;
 
@@ -43,6 +45,13 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const fill = (s: string) => s.replace(/\{(\w+)\}/g, (m, k: string) => (k in COUNTS ? String(COUNTS[k as keyof typeof COUNTS]) : m));
   const log = (t.raw('log.entries') as LogEntry[]).map((e) => ({ ...e, a: fill(e.a) }));
   const chapters = (t.raw('story.chapters') as Chapter[]).map((c) => ({ ...c, title: fill(c.title), body: fill(c.body) }));
+  const field: FieldTile[] = ([
+    ['injection', 'injectionOperator', '/processes/injection-molding', '50% 40%'],
+    ['extrusion', 'corrugatedPipes', '/processes/extrusion', undefined],
+    ['lab', 'labScientist', '/test-methods', '60% 50%'],
+    ['quality', 'caliper', '/quality', undefined],
+    ['recycling', 'petBales', '/recycling', undefined],
+  ] as const).map(([key, photo, href, position]) => ({ key, photo, href, position, title: t(`field.tiles.${key}.title`), body: t(`field.tiles.${key}.body`) }));
   const h2 = 'font-display text-[2.25rem] font-extrabold leading-[1.02] text-fg lg:text-[3.5rem]';
 
   return (
@@ -61,6 +70,21 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <p className="mt-4 border-t border-border pt-4 font-mono text-xs text-fg-muted">{t('log.note')}</p>
       </section>
 
+      {/* From the floor: the places the sections come from, as photographs that open them. */}
+      <section aria-labelledby="field-h">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
+          <div>
+            <p className="font-mono text-sm text-fg-muted">{t('field.kicker')}</p>
+            <h2 id="field-h" className={`wide mt-3 ${h2}`}>{t('field.title')}</h2>
+          </div>
+          <p className="max-w-[48ch] text-lead leading-relaxed text-fg-muted">{t('field.lead')}</p>
+        </div>
+        <div className="mt-12">
+          <PhotoField tiles={field} />
+        </div>
+        <p className="mt-4 border-t border-border pt-4 font-mono text-xs text-fg-muted">{t('field.note')}</p>
+      </section>
+
       {/* Act 3: what is inside the app, by scrolling. */}
       <section aria-labelledby="story-h">
         <div className="max-w-3xl">
@@ -71,6 +95,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <ScrollStory chapters={chapters} />
         </div>
       </section>
+
+      <PhotoBand photo="lineBright" caption={t('band.caption')} tall />
 
       {/* Readout: what the library holds, rolled in like counters on a test machine. Real counts only. */}
       <section aria-labelledby="ro-h" className="mx-[calc(50%-50vw)] border-y border-border bg-surface">

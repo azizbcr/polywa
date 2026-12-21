@@ -46,7 +46,7 @@ export default async function DefectPage({ params }: Params) {
   const siblings = PROCESS_DEFECTS.filter((x) => x.process === d.process && x.slug !== d.slug);
   const testName = (s: string) => pick(TEST_METHODS.find((m) => m.slug === s)!.name, locale);
   const termName = (s: string) => pick(GLOSSARY.find((g) => g.slug === s)!.term, locale);
-  const photo = d.process === 'extrusion' ? 'productionLine' : 'moldingLine';
+  const photo = d.process === 'extrusion' ? 'corrugatedPipesRed' : 'moldedParts';
   const variant = ANIMATED_DEFECTS.find((v) => v === d.slug) as MouldingDefect | undefined;
   const xVariant = EXTRUSION_ANIMATED.find((v) => v === d.slug) as ExtrusionDefect | undefined;
   const hasAnim = Boolean(variant || xVariant);
@@ -61,7 +61,7 @@ export default async function DefectPage({ params }: Params) {
   return (
     <article className="space-y-12">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img {...heroImg(photo)} alt="" className="absolute inset-0 size-full object-cover opacity-25" />
+        <img {...heroImg(photo)} alt="" className="absolute inset-0 size-full object-cover opacity-40" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(22_25_29/0.97)_35%,rgb(22_25_29/0.75))]" />
         <div className={`relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:px-8 lg:py-14 ${hasAnim ? 'lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center' : ''}`}>
           <div>

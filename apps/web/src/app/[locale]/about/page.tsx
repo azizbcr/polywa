@@ -3,6 +3,7 @@ import { pageMeta } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { Reveal } from '@/components/brand/Reveal';
 import { publicEnv } from '@/lib/env';
+import { PhotoBand } from '@/components/photo/PhotoBand';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -68,6 +69,8 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
           <p className="text-fg-muted">{t('origin.p3')}</p>
         </div>
       </header>
+
+      <PhotoBand photo="labBench" caption={t('band')} position="50% 55%" />
 
       {/* Principles: three rules the data follows, set as a numbered list on a rule, not as cards. */}
       <section aria-labelledby="pr-h" className="mx-[calc(50%-50vw)] bg-[#14171A] text-white">

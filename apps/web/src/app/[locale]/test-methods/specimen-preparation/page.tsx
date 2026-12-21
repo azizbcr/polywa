@@ -20,7 +20,7 @@ export default async function SpecimenPrepPage({ params }: { params: Promise<{ l
 
   return (
     <div className="space-y-12">
-      <PageHero photo="testLab" title={t('title')} lead={t('subtitle')} />
+      <PageHero photo="caliper" title={t('title')} lead={t('subtitle')} />
       <Link href="/test-methods" className="inline-block text-sm text-teal hover:underline">← {t('back')}</Link>
 
       <ol className="space-y-10">

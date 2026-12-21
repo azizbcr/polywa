@@ -24,7 +24,7 @@ export default async function TestEquipmentPage({ params }: { params: Promise<{ 
 
   return (
     <div className="space-y-10">
-      <PageHero photo="testLab" title={t('title')} lead={t('subtitle')} />
+      <PageHero photo="labScientist" title={t('title')} lead={t('subtitle')} />
       <nav aria-label={t('title')} className="-mx-4 flex gap-x-6 gap-y-2 overflow-x-auto border-y border-border px-4 py-3 text-sm [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0">
         {groups.map(({ c, items }) => (
           <a key={c} href={`#cat-${c}`} className="shrink-0 font-medium text-fg hover:text-primary">

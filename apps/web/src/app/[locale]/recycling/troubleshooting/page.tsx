@@ -26,7 +26,7 @@ export default async function RecyclingTroubleshootingPage({ params }: { params:
 
   return (
     <div className="space-y-10">
-      <PageHero photo="recyclingBales" title={t('troubleshooting')} lead={t('troubleshootingLead')} back={{ href: '/recycling', label: t('title') }} />
+      <PageHero photo="capsCage" title={t('troubleshooting')} lead={t('troubleshootingLead')} back={{ href: '/recycling', label: t('title') }} />
       <OpenHashDetails />
 
       <section className="space-y-2">
