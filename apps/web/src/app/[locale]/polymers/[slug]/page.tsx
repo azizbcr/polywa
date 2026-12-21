@@ -186,6 +186,7 @@ export default async function PolymerPage({ params }: Params) {
               b: stretchy ? t('morph.stretched') : t('morph.hot'),
               captionA: t(`morph.${kind}.cold` as 'morph.semi.cold'),
               captionB: t(`morph.${kind}.hot` as 'morph.semi.hot'),
+              follow: t('morph.follow'),
             }}
           />
         </section>

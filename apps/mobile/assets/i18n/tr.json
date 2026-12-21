@@ -539,6 +539,7 @@
       "hot": "Isıt",
       "relaxed": "Serbest",
       "stretched": "Ger",
+      "follow": "Turuncu çizgi tek bir zincir; onu takip edin.",
       "semi": {
         "cold": "Zincirlerin bir kısmı katlanarak düzenli kristal katmanlar (lamel) oluşturur; aradaki amorf bölgeler bağ zincirleriyle birbirine bağlanır. Kristaller rijitlik ve kimyasal dayanım verir, ama oluşurken hacim küçüldüğü için çekme yüksektir.",
         "hot": "Erime sıcaklığının üstünde kristaller çözülür ve tüm zincirler rastgele yumaklar halinde birbirinin üzerinden kayar. Erime keskindir; eriyik birden akışkanlaşır ve hızlı donar."
@@ -2110,6 +2111,11 @@
         "title": "Test cihazları",
         "body": "{count} test: cihaz, standart, numune ve koşullandırma"
       },
+      "burnTest": {
+        "title": "Plastik Tanıma",
+        "subtitle": "Yakma gözlemleriyle adım adım malzeme tanıma",
+        "body": "Bilinmeyen plastiği alev, duman, koku ve damlamadan adım adım tanı"
+      },
       "quality": {
         "title": "Kalite",
         "body": "ISO 9001, IATF 16949, 8D, FMEA ve SPC örnek vakalarla"
@@ -2193,14 +2199,14 @@
         }
       },
       "log": {
-        "title": "Bir vardiyada altı soru.",
-        "lead": "Laboratuvarda ve hatta her gün sorulan sorular. Her birinin karşısında, Polywa'da onu cevaplayan araç; formülü ve dayandığı standartla.",
+        "title": "Polimerle çalışanların sorduğu altı soru.",
+        "lead": "Mühendis, öğrenci, kalite ya da Ar-Ge: polimerle uğraşan herkesin bir gün karşısına çıkan sorular. Her birinin karşısında, Polywa'da onu cevaplayan araç; formülü ve dayandığı standartla.",
         "open": "aracı aç",
-        "note": "Saatler ve sahneler örnektir. Araçlar uygulamada ve bu sitede gerçekten var.",
+        "note": "Sorular örnektir. Araçlar uygulamada ve bu sitede gerçekten var.",
         "entries": [
           {
-            "time": "07:40",
-            "where": "Giriş kalite",
+            "time": "01",
+            "where": "Kalite mühendisi",
             "q": "Yeni lot geldi. Sertifika var ama kabul mü, red mi?",
             "tool": "Gelen lot kontrol formu",
             "a": "Tedarikçi, lot numarası ve tarih; her kontrol için kendi sonucun ve uygun / uygun değil işareti; sonunda kabul, beklet ya da reddet. Form telefonda saklanır, sınır değerleri sen girersin.",
@@ -2208,9 +2214,9 @@
             "href": "/recycling/qc-form"
           },
           {
-            "time": "09:15",
-            "where": "Laboratuvar",
-            "q": "MFI cihazından üç kesit aldım. Sonuç kaç g/10 dk?",
+            "time": "02",
+            "where": "Öğrenci, laboratuvar dersi",
+            "q": "MFI deneyinde üç kesit aldım. Sonuç kaç g/10 dk?",
             "tool": "MFR hesaplayıcı",
             "a": "Kesit kütlelerini ve kesim aralığını gir; ortalama kütle ve MFR ara adımlarıyla gelir. MVR ve eriyik yoğunluğundan dönüşüm de var.",
             "formula": "MFR = 600 × m̄ / t",
@@ -2218,9 +2224,9 @@
             "href": "/calculators/mfr"
           },
           {
-            "time": "11:30",
-            "where": "Laboratuvar",
-            "q": "Kül fırından çıktı. Talk oranı kaç?",
+            "time": "03",
+            "where": "Malzeme mühendisi",
+            "q": "Kül testi bitti. Malzemede ne kadar talk var?",
             "tool": "Kül tayini ve dolgu hesabı",
             "a": "Kroze hazırlığından desikatöre kadar kül testinin adımları ve sık yapılan hatalar; dolgu yüzdesi ve phr hesabı yanında.",
             "formula": "kül % = m_kül / m_numune × 100",
@@ -2228,9 +2234,9 @@
             "href": "/test-methods/ash-content"
           },
           {
-            "time": "13:50",
-            "where": "Proses",
-            "q": "PA6 kurutucudan çıktı. İçinde ne kadar nem kaldı?",
+            "time": "04",
+            "where": "Proses mühendisi",
+            "q": "PA6'yı kuruttum. İçinde ne kadar nem kaldı?",
             "tool": "Nem hesaplayıcı",
             "a": "Kurutma öncesi ve sonrası kütleden yaş ve kuru bazda nem, ppm olarak da. Hedef neme inmek için uzaklaştırılacak su ayrı bir hesapta.",
             "formula": "nem % = (m₁ − m₂) / m₁ × 100",
@@ -2238,22 +2244,50 @@
             "href": "/calculators/moisture"
           },
           {
-            "time": "15:20",
-            "where": "Üretim",
+            "time": "05",
+            "where": "Üretim mühendisi",
             "q": "Parçada çöküntü izi var. Kalıptan mı, malzemeden mi?",
             "tool": "Üretim hataları rehberi",
             "a": "Enjeksiyon ve ekstrüzyonun {defects} hatası, her biri canlandırmayla: nasıl oluşur, nerede görülür, önce neye bakılır. Nedenler proses, kalıp ve malzeme diye ayrılır.",
             "href": "/processes/troubleshooting"
           },
           {
-            "time": "17:05",
-            "where": "Ar-Ge",
+            "time": "06",
+            "where": "Ar-Ge ve teknik satış",
             "q": "Müşteri PC/ABS yerine daha ucuz bir seçenek soruyor.",
             "tool": "Malzeme önerici ve karşılaştırma",
             "a": "İhtiyaçları seç (darbe, ısı, kimyasal, şeffaflık), adaylar gerekçeleriyle gelsin; sonra iki ila dört polimeri kaynaklı değerleriyle yan yana koy.",
             "href": "/recommend"
           }
         ]
+      },
+      "field": {
+        "kicker": "Sahadan",
+        "title": "Her bölüm hattın bir köşesinden çıkar.",
+        "lead": "Makine başı, laboratuvar, giriş kalite, geri dönüşüm sahası. Polywa'daki bilgi bu yerlerde sorulan sorulara göre dizildi.",
+        "note": "Videolar ve fotoğraflar temsilidir · Pexels, Unsplash",
+        "tiles": {
+          "injection": {
+            "title": "Enjeksiyon makinesi başı",
+            "body": "Çapak, çökme, eksik baskı. Parça kalıptan çıktığında sorulan sorular ve ayar önerileri."
+          },
+          "extrusion": {
+            "title": "Ekstrüzyon hattı",
+            "body": "Boru, profil, film. Kalıp çizgisinden dalgalanmaya kadar hat sorunları."
+          },
+          "lab": {
+            "title": "Test laboratuvarı",
+            "body": "MFI, çekme, darbe, DSC. Hangi standart, hangi numune, hangi koşul."
+          },
+          "quality": {
+            "title": "Giriş kalite",
+            "body": "Ölç, kaydet, karar ver. Kontrol planları, SPC ve çözülmüş vaka örnekleri."
+          },
+          "recycling": {
+            "title": "Geri dönüşüm sahası",
+            "body": "Balyadan granüle. rPET, rPP, rHDPE ve geri dönüşümde çıkan sorunlar."
+          }
+        }
       },
       "story": {
         "kicker": "Uygulamanın içi",
@@ -2335,6 +2369,9 @@
             "top": "#B94207"
           }
         ]
+      },
+      "band": {
+        "caption": "PET şişe balyaları, bir geri dönüşüm tesisinin deposunda. Görüntü temsilidir · Pexels"
       },
       "readout": {
         "title": "Kütüphanede şu an",
@@ -2469,7 +2506,8 @@
       "more": {
         "short": "diğer hesap",
         "title": "Diğer {count} hesap"
-      }
+      },
+      "band": "Hesap makine başında yapılır: ayar paneli ve proses değerleri. Fotoğraflar temsilidir · Unsplash"
     },
     "materials": {
       "metaTitle": "Malzeme kütüphanesi: MFI, Tm, Tg ve yoğunluk, kaynaklı",
@@ -2514,7 +2552,8 @@
           "gf": "Cam elyaf",
           "talc": "Talk",
           "caco3": "CaCO₃",
-          "none": "Dolgusuz"
+          "none": "Dolgusuz",
+          "mineral": "Mineral"
         },
         "todo": "[DOLDURULACAK]",
         "open": "yeni sekmede açılır",
@@ -2528,7 +2567,13 @@
         "todo": "[DOLDURULACAK]: bu aile için henüz kaynaklı bir kalite yok. Talk ve CaCO₃ dolgulu PP gibi sistemler bir üretici föyünden okunduğunda eklenecek."
       },
       "all": "Tüm polimer kimlikleri: {count} polimer.",
-      "allCta": "Polimer listesine git"
+      "allCta": "Polimer listesine git",
+      "photos": {
+        "pellets": "Granül: kütüphanenin başladığı yer",
+        "parts": "Kalıplanmış parça",
+        "product": "Ürün ve kullanım",
+        "note": "Fotoğraflar temsilidir · Unsplash"
+      }
     },
     "about": {
       "metaTitle": "Hakkında: Polywa neden var, kim geliştiriyor",
@@ -2628,7 +2673,8 @@
         "body": "Deneyim, projeler, eğitim ve CV; bir masaüstü gibi açılan pencerelerde. Türkçe ve İngilizce.",
         "aria": "Aziz Ahmet Biçer'in kişisel sayfasını aç",
         "window": "Hakkımda"
-      }
+      },
+      "band": "Polimer laboratuvarı: DSC, FTIR ve mikroskopla geçen günler. Fotoğraflar temsilidir · Unsplash"
     },
     "download": {
       "metaTitle": "İndir ve iletişim",
@@ -2677,6 +2723,133 @@
           "need": "Adını ve mesajını yaz."
         }
       }
+    }
+  },
+  "defectLab": {
+    "common": {
+      "title": "Ayarı kaydır, hatayı izle",
+      "lead": "Solda doğru parça, sağda senin ayarın. Kaydırıcıyı oynat: hata büyür ya da kaybolur.",
+      "good": "Doğru parça",
+      "yours": "Senin ayarın",
+      "s0": "Doğru",
+      "s1": "Sınırda",
+      "s2": "Hatalı",
+      "note": "Nitel gösterim: yalnızca yönü gösterir, değer vermez. Doğru ayar malzemeye, kalıba ve makineye göre değişir; her seferinde tek bir ayarı değiştir.",
+      "whereTitle": "Hatanın oluştuğu yer",
+      "whereNote": "Görsel temsilidir: hatanın kendisini değil, oluştuğu bölgeyi gösterir.",
+      "preview": "Yakın plan önizleme"
+    },
+    "short-shot": {
+      "param": "Enjeksiyon hızı ve basıncı",
+      "low": "Düşük",
+      "high": "Yüksek",
+      "where": "Kalıp boşluğu: akışın sonu ve ince nervürler",
+      "whereText": "Eriyik cephesi, boşluğun en uzak ucuna ya da ince nervürlere varmadan donarsa parça eksik kalır."
+    },
+    "flash": {
+      "param": "Ütülemeye geçiş zamanı",
+      "low": "Erken",
+      "high": "Geç",
+      "where": "Kalıp ayırma çizgisi, itici pimler ve maçalar",
+      "whereText": "İki kalıp yarısının birleştiği yüzeyler ve hareketli parçaların boşlukları; basınç kapama kuvvetini aşarsa eriyik buradan sızar."
+    },
+    "sink-marks": {
+      "param": "Ütüleme basıncı ve süresi",
+      "low": "Düşük",
+      "high": "Yüksek",
+      "where": "Kalın kesitler: nervür ve bos dipleri",
+      "whereText": "Kalın bölge en son soğur; giriş erken donarsa çekme telafi edilemez ve karşı yüzey içeri çöker."
+    },
+    "warpage": {
+      "param": "İki kalıp yarısı arasındaki sıcaklık farkı",
+      "low": "Az",
+      "high": "Çok",
+      "where": "Kalıptaki soğutma kanalları",
+      "whereText": "Kalıp yarıları veya bölgeler farklı sıcaklıktaysa parça farklı çeker ve çıkarıldıktan sonra eğilir."
+    },
+    "weld-lines": {
+      "param": "Eriyik sıcaklığı",
+      "low": "Düşük",
+      "high": "Yüksek",
+      "where": "Delik ve engellerin arkası",
+      "whereText": "Eriyik bir deliğin etrafından ikiye ayrılıp arkada yeniden buluşur; cepheler soğuksa iyi kaynamaz."
+    },
+    "burn-marks": {
+      "param": "Dolumun sonundaki enjeksiyon hızı",
+      "low": "Yavaş",
+      "high": "Hızlı",
+      "where": "Akışın sonu, kör köşeler ve hava tahliyeleri",
+      "whereText": "Hava kaçamadan hızla sıkıştırılırsa ısınır ve eriyiği yakar; en çok son dolan köşede görülür."
+    },
+    "splay": {
+      "param": "Granüldeki nem (kurutma)",
+      "low": "Kuru",
+      "high": "Nemli",
+      "where": "Kurutucu ve besleme hunisi",
+      "whereText": "Nem çeken malzemeler (PA, PC, PET, PBT, ABS) iyi kurutulmazsa nem kovanda buhara döner ve yüzeyde gümüş çizgiler bırakır."
+    },
+    "jetting-flow-marks": {
+      "param": "Girişteki ilk enjeksiyon hızı",
+      "low": "Yavaş",
+      "high": "Hızlı",
+      "where": "Giriş ve önündeki açık kalıp bölgesi",
+      "whereText": "Eriyik küçük bir girişten duvara değmeden boş boşluğa fışkırırsa yılan gibi bir iz kalır."
+    },
+    "brittle-parts": {
+      "param": "Eriyik sıcaklığı ve kovanda kalma süresi",
+      "low": "Düşük, kısa",
+      "high": "Yüksek, uzun",
+      "where": "Vida, kovan ve kurutucu",
+      "whereText": "Çok sıcak veya uzun bekleyen ya da ıslak malzeme bozunur; zincirler kısalır ve parça kırılganlaşır."
+    },
+    "black-specks-molding": {
+      "param": "Sıcak kovanda bekleme süresi",
+      "low": "Kısa",
+      "high": "Uzun",
+      "where": "Vida, çek valf, meme ve sıcak yolluk",
+      "whereText": "Ölü bölgelerde takılan malzeme yanar, sonra parça parça kopup kalıba taşınır."
+    },
+    "melt-fracture": {
+      "param": "Çıkış debisi",
+      "low": "Düşük",
+      "high": "Yüksek",
+      "where": "Kalıp (die) çıkışı",
+      "whereText": "Kalıp duvarındaki kayma gerilmesi eriyiğin taşıyabileceğini aşınca önce ince köpekbalığı derisi, sonra kaba bozulma görülür."
+    },
+    "die-lines": {
+      "param": "Kalıp dudağında birikme",
+      "low": "Temiz",
+      "high": "Çok birikmiş",
+      "where": "Kalıp dudakları",
+      "whereText": "Dudaktaki çizik, birikinti veya kalıp ağzında sarkan bozunmuş malzeme ürün boyunca hep aynı yerde çizgi çizer."
+    },
+    "surging": {
+      "param": "Besleme düzensizliği (toz, karışık granül, fazla rejenere)",
+      "low": "Az",
+      "high": "Çok",
+      "where": "Besleme boğazı ve huni",
+      "whereText": "Huni köprü yapar veya granül boyutu karışırsa vida düzensiz beslenir; basınç ve ölçü dalgalanır."
+    },
+    "bubbles-extrusion": {
+      "param": "Malzemedeki nem",
+      "low": "Kuru",
+      "high": "Nemli",
+      "where": "Kurutma, besleme ve vakum havalandırma",
+      "whereText": "Nem ve uçucular kurutmayla ya da kovandaki vakum havalandırmasıyla alınmazsa üründe kabarcık kalır."
+    },
+    "gels": {
+      "param": "Ölü bölgelerde kalma (bozunmuş malzeme)",
+      "low": "Az",
+      "high": "Çok",
+      "where": "Vida, kovan ve kalıptaki ölü bölgeler",
+      "whereText": "Uzun süre kalan malzeme çapraz bağlanır veya bozunur; filmde kuyruklu küçük topaklar olarak çıkar."
+    },
+    "dimensions-off": {
+      "param": "Çekici hızı ile debi arasındaki uyumsuzluk",
+      "low": "Uyumlu",
+      "high": "Uyumsuz",
+      "where": "Kalibrasyon, soğutma ve çekici",
+      "whereText": "Çekici debiye uymazsa ürün incelir veya kalınlaşır; kalibratörde dengesiz soğutma ovallik yapar."
     }
   }
 }

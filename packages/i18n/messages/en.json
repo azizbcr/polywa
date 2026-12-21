@@ -539,6 +539,7 @@
       "hot": "Heat it",
       "relaxed": "At rest",
       "stretched": "Stretch it",
+      "follow": "The orange line is one chain; follow it.",
       "semi": {
         "cold": "Part of the chains fold into ordered crystal layers (lamellae); the amorphous regions between them are linked by tie chains. The crystals give stiffness and chemical resistance, but the volume drops as they form, so shrinkage is high.",
         "hot": "Above the melting temperature the crystals dissolve and all chains slide past each other as random coils. Melting is sharp, so the melt turns runny at once and freezes quickly."
