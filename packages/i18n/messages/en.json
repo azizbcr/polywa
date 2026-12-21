@@ -2718,5 +2718,132 @@
         }
       }
     }
+  },
+  "defectLab": {
+    "common": {
+      "title": "Move the setting, watch the defect",
+      "lead": "Good part on the left, your setting on the right. Move the slider: the defect grows or disappears.",
+      "good": "Good part",
+      "yours": "Your setting",
+      "s0": "Good",
+      "s1": "Borderline",
+      "s2": "Defective",
+      "note": "Qualitative: it shows the direction only, not values. The right setting depends on material, mould and machine; change one thing at a time.",
+      "whereTitle": "Where the defect forms",
+      "whereNote": "Representative image: it shows where the defect forms, not the defect itself.",
+      "preview": "Close-up preview"
+    },
+    "short-shot": {
+      "param": "Injection speed and pressure",
+      "low": "Low",
+      "high": "High",
+      "where": "Mould cavity: end of flow and thin ribs",
+      "whereText": "If the melt front freezes before it reaches the far end of the cavity or the thin ribs, the part stays incomplete."
+    },
+    "flash": {
+      "param": "Switch-over to holding",
+      "low": "Early",
+      "high": "Late",
+      "where": "Parting line, ejector pins and slides",
+      "whereText": "The faces where the mould halves meet and the gaps around moving parts; melt seeps out here when pressure beats the clamp."
+    },
+    "sink-marks": {
+      "param": "Holding pressure and time",
+      "low": "Low",
+      "high": "High",
+      "where": "Thick sections: under ribs and bosses",
+      "whereText": "Thick areas cool last; if the gate freezes early the shrinkage is not packed out and the opposite face sinks."
+    },
+    "warpage": {
+      "param": "Temperature difference between mould halves",
+      "low": "Small",
+      "high": "Large",
+      "where": "Cooling channels in the mould",
+      "whereText": "When mould halves or regions run at different temperatures, the part shrinks unevenly and bows after ejection."
+    },
+    "weld-lines": {
+      "param": "Melt temperature",
+      "low": "Low",
+      "high": "High",
+      "where": "Behind holes and obstacles",
+      "whereText": "The melt splits around a hole and meets again behind it; cold fronts fuse poorly."
+    },
+    "burn-marks": {
+      "param": "Injection speed at the end of fill",
+      "low": "Slow",
+      "high": "Fast",
+      "where": "End of flow, blind corners and vents",
+      "whereText": "Air that cannot escape and is compressed fast heats up and scorches the melt, usually in the last corner to fill."
+    },
+    "splay": {
+      "param": "Moisture in the pellets (drying)",
+      "low": "Dry",
+      "high": "Wet",
+      "where": "Dryer and feed hopper",
+      "whereText": "Hygroscopic grades (PA, PC, PET, PBT, ABS) that are not dried turn their moisture into steam in the barrel, leaving silver streaks."
+    },
+    "jetting-flow-marks": {
+      "param": "Injection speed at the start",
+      "low": "Slow",
+      "high": "Fast",
+      "where": "Gate and the open cavity in front of it",
+      "whereText": "Melt that shoots through a small gate into open cavity without touching a wall leaves a snake-like trail."
+    },
+    "brittle-parts": {
+      "param": "Melt temperature and residence time",
+      "low": "Low, short",
+      "high": "High, long",
+      "where": "Screw, barrel and dryer",
+      "whereText": "Melt that is too hot, waits too long or is wet degrades; chains get shorter and the part turns brittle."
+    },
+    "black-specks-molding": {
+      "param": "Time the barrel sits hot",
+      "low": "Short",
+      "high": "Long",
+      "where": "Screw, check ring, nozzle and hot runner",
+      "whereText": "Material stuck in dead spots degrades, then breaks off in flakes and is carried into the part."
+    },
+    "melt-fracture": {
+      "param": "Output rate",
+      "low": "Low",
+      "high": "High",
+      "where": "Die exit",
+      "whereText": "When shear stress at the die wall exceeds what the melt can take, first fine sharkskin, then gross distortion appears."
+    },
+    "die-lines": {
+      "param": "Build-up on the die lips",
+      "low": "Clean",
+      "high": "Heavy",
+      "where": "Die lips",
+      "whereText": "A nick, build-up or drool at the die lips draws a line along the product, always in the same place."
+    },
+    "surging": {
+      "param": "Uneven feeding (fines, mixed pellets, much regrind)",
+      "low": "Little",
+      "high": "A lot",
+      "where": "Feed throat and hopper",
+      "whereText": "When the hopper bridges or pellet sizes mix, the screw is fed unevenly; pressure and size rise and fall."
+    },
+    "bubbles-extrusion": {
+      "param": "Moisture in the material",
+      "low": "Dry",
+      "high": "Wet",
+      "where": "Drying, feeding and vacuum vent",
+      "whereText": "If moisture and volatiles are not removed by drying or the barrel vent, bubbles stay in the product."
+    },
+    "gels": {
+      "param": "Material held in dead spots (degraded)",
+      "low": "Little",
+      "high": "A lot",
+      "where": "Dead spots in screw, barrel and die",
+      "whereText": "Material that stays too long cross-links or degrades and comes out as small lumps with a tail in the film."
+    },
+    "dimensions-off": {
+      "param": "Mismatch between haul-off speed and output",
+      "low": "Matched",
+      "high": "Mismatched",
+      "where": "Calibrator, cooling and haul-off",
+      "whereText": "A haul-off that does not match output draws the product thinner or thicker; uneven calibrator cooling makes it oval."
+    }
   }
 }

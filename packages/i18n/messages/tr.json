@@ -2718,5 +2718,132 @@
         }
       }
     }
+  },
+  "defectLab": {
+    "common": {
+      "title": "Ayarı kaydır, hatayı izle",
+      "lead": "Solda doğru parça, sağda senin ayarın. Kaydırıcıyı oynat: hata büyür ya da kaybolur.",
+      "good": "Doğru parça",
+      "yours": "Senin ayarın",
+      "s0": "Doğru",
+      "s1": "Sınırda",
+      "s2": "Hatalı",
+      "note": "Nitel gösterim: yalnızca yönü gösterir, değer vermez. Doğru ayar malzemeye, kalıba ve makineye göre değişir; her seferinde tek bir ayarı değiştir.",
+      "whereTitle": "Hatanın oluştuğu yer",
+      "whereNote": "Görsel temsilidir: hatanın kendisini değil, oluştuğu bölgeyi gösterir.",
+      "preview": "Yakın plan önizleme"
+    },
+    "short-shot": {
+      "param": "Enjeksiyon hızı ve basıncı",
+      "low": "Düşük",
+      "high": "Yüksek",
+      "where": "Kalıp boşluğu: akışın sonu ve ince nervürler",
+      "whereText": "Eriyik cephesi, boşluğun en uzak ucuna ya da ince nervürlere varmadan donarsa parça eksik kalır."
+    },
+    "flash": {
+      "param": "Ütülemeye geçiş zamanı",
+      "low": "Erken",
+      "high": "Geç",
+      "where": "Kalıp ayırma çizgisi, itici pimler ve maçalar",
+      "whereText": "İki kalıp yarısının birleştiği yüzeyler ve hareketli parçaların boşlukları; basınç kapama kuvvetini aşarsa eriyik buradan sızar."
+    },
+    "sink-marks": {
+      "param": "Ütüleme basıncı ve süresi",
+      "low": "Düşük",
+      "high": "Yüksek",
+      "where": "Kalın kesitler: nervür ve bos dipleri",
+      "whereText": "Kalın bölge en son soğur; giriş erken donarsa çekme telafi edilemez ve karşı yüzey içeri çöker."
+    },
+    "warpage": {
+      "param": "İki kalıp yarısı arasındaki sıcaklık farkı",
+      "low": "Az",
+      "high": "Çok",
+      "where": "Kalıptaki soğutma kanalları",
+      "whereText": "Kalıp yarıları veya bölgeler farklı sıcaklıktaysa parça farklı çeker ve çıkarıldıktan sonra eğilir."
+    },
+    "weld-lines": {
+      "param": "Eriyik sıcaklığı",
+      "low": "Düşük",
+      "high": "Yüksek",
+      "where": "Delik ve engellerin arkası",
+      "whereText": "Eriyik bir deliğin etrafından ikiye ayrılıp arkada yeniden buluşur; cepheler soğuksa iyi kaynamaz."
+    },
+    "burn-marks": {
+      "param": "Dolumun sonundaki enjeksiyon hızı",
+      "low": "Yavaş",
+      "high": "Hızlı",
+      "where": "Akışın sonu, kör köşeler ve hava tahliyeleri",
+      "whereText": "Hava kaçamadan hızla sıkıştırılırsa ısınır ve eriyiği yakar; en çok son dolan köşede görülür."
+    },
+    "splay": {
+      "param": "Granüldeki nem (kurutma)",
+      "low": "Kuru",
+      "high": "Nemli",
+      "where": "Kurutucu ve besleme hunisi",
+      "whereText": "Nem çeken malzemeler (PA, PC, PET, PBT, ABS) iyi kurutulmazsa nem kovanda buhara döner ve yüzeyde gümüş çizgiler bırakır."
+    },
+    "jetting-flow-marks": {
+      "param": "Girişteki ilk enjeksiyon hızı",
+      "low": "Yavaş",
+      "high": "Hızlı",
+      "where": "Giriş ve önündeki açık kalıp bölgesi",
+      "whereText": "Eriyik küçük bir girişten duvara değmeden boş boşluğa fışkırırsa yılan gibi bir iz kalır."
+    },
+    "brittle-parts": {
+      "param": "Eriyik sıcaklığı ve kovanda kalma süresi",
+      "low": "Düşük, kısa",
+      "high": "Yüksek, uzun",
+      "where": "Vida, kovan ve kurutucu",
+      "whereText": "Çok sıcak veya uzun bekleyen ya da ıslak malzeme bozunur; zincirler kısalır ve parça kırılganlaşır."
+    },
+    "black-specks-molding": {
+      "param": "Sıcak kovanda bekleme süresi",
+      "low": "Kısa",
+      "high": "Uzun",
+      "where": "Vida, çek valf, meme ve sıcak yolluk",
+      "whereText": "Ölü bölgelerde takılan malzeme yanar, sonra parça parça kopup kalıba taşınır."
+    },
+    "melt-fracture": {
+      "param": "Çıkış debisi",
+      "low": "Düşük",
+      "high": "Yüksek",
+      "where": "Kalıp (die) çıkışı",
+      "whereText": "Kalıp duvarındaki kayma gerilmesi eriyiğin taşıyabileceğini aşınca önce ince köpekbalığı derisi, sonra kaba bozulma görülür."
+    },
+    "die-lines": {
+      "param": "Kalıp dudağında birikme",
+      "low": "Temiz",
+      "high": "Çok birikmiş",
+      "where": "Kalıp dudakları",
+      "whereText": "Dudaktaki çizik, birikinti veya kalıp ağzında sarkan bozunmuş malzeme ürün boyunca hep aynı yerde çizgi çizer."
+    },
+    "surging": {
+      "param": "Besleme düzensizliği (toz, karışık granül, fazla rejenere)",
+      "low": "Az",
+      "high": "Çok",
+      "where": "Besleme boğazı ve huni",
+      "whereText": "Huni köprü yapar veya granül boyutu karışırsa vida düzensiz beslenir; basınç ve ölçü dalgalanır."
+    },
+    "bubbles-extrusion": {
+      "param": "Malzemedeki nem",
+      "low": "Kuru",
+      "high": "Nemli",
+      "where": "Kurutma, besleme ve vakum havalandırma",
+      "whereText": "Nem ve uçucular kurutmayla ya da kovandaki vakum havalandırmasıyla alınmazsa üründe kabarcık kalır."
+    },
+    "gels": {
+      "param": "Ölü bölgelerde kalma (bozunmuş malzeme)",
+      "low": "Az",
+      "high": "Çok",
+      "where": "Vida, kovan ve kalıptaki ölü bölgeler",
+      "whereText": "Uzun süre kalan malzeme çapraz bağlanır veya bozunur; filmde kuyruklu küçük topaklar olarak çıkar."
+    },
+    "dimensions-off": {
+      "param": "Çekici hızı ile debi arasındaki uyumsuzluk",
+      "low": "Uyumlu",
+      "high": "Uyumsuz",
+      "where": "Kalibrasyon, soğutma ve çekici",
+      "whereText": "Çekici debiye uymazsa ürün incelir veya kalınlaşır; kalibratörde dengesiz soğutma ovallik yapar."
+    }
   }
 }

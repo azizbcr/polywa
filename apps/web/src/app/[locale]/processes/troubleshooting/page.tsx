@@ -9,6 +9,7 @@ import { pageMeta } from '@/lib/seo';
 import { PageHero } from '@/components/layout/PageHero';
 import { ANIMATED_DEFECTS, MouldingDefectAnimation, type MouldingDefect } from '@/components/defects/MouldingDefectAnimation';
 import { defectAnimLabels, extrusionAnimLabels } from '@/components/defects/labels';
+import { CLOSEUP_DEFECTS, DefectCloseup, type CloseupDefect } from '@/components/defects/DefectCloseup';
 import { EXTRUSION_ANIMATED, ExtrusionDefectAnimation, type ExtrusionDefect } from '@/components/defects/ExtrusionDefectAnimation';
 
 type Props = { params: Promise<{ locale: string }>; searchParams: Promise<{ p?: string }> };
@@ -61,10 +62,17 @@ export default async function ProcessTroubleshootingPage({ params, searchParams 
         {items.map((x) => (
           <details key={x.slug} id={x.slug} className="group scroll-mt-24 rounded-xl border border-border bg-surface px-4 open:border-primary/50">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 [&::-webkit-details-marker]:hidden">
+              <span className="flex min-w-0 items-center gap-4">
+                {(CLOSEUP_DEFECTS as readonly string[]).includes(x.slug) && (
+                  <span className="w-24 shrink-0 overflow-hidden rounded-md border border-border sm:w-36">
+                    <DefectCloseup variant={x.slug as CloseupDefect} s={0.85} id={`l-${x.slug}`} />
+                  </span>
+                )}
               <span className="min-w-0">
                 <span className="block text-xs font-semibold text-fg-muted">{processName(x.process)}</span>
                 <span className="block font-display text-lg font-bold text-fg group-hover:text-primary">{pick(x.name, locale)}</span>
                 <span className="mt-0.5 block text-sm text-fg-muted">{pick(x.symptoms, locale)[0]}</span>
+              </span>
               </span>
               <span aria-hidden className="text-xl text-fg-muted transition group-open:rotate-45">+</span>
             </summary>
