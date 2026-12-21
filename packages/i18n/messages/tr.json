@@ -2111,8 +2111,8 @@
         "body": "{count} test: cihaz, standart, numune ve koşullandırma"
       },
       "burnTest": {
-        "title": "Yakma Testi",
-        "subtitle": "Plastik Malzeme Tanıma Rehberi",
+        "title": "Plastik Tanıma",
+        "subtitle": "Yakma gözlemleriyle adım adım malzeme tanıma",
         "body": "Bilinmeyen plastiği alev, duman, koku ve damlamadan adım adım tanı"
       },
       "quality": {

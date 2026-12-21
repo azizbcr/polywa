@@ -1,4 +1,4 @@
-import { BURN_TEXT, getPolymerOverview, type BurnPolymer, type BurnWarning } from '@polywa/content';
+import { getPolymerOverview, type BurnPolymer } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
 import { Cite } from './Cite';
 
@@ -22,12 +22,6 @@ export const UI = {
     fromPage: 'Kısa açıklama ve kullanım alanları Polywa malzeme sayfasından',
     openPage: 'Malzeme sayfasını aç',
     sources: 'Kaynaklar',
-    warnTitle: 'Dikkat',
-    warn: {
-      filledPolyolefin: 'Numune batıyor ama diğer cevaplar PE/PP gösteriyor: dolgulu PP/PE olabilir (talk, kalsit, cam elyaf yoğunluğu artırır).',
-      flameRetardant: 'Numune kendiliğinden sönüyor ama diğer cevaplar PE/PP gösteriyor: alev geciktirici katkılı (ör. FR-PP) olabilir.',
-      ash: 'Söndükten sonra kül ya da iskelet kalması dolgu (talk, kalsit, cam elyaf) olduğunu düşündürür.',
-    } satisfies Record<BurnWarning, string>,
     answered: 'Cevapların',
     tieLdpeHdpe: "LDPE ile HDPE yakma testinde aynı davranır, bu yüzden eşit çıkar. Ayırmak için yoğunluğa (LDPE 0,91–0,93, HDPE 0,94–0,97 g/cm³) veya DSC'deki erime pikine (Tm) bakın.",
     noAnswers: 'Henüz yeterli cevap yok. Birkaç soruyu cevaplayınca sonuç daha anlamlı olur.',
@@ -49,12 +43,6 @@ export const UI = {
     fromPage: 'Short description and uses from the Polywa material page',
     openPage: 'Open material page',
     sources: 'Sources',
-    warnTitle: 'Watch out',
-    warn: {
-      filledPolyolefin: 'The sample sinks but the other answers point to PE/PP: it may be filled PP/PE (talc, calcite or glass fibre raise density).',
-      flameRetardant: 'The sample goes out by itself but the other answers point to PE/PP: it may be flame-retarded (e.g. FR-PP).',
-      ash: 'Ash or a skeleton left after burning suggests a filler (talc, calcite, glass fibre).',
-    } satisfies Record<BurnWarning, string>,
     answered: 'Your answers',
     tieLdpeHdpe: 'LDPE and HDPE behave the same in the burn test, so they tie. To tell them apart, check density (LDPE 0.91–0.93, HDPE 0.94–0.97 g/cm³) or the DSC melting peak (Tm).',
     noAnswers: 'Not enough answers yet. Answer a few questions for a meaningful result.',
@@ -67,7 +55,7 @@ export const fmtDensity = (p: BurnPolymer, locale: L) => {
 };
 
 /** Detail card for one polymer: used for the wizard's top result and for table rows. */
-export function PolymerCard({ p, locale, warnings = [], big = false }: { p: BurnPolymer; locale: L; warnings?: BurnWarning[]; big?: boolean }) {
+export function PolymerCard({ p, locale, big = false }: { p: BurnPolymer; locale: L; big?: boolean }) {
   const u = UI[locale];
   const ov = getPolymerOverview(p.page);
   return (
@@ -103,19 +91,6 @@ export function PolymerCard({ p, locale, warnings = [], big = false }: { p: Burn
           </dd>
         </div>
       </dl>
-      {warnings.length > 0 && (
-        <div className="border-l-4 border-primary bg-primary/8 px-4 py-3 text-sm">
-          <p className="font-semibold">{u.warnTitle}<Cite n={[2]} /></p>
-          <ul className="mt-1 list-disc space-y-1 pl-5">
-            {warnings.map((w) => <li key={w}>{u.warn[w]}</li>)}
-          </ul>
-        </div>
-      )}
-      {big && (
-        <ul className="list-disc space-y-1 pl-5 text-sm text-fg-muted">
-          {BURN_TEXT.fillers[locale].map((t) => <li key={t}>{t}</li>)}
-        </ul>
-      )}
       <Link href={`/polymers/${p.page}`} className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline dark:text-teal">
         {u.openPage} →
       </Link>

@@ -52,5 +52,5 @@ export { QUALITY_TOOLS, QUALITY_TOOL_GROUPS, getQualityTool } from './quality-to
 export type { QualityTool, QualityToolGroup, QualityWidget, QualityTable } from './quality-tools';
 export { QUALITY_CASES, FISHBONE_CATEGORIES, getQualityCase } from './quality-cases';
 export type { QualityCase, Fishbone, FishboneCategory, FishboneCause, CauseStatus, WhyChain, ParetoData, EightDStep } from './quality-cases';
-export { BURN_QUESTIONS, BURN_POLYMERS, BURN_SOURCES, BURN_TEXT, scoreBurnTest, burnWarnings } from './burn-test';
-export type { BurnQuestion, BurnQuestionKey, BurnOption, BurnScene, BurnPolymer, BurnSource, BurnAnswers, BurnScore, BurnWarning } from './burn-test';
+export { BURN_QUESTIONS, BURN_POLYMERS, BURN_SOURCES, BURN_TEXT, scoreBurnTest } from './burn-test';
+export type { BurnQuestion, BurnQuestionKey, BurnOption, BurnScene, BurnPolymer, BurnSource, BurnAnswers, BurnScore } from './burn-test';

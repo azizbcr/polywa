@@ -1,6 +1,6 @@
 'use client';
 import { useMemo, useRef, useState } from 'react';
-import { BURN_QUESTIONS, burnWarnings, scoreBurnTest, type BurnAnswers } from '@polywa/content';
+import { BURN_QUESTIONS, scoreBurnTest, type BurnAnswers } from '@polywa/content';
 import { BurnSceneSvg, BURN_CSS } from './BurnScene';
 import { Cite } from './Cite';
 import { PolymerCard, UI } from './PolymerCard';
@@ -18,7 +18,6 @@ export function BurnWizard({ locale }: { locale: L }) {
   const q = BURN_QUESTIONS[Math.min(step, N - 1)];
 
   const ranked = useMemo(() => scoreBurnTest(answers), [answers]);
-  const warnings = useMemo(() => burnWarnings(answers), [answers]);
   const answeredCount = Object.entries(answers).filter(([, v]) => v !== 'unsure' && !(Array.isArray(v) && v.length === 0)).length;
 
   const go = (n: number) => {
@@ -102,13 +101,13 @@ export function BurnWizard({ locale }: { locale: L }) {
           </div>
         </fieldset>
       ) : (
-        <Result locale={locale} ranked={ranked} warnings={warnings} answeredCount={answeredCount} answers={answers} />
+        <Result locale={locale} ranked={ranked} answeredCount={answeredCount} answers={answers} />
       )}
     </div>
   );
 }
 
-function Result({ locale, ranked, warnings, answeredCount, answers }: { locale: L; ranked: ReturnType<typeof scoreBurnTest>; warnings: ReturnType<typeof burnWarnings>; answeredCount: number; answers: BurnAnswers }) {
+function Result({ locale, ranked, answeredCount, answers }: { locale: L; ranked: ReturnType<typeof scoreBurnTest>; answeredCount: number; answers: BurnAnswers }) {
   const u = UI[locale];
   const top3 = ranked.slice(0, 3);
   const pair = new Set([top3[0].polymer.slug, top3[1].polymer.slug]);
@@ -121,7 +120,7 @@ function Result({ locale, ranked, warnings, answeredCount, answers }: { locale: 
         <div className="mt-4 border-2 border-primary p-4 sm:p-6">
           <p className="mb-3 font-mono text-4xl font-bold text-primary tnum dark:text-teal">{locale === 'tr' ? `%${top3[0].percent}` : `${top3[0].percent}%`} <span className="font-sans text-base font-semibold text-fg-muted">{u.match}</span></p>
           {tie && <p className="mb-4 bg-surface-muted px-4 py-3 text-sm">{u.tieLdpeHdpe}</p>}
-          <PolymerCard p={top3[0].polymer} locale={locale} warnings={warnings} big />
+          <PolymerCard p={top3[0].polymer} locale={locale} big />
         </div>
       </div>
       <div className="space-y-6">
