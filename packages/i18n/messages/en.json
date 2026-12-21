@@ -2400,7 +2400,8 @@
       },
       "index": {
         "title": "The whole site.",
-        "lead": "Every section of the app is open on the web too. Look around here before you install it."
+        "lead": "Every section of the app is open on the web too. Look around here before you install it.",
+        "count": "{n} sections"
       },
       "end": {
         "title": "Take it to the shop floor on your phone.",

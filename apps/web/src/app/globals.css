@@ -341,3 +341,34 @@ html.calm-motion .photo-wipe .photo-img { transform: none; clip-path: none; tran
 @keyframes kb { from { scale: 1; } to { scale: 1.09; } }
 .kb { animation: kb 24s ease-in-out infinite alternate; will-change: scale; }
 html.calm-motion .kb { animation: none; }
+
+/* Home site index (components/brand/SiteIndex). Scroll-in: the group's heavy rule draws, then each row's
+   rule is ruled in turn and its text wipes in behind it (--g group, --i row in group). Hover/focus on wide
+   screens: an ink panel with the section's photo wipes across the row; text turns white, arrow slides in.
+   Teaching-style motion: plays under reduced motion like the readout; html.calm-motion shows the end state. */
+.sidx { --sd: calc(var(--g, 0) * 140ms); }
+.sidx-rule, .sidx-line { transform: scaleX(0); transform-origin: left; }
+.sidx-title, .sidx-body { clip-path: inset(0 100% 0 0); }
+.sidx[data-in] .sidx-rule { transform: scaleX(1); transition: transform 0.9s var(--ease-in-out) var(--sd); }
+.sidx[data-in] .sidx-line { transform: scaleX(1); transition: transform 0.7s var(--ease-out) calc(var(--sd) + 250ms + var(--i) * 80ms); }
+.sidx[data-in] .sidx-title, .sidx[data-in] .sidx-body { clip-path: inset(0 -1rem 0 0); transition: clip-path 0.7s var(--ease-out) calc(var(--sd) + 320ms + var(--i) * 80ms), color var(--dur-2), translate var(--dur-2) var(--ease-out); }
+.sidx[data-in] .sidx-body { transition-delay: calc(var(--sd) + 420ms + var(--i) * 80ms), 0s, 0s; }
+.sidx-row:has(.sidx-link:hover) .sidx-line { background: var(--pw-primary, currentColor); }
+.sidx-arr { display: inline-block; transition: opacity var(--dur-2), translate var(--dur-2) var(--ease-out); }
+.sidx-link:active { background: var(--pw-surface, transparent); }
+@media (min-width: 1024px) {
+  .sidx-arr { opacity: 0; translate: -0.5rem 0; }
+  .sidx-panel { clip-path: inset(0 100% 0 0); transition: clip-path var(--dur-3) var(--ease-out); }
+  .sidx-photo { scale: 1.12; transition: scale 1.2s var(--ease-out); }
+  .sidx-n, .sidx-body { transition: color var(--dur-2); }
+  .sidx-link:hover .sidx-panel, .sidx-link:focus-visible .sidx-panel { clip-path: inset(0); }
+  .sidx-link:hover .sidx-photo, .sidx-link:focus-visible .sidx-photo { scale: 1; }
+  .sidx-link:hover .sidx-title, .sidx-link:focus-visible .sidx-title { color: #fff; translate: 0.5rem 0; }
+  .sidx-link:hover .sidx-arr, .sidx-link:focus-visible .sidx-arr { opacity: 1; translate: 0 0; color: #F7782A; }
+  .sidx-link:hover .sidx-n, .sidx-link:focus-visible .sidx-n { color: #F7782A; }
+  .sidx-link:hover .sidx-body, .sidx-link:focus-visible .sidx-body { color: rgb(255 255 255 / 0.82); translate: 0.5rem 0; }
+  .sidx-link:active { background: transparent; }
+}
+html.calm-motion .sidx-rule, html.calm-motion .sidx-line { transform: none; transition: none; }
+html.calm-motion .sidx-title, html.calm-motion .sidx-body { clip-path: none; }
+html.calm-motion .sidx-photo { scale: 1; }
