@@ -2110,6 +2110,11 @@
         "title": "Test methods",
         "body": "{count} tests: instrument, standard, specimen and conditioning"
       },
+      "burnTest": {
+        "title": "Burn Test",
+        "subtitle": "Plastic identification guide",
+        "body": "Identify an unknown plastic step by step from its flame, smoke, smell and drips"
+      },
       "quality": {
         "title": "Quality",
         "body": "ISO 9001, IATF 16949, 8D, FMEA and SPC with worked cases"
