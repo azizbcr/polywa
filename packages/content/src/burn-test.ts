@@ -399,7 +399,7 @@ export type BurnWarning = 'filledPolyolefin' | 'flameRetardant' | 'ash';
 export function burnWarnings(answers: BurnAnswers): BurnWarning[] {
   const out: BurnWarning[] = [];
   const ranked = (skip: BurnQuestionKey) =>
-    BURN_POLYMERS.map((p) => ({ p, ...scoreOne(p, answers, skip) })).sort((a, b) => b.score / (b.max || 1) - a.score / (a.max || 1))[0];
+    BURN_POLYMERS.map((p) => ({ p, ...scoreOne(p, answers, skip) })).sort((a, b) => b.score / (b.max || 1) - a.score / (a.max || 1))[0]!;
   if (answers.float === 'sinks' && PE_PP.has(ranked('float').p.slug)) out.push('filledPolyolefin');
   if (answers.remove === 'selfExt' && PE_PP.has(ranked('remove').p.slug)) out.push('flameRetardant');
   const extra = answers.extra;

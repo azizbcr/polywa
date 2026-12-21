@@ -17,18 +17,18 @@ describe('burn test guide', () => {
 
   it('the classic PE description ranks polyethylene first', () => {
     const r = scoreBurnTest(pe);
-    expect(['ldpe', 'hdpe']).toContain(r[0].polymer.slug);
-    expect(r[0].percent).toBe(100);
+    expect(['ldpe', 'hdpe']).toContain(r[0]!.polymer.slug);
+    expect(r[0]!.percent).toBe(100);
   });
 
   it('unsure answers change nothing', () => {
-    expect(scoreBurnTest({ ...pe, flame: 'unsure' })[0].percent).toBe(100);
+    expect(scoreBurnTest({ ...pe, flame: 'unsure' })[0]!.percent).toBe(100);
   });
 
   it('typical PVC, ABS and POM answers find them', () => {
-    expect(scoreBurnTest({ float: 'sinks', ignite: 'hard', remove: 'selfExt', drip: 'chars', flame: 'greenEdge', smoke: 'whiteSharp', smell: 'chlorine' })[0].polymer.slug).toBe('pvc');
-    expect(scoreBurnTest({ float: 'sinks', remove: 'continues', smoke: 'blackSoot', smell: 'rubber' })[0].polymer.slug).toBe('abs');
-    expect(scoreBurnTest({ float: 'sinks', flame: 'invisibleBlue', smell: 'formaldehyde' })[0].polymer.slug).toBe('pom');
+    expect(scoreBurnTest({ float: 'sinks', ignite: 'hard', remove: 'selfExt', drip: 'chars', flame: 'greenEdge', smoke: 'whiteSharp', smell: 'chlorine' })[0]!.polymer.slug).toBe('pvc');
+    expect(scoreBurnTest({ float: 'sinks', remove: 'continues', smoke: 'blackSoot', smell: 'rubber' })[0]!.polymer.slug).toBe('abs');
+    expect(scoreBurnTest({ float: 'sinks', flame: 'invisibleBlue', smell: 'formaldehyde' })[0]!.polymer.slug).toBe('pom');
   });
 
   it('a sinking sample that otherwise looks like PE/PP raises the filler warning', () => {
