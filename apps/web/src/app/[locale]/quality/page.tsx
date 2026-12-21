@@ -37,7 +37,7 @@ export default async function QualityPage({ params }: { params: Promise<{ locale
   return (
     <div className="space-y-14">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img {...heroImg('assemblyLine')} alt="" className="absolute inset-0 size-full object-cover opacity-40" />
+        <img {...heroImg('assemblyLine')} alt="" className="kb absolute inset-0 size-full object-cover opacity-40" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(100deg,rgb(22_25_29/0.97)_40%,rgb(22_25_29/0.7))]" />
         <div className="relative mx-auto grid max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] lg:items-center lg:px-8 lg:py-14">
           <div>

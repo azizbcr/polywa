@@ -327,3 +327,9 @@ html.calm-motion [data-in] .axis-line { transition: none; }
 .photo-wipe[data-in] li:nth-child(5) .photo-img { transition-delay: 320ms; }
 .photo-wipe[data-in] .group:hover .photo-img { transform: scale(1.03); transition-delay: 0ms; transition-duration: var(--dur-3); }
 html.calm-motion .photo-wipe .photo-img { transform: none; clip-path: none; transition: none; }
+
+/* Slow push-in on photographs (Ken Burns): uses the separate `scale` property so it composes with the
+   reveal's transform, and runs on the compositor. Stops only under the site's calm-motion switch. */
+@keyframes kb { from { scale: 1; } to { scale: 1.09; } }
+.kb { animation: kb 24s ease-in-out infinite alternate; will-change: scale; }
+html.calm-motion .kb { animation: none; }

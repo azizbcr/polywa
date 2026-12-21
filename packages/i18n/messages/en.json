@@ -2193,14 +2193,14 @@
         }
       },
       "log": {
-        "title": "Six questions in one shift.",
-        "lead": "Questions asked every day in the lab and on the line. Next to each, the Polywa tool that answers it, with its formula and the standard behind it.",
+        "title": "Six questions people who work with polymers ask.",
+        "lead": "Engineer, student, quality or R&D: questions everyone who works with polymers runs into one day. Next to each, the Polywa tool that answers it, with its formula and the standard behind it.",
         "open": "open the tool",
-        "note": "Times and scenes are examples. The tools exist in the app and on this site.",
+        "note": "The questions are examples. The tools really exist in the app and on this site.",
         "entries": [
           {
-            "time": "07:40",
-            "where": "Incoming QC",
+            "time": "01",
+            "where": "Quality engineer",
             "q": "A new lot arrived. It has a certificate, but do we accept it?",
             "tool": "Incoming lot QC form",
             "a": "Supplier, lot number and date; your own result and a pass / fail mark for each check; then accept, hold or reject. The form stays on the phone and you set the limits.",
@@ -2208,9 +2208,9 @@
             "href": "/recycling/qc-form"
           },
           {
-            "time": "09:15",
-            "where": "Lab",
-            "q": "I took three cut-offs on the MFI tester. What is it in g/10 min?",
+            "time": "02",
+            "where": "Student, lab class",
+            "q": "I took three cut-offs in the MFI lab. What is the result in g/10 min?",
             "tool": "MFR calculator",
             "a": "Enter the cut masses and the cut interval; mean mass and MFR come with the steps. Conversion from MVR and melt density is there too.",
             "formula": "MFR = 600 × m̄ / t",
@@ -2218,9 +2218,9 @@
             "href": "/calculators/mfr"
           },
           {
-            "time": "11:30",
-            "where": "Lab",
-            "q": "The ash is out of the furnace. How much talc is in it?",
+            "time": "03",
+            "where": "Materials engineer",
+            "q": "The ash test is done. How much talc is in the material?",
             "tool": "Ash test and filler maths",
             "a": "The steps of the ash test from crucible preparation to the desiccator, with the usual mistakes; filler percentage and phr maths next to it.",
             "formula": "ash % = m_ash / m_sample × 100",
@@ -2228,9 +2228,9 @@
             "href": "/test-methods/ash-content"
           },
           {
-            "time": "13:50",
-            "where": "Process",
-            "q": "PA6 is out of the dryer. How much moisture is left?",
+            "time": "04",
+            "where": "Process engineer",
+            "q": "I dried the PA6. How much moisture is left?",
             "tool": "Moisture calculator",
             "a": "Moisture on wet and dry basis from the mass before and after drying, also in ppm. The water to remove to reach a target is a separate calculation.",
             "formula": "moisture % = (m₁ − m₂) / m₁ × 100",
@@ -2238,16 +2238,16 @@
             "href": "/calculators/moisture"
           },
           {
-            "time": "15:20",
-            "where": "Production",
+            "time": "05",
+            "where": "Production engineer",
             "q": "There is a sink mark on the part. Mould or material?",
             "tool": "Production defects guide",
             "a": "{defects} injection moulding and extrusion defects, each animated: how it forms, where it shows, what to check first. Causes split into process, mould and material.",
             "href": "/processes/troubleshooting"
           },
           {
-            "time": "17:05",
-            "where": "R&D",
+            "time": "06",
+            "where": "R&D and technical sales",
             "q": "The customer wants something cheaper than PC/ABS.",
             "tool": "Material recommender and comparison",
             "a": "Pick the needs (impact, heat, chemicals, transparency) and get candidates with reasons; then put two to four polymers side by side with sourced values.",
@@ -2259,7 +2259,7 @@
         "kicker": "From the floor",
         "title": "Every section starts somewhere on the line.",
         "lead": "The machine side, the lab, incoming inspection, the recycling yard. Polywa is ordered by the questions asked in these places.",
-        "note": "Representative photographs · Unsplash",
+        "note": "Representative videos and photographs · Pexels, Unsplash",
         "tiles": {
           "injection": {
             "title": "At the injection machine",
@@ -2365,7 +2365,7 @@
         ]
       },
       "band": {
-        "caption": "A production line. Representative photographs · Unsplash"
+        "caption": "Bales of PET bottles in a recycling plant warehouse. Representative footage · Pexels"
       },
       "readout": {
         "title": "In the library right now",
