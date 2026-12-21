@@ -4,6 +4,7 @@ import { Link } from '@/i18n/navigation';
 import { pageMeta } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { publicEnv } from '@/lib/env';
+import { OWNER } from '@/lib/contact';
 import { PhoneFrame } from '@/components/brand/PhoneFrame';
 import { ContactForm, type ContactCopy } from '@/components/download/ContactForm';
 
@@ -19,7 +20,7 @@ const STORES: { key: 'ios' | 'android'; url: string | null }[] = [
   { key: 'ios', url: null },
 ];
 /** The developer's published contact address (same as on /azizbicer). */
-const CONTACT = 'azizbicer1@gmail.com';
+const CONTACT = OWNER.email;
 
 /**
  * /download: get the app, or get in touch. Character: a shipping label. Store buttons that tell the
@@ -43,7 +44,7 @@ export default async function DownloadPage({ params }: { params: Promise<{ local
     inLanguage: ['tr', 'en'],
     description: t('metaDesc'),
     url: `${site}/${locale}/download`,
-    author: { '@type': 'Person', name: 'Aziz Ahmet Biçer', url: `${site}/azizbicer` },
+    author: { '@type': 'Person', name: OWNER.name, url: `${site}/azizbicer` },
   };
 
   return (

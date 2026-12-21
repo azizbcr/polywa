@@ -117,7 +117,7 @@ export const POLYMER_PROCESSING: PolymerProcessing[] = [
     },
     tips: tips(
       [
-        'Amorphous with low shrinkage, so parts hold tight dimensions and flow lines are easy to fill.',
+        'Amorphous with low shrinkage, so parts hold tight dimensions and the mould fills easily.',
         'General-purpose PS is clear and brittle; HIPS adds rubber for toughness and turns opaque.',
         'Oils, fats and some cleaning agents cause stress cracking in moulded-in stress areas.',
       ],

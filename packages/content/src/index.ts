@@ -57,3 +57,5 @@ export { BURN_QUESTIONS, BURN_POLYMERS, BURN_SOURCES, BURN_TEXT, scoreBurnTest }
 export type { BurnQuestion, BurnQuestionKey, BurnOption, BurnScene, BurnPolymer, BurnSource, BurnAnswers, BurnScore } from './burn-test';
 export { PROCESSING_DATA, PROCESSING_CHECKED_ON, getProcessingData } from './processing-data';
 export type { ProcessingData, ProcessingSheet, SheetValue, SheetDrying } from './processing-data';
+export { CHEMICALS, CHEMICAL_GROUPS, RESISTANCE_SOURCES, RESISTANCE_RECORDS, RESISTANCE_POLYMERS, resistanceFor, resistanceVerdict, dropsWithHeat, isRoomTemp } from './chemical-resistance';
+export type { Chemical, ChemicalGroup, ResistanceLevel, ResistanceVerdict, ResistanceSource, ResistanceRecord } from './chemical-resistance';
