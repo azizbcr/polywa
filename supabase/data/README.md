@@ -9,6 +9,10 @@ generates. The SQL is run by hand in the Supabase SQL Editor after the migration
   (Sigma-Aldrich table). 184 values.
 - `property_batch_002.py` → `property_batch_002.sql` (2026-12-09): PC (TECANAT natural), ABS (TECARAN ABS
   grey), PSU (TECASON S natural) from Ensinger product pages. 43 values. Run after batch 001.
+- `property_batch_003` … `property_batch_007`: see the docstring of each file.
+- `property_batch_008.py` → `property_batch_008.sql` (2026-12-21): LLDPE, PUR, epoxy and other common polymers that had
+  no values (thermoplastics, thermosets, composites, rubbers). Adds generic Tg/Tm rows from batch 001's Sigma-Aldrich
+  table, so re-running batch 001 removes them: run batch 008 again afterwards.
 
 Rules: grade values stay on their grade; generic values only from sources that describe the polymer family;
 every value cites source URL and table; nothing is converted or rounded; ambiguous rows are listed as skipped
