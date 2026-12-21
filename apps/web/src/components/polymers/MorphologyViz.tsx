@@ -1,11 +1,30 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export type MorphKind = 'semi' | 'amorph' | 'thermoset' | 'elastomer' | 'tpe';
-export type MorphLabels = { title: string; lead: string; a: string; b: string; captionA: string; captionB: string };
+export type MorphLabels = { title: string; lead: string; a: string; b: string; captionA: string; captionB: string; follow?: string };
 
-/** Small deterministic random generator so server and client draw the same chains. */
+/*
+ * "A look inside": a small bead-spring simulation of polymer chains drawn on a canvas.
+ * Each chain is a string of beads joined by fixed-length bonds (position-based dynamics), kicked by random thermal
+ * motion. What changes between materials is only what holds the beads:
+ *  - semi-crystalline: chains fold into lamellae (anchored stems); heating melts stems from the lamella edges inward,
+ *    the freed segments coil up, cooling folds them back;
+ *  - amorphous: a glass anchors every bead where it froze; above Tg the anchors let go and the coils wriggle and
+ *    drift, cooling freezes them wherever they are;
+ *  - thermoset: a dense network of crosslinked strands that only vibrates harder when hot;
+ *  - elastomer: loosely crosslinked coils; stretching moves the crosslinks affinely, the strands between them
+ *    straighten and align, release lets thermal motion pull them back into coils;
+ *  - TPE: like the elastomer but the ties are small rigid hard domains.
+ * Schematic: no length or time scale is implied.
+ */
+
+const W = 600;
+const H = 260;
+const L = 7; // bond length
+const DEG = Math.PI / 180;
+
 function rng(seed: number) {
   let s = seed;
   return () => {
@@ -13,85 +32,817 @@ function rng(seed: number) {
     return (s - 1) / 2147483646;
   };
 }
+const gauss = (r: () => number) => (r() + r() + r() - 1.5) * 2;
 
-/** A smooth chain drawn as a random walk that turns gently, starting near (cx, cy) and kept inside the frame. */
-function walk(cx: number, cy: number, r: number, seed: number, n = 20) {
-  const rnd = rng(seed);
-  let x = cx;
-  let y = cy;
-  let a = rnd() * Math.PI * 2;
-  const step = r / 3.2;
-  const pts: [number, number][] = [[x, y]];
-  for (let i = 0; i < n; i++) {
-    a += (rnd() - 0.5) * 1.9;
-    x += Math.cos(a) * step;
-    y += Math.sin(a) * step;
-    if (x < 20 || x > 580) a = Math.PI - a;
-    if (y < 20 || y > 240) a = -a;
-    x = Math.min(580, Math.max(20, x));
-    y = Math.min(240, Math.max(20, y));
-    pts.push([x, y]);
+type P = [number, number];
+type Chain = { idx: number[]; z: number; hl?: boolean };
+type Model = {
+  n: number;
+  X: Float32Array;
+  Y: Float32Array;
+  PX: Float32Array;
+  PY: Float32Array;
+  AX: Float32Array;
+  AY: Float32Array;
+  AK: Float32Array;
+  /** Chain of each bead (-2 = a junction shared by several strands). */
+  C: Int32Array;
+  cell: Int32Array;
+  bonds: number[];
+  rest: number[];
+  chains: Chain[];
+  /** Sets anchors for progress p (0 cold / at rest, 1 hot / stretched). */
+  hook: (m: Model, p: number) => void;
+  sigma: (p: number) => number;
+  under?: (c: CanvasRenderingContext2D, m: Model, p: number) => void;
+  over?: (c: CanvasRenderingContext2D, m: Model, p: number) => void;
+  tick?: { at: number; label: string };
+};
+
+/** Collects beads and bonds while a model is being laid out. */
+class Builder {
+  xs: number[] = [];
+  ys: number[] = [];
+  bonds: number[] = [];
+  rest: number[] = [];
+  chains: Chain[] = [];
+  cur: number[] = [];
+  bead(x: number, y: number) {
+    const i = this.xs.length;
+    this.xs.push(x);
+    this.ys.push(y);
+    if (this.cur.length) this.bond(this.cur[this.cur.length - 1]!, i, L);
+    this.cur.push(i);
+    return i;
+  }
+  bond(i: number, j: number, r: number) {
+    this.bonds.push(i, j);
+    this.rest.push(r);
+  }
+  /** Continues the current chain through an existing bead (a shared junction). */
+  join(i: number) {
+    if (this.cur.length) this.bond(this.cur[this.cur.length - 1]!, i, L);
+    this.cur.push(i);
+  }
+  end(z: number, hl = false) {
+    if (this.cur.length > 1) this.chains.push({ idx: this.cur, z, hl });
+    this.cur = [];
+  }
+  last(): P {
+    const i = this.cur[this.cur.length - 1]!;
+    return [this.xs[i]!, this.ys[i]!];
+  }
+  /** Brownian bridge from the last bead to q (q itself not added): a slack random path that lands on q. */
+  bridge(q: P, r: () => number, slack = 1.7) {
+    const p = this.last();
+    const d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    const n = Math.max(2, Math.round((d / L) * slack));
+    const sx = (q[0] - p[0]) / n;
+    const sy = (q[1] - p[1]) / n;
+    const s = Math.sqrt(Math.max(L * L - (sx * sx + sy * sy), 6) / 2);
+    const wx = [0];
+    const wy = [0];
+    for (let k = 1; k <= n; k++) {
+      wx.push(wx[k - 1]! + gauss(r) * s);
+      wy.push(wy[k - 1]! + gauss(r) * s);
+    }
+    for (let k = 1; k < n; k++) {
+      const t = k / n;
+      this.bead(clampX(p[0] + sx * k + wx[k]! - t * wx[n]!), clampY(p[1] + sy * k + wy[k]! - t * wy[n]!));
+    }
+  }
+  /** Persistent random walk of n beads heading roughly along angle a. */
+  walk(n: number, a: number, r: () => number, turn = 1.1) {
+    let [x, y] = this.last();
+    for (let k = 0; k < n; k++) {
+      a += (r() - 0.5) * turn;
+      x += Math.cos(a) * L;
+      y += Math.sin(a) * L;
+      if (x < 12 || x > W - 12) a = Math.PI - a;
+      if (y < 12 || y > H - 12) a = -a;
+      this.bead(clampX(x), clampY(y));
+    }
+  }
+  model(rest: Omit<Model, 'n' | 'X' | 'Y' | 'PX' | 'PY' | 'AX' | 'AY' | 'AK' | 'C' | 'cell' | 'bonds' | 'rest' | 'chains'>): Model {
+    const n = this.xs.length;
+    const X = Float32Array.from(this.xs);
+    const Y = Float32Array.from(this.ys);
+    const C = new Int32Array(n).fill(-1);
+    const uses = new Uint8Array(n);
+    this.chains.forEach((ch, k) => ch.idx.forEach((i) => ((uses[i]! += 1), (C[i] = uses[i]! > 1 ? -2 : k))));
+    return { n, X, Y, PX: X.slice(), PY: Y.slice(), AX: X.slice(), AY: Y.slice(), AK: new Float32Array(n), C, cell: new Int32Array(n), bonds: this.bonds, rest: this.rest, chains: this.chains, ...rest };
+  }
+}
+const clampX = (x: number) => Math.min(W - 6, Math.max(6, x));
+const clampY = (y: number) => Math.min(H - 6, Math.max(6, y));
+
+/* ---------- semi-crystalline: lamellar stacks with folds, ties, cilia ---------- */
+
+function buildSemi(): Model {
+  const r = rng(11);
+  const b = new Builder();
+  const M = 7; // beads per stem
+  const h = ((M - 1) * L) / 2;
+  const FOLD = Math.sqrt(L * L - (L / 2) ** 2);
+  const th: number[] = []; // melt threshold per bead (-1 = amorphous)
+  type Lam = { c: P; u: P; w: P; n: number; deco: { c: P; a: number; w: number; h: number; beads: number[] } };
+  const lam = (cx: number, cy: number, a: number, n: number): Lam => ({
+    c: [cx, cy],
+    u: [-Math.sin(a * DEG), Math.cos(a * DEG)],
+    w: [Math.cos(a * DEG), Math.sin(a * DEG)],
+    n,
+    deco: { c: [cx, cy], a, w: n * L + 6, h: 2 * h + 16, beads: [] },
+  });
+  const stack = (cx: number, cy: number, a: number, n: number) => {
+    const u: P = [-Math.sin(a * DEG), Math.cos(a * DEG)];
+    const off = h + 23;
+    return [lam(cx - u[0] * off, cy - u[1] * off, a, n), lam(cx + u[0] * off, cy + u[1] * off, a, n)] as const;
+  };
+  const s1 = stack(150, 130, -12, 16);
+  const s2 = stack(452, 130, 24, 16);
+  const lone = [lam(300, 50, 86, 8), lam(300, 210, -82, 8)];
+  const lams = [...s1, ...s2, ...lone];
+
+  const pos = (l: Lam, off: number, t: number): P => [l.c[0] + l.w[0] * off + l.u[0] * t, l.c[1] + l.w[1] * off + l.u[1] * t];
+  const stemOff = (l: Lam, j: number) => (j - (l.n - 1) / 2) * L;
+  const stemTh = (l: Lam, j: number) => {
+    const e = Math.abs(j - (l.n - 1) / 2) / ((l.n - 1) / 2);
+    return 0.3 + 0.5 * (1 - e) + (r() - 0.5) * 0.16;
+  };
+  const add = (x: number, y: number, t: number, l?: Lam) => {
+    const i = b.bead(x, y);
+    th[i] = t;
+    if (l) l.deco.beads.push(i);
+    return i;
+  };
+  const blocks = (l: Lam) => {
+    const out: [number, number][] = [];
+    let j = 0;
+    while (j < l.n) {
+      const k = Math.min(l.n - j, 2 + Math.floor(r() * 3));
+      out.push([j, k]);
+      j += k;
+    }
+    return out;
+  };
+  /** Lays a folded block of `count` stems starting at stem j0 entering from side a; returns exit side. */
+  const block = (l: Lam, j0: number, count: number, a: number) => {
+    for (let s = 0; s < count; s++) {
+      const j = j0 + s;
+      const dir = a * (s % 2 === 0 ? 1 : -1);
+      const t0 = stemTh(l, j);
+      for (let k = 0; k < M; k++) {
+        const [x, y] = pos(l, stemOff(l, j), dir * (h - k * L));
+        add(x, y, t0, l);
+      }
+      if (s < count - 1) {
+        const [x, y] = pos(l, stemOff(l, j) + L / 2, -dir * (h + FOLD));
+        add(x, y, Math.min(t0, stemTh(l, j + 1)), l);
+      }
+    }
+    return count % 2 === 0 ? a : -a;
+  };
+  const amorph = () => -1;
+  const step = (l: Lam, side: number) => {
+    const [x, y] = b.last();
+    add(x + l.u[0] * side * L, y + l.u[1] * side * L, amorph());
+  };
+  const tail = (l: Lam, side: number, n: number) => {
+    step(l, side);
+    const a = Math.atan2(l.u[1] * side, l.u[0] * side);
+    const before = b.xs.length;
+    b.walk(n, a, r, 1.4);
+    for (let i = before; i < b.xs.length; i++) th[i] = -1;
+  };
+  const startTail = (l: Lam, j: number, side: number, n: number) => {
+    // a cilium: walk out from the entry point, then reverse it so the chain starts at its free end
+    const [ex, ey] = pos(l, stemOff(l, j), side * (h + L));
+    const a = Math.atan2(l.u[1] * side, l.u[0] * side);
+    const pts: P[] = [[ex, ey]];
+    let x = ex;
+    let y = ey;
+    let ang = a;
+    for (let k = 0; k < n; k++) {
+      ang += (r() - 0.5) * 1.4;
+      x = clampX(x + Math.cos(ang) * L);
+      y = clampY(y + Math.sin(ang) * L);
+      pts.push([x, y]);
+    }
+    pts.reverse().forEach(([px, py]) => add(px, py, -1));
+  };
+
+  let z = 0;
+  const zz = () => ((z = (z * 7 + 3) % 10), 0.2 + z / 12);
+  let hlDone = false;
+  for (const [L1, L2] of [s1, s2]) {
+    const b1 = blocks(L1);
+    const b2 = blocks(L2);
+    const used2 = new Set<number>();
+    b1.forEach(([j0, cnt], i) => {
+      const tie = i < b2.length && (r() < 0.55 || (!hlDone && i === 2));
+      const a1 = tie ? (cnt % 2 === 0 ? 1 : -1) : r() < 0.5 ? 1 : -1;
+      startTail(L1, j0, a1, 3 + Math.floor(r() * 7));
+      const out = block(L1, j0, cnt, a1);
+      if (tie) {
+        const [j2, c2] = b2[i]!;
+        used2.add(i);
+        step(L1, out);
+        const entry = pos(L2, stemOff(L2, j2), -(h + L));
+        const before = b.xs.length;
+        b.bridge(entry, r, 1.9);
+        for (let k = before; k < b.xs.length; k++) th[k] = -1;
+        add(entry[0], entry[1], -1);
+        const out2 = block(L2, j2, c2, -1);
+        tail(L2, out2, 3 + Math.floor(r() * 8));
+        const hl = !hlDone && i === 2;
+        if (hl) hlDone = true;
+        b.end(hl ? 1 : zz(), hl);
+      } else {
+        tail(L1, out, 3 + Math.floor(r() * 8));
+        b.end(zz());
+      }
+    });
+    b2.forEach(([j0, cnt], i) => {
+      if (used2.has(i)) return;
+      const a = r() < 0.5 ? 1 : -1;
+      startTail(L2, j0, a, 3 + Math.floor(r() * 7));
+      tail(L2, block(L2, j0, cnt, a), 3 + Math.floor(r() * 8));
+      b.end(zz());
+    });
+  }
+  for (const l of lone) {
+    for (const [j0, cnt] of blocks(l)) {
+      const a = r() < 0.5 ? 1 : -1;
+      startTail(l, j0, a, 2 + Math.floor(r() * 6));
+      tail(l, block(l, j0, cnt, a), 3 + Math.floor(r() * 6));
+      b.end(zz());
+    }
+  }
+  // free amorphous chains in the gaps between stacks
+  for (const [x, y, a] of [[300, 130, 0], [250, 120, 2], [350, 140, 4], [40, 40, 1], [560, 230, 3], [40, 225, -1], [565, 35, 2], [300, 105, 3], [240, 160, 5], [360, 100, 1], [40, 130, 0], [565, 130, 3], [220, 30, 0], [380, 235, 3]] as const) {
+    add(x, y, -1);
+    const before = b.xs.length;
+    b.walk(18 + Math.floor(r() * 10), a, r, 1.3);
+    for (let i = before; i < b.xs.length; i++) th[i] = -1;
+    b.end(zz());
+  }
+
+  const TH = Float32Array.from(th);
+  return b.model({
+    hook(m, p) {
+      for (let i = 0; i < m.n; i++) {
+        const t = TH[i]!;
+        m.AK[i] = t < 0 ? 0 : 0.35 * Math.min(1, Math.max(0, (t - p) / 0.07));
+      }
+    },
+    sigma: (p) => 0.1 + 0.75 * p,
+    under(c, m) {
+      for (const l of lams) {
+        const d = l.deco;
+        let k = 0;
+        for (const i of d.beads) k += m.AK[i]!;
+        const order = k / (d.beads.length * 0.35);
+        if (order < 0.02) continue;
+        c.save();
+        c.translate(d.c[0], d.c[1]);
+        c.rotate(d.a * DEG);
+        c.globalAlpha = order;
+        c.fillStyle = 'rgba(247,120,42,0.10)';
+        c.strokeStyle = 'rgba(247,120,42,0.28)';
+        c.lineWidth = 1;
+        roundRect(c, -d.w / 2, -d.h / 2, d.w, d.h, 5);
+        c.fill();
+        c.stroke();
+        c.restore();
+      }
+    },
+    tick: { at: 0.55, label: 'Tm' },
+  });
+}
+
+/* ---------- amorphous: entangled coils frozen in a glass ---------- */
+
+function buildAmorph(): Model {
+  const r = rng(29);
+  const b = new Builder();
+  const starts: P[] = [];
+  for (let i = 0; i < 5; i++) for (let j = 0; j < 8; j++) starts.push([36 + j * 75 + (r() - 0.5) * 40, 28 + i * 51 + (r() - 0.5) * 30]);
+  starts.forEach(([x, y], k) => {
+    b.bead(x, y);
+    b.walk(24 + Math.floor(r() * 12), r() * Math.PI * 2, r, 1.6);
+    b.end(k === 11 ? 1 : 0.15 + r() * 0.8, k === 11);
+  });
+  const m = b.model({
+    hook(m, p) {
+      const k = 0.3 * Math.max(0, 1 - p / 0.5);
+      const follow = 1 - k / 0.3;
+      for (let i = 0; i < m.n; i++) {
+        m.AK[i] = k;
+        // while soft the glass "remembers" nothing: anchors trail the beads, so cooling freezes them where they are
+        m.AX[i]! += (m.X[i]! - m.AX[i]!) * follow * 0.2;
+        m.AY[i]! += (m.Y[i]! - m.AY[i]!) * follow * 0.2;
+      }
+    },
+    sigma: (p) => 0.06 + 0.8 * p,
+    tick: { at: 0.5, label: 'Tg' },
+  });
+  // relax the raw walks a little as a melt, then freeze that state as the glass
+  settle(m, 1, 320);
+  m.AX.set(m.X);
+  m.AY.set(m.Y);
+  return m;
+}
+
+/* ---------- networks: irregular junctions joined by strands ---------- */
+
+/** Dart-throwing (Poisson-disk-like) points in a rectangle, at least dmin apart. */
+function scatter(x0: number, y0: number, x1: number, y1: number, dmin: number, r: () => number): P[] {
+  const pts: P[] = [];
+  for (let t = 0; t < 4000; t++) {
+    const p: P = [x0 + r() * (x1 - x0), y0 + r() * (y1 - y0)];
+    if (pts.every((q) => (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2 > dmin * dmin)) pts.push(p);
   }
   return pts;
 }
 
-function coil(cx: number, cy: number, r: number, seed: number, n = 20) {
-  return smooth(walk(cx, cy, r, seed, n));
-}
-
-/** Closest pair of points between two chains: where a crosslink would tie them. */
-function closest(a: [number, number][], b: [number, number][]) {
-  let best: [[number, number], [number, number], number] = [a[0]!, b[0]!, Infinity];
-  for (const p of a) for (const q of b) {
-    const dd = (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2;
-    if (dd < best[2]) best = [p, q, dd];
+/** Joins each point to its nearest neighbours (no more than maxDeg strands per junction). */
+function link(pts: P[], k: number, maxDeg: number, dmax: number) {
+  const deg = pts.map(() => 0);
+  const seen = new Set<string>();
+  const edges: [number, number][] = [];
+  const cand: [number, number, number][] = [];
+  pts.forEach((p, i) => {
+    pts
+      .map((q, j) => [j, (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2] as const)
+      .filter(([j, d]) => j !== i && d < dmax * dmax)
+      .sort((a, b) => a[1] - b[1])
+      .slice(0, k)
+      .forEach(([j, d]) => cand.push([Math.min(i, j), Math.max(i, j), d]));
+  });
+  cand.sort((a, b) => a[2] - b[2]);
+  for (const [i, j] of cand) {
+    const key = `${i}-${j}`;
+    if (seen.has(key) || deg[i]! >= maxDeg || deg[j]! >= maxDeg) continue;
+    seen.add(key);
+    deg[i]!++;
+    deg[j]!++;
+    edges.push([i, j]);
   }
-  return best;
+  return { edges, deg };
 }
 
-function smooth(pts: [number, number][]) {
-  let d = `M${pts[0]![0].toFixed(1)} ${pts[0]![1].toFixed(1)}`;
-  for (let i = 1; i < pts.length - 1; i++) {
-    const [px, py] = pts[i]!;
-    const [nx, ny] = pts[i + 1]!;
-    d += `Q${px.toFixed(1)} ${py.toFixed(1)} ${((px + nx) / 2).toFixed(1)} ${((py + ny) / 2).toFixed(1)}`;
+/** Edges along a left-to-right path through the network: the strands of the one chain we highlight. */
+function pathAcross(pts: P[], edges: [number, number][]) {
+  const adj = pts.map(() => [] as [number, number][]);
+  edges.forEach(([a, b], e) => {
+    adj[a]!.push([b, e]);
+    adj[b]!.push([a, e]);
+  });
+  const mid = (Math.min(...pts.map((p) => p[1])) + Math.max(...pts.map((p) => p[1]))) / 2;
+  let cur = pts.reduce((best, p, i) => (p[0] - Math.abs(p[1] - mid) * 0.5 < pts[best]![0] - Math.abs(pts[best]![1] - mid) * 0.5 ? i : best), 0);
+  const out = new Set<number>();
+  for (let s = 0; s < 20; s++) {
+    const next = adj[cur]!.filter(([j]) => pts[j]![0] > pts[cur]![0] + 10).sort((a, b) => Math.abs(pts[a[0]]![1] - mid) - Math.abs(pts[b[0]]![1] - mid))[0];
+    if (!next) break;
+    out.add(next[1]);
+    cur = next[0];
   }
-  return d;
+  return out;
 }
 
-/** A folded-chain crystal layer: parallel stems joined by tight folds, rotated by `a` degrees. */
-function lamella(cx: number, cy: number, a: number, stems = 7, h = 46, gap = 7) {
-  const x0 = -((stems - 1) * gap) / 2;
-  let d = `M${x0} ${-h / 2}`;
-  for (let i = 0; i < stems; i++) {
-    const x = x0 + i * gap;
-    const down = i % 2 === 0;
-    d += `L${x} ${down ? h / 2 : -h / 2}`;
-    if (i < stems - 1) d += `Q${x + gap / 2} ${down ? h / 2 + 5 : -h / 2 - 5} ${x + gap} ${down ? h / 2 : -h / 2}`;
+const affine = (x: number, y: number, p: number): P => {
+  const lx = 1 + 0.62 * p;
+  const ly = 1 / Math.sqrt(lx);
+  return [300 + (x - 300) * lx, 130 + (y - 130) * ly];
+};
+
+function buildNet(kind: 'thermoset' | 'elastomer'): Model {
+  const rub = kind === 'elastomer';
+  const r = rng(rub ? 17 : 5);
+  const b = new Builder();
+  const pts = rub ? scatter(150, 52, 450, 208, 44, r) : scatter(14, 14, 586, 246, 34, r);
+  const { edges, deg } = rub ? link(pts, 4, 4, 90) : link(pts, 4, 4, 70);
+  const hl = pathAcross(pts, edges);
+  const node = pts.map(([x, y]) => {
+    b.cur = [];
+    return b.bead(x, y);
+  });
+  b.cur = [];
+  edges.forEach(([i, j], e) => {
+    b.join(node[i]!);
+    b.bridge(pts[j]!, r, rub ? 2 : 1.35);
+    b.join(node[j]!);
+    b.end(hl.has(e) ? 1 : 0.15 + r() * 0.75, hl.has(e));
+  });
+  // dangling chain ends on poorly connected junctions, and a few free chains caught in the rubber
+  pts.forEach((p, i) => {
+    if (deg[i]! >= 3) return;
+    b.join(node[i]!);
+    b.walk(rub ? 6 + Math.floor(r() * 6) : 2 + Math.floor(r() * 3), r() * Math.PI * 2, r, 1.2);
+    b.end(0.15 + r() * 0.75);
+  });
+  if (rub)
+    for (let k = 0; k < 4; k++) {
+      b.bead(170 + r() * 260, 70 + r() * 120);
+      b.walk(14 + Math.floor(r() * 8), r() * Math.PI * 2, r, 1.3);
+      b.end(0.15 + r() * 0.6);
+    }
+  const m = b.model({
+    hook(m, p) {
+      node.forEach((i, k) => {
+        const [x, y] = rub ? affine(pts[k]![0], pts[k]![1], p) : pts[k]!;
+        m.AX[i] = x;
+        m.AY[i] = y;
+        m.AK[i] = rub ? 0.14 : 0.04;
+      });
+    },
+    sigma: rub ? () => 0.42 : (p) => 0.08 + 0.3 * p,
+    over(c, m) {
+      for (const i of node) {
+        c.beginPath();
+        c.arc(m.X[i]!, m.Y[i]!, rub ? 3.4 : 2.8, 0, Math.PI * 2);
+        c.fillStyle = '#FFD166';
+        c.fill();
+        c.lineWidth = 1.2;
+        c.strokeStyle = '#16191D';
+        c.stroke();
+      }
+    },
+    under: rub ? sampleOutline(130, 40, 470, 220) : undefined,
+  });
+  settle(m, 0, 220);
+  return m;
+}
+
+/* ---------- TPE: soft segments running between rigid hard domains ---------- */
+
+function buildTpe(): Model {
+  const r = rng(41);
+  const b = new Builder();
+  const pts = scatter(158, 58, 442, 202, 50, r);
+  const { edges, deg } = link(pts, 4, 4, 100);
+  const hl = pathAcross(pts, edges);
+  const ang = pts.map(() => (r() - 0.5) * 80 * DEG);
+  type Dom = { c: P; a: number; lanes: number; used: number; beads: [number, number, number][] };
+  const doms: Dom[] = pts.map((c, i) => ({ c, a: ang[i]!, lanes: Math.max(deg[i]!, 2) + 1, used: 0, beads: [] }));
+  const STEM = 3;
+  const GAP = 4.4;
+  /** Lays one hard block in the next free lane of domain d, oriented so it ends (or starts) nearest `toward`. */
+  const stem = (d: Dom, toward: P, leaving: boolean) => {
+    const ux = Math.cos(d.a);
+    const uy = Math.sin(d.a);
+    const lane = (d.used++ - (d.lanes - 1) / 2) * GAP;
+    const half = ((STEM - 1) * L) / 2;
+    const side = Math.sign((toward[0] - d.c[0]) * ux + (toward[1] - d.c[1]) * uy) || 1;
+    for (let k = 0; k < STEM; k++) {
+      const t = (leaving ? -side * half + side * k * L : side * half - side * k * L);
+      const ox = ux * t - uy * lane;
+      const oy = uy * t + ux * lane;
+      if (k === 0 && b.cur.length) b.bridge([d.c[0] + ox, d.c[1] + oy], r, 2);
+      d.beads.push([b.bead(d.c[0] + ox, d.c[1] + oy), ox, oy]);
+    }
+  };
+  edges.forEach(([i, j], e) => {
+    stem(doms[i]!, pts[j]!, true);
+    stem(doms[j]!, pts[i]!, false);
+    b.end(hl.has(e) ? 1 : 0.15 + r() * 0.75, hl.has(e));
+  });
+  // every domain also holds a chain end or two that dangles into the soft phase
+  doms.forEach((d) => {
+    while (d.used < d.lanes) {
+      const a = r() * Math.PI * 2;
+      stem(d, [d.c[0] + Math.cos(a) * 40, d.c[1] + Math.sin(a) * 40], true);
+      b.walk(5 + Math.floor(r() * 6), a, r, 1.2);
+      b.end(0.15 + r() * 0.75);
+    }
+  });
+  const m = b.model({
+    hook(m, p) {
+      for (const d of doms) {
+        const [cx, cy] = affine(d.c[0], d.c[1], p);
+        for (const [i, ox, oy] of d.beads) {
+          m.AX[i] = cx + ox;
+          m.AY[i] = cy + oy;
+          m.AK[i] = 0.3;
+        }
+      }
+    },
+    sigma: () => 0.42,
+    under(c, m, p) {
+      sampleOutline(130, 40, 470, 220)(c, m, p);
+      for (const d of doms) {
+        let x = 0;
+        let y = 0;
+        for (const [i] of d.beads) {
+          x += m.X[i]!;
+          y += m.Y[i]!;
+        }
+        const hh = (d.lanes - 1) * GAP + 10;
+        c.save();
+        c.translate(x / d.beads.length, y / d.beads.length);
+        c.rotate(d.a);
+        c.fillStyle = 'rgba(240,160,48,0.20)';
+        c.strokeStyle = 'rgba(240,160,48,0.65)';
+        c.lineWidth = 1.2;
+        roundRect(c, -((STEM - 1) * L) / 2 - 6, -hh / 2, (STEM - 1) * L + 12, hh, 4);
+        c.fill();
+        c.stroke();
+        c.restore();
+      }
+    },
+  });
+  settle(m, 0, 220);
+  return m;
+}
+
+/** The test piece's outline and grips, deformed with the same affine stretch as the network. */
+function sampleOutline(x0: number, y0: number, x1: number, y1: number) {
+  return (c: CanvasRenderingContext2D, _m: Model, p: number) => {
+    const [ax, ay] = affine(x0, y0, p);
+    const [bx, by] = affine(x1, y1, p);
+    c.save();
+    c.setLineDash([4, 5]);
+    c.strokeStyle = 'rgba(255,255,255,0.16)';
+    c.lineWidth = 1;
+    c.strokeRect(ax, ay, bx - ax, by - ay);
+    c.setLineDash([]);
+    c.fillStyle = '#2A3038';
+    c.strokeStyle = 'rgba(255,255,255,0.18)';
+    for (const gx of [ax - 14, bx]) {
+      roundRect(c, gx, ay - 8, 14, by - ay + 16, 3);
+      c.fill();
+      c.stroke();
+    }
+    c.restore();
+  };
+}
+
+function roundRect(c: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r);
+  c.arcTo(x, y + h, x, y, r);
+  c.arcTo(x, y, x + w, y, r);
+  c.closePath();
+}
+
+/* ---------- dynamics ---------- */
+
+const rand = Math.random;
+const DAMP = 0.86;
+
+function step(m: Model, p: number) {
+  m.hook(m, p);
+  const s = m.sigma(p);
+  const { X, Y, PX, PY, AX, AY, AK, n } = m;
+  for (let i = 0; i < n; i++) {
+    const vx = (X[i]! - PX[i]!) * DAMP;
+    const vy = (Y[i]! - PY[i]!) * DAMP;
+    PX[i] = X[i]!;
+    PY[i] = Y[i]!;
+    let x = X[i]! + vx + gauss(rand) * s;
+    let y = Y[i]! + vy + gauss(rand) * s;
+    const k = AK[i]!;
+    if (k > 0) {
+      x += (AX[i]! - x) * k;
+      y += (AY[i]! - y) * k;
+    }
+    X[i] = x;
+    Y[i] = y;
   }
-  return { d, transform: `translate(${cx} ${cy}) rotate(${a})` };
+  const { bonds, rest, chains } = m;
+  for (let it = 0; it < 4; it++) {
+    for (let q = 0; q < rest.length; q++) {
+      const a = bonds[2 * q]!;
+      const c = bonds[2 * q + 1]!;
+      const dx = X[c]! - X[a]!;
+      const dy = Y[c]! - Y[a]!;
+      const d = Math.sqrt(dx * dx + dy * dy) || 1e-6;
+      const f = ((d - rest[q]!) / d) * 0.5;
+      X[a]! += dx * f;
+      Y[a]! += dy * f;
+      X[c]! -= dx * f;
+      Y[c]! -= dy * f;
+    }
+    // mild stiffness: next-nearest beads keep a minimum distance unless the middle bead sits in a crystal or domain
+    for (const ch of chains) {
+        const ix = ch.idx;
+        for (let k = 1; k < ix.length - 1; k++) {
+          const mid = ix[k]!;
+          if (AK[mid]! > 0.05) continue;
+          const a = ix[k - 1]!;
+          const c = ix[k + 1]!;
+          const dx = X[c]! - X[a]!;
+          const dy = Y[c]! - Y[a]!;
+          const d = Math.sqrt(dx * dx + dy * dy) || 1e-6;
+          const min = 1.7 * L;
+          if (d < min) {
+            const f = ((min - d) / d) * 0.3;
+            X[a]! -= dx * f;
+            Y[a]! -= dy * f;
+            X[c]! += dx * f;
+            Y[c]! += dy * f;
+          }
+        }
+      }
+  }
+  repel(m);
+  for (let i = 0; i < n; i++) {
+    X[i] = clampX(X[i]!);
+    Y[i] = clampY(Y[i]!);
+  }
 }
 
-const COLORS = ['#8FB3D1', '#F7782A', '#F0A030', '#A78BFA', '#34D399', '#F472B6'];
-const LAMELLAE: [number, number, number][] = [[120, 90, -12], [250, 160, 18], [400, 84, 6], [500, 180, -20], [170, 200, 34]];
-const COILS: [number, number, number][] = [[90, 80, 1], [200, 70, 2], [320, 110, 3], [450, 70, 4], [530, 130, 5], [130, 180, 6], [260, 200, 7], [380, 190, 8], [500, 210, 9], [300, 50, 10]];
-const CHAINS = COILS.slice(0, 8).map(([x, y, s]) => walk(x, y, 40, s * 13));
-const LINKS = [[0, 1], [1, 2], [2, 3], [3, 4], [5, 6], [6, 7], [0, 5], [2, 6], [4, 7]].map(([a, b]) => closest(CHAINS[a]!, CHAINS[b]!)).filter((l) => l[2] < 2500);
-const NODES: [number, number][] = [[80, 60], [190, 90], [300, 50], [420, 100], [530, 60], [110, 170], [240, 190], [360, 160], [480, 200], [560, 170], [300, 120]];
-const EDGES: [number, number][] = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [1, 6], [1, 10], [2, 10], [10, 7], [3, 7], [7, 8], [4, 9], [8, 9], [5, 6], [6, 7], [3, 9]];
+/*
+ * Excluded volume through a spatial hash. Beads of one chain keep SELF apart (so a coil can't collapse into tight
+ * curls); beads of different chains only keep OTHER apart, a small value: the picture is a projection of a 3D
+ * tangle, so chains may cross.
+ */
+const CELL = 8;
+const GX = Math.ceil(W / CELL);
+const GY = Math.ceil(H / CELL);
+const head = new Int32Array(GX * GY);
+const SELF = 5.6;
+const OTHER = 3.2;
+function repel(m: Model) {
+  const { X, Y, C, cell: next, n, AK } = m;
+  head.fill(-1);
+  for (let i = 0; i < n; i++) {
+    const g = Math.min(GY - 1, Math.max(0, (Y[i]! / CELL) | 0)) * GX + Math.min(GX - 1, Math.max(0, (X[i]! / CELL) | 0));
+    next[i] = head[g]!;
+    head[g] = i;
+  }
+  for (let i = 0; i < n; i++) {
+    const cx = (X[i]! / CELL) | 0;
+    const cy = (Y[i]! / CELL) | 0;
+    for (let gy = Math.max(0, cy - 1); gy <= Math.min(GY - 1, cy + 1); gy++)
+      for (let gx = Math.max(0, cx - 1); gx <= Math.min(GX - 1, cx + 1); gx++)
+        for (let j = head[gy * GX + gx]!; j !== -1; j = next[j]!) {
+          if (j <= i) continue;
+          const same = C[i] === C[j] && C[i]! >= 0;
+          if (same && Math.abs(i - j) < 3) continue;
+          const min = same ? SELF : OTHER;
+          const dx = X[j]! - X[i]!;
+          const dy = Y[j]! - Y[i]!;
+          const d2 = dx * dx + dy * dy;
+          if (d2 >= min * min || d2 < 1e-6) continue;
+          if (AK[i]! > 0.05 && AK[j]! > 0.05) continue; // crystal or domain packing is set by the anchors
+          const d = Math.sqrt(d2);
+          const f = ((min - d) / d) * 0.25;
+          X[i]! -= dx * f;
+          Y[i]! -= dy * f;
+          X[j]! += dx * f;
+          Y[j]! += dy * f;
+        }
+  }
+}
+
+function settle(m: Model, p: number, steps: number) {
+  for (let k = 0; k < steps; k++) step(m, p);
+  m.PX.set(m.X);
+  m.PY.set(m.Y);
+}
+
+const PALETTE = ['#8FB3D1', '#7FA2C2', '#A3BDD3', '#6F8FAE', '#B4C8DA', '#86A9C6'];
+
+function draw(c: CanvasRenderingContext2D, m: Model, p: number, heat: boolean) {
+  c.fillStyle = '#16191D';
+  c.fillRect(0, 0, W, H);
+  if (heat && p > 0) {
+    const g = c.createRadialGradient(W / 2, H + 40, 20, W / 2, H + 40, W * 0.7);
+    g.addColorStop(0, `rgba(255,106,26,${0.16 * p})`);
+    g.addColorStop(1, 'rgba(255,106,26,0)');
+    c.fillStyle = g;
+    c.fillRect(0, 0, W, H);
+  }
+  m.under?.(c, m, p);
+  const order = [...m.chains].sort((a, b) => a.z - b.z);
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+  order.forEach((ch, k) => {
+    const w = ch.hl ? 3.2 : 1.5 + ch.z * 1.3;
+    trace(c, m, ch.idx);
+    c.strokeStyle = '#16191D';
+    c.globalAlpha = 1;
+    c.lineWidth = w + 2.4;
+    c.stroke();
+    c.strokeStyle = ch.hl ? '#F7782A' : PALETTE[k % PALETTE.length]!;
+    c.globalAlpha = ch.hl ? 1 : 0.5 + ch.z * 0.45;
+    c.lineWidth = w;
+    c.stroke();
+    // a thin highlight along the tube
+    c.globalAlpha = ch.hl ? 0.55 : 0.18 + ch.z * 0.2;
+    c.strokeStyle = ch.hl ? '#FFD2B0' : '#FFFFFF';
+    c.lineWidth = Math.max(0.6, w * 0.3);
+    c.save();
+    c.translate(-w * 0.18, -w * 0.18);
+    c.stroke();
+    c.restore();
+  });
+  c.globalAlpha = 1;
+  m.over?.(c, m, p);
+}
+
+function trace(c: CanvasRenderingContext2D, m: Model, ix: number[]) {
+  const { X, Y } = m;
+  c.beginPath();
+  c.moveTo(X[ix[0]!]!, Y[ix[0]!]!);
+  for (let k = 1; k < ix.length - 1; k++) {
+    const a = ix[k]!;
+    const b = ix[k + 1]!;
+    c.quadraticCurveTo(X[a]!, Y[a]!, (X[a]! + X[b]!) / 2, (Y[a]! + Y[b]!) / 2);
+  }
+  const e = ix[ix.length - 1]!;
+  c.lineTo(X[e]!, Y[e]!);
+}
+
+function build(kind: MorphKind): Model {
+  if (kind === 'semi') return buildSemi();
+  if (kind === 'amorph') return buildAmorph();
+  if (kind === 'tpe') return buildTpe();
+  return buildNet(kind);
+}
 
 /**
- * How the chains of this polymer sit, and what heating (or, for rubbers, stretching) does to them. Semi-crystalline:
- * folded lamellae with tie chains melt into coils. Amorphous: frozen coils start to wriggle. Thermoset: a network
- * that only vibrates. Elastomer and TPE: tied coils that stretch out and spring back.
+ * How the chains of this polymer sit, and what heating (or, for rubbers, stretching) does to them, as a live
+ * bead-spring simulation. The orange chain is one molecule to follow.
  */
 export function MorphologyViz({ kind, labels }: { kind: MorphKind; labels: MorphLabels }) {
   const [on, setOn] = useState(false);
   const stretchy = kind === 'elastomer' || kind === 'tpe';
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
+  const target = useRef(0);
+  target.current = on ? 1 : 0;
+  const [tick, setTick] = useState<Model['tick']>();
 
+  useEffect(() => {
+    const cv = canvas.current;
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    if (!ctx) return;
+    const m = build(kind);
+    setTick(m.tick);
+    let p = 0;
+    let raf = 0;
+    let visible = true;
+    let last = performance.now();
+    let settledAt = -1;
+    const heat = !stretchy;
+    const rate = stretchy ? 0.9 : 0.2; // progress per second: heating is slow, a pull is quick
+
+    const resize = () => {
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      const wpx = cv.clientWidth;
+      cv.width = Math.round(wpx * dpr);
+      cv.height = Math.round(((wpx * H) / W) * dpr);
+      ctx.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0);
+      draw(ctx, m, p, heat);
+    };
+    const calm = () => document.documentElement.classList.contains('calm-motion');
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame);
+      const dt = Math.min(0.05, (now - last) / 1000);
+      last = now;
+      if (!visible) return;
+      const t = target.current;
+      if (calm()) {
+        // no motion: jump to the end state once and hold a still picture
+        if (settledAt !== t) {
+          p = t;
+          settle(m, p, 260);
+          draw(ctx, m, p, heat);
+          settledAt = t;
+        }
+      } else {
+        settledAt = -1;
+        p += Math.sign(t - p) * Math.min(Math.abs(t - p), rate * dt);
+        step(m, p);
+        step(m, p);
+        draw(ctx, m, p, heat);
+      }
+      if (bar.current) bar.current.style.transform = `scaleX(${p})`;
+    };
+    resize();
+    const ro = new ResizeObserver(resize);
+    ro.observe(cv);
+    const io = new IntersectionObserver(([e]) => {
+      visible = !!e?.isIntersecting;
+      last = performance.now();
+    });
+    io.observe(cv);
+    raf = requestAnimationFrame(frame);
+    return () => {
+      cancelAnimationFrame(raf);
+      ro.disconnect();
+      io.disconnect();
+    };
+  }, [kind, stretchy]);
+
+  const hot = on && !stretchy;
   return (
-    <figure className={`mv overflow-hidden rounded-2xl border border-white/10 bg-[#16191D] ${on ? 'mv-on' : ''}`}>
-      <style>{CSS}</style>
+    <figure className="mv overflow-hidden rounded-2xl border border-white/10 bg-[#16191D]">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
         <p className="font-display text-lg font-bold text-white">{labels.title}</p>
         <div className="flex gap-1.5" role="group" aria-label={labels.title}>
@@ -108,102 +859,36 @@ export function MorphologyViz({ kind, labels }: { kind: MorphKind; labels: Morph
           ))}
         </div>
       </div>
-      <svg viewBox="0 0 600 260" role="img" aria-label={`${labels.title}: ${on ? labels.captionB : labels.captionA}`} className="block w-full">
-        <rect className="mv-heat" x="0" y="0" width="600" height="260" fill="#FF6A1A" />
-
-        {kind === 'semi' && (
-          <>
-            <g className="mv-crystal">
-              {LAMELLAE.map(([x, y, a], i) => {
-                const l = lamella(x, y, a);
-                return (
-                  <g key={i} transform={l.transform}>
-                    <rect x="-27" y="-28" width="54" height="56" rx="6" fill="#F7782A" fillOpacity="0.07" />
-                    <path d={l.d} fill="none" stroke="#F7782A" strokeWidth="2.2" strokeLinejoin="round" />
-                  </g>
-                );
-              })}
-              {[[147, 96, 222, 150], [277, 150, 372, 94], [428, 90, 475, 170], [195, 205, 224, 168], [96, 100, 150, 190]].map(([x1, y1, x2, y2], i) => (
-                <path key={i} d={`M${x1} ${y1}C${x1 + 30} ${y1 + 40} ${x2 - 30} ${y2 - 40} ${x2} ${y2}`} fill="none" stroke="#93A3B5" strokeWidth="1.6" />
-              ))}
-            </g>
-            <g className="mv-melt">
-              {COILS.map(([x, y, s], i) => (
-                <path key={s} className="mv-wiggle" style={{ animationDelay: `${-i * 0.37}s` }} d={coil(x, y, 46, s * 31)} fill="none" stroke={COLORS[i % COLORS.length]} strokeWidth="2" strokeLinecap="round" />
-              ))}
-            </g>
-          </>
+      <div className="relative h-1 bg-white/5" aria-hidden="true">
+        <div ref={bar} className={`absolute inset-0 origin-left ${stretchy ? 'bg-teal/70' : 'bg-gradient-to-r from-[#F0A030] to-[#FF6A1A]'}`} style={{ transform: 'scaleX(0)' }} />
+        {tick && (
+          <span className="absolute top-0 h-full w-px bg-white/60" style={{ left: `${tick.at * 100}%` }}>
+            <span className={`absolute left-1 top-1.5 rounded-sm bg-[#16191D]/85 px-1 font-mono text-[10px] ${hot ? 'text-white/80' : 'text-white/45'}`}>{tick.label}</span>
+          </span>
         )}
-
-        {kind === 'amorph' && (
-          <g>
-            {COILS.map(([x, y, s], i) => (
-              <path key={s} className="mv-wiggle mv-wiggle-on" style={{ animationDelay: `${-i * 0.37}s` }} d={coil(x, y, 46, s * 31)} fill="none" stroke={COLORS[i % COLORS.length]} strokeWidth="2" strokeLinecap="round" />
-            ))}
-          </g>
-        )}
-
-        {kind === 'thermoset' && (
-          <g className="mv-net">
-            {EDGES.map(([a, b], i) => {
-              const [x1, y1] = NODES[a]!;
-              const [x2, y2] = NODES[b]!;
-              const mx = (x1 + x2) / 2 + (i % 2 ? 14 : -14);
-              const my = (y1 + y2) / 2 + (i % 3 ? -10 : 10);
-              return <path key={i} d={`M${x1} ${y1}Q${mx} ${my} ${x2} ${y2}`} fill="none" stroke={COLORS[i % COLORS.length]} strokeWidth="2" />;
-            })}
-            {NODES.map(([x, y], i) => (
-              <circle key={i} cx={x} cy={y} r="5" fill="#F0A030" stroke="#16191D" strokeWidth="1.5" />
-            ))}
-          </g>
-        )}
-
-        {stretchy && (
-          <g className="mv-stretch">
-            {CHAINS.map((pts, i) => (
-              <path key={i} d={smooth(pts)} fill="none" stroke={COLORS[i % COLORS.length]} strokeWidth="2" strokeLinecap="round" />
-            ))}
-            {LINKS.map(([p, q], i) =>
-              kind === 'tpe' ? (
-                <rect key={i} x={(p[0] + q[0]) / 2 - 13} y={(p[1] + q[1]) / 2 - 9} width="26" height="18" rx="4" fill="#F0A030" fillOpacity="0.3" stroke="#F0A030" />
-              ) : (
-                <g key={i}>
-                  <path d={`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`} stroke="#F0A030" strokeWidth="3" strokeLinecap="round" />
-                  <circle cx={(p[0] + q[0]) / 2} cy={(p[1] + q[1]) / 2} r="4" fill="#F0A030" />
-                </g>
-              ),
-            )}
-          </g>
-        )}
-      </svg>
+      </div>
+      <canvas ref={canvas} role="img" aria-label={`${labels.title}: ${on ? labels.captionB : labels.captionA}`} className="block aspect-[600/260] w-full" />
       <figcaption className="border-t border-white/10 bg-[#16191D]/80 p-4 sm:p-5">
         <p key={String(on)} className="mv-cap max-w-[56ch] text-base leading-relaxed text-white/85">
           {on ? labels.captionB : labels.captionA}
         </p>
-        <p className="mt-2 text-xs text-white/45">{labels.lead}</p>
+        <p className="mt-2 text-xs text-white/45">
+          {labels.follow && (
+            <>
+              <span className="mr-1.5 inline-block h-[3px] w-4 translate-y-[-2px] rounded-full bg-[#F7782A] align-middle" />
+              {labels.follow}{' '}
+            </>
+          )}
+          {labels.lead}
+        </p>
       </figcaption>
+      <style>{CSS}</style>
     </figure>
   );
 }
 
 const CSS = `
-.mv .mv-heat{opacity:0;transition:opacity .8s}
-.mv.mv-on .mv-heat{opacity:.06}
-.mv .mv-crystal{transition:opacity .9s}
-.mv .mv-melt{opacity:0;transition:opacity .9s}
-.mv.mv-on .mv-crystal{opacity:0}
-.mv.mv-on .mv-melt{opacity:1}
-.mv .mv-wiggle{transform-box:fill-box;transform-origin:center}
-.mv.mv-on .mv-wiggle{animation:mv-wiggle 1.6s ease-in-out infinite alternate}
-.mv .mv-wiggle-on{animation:mv-wiggle 6s ease-in-out infinite alternate}
-.mv.mv-on .mv-wiggle-on{animation-duration:1.2s}
-@keyframes mv-wiggle{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(6px,-4px) rotate(4deg)}100%{transform:translate(-5px,5px) rotate(-5deg)}}
-.mv .mv-net{transform-box:fill-box;transform-origin:center}
-.mv.mv-on .mv-net{animation:mv-vib .18s linear infinite alternate}
-@keyframes mv-vib{from{transform:translate(-1px,0)}to{transform:translate(1px,1px)}}
-.mv .mv-stretch{transform-box:fill-box;transform-origin:center;transition:transform 1s cubic-bezier(.22,1,.36,1)}
-.mv.mv-on .mv-stretch{transform:scale(1.45,.62)}
 .mv .mv-cap{animation:mv-cap .35s ease-out}
 @keyframes mv-cap{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-html.calm-motion{.mv *{animation:none!important;transition:none!important}}
+html.calm-motion .mv .mv-cap{animation:none}
 `;

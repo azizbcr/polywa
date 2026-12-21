@@ -137,6 +137,7 @@ export default async function GlossaryTermPage({ params }: Params) {
                   b: stretchy ? tpol('morph.stretched') : tpol('morph.hot'),
                   captionA: tpol(`morph.${morph}.cold` as 'morph.semi.cold'),
                   captionB: tpol(`morph.${morph}.hot` as 'morph.semi.hot'),
+                  follow: tpol('morph.follow'),
                 }}
               />
             )}
