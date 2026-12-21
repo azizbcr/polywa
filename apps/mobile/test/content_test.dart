@@ -27,6 +27,19 @@ void main() {
     }
   });
 
+  test('processing values load with their source', () {
+    expect(c.processingData.keys, containsAll(['pp', 'pa6', 'pc', 'epoxy']));
+    for (final e in c.processingData.entries) {
+      expect(c.polymer(e.key), isNotNull, reason: e.key);
+      for (final s in e.value.sheets) {
+        expect(s.url, startsWith('https://'));
+      }
+    }
+    final pc = c.processingData['pc']!.sheets.first;
+    expect(pc.melt!.text((n) => '$n'), '280 – 320');
+    expect(pc.moisture!.text((n) => '$n'), '≤ 0.02');
+  });
+
   test('thermoplastics carry a morphology', () {
     for (final p in c.polymers.where((p) => p.structureClass == 'thermoplastic')) {
       expect(['amorphous', 'semi_crystalline', 'variable'], contains(p.morphology), reason: p.slug);
