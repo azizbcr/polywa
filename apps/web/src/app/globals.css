@@ -316,3 +316,14 @@ html.calm-motion [data-in] > .recorder-line { transition: none; }
 .axis-line { transform: scaleX(0); transform-origin: left; }
 [data-in] .axis-line { transform: scaleX(1); transition: transform 1.4s var(--ease-in-out); }
 html.calm-motion [data-in] .axis-line { transition: none; }
+
+/* Photographs (components/photo): when the figure scrolls in, each picture settles from a slight zoom and
+   its frame opens from an inset. Never fully hidden, so a page without JS still shows every photo. */
+.photo-wipe .photo-img { transform: scale(1.06); clip-path: inset(6% 6% 6% 6%); transition: transform var(--dur-4) var(--ease-out), clip-path var(--dur-4) var(--ease-out); }
+.photo-wipe[data-in] .photo-img { transform: scale(1); clip-path: inset(0 0 0 0); }
+.photo-wipe[data-in] li:nth-child(2) .photo-img { transition-delay: 80ms; }
+.photo-wipe[data-in] li:nth-child(3) .photo-img { transition-delay: 160ms; }
+.photo-wipe[data-in] li:nth-child(4) .photo-img { transition-delay: 240ms; }
+.photo-wipe[data-in] li:nth-child(5) .photo-img { transition-delay: 320ms; }
+.photo-wipe[data-in] .group:hover .photo-img { transform: scale(1.03); transition-delay: 0ms; transition-duration: var(--dur-3); }
+html.calm-motion .photo-wipe .photo-img { transform: none; clip-path: none; transition: none; }

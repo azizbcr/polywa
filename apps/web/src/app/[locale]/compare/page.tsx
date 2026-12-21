@@ -48,7 +48,7 @@ export default async function ComparePage({ params, searchParams }: Props) {
 
   const list = await listPolymers(locale);
   const header = (
-    <PageHero photo="hexagons" title={t('title')} lead={t('subtitle')} />
+    <PageHero photo="moldedHousing" title={t('title')} lead={t('subtitle')} />
   );
   if (list.status !== 'ok')
     return (

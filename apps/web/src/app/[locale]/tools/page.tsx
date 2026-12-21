@@ -5,6 +5,7 @@ import { pageMeta } from '@/lib/seo';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { TOOL_SHEETS } from '@/components/tools/sheet';
 import { ToolDemo, type DemoCopy } from '@/components/tools/ToolDemo';
+import { PhotoBand } from '@/components/photo/PhotoBand';
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -44,6 +45,8 @@ export default async function ToolsPage({ params }: { params: Promise<{ locale: 
         </div>
         <p className="max-w-[46ch] text-lead leading-relaxed text-fg-muted">{t('lead')}</p>
       </header>
+
+      <PhotoBand photo="controlPanel" caption={t('band')} position="50% 45%" />
 
       <section aria-labelledby="demo-h">
         <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3">

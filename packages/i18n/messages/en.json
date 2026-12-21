@@ -2255,6 +2255,34 @@
           }
         ]
       },
+      "field": {
+        "kicker": "From the floor",
+        "title": "Every section starts somewhere on the line.",
+        "lead": "The machine side, the lab, incoming inspection, the recycling yard. Polywa is ordered by the questions asked in these places.",
+        "note": "Representative photographs · Unsplash",
+        "tiles": {
+          "injection": {
+            "title": "At the injection machine",
+            "body": "Flash, sink marks, short shots. The questions asked when a part leaves the mould, and what to adjust."
+          },
+          "extrusion": {
+            "title": "On the extrusion line",
+            "body": "Pipe, profile, film. Line problems from die lines to surging."
+          },
+          "lab": {
+            "title": "In the test lab",
+            "body": "MFI, tensile, impact, DSC. Which standard, which specimen, which conditions."
+          },
+          "quality": {
+            "title": "Incoming inspection",
+            "body": "Measure, record, decide. Control plans, SPC and worked cases."
+          },
+          "recycling": {
+            "title": "In the recycling yard",
+            "body": "From bale to pellet. rPET, rPP, rHDPE and the problems recycling brings."
+          }
+        }
+      },
       "story": {
         "kicker": "Inside the app",
         "title": "A lab notebook that lives in your pocket.",
@@ -2335,6 +2363,9 @@
             "top": "#B94207"
           }
         ]
+      },
+      "band": {
+        "caption": "A production line. Representative photographs · Unsplash"
       },
       "readout": {
         "title": "In the library right now",
@@ -2469,7 +2500,8 @@
       "more": {
         "short": "more calculators",
         "title": "{count} more calculators"
-      }
+      },
+      "band": "Calculations happen at the machine: the control panel and process settings. Representative photographs · Unsplash"
     },
     "materials": {
       "metaTitle": "Materials library: MFI, Tm, Tg and density, sourced",
@@ -2529,7 +2561,13 @@
         "todo": "[TO BE FILLED]: no sourced grade for this family yet. Talc- and CaCO₃-filled PP and similar systems will be added once read from a maker's datasheet."
       },
       "all": "All polymer identities: {count} polymers.",
-      "allCta": "Go to the polymer list"
+      "allCta": "Go to the polymer list",
+      "photos": {
+        "pellets": "Pellets: where the library starts",
+        "parts": "Moulded part",
+        "product": "Product in use",
+        "note": "Representative photographs · Unsplash"
+      }
     },
     "about": {
       "metaTitle": "About: why Polywa exists and who builds it",
@@ -2629,7 +2667,8 @@
         "body": "Experience, projects, education and CV, in windows that open like a desktop. Turkish and English.",
         "aria": "Open Aziz Ahmet Biçer's personal page",
         "window": "About me"
-      }
+      },
+      "band": "A polymer lab: days spent with DSC, FTIR and the microscope. Representative photographs · Unsplash"
     },
     "download": {
       "metaTitle": "Download and contact",

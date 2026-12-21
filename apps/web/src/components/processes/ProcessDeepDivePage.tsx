@@ -16,9 +16,9 @@ import { pick } from '@/lib/content/locale';
 import { polymerNames } from '@/lib/content/polymer-names';
 import { heroImg } from '@/lib/photo';
 
-const PRODUCT_PHOTOS: Partial<Record<string, PhotoKey>> = { pipe: 'pipes', cable: 'cables' };
+const PRODUCT_PHOTOS: Partial<Record<string, PhotoKey>> = { pipe: 'corrugatedPipes', cable: 'cables', automotive: 'moldedBezel', closures: 'caps', technical: 'moldedParts', housings: 'moldedHousing', medical: 'syringe', masterbatch: 'masterbatch', recycling: 'recyclingBales', bottles: 'bottleRows', pet: 'bottles' };
 const ZONE_TONES = ['bg-[#8FB3D1]', 'bg-[#F0A030]', 'bg-[#FF7A3C]', 'bg-[#F7782A]', 'bg-[#93A3B5]', 'bg-[#34D399]'];
-const HERO_PHOTOS: Partial<Record<string, PhotoKey>> = { 'injection-molding': 'moldingLine', 'twin-screw-compounding': 'masterbatch', 'blow-molding': 'bottles', thermoforming: 'containers', 'composite-processing': 'hexagons' };
+const HERO_PHOTOS: Partial<Record<string, PhotoKey>> = { 'injection-molding': 'injectionOperator', extrusion: 'corrugatedPipes', 'twin-screw-compounding': 'masterbatch', 'blow-molding': 'bottleRows', thermoforming: 'containers', 'compression-molding': 'mould', 'transfer-molding': 'mould', 'composite-processing': 'hexagons' };
 
 /** Long-form process page: interactive line, screw zones, settings, products, start-up, comparison, defects. */
 export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: ProcessGuide; deep: ProcessDeepDive; locale: string }) {
@@ -53,7 +53,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
   return (
     <article className="space-y-16">
       <header className="relative -mt-5 mx-[calc(50%-50vw)] overflow-hidden border-b border-white/10 bg-navy text-white lg:-mt-10">
-        <img {...heroImg(HERO_PHOTOS[guide.slug] ?? 'productionLine')} alt="" className="absolute inset-0 size-full object-cover opacity-35" />
+        <img {...heroImg(HERO_PHOTOS[guide.slug] ?? 'productionLine')} alt="" className="absolute inset-0 size-full object-cover opacity-40" />
         <span aria-hidden className="absolute inset-0 bg-[linear-gradient(95deg,rgb(22_25_29/0.97)_30%,rgb(22_25_29/0.6))]" />
         <div className="relative mx-auto max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
           <Link href="/processes" className="text-sm text-teal hover:underline">← {t('title')}</Link>
@@ -152,7 +152,7 @@ export async function ProcessDeepDivePage({ guide, deep, locale }: { guide: Proc
             return (
               <li key={p.key} className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface">
                 {photo ? (
-                  <img src={photoUrl(photo, 800)} alt="" loading="lazy" className="h-32 w-full object-cover" />
+                  <img src={photoUrl(photo, 800)} srcSet={`${photoUrl(photo, 480)} 480w, ${photoUrl(photo, 800)} 800w, ${photoUrl(photo, 1200)} 1200w`} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt="" loading="lazy" className="h-44 w-full object-cover" />
                 ) : (
                   <span aria-hidden className="block h-1.5 bg-gradient-brand" />
                 )}

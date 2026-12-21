@@ -2255,6 +2255,34 @@
           }
         ]
       },
+      "field": {
+        "kicker": "Sahadan",
+        "title": "Her bölüm hattın bir köşesinden çıkar.",
+        "lead": "Makine başı, laboratuvar, giriş kalite, geri dönüşüm sahası. Polywa'daki bilgi bu yerlerde sorulan sorulara göre dizildi.",
+        "note": "Fotoğraflar temsilidir · Unsplash",
+        "tiles": {
+          "injection": {
+            "title": "Enjeksiyon makinesi başı",
+            "body": "Çapak, çökme, eksik baskı. Parça kalıptan çıktığında sorulan sorular ve ayar önerileri."
+          },
+          "extrusion": {
+            "title": "Ekstrüzyon hattı",
+            "body": "Boru, profil, film. Kalıp çizgisinden dalgalanmaya kadar hat sorunları."
+          },
+          "lab": {
+            "title": "Test laboratuvarı",
+            "body": "MFI, çekme, darbe, DSC. Hangi standart, hangi numune, hangi koşul."
+          },
+          "quality": {
+            "title": "Giriş kalite",
+            "body": "Ölç, kaydet, karar ver. Kontrol planları, SPC ve çözülmüş vaka örnekleri."
+          },
+          "recycling": {
+            "title": "Geri dönüşüm sahası",
+            "body": "Balyadan granüle. rPET, rPP, rHDPE ve geri dönüşümde çıkan sorunlar."
+          }
+        }
+      },
       "story": {
         "kicker": "Uygulamanın içi",
         "title": "Cepte duran bir laboratuvar defteri.",
@@ -2335,6 +2363,9 @@
             "top": "#B94207"
           }
         ]
+      },
+      "band": {
+        "caption": "Bir üretim hattı. Fotoğraflar temsilidir · Unsplash"
       },
       "readout": {
         "title": "Kütüphanede şu an",
@@ -2469,7 +2500,8 @@
       "more": {
         "short": "diğer hesap",
         "title": "Diğer {count} hesap"
-      }
+      },
+      "band": "Hesap makine başında yapılır: ayar paneli ve proses değerleri. Fotoğraflar temsilidir · Unsplash"
     },
     "materials": {
       "metaTitle": "Malzeme kütüphanesi: MFI, Tm, Tg ve yoğunluk, kaynaklı",
@@ -2529,7 +2561,13 @@
         "todo": "[DOLDURULACAK]: bu aile için henüz kaynaklı bir kalite yok. Talk ve CaCO₃ dolgulu PP gibi sistemler bir üretici föyünden okunduğunda eklenecek."
       },
       "all": "Tüm polimer kimlikleri: {count} polimer.",
-      "allCta": "Polimer listesine git"
+      "allCta": "Polimer listesine git",
+      "photos": {
+        "pellets": "Granül: kütüphanenin başladığı yer",
+        "parts": "Kalıplanmış parça",
+        "product": "Ürün ve kullanım",
+        "note": "Fotoğraflar temsilidir · Unsplash"
+      }
     },
     "about": {
       "metaTitle": "Hakkında: Polywa neden var, kim geliştiriyor",
@@ -2629,7 +2667,8 @@
         "body": "Deneyim, projeler, eğitim ve CV; bir masaüstü gibi açılan pencerelerde. Türkçe ve İngilizce.",
         "aria": "Aziz Ahmet Biçer'in kişisel sayfasını aç",
         "window": "Hakkımda"
-      }
+      },
+      "band": "Polimer laboratuvarı: DSC, FTIR ve mikroskopla geçen günler. Fotoğraflar temsilidir · Unsplash"
     },
     "download": {
       "metaTitle": "İndir ve iletişim",
