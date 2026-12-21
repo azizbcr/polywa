@@ -6,11 +6,7 @@ import { Notice } from '@/components/content/Notice';
 import { ProvenanceBadge } from '@/components/content/ProvenanceBadge';
 import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
-<<<<<<< HEAD
-import { FAMILY_PHOTOS, POLYMER_INDEX, PROCESS_DEFECTS, additivesForPolymer, getMarket, getPolymerOverview, getPolymerProcessing, getProcess, getProcessingData, polymerInProcesses, polymerInScenes, recyclingForPolymer, tradeNamesFor } from '@polywa/content';
-=======
-import { FAMILY_PHOTOS, POLYMER_INDEX, PROCESS_DEFECTS, additivesForPolymer, getMarket, getPolymerOverview, getPolymerProcessing, getProcess, polymerInProcesses, polymerInScenes, recyclingForPolymer, RESISTANCE_POLYMERS, tradeNamesFor } from '@polywa/content';
->>>>>>> origin/main
+import { FAMILY_PHOTOS, POLYMER_INDEX, PROCESS_DEFECTS, additivesForPolymer, getMarket, getPolymerOverview, getPolymerProcessing, getProcess, getProcessingData, polymerInProcesses, polymerInScenes, recyclingForPolymer, tradeNamesFor, RESISTANCE_POLYMERS } from '@polywa/content';
 import { TermText } from '@/components/content/TermText';
 import { MorphologyViz, type MorphKind } from '@/components/polymers/MorphologyViz';
 import { routing } from '@/i18n/routing';
