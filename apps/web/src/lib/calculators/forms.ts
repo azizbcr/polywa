@@ -8,9 +8,11 @@ import {
   type PercentBasis,
   type Quantity,
   batchProduction,
+  clampForce,
   colorDosage,
   convert,
   convertValue,
+  coolingTime,
   fillerForTarget,
   fillerFromMasses,
   formulation,
@@ -19,6 +21,7 @@ import {
   mfr,
   mixtureDensity,
   moisture,
+  partCost,
   partWeight,
   percentage,
   scrapRate,
@@ -28,8 +31,11 @@ import {
   waterToRemove,
 } from '@polywa/calc';
 
+/** Show a field only while another field holds this value. */
+export type FieldCondition = { field: string; is: string };
+
 export type FieldDef =
-  | { kind: 'number'; name: string; label: string; optional?: boolean; unitFrom?: string; unit?: string; modes?: string[] }
+  | { kind: 'number'; name: string; label: string; optional?: boolean; unitFrom?: string; unitSuffix?: string; unit?: string; modes?: string[]; when?: FieldCondition }
   | { kind: 'select'; name: string; label: string; options: (v: FormValues) => { value: string; label: string; raw?: boolean }[]; modes?: string[] }
   | { kind: 'basis'; name: string; modes?: string[] }
   | { kind: 'components'; name: string; withDensity?: boolean; withResin?: boolean; amountLabel: (v: FormValues) => string; modes?: string[] }
@@ -456,6 +462,142 @@ export const FORMS: Record<string, CalculatorForm> = {
             { label: 'calc.outputs.dryBasisPercent', value: r.dryBasisPercent, unit: '%' },
             { label: 'calc.outputs.ppm', value: r.ppm, unit: 'ppm' },
             { label: 'calc.outputs.waterMass', value: r.waterMass, unit: mu },
+          ],
+        })) as never,
+      };
+    },
+  },
+
+  'clamp-force': {
+    key: 'clamp-force',
+    modes: ['required_force', 'max_area'],
+    fields: [
+      { kind: 'number', name: 'clampForce', label: 'calc.fields.machineClampForce', unit: 'kN', modes: ['max_area'] },
+      { kind: 'number', name: 'partArea', label: 'calc.fields.partArea', unit: 'cm²', modes: ['required_force'] },
+      { kind: 'number', name: 'partArea', label: 'calc.fields.partArea', unit: 'cm²', optional: true, modes: ['max_area'] },
+      { kind: 'number', name: 'cavities', label: 'calc.fields.cavities', modes: ['required_force'] },
+      { kind: 'number', name: 'runnerArea', label: 'calc.fields.runnerArea', unit: 'cm²', optional: true },
+      { kind: 'select', name: 'pressureUnit', label: 'calc.fields.pressureUnit', options: () => ['bar', 'MPa', 'psi'].map((u) => ({ value: u, label: u, raw: true })) },
+      { kind: 'number', name: 'cavityPressure', label: 'calc.fields.cavityPressure', unitFrom: 'pressureUnit' },
+      { kind: 'number', name: 'marginPercent', label: 'calc.fields.marginPercent', unit: '%', optional: true },
+    ],
+    defaults: () => ({ clampForce: '', partArea: '', cavities: '1', runnerArea: '', pressureUnit: 'bar', cavityPressure: '', marginPercent: '' }),
+    run: (v, mode) => {
+      const area = opt(v, 'partArea');
+      const runner = opt(v, 'runnerArea');
+      const margin = opt(v, 'marginPercent');
+      const common = {
+        cavityPressure: toCanonical('pressure', opt(v, 'cavityPressure'), str(v, 'pressureUnit'), 'MPa') as number,
+        ...(runner !== undefined ? { runnerArea: runner } : {}),
+        ...(margin !== undefined ? { marginPercent: margin } : {}),
+      };
+      return {
+        result: clampForce(
+          mode === 'required_force'
+            ? { mode: 'required_force', partArea: area as number, cavities: n(v, 'cavities'), ...common }
+            : { mode: 'max_area', clampForce: n(v, 'clampForce'), ...(area !== undefined ? { partArea: area } : {}), ...common },
+        ),
+        outputs: ((r: { totalArea: number; clampForce: number; clampForceTonnes: number; maxCavities: number | null }) => ({
+          rows: mode === 'required_force'
+            ? [
+                { label: 'calc.outputs.clampForce', value: r.clampForce, unit: 'kN' },
+                { label: 'calc.outputs.clampForceTonnes', value: r.clampForceTonnes, unit: 'tf' },
+                { label: 'calc.outputs.projectedArea', value: r.totalArea, unit: 'cm²' },
+              ]
+            : [
+                { label: 'calc.outputs.maxProjectedArea', value: r.totalArea, unit: 'cm²' },
+                ...(r.maxCavities !== null ? [{ label: 'calc.outputs.maxCavities', value: r.maxCavities }] : []),
+              ],
+        })) as never,
+      };
+    },
+  },
+
+  'cooling-time': {
+    key: 'cooling-time',
+    modes: ['plate', 'cylinder'],
+    fields: [
+      { kind: 'number', name: 'thickness', label: 'calc.fields.wallThickness', unit: 'mm', modes: ['plate'] },
+      { kind: 'number', name: 'diameter', label: 'calc.fields.diameter', unit: 'mm', modes: ['cylinder'] },
+      { kind: 'number', name: 'meltTemp', label: 'calc.fields.meltTemp', unit: '°C' },
+      { kind: 'number', name: 'mouldTemp', label: 'calc.fields.mouldTemp', unit: '°C' },
+      { kind: 'number', name: 'ejectionTemp', label: 'calc.fields.ejectionTemp', unit: '°C' },
+      {
+        kind: 'select', name: 'criterion', label: 'calc.fields.criterion',
+        options: () => [{ value: 'centre', label: 'calc.fields.criterionCentre' }, { value: 'average', label: 'calc.fields.criterionAverage' }],
+      },
+      {
+        kind: 'select', name: 'alphaSource', label: 'calc.fields.alphaSource',
+        options: () => [{ value: 'direct', label: 'calc.fields.alphaDirect' }, { value: 'from_k', label: 'calc.fields.alphaFromK' }],
+      },
+      { kind: 'number', name: 'diffusivity', label: 'calc.fields.diffusivity', unit: 'mm²/s', when: { field: 'alphaSource', is: 'direct' } },
+      { kind: 'number', name: 'conductivity', label: 'calc.fields.conductivity', unit: 'W/(m·K)', when: { field: 'alphaSource', is: 'from_k' } },
+      { kind: 'number', name: 'meltDensity', label: 'calc.fields.processDensity', unit: 'g/cm³', when: { field: 'alphaSource', is: 'from_k' } },
+      { kind: 'number', name: 'specificHeat', label: 'calc.fields.specificHeat', unit: 'kJ/(kg·K)', when: { field: 'alphaSource', is: 'from_k' } },
+    ],
+    defaults: () => ({ thickness: '', diameter: '', meltTemp: '', mouldTemp: '', ejectionTemp: '', criterion: 'centre', alphaSource: 'direct', diffusivity: '', conductivity: '', meltDensity: '', specificHeat: '' }),
+    run: (v, mode) => ({
+      result: coolingTime({
+        ...(mode === 'plate' ? { shape: 'plate' as const, thickness: n(v, 'thickness') } : { shape: 'cylinder' as const, diameter: n(v, 'diameter') }),
+        criterion: str(v, 'criterion') as 'centre' | 'average',
+        meltTemp: n(v, 'meltTemp'),
+        mouldTemp: n(v, 'mouldTemp'),
+        ejectionTemp: n(v, 'ejectionTemp'),
+        ...(str(v, 'alphaSource') === 'direct'
+          ? { alphaSource: 'direct' as const, diffusivity: n(v, 'diffusivity') }
+          : { alphaSource: 'from_k' as const, conductivity: n(v, 'conductivity'), meltDensity: n(v, 'meltDensity'), specificHeat: n(v, 'specificHeat') }),
+      }),
+      outputs: ((r: { coolingTime: number; diffusivity: number }) => ({
+        rows: [
+          { label: 'calc.outputs.coolingTime', value: r.coolingTime, unit: 's' },
+          ...(str(v, 'alphaSource') === 'from_k' ? [{ label: 'calc.outputs.diffusivity', value: r.diffusivity, unit: 'mm²/s' }] : []),
+        ],
+      })) as never,
+    }),
+  },
+
+  'part-cost': {
+    key: 'part-cost',
+    fields: [
+      { kind: 'select', name: 'currency', label: 'calc.fields.currency', options: () => ['TRY', 'EUR', 'USD'].map((u) => ({ value: u, label: u, raw: true })) },
+      { kind: 'number', name: 'partMass', label: 'calc.fields.partMass', unit: 'g' },
+      { kind: 'number', name: 'cavities', label: 'calc.fields.cavities' },
+      { kind: 'number', name: 'materialPrice', label: 'calc.fields.materialPrice', unitFrom: 'currency', unitSuffix: '/kg' },
+      { kind: 'number', name: 'cycleTime', label: 'calc.fields.cycleTime', unit: 's' },
+      { kind: 'number', name: 'machineRate', label: 'calc.fields.machineRate', unitFrom: 'currency', unitSuffix: '/h' },
+      { kind: 'number', name: 'labourRate', label: 'calc.fields.labourRate', unitFrom: 'currency', unitSuffix: '/h', optional: true },
+      { kind: 'number', name: 'runnerMass', label: 'calc.fields.runnerMass', unit: 'g', optional: true },
+      { kind: 'number', name: 'runnerReusePercent', label: 'calc.fields.runnerReusePercent', unit: '%', optional: true },
+      { kind: 'number', name: 'scrapPercent', label: 'calc.fields.scrapPercent', unit: '%', optional: true },
+      { kind: 'number', name: 'mouldCost', label: 'calc.fields.mouldCost', unitFrom: 'currency', optional: true },
+      { kind: 'number', name: 'quantity', label: 'calc.fields.goodQuantity', optional: true },
+      { kind: 'number', name: 'otherCost', label: 'calc.fields.otherCost', unitFrom: 'currency', optional: true },
+    ],
+    defaults: () => ({ currency: 'TRY', partMass: '', cavities: '1', materialPrice: '', cycleTime: '', machineRate: '', labourRate: '', runnerMass: '', runnerReusePercent: '', scrapPercent: '', mouldCost: '', quantity: '', otherCost: '' }),
+    run: (v) => {
+      const cur = str(v, 'currency');
+      const optional = Object.fromEntries(
+        ['labourRate', 'runnerMass', 'runnerReusePercent', 'scrapPercent', 'mouldCost', 'quantity', 'otherCost'].flatMap((k) => {
+          const x = opt(v, k);
+          return x === undefined ? [] : [[k, x]];
+        }),
+      );
+      return {
+        result: partCost({
+          partMass: n(v, 'partMass'), cavities: n(v, 'cavities'), materialPrice: n(v, 'materialPrice'), cycleTime: n(v, 'cycleTime'), machineRate: n(v, 'machineRate'),
+          ...optional,
+        }),
+        outputs: ((r: { material: number; process: number; scrap: number; mould: number; other: number; total: number; goodPartsPerHour: number; machineHours: number | null; orderTotal: number | null }) => ({
+          rows: [
+            { label: 'calc.outputs.costTotal', value: r.total, unit: cur },
+            { label: 'calc.outputs.costMaterial', value: r.material, unit: cur },
+            { label: 'calc.outputs.costProcess', value: r.process, unit: cur },
+            ...(r.scrap > 0 ? [{ label: 'calc.outputs.costScrap', value: r.scrap, unit: cur }] : []),
+            ...(r.mould > 0 ? [{ label: 'calc.outputs.costMould', value: r.mould, unit: cur }] : []),
+            ...(r.other > 0 ? [{ label: 'calc.outputs.costOther', value: r.other, unit: cur }] : []),
+            { label: 'calc.outputs.goodPartsPerHour', value: r.goodPartsPerHour },
+            ...(r.machineHours !== null ? [{ label: 'calc.outputs.machineHours', value: r.machineHours, unit: 'h' }] : []),
+            ...(r.orderTotal !== null ? [{ label: 'calc.outputs.orderTotal', value: r.orderTotal, unit: cur }] : []),
           ],
         })) as never,
       };

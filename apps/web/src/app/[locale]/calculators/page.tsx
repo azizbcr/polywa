@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   return pageMeta(locale, '/calculators', { title: t('title'), description: t('subtitle') });
 }
 
-const GROUPS: CalculatorGroup[] = ['mixtures', 'color', 'production', 'process_qc', 'units'];
+const GROUPS: CalculatorGroup[] = ['mixtures', 'color', 'production', 'injection', 'process_qc', 'units'];
 
 export default async function CalculatorsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;

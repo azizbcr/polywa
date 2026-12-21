@@ -43,7 +43,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Clean the parting line', 'Switch over to holding pressure earlier', 'Lower injection speed or holding pressure', 'Lower melt temperature', 'Check that clamp force suits the part, then check the mould for wear'],
       tr: ['Ayırma çizgisini temizle', 'Ütüleme basıncına daha erken geç', 'Enjeksiyon hızını veya ütüleme basıncını düşür', 'Eriyik sıcaklığını düşür', 'Kapama kuvvetinin parçaya uygunluğunu, ardından kalıp aşınmasını kontrol et'],
     },
-    relatedTests: ['mfi-mfr'], relatedTerms: ['viscosity', 'flash'], relatedCalculators: [],
+    relatedTests: ['mfi-mfr'], relatedTerms: ['viscosity', 'flash'], relatedCalculators: ['clamp-force'],
   },
   {
     slug: 'sink-marks', process: im, review: 'reviewed',
@@ -60,7 +60,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Increase holding pressure and holding time', 'Make sure a cushion remains at the end of holding', 'Cool the area better or lower mould temperature locally', 'Move the gate towards the thick section', 'In design: core out thick sections and keep ribs thinner than the main wall'],
       tr: ['Ütüleme basıncını ve süresini artır', 'Ütüleme sonunda yastık kaldığından emin ol', 'Bölgeyi daha iyi soğut veya kalıp sıcaklığını yerel olarak düşür', 'Girişi kalın bölgeye yaklaştır', 'Tasarımda: kalın bölgeleri boşalt, nervürleri ana etten ince tut'],
     },
-    relatedTests: ['density'], relatedTerms: ['shrinkage', 'gate', 'sink-mark', 'holding-pressure', 'cushion'], relatedCalculators: ['shrinkage'],
+    relatedTests: ['density'], relatedTerms: ['shrinkage', 'gate', 'sink-mark', 'holding-pressure', 'cushion'], relatedCalculators: ['shrinkage', 'cooling-time'],
   },
   {
     slug: 'warpage', process: im, review: 'reviewed',
@@ -77,7 +77,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
       en: ['Balance the cooling of both mould halves', 'Extend cooling time', 'Adjust holding pressure; try a profile instead of a single value', 'For fibre-filled grades, review gate position and flow direction', 'Use a cooling fixture only as a temporary measure'],
       tr: ['İki kalıp yarısının soğutmasını dengele', 'Soğuma süresini uzat', 'Ütüleme basıncını ayarla; tek değer yerine profil dene', 'Elyaf katkılı grade’lerde giriş konumunu ve akış yönünü gözden geçir', 'Soğutma fikstürünü yalnızca geçici çözüm olarak kullan'],
     },
-    relatedTests: ['dsc'], relatedTerms: ['warpage', 'shrinkage', 'anisotropy', 'crystallinity', 'residual-stress', 'orientation', 'annealing'], relatedCalculators: ['shrinkage'],
+    relatedTests: ['dsc'], relatedTerms: ['warpage', 'shrinkage', 'anisotropy', 'crystallinity', 'residual-stress', 'orientation', 'annealing'], relatedCalculators: ['shrinkage', 'cooling-time'],
   },
   {
     slug: 'weld-lines', process: im, review: 'reviewed',

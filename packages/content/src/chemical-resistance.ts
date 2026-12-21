@@ -118,6 +118,31 @@ export const RESISTANCE_SOURCES: ResistanceSource[] = [
       { code: 'x', level: 'not', meaning: { en: 'not resistant', tr: 'dayanıksız' } },
     ],
   },
+  {
+    id: 'thermo',
+    publisher: 'Thermo Scientific (Nalgene)',
+    title: 'Labware Chemical Resistance Guide',
+    url: 'https://documents.thermofisher.com/TFS-Assets/LCD/posters/LCD-Chemical-Resistance-Guide-GALSPCHEMRESPOSTER-EN.pdf',
+    scope: { en: 'Laboratory ware, constant exposure, at 20 °C and 50 °C.', tr: 'Laboratuvar kapları, sürekli temas, 20 °C ve 50 °C.' },
+    codes: [
+      { code: 'E', level: 'resistant', meaning: { en: 'no damage after 30 days', tr: '30 gün sonunda hasar yok' } },
+      { code: 'G', level: 'resistant', meaning: { en: 'little or no damage after 30 days', tr: '30 gün sonunda çok az hasar veya hasar yok' } },
+      { code: 'F', level: 'limited', meaning: { en: 'some effect after 7 days', tr: '7 gün sonunda bir miktar etki' } },
+      { code: 'N', level: 'not', meaning: { en: 'not recommended for continuous use', tr: 'sürekli kullanım önerilmez' } },
+    ],
+  },
+  {
+    id: 'zeus',
+    publisher: 'Zeus',
+    title: 'Chemical Resistance (PTFE, PEEK, PVDF)',
+    url: 'https://www.zeusinc.com/resources/summary-material-properties/chemical-resistance/',
+    scope: { en: 'At 20, 60 and 100 °C. The source asks for testing in the application; PEEK results can change with residual moulding stress and crystallinity.', tr: '20, 60 ve 100 °C. Kaynak, uygulamada deneme yapılmasını ister; PEEK sonucu kalıplamadan kalan gerilme ve kristallikle değişebilir.' },
+    codes: [
+      { code: 'R', level: 'resistant', meaning: { en: 'resistant', tr: 'dayanıklı' } },
+      { code: 'LR', level: 'limited', meaning: { en: 'limited resistance', tr: 'sınırlı dayanım' } },
+      { code: 'NR', level: 'not', meaning: { en: 'not recommended', tr: 'önerilmez' } },
+    ],
+  },
 ];
 
 /** `tempC: null` = the source says "room temperature". */
@@ -222,6 +247,11 @@ kerosene |  | ••• ••• ••• ••• ••• ••• ••
 mek |  | ••• ••• ••• ••• ••• •• •••
 methanol | conc. | •• •• •• •• •• ••• •••
 mineral-oil |  | ••• ••• ••• ••• ••• ••• •••
+formic-acid | dil. | • • •• •• •• ••• •••
+formic-acid | >10% | x x x x x • ••
+lactic-acid | <10% | ••• ••• ••• ••• •• ••• •••
+lactic-acid | >90% | x x • • •• x •••
+phosphoric-acid | 10% | x x x x • x •••
 nitric-acid | <10% | x x x x • ••• •••
 nitric-acid | conc. | x x x x x x •
 potassium-hydroxide | 10% | ••• ••• ••• ••• ••• • •••
@@ -230,9 +260,105 @@ sodium-hydroxide | 10% | ••• ••• ••• ••• ••• • �
 sodium-hydroxide | 50% | • • ••• ••• ••• x •••
 sodium-hypochlorite | 10% | • • • • • •• •••
 sulfuric-acid | <10% | • • • • • ••• •••
+sulfuric-acid | <38% | x x x x x •• ••
 sulfuric-acid | conc. | x x x x x x ••
 toluene |  | ••• ••• ••• ••• ••• ••• ••
 xylene |  | ••• ••• ••• ••• ••• ••• •••`,
+  },
+  {
+    // Two columns per resin (20 °C, 50 °C). Left out on purpose until checked against the printed table: the PETG column
+    // (good ratings read for THF and sulfuric acid look wrong for this resin) and PMMA in sulfuric acid.
+    source: 'thermo',
+    columns: ['ldpe', 'lldpe', 'hdpe', 'pp', 'pmp', 'fep', 'pfa', 'etfe', 'pc', 'psu', 'ps', 'pmma'].flatMap((p) => [...c(20, p), ...c(50, p)]),
+    rows: `
+acetic-acid | <5% | E E E E E E E E E E E E E E E E E G E E E G E G
+acetic-acid | 20% | G F G F E G E E E E E E E E E E G F E E E G F N
+acetic-acid | glacial | G N G N E G E G E G E E E E E G N N G F F N N N
+acetone | pure | G N G F F N F N E G E E E E G N N N F N N N N N
+ammonia | 10% | E E E E E E E E E E E E E E E E N N E G E F E G
+ammonia | conc. | E G E G E E E G E G E E E E E E N N G G G F E F
+citric-acid | pure | G F G F E G E E E E E E E E E E E E E E E E E G
+formic-acid | 10% | E G E G E E E E E G E E E E E E E E E E E E E G
+formic-acid | 85% | G G E G E E E G E F E E E E E E F N G F G F N N
+hydrochloric-acid | 1 N | E E E E E E E E E E E E E E E E E G E G E E G G
+hydrochloric-acid | 6 N | E E E E E E E G E E E E E E E E G F G F E G N N
+hydrochloric-acid | 37% | E E E E E E E G E E E E E E E E F N F N E G N N
+hydrofluoric-acid | pure | E G E E E E E G E G E E E E E G N N F N F N N N
+hydrogen-peroxide | 3% | E E E E E E E E E E E E E E E E E G E G E G E F
+hydrogen-peroxide | 30% | E G E G E E E F E G E E E E E E E G E G E G F N
+lactic-acid | 100% | E G E G E E E G E G E E E E E E E G E G E E E E
+nitric-acid | 10% | E E E E E E E E E E E E E E E E G G G G E G G N
+nitric-acid | 50% | G F G F F N F N F N E E E E E G F F F F F N N N
+nitric-acid | 70% | F N F N F N N N F N E E E E F N F N F N N N N N
+phosphoric-acid | 10% | E E E E E E E E E E E E E E E E E E E E E E E F
+phosphoric-acid | 88% | E G E E E G E G E G E E E E E E E G E E E G N N
+potassium-hydroxide | 5% | E E E E E E E E E E E E E E E E N N E G E E E E
+potassium-hydroxide | conc. | G G G G E G E F E E E E E E E G N N G F E E E G
+sodium-hydroxide | 10% | E E E E E E E E E E E E E E E E N N G F E E E E
+sodium-hydroxide | 50% | G G G G E E E E E G E E E E E G N N G F E G E N
+sodium-hypochlorite | 12.5% | E F E E E G G N E E E E E E E E G F G F E G E E
+sulfuric-acid | 10% | E E E E E E E G E E E E E E E E E G E G E G - -
+sulfuric-acid | 50% | E G E G E G G F E G E E E E E E G F G G E G - -
+sulfuric-acid | 98% | F N F N F N F N N N E E E E E G N N N N F F - -
+chloroform | pure | N N N N N N N N N N E E E E E G N N N N N N N N
+diethyl-ether | pure | N N N N F N N N N N E E E E E G N N N N N N N N
+dmf | pure | E E E E E E E E E E E E E E E G N N N N N N N N
+ethanol | 50% | E G E G E E E E E E E E E E E E G G E G G G N N
+ethanol | 100% | E G E G E G E E E G E E E E E E G F E G G F N N
+ethyl-acetate | pure | E E E E E E E G E G E E E E E G N N N N N N N N
+ethylene-glycol | pure | E G E E E E E E E E E E E E E E E G E E E E G F
+glycerol | pure | E E E E E E E E E E E E E E E E E E E E E E E E
+hexane | pure | N N N N G F G F F N E E E E E E F N E G N N E G
+heptane | pure | F N F N G F F F F F E E E E E E F N G G N N E E
+isopropanol | 100% | E E E E E E E E E E E E E E E E G F E G E G N N
+methanol | 100% | E E E E E E E E E E E E E E E E G F E G F F N N
+mek | pure | G F E G F N G F F N E E E E E E N N N N N N N N
+dichloromethane | pure | N N F N F N F N F N E E E E G F N N N N N N N N
+mineral-oil |  | G N G N E E G F E G E E E E E E E E E E E E E N
+sodium-chloride | pure | E E E E E E E E E E E E E E E E E E E E E E E E
+thf | pure | N N F N F N G F F N E E E E F F N N N N N N N N
+toluene | pure | F N F N N N N N F F E E E E E E N N N N N N N N
+trichloroethylene | pure | N N N N N N N N F N E E E E F F N N N N N N N N
+xylene | pure | N N G N F N F N F N E E E E E G N N N N N N N N`,
+  },
+  {
+    // "Caustic soda & potash" is one row in the source, entered under both hydroxides.
+    source: 'zeus',
+    columns: ['ptfe', 'peek', 'pvdf'].flatMap((p) => [...c(20, p), ...c(60, p), ...c(100, p)]),
+    rows: `
+acetic-acid | 10% | R R R R R R R R R
+acetic-acid | glacial | R R R R R NR R R NR
+acetone |  | R R R R R R R NR NR
+ammonia |  | R R R R R R R R -
+benzene |  | R R R R R R R R R
+chloroform |  | R R R R R R R R NR
+citric-acid |  | R R R R R R R R R
+cyclohexane |  | R R R R R R R R R
+dichloromethane |  | R R R - - - R R NR
+diesel |  | R R R R R R R R R
+ethylene-glycol |  | R R R R R R R R R
+formic-acid |  | R R R R R R R R R
+glycerol |  | R R R R R R R R R
+hydrochloric-acid | 10% | R R R R R R R R R
+hydrochloric-acid | conc. | R R R R R - R R R
+hydrofluoric-acid | 40% | R R R - - - R R R
+hydrogen-peroxide | 30% | R R R R R R R R R
+lactic-acid | 90% | R R R R R R R R R
+methanol |  | R R R R R R R R R
+mineral-oil |  | R R R R R R R R R
+nitric-acid | 50% | R R R R R R R R R
+nitric-acid | 90% | R R R NR NR NR R NR NR
+phosphoric-acid | 50% | R R R R R R R R R
+phosphoric-acid | 95% | R R R R R R R R R
+potassium-hydroxide |  | R R R R R R R R NR
+sea-water |  | R R R R R R R R R
+sodium-hydroxide |  | R R R R R R R R NR
+sodium-hypochlorite | 12–14% Na | R R R NR NR NR R R R
+sulfuric-acid | 70% | R R R R R R R R R
+sulfuric-acid | 95% | R R R NR NR NR R R NR
+trichloroethylene |  | R R R R R R R R NR
+vegetable-oil |  | R R R R R R R R R
+water |  | R R R R R R R R R`,
   },
 ];
 
