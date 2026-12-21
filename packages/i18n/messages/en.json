@@ -1353,6 +1353,7 @@
     "none": "Nothing found for “{q}”.",
     "more": "and {count} more",
     "kinds": {
+      "chemical": "Chemical resistance",
       "polymer": "Polymers",
       "calculator": "Calculators",
       "test": "Test equipment",
@@ -2168,6 +2169,10 @@
       "testing": {
         "title": "Test methods",
         "body": "{count} tests: instrument, standard, specimen and conditioning"
+      },
+      "chemicalResistance": {
+        "title": "Chemical resistance",
+        "body": "Pick a polymer and a chemical: see whether it withstands acetone, petrol, acid or caustic, with the source"
       },
       "burnTest": {
         "title": "Plastic ID",

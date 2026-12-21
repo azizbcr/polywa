@@ -55,3 +55,5 @@ export { QUALITY_CASES, FISHBONE_CATEGORIES, getQualityCase } from './quality-ca
 export type { QualityCase, Fishbone, FishboneCategory, FishboneCause, CauseStatus, WhyChain, ParetoData, EightDStep } from './quality-cases';
 export { BURN_QUESTIONS, BURN_POLYMERS, BURN_SOURCES, BURN_TEXT, scoreBurnTest } from './burn-test';
 export type { BurnQuestion, BurnQuestionKey, BurnOption, BurnScene, BurnPolymer, BurnSource, BurnAnswers, BurnScore } from './burn-test';
+export { CHEMICALS, CHEMICAL_GROUPS, RESISTANCE_SOURCES, RESISTANCE_RECORDS, RESISTANCE_POLYMERS, resistanceFor, resistanceVerdict, dropsWithHeat, isRoomTemp } from './chemical-resistance';
+export type { Chemical, ChemicalGroup, ResistanceLevel, ResistanceVerdict, ResistanceSource, ResistanceRecord } from './chemical-resistance';

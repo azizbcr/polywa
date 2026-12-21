@@ -1353,6 +1353,7 @@
     "none": "“{q}” için sonuç yok.",
     "more": "ve {count} sonuç daha",
     "kinds": {
+      "chemical": "Kimyasal dayanım",
       "polymer": "Polimerler",
       "calculator": "Hesaplayıcılar",
       "test": "Test cihazları",
@@ -2168,6 +2169,10 @@
       "testing": {
         "title": "Test cihazları",
         "body": "{count} test: cihaz, standart, numune ve koşullandırma"
+      },
+      "chemicalResistance": {
+        "title": "Kimyasal dayanım",
+        "body": "Polimeri ve kimyasalı seç: aseton, benzin, asit ya da kostiğe dayanır mı, kaynağıyla gör"
       },
       "burnTest": {
         "title": "Plastik Tanıma",

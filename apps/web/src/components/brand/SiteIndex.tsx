@@ -25,6 +25,7 @@ const ROW_PHOTO: Record<string, PhotoKey> = {
   polymers: 'molecule',
   markets: 'carInterior',
   tradeNames: 'resinSacks',
+  chemicalResistance: 'labBench',
   additives: 'masterbatch',
   recycling: 'recyclingBales',
   processes: 'moldingLine',

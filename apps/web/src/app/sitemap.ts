@@ -22,6 +22,7 @@ export function sitemapPaths(): PagePath[] {
     '/markets',
     ...MARKETS.map((m) => `/markets/${m.slug}` as const),
     ...PROCESS_DEFECTS.map((d) => `/processes/troubleshooting/${d.slug}` as const),
+    '/chemical-resistance',
     '/compare',
     '/recommend',
     '/calculators',
