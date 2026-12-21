@@ -2400,7 +2400,8 @@
       },
       "index": {
         "title": "Sitenin tamamı.",
-        "lead": "Uygulamadaki her bölüm web'de de açık. Telefona indirmeden önce buradan gezebilirsin."
+        "lead": "Uygulamadaki her bölüm web'de de açık. Telefona indirmeden önce buradan gezebilirsin.",
+        "count": "{n} bölüm"
       },
       "end": {
         "title": "Sahada denemek için telefona al.",

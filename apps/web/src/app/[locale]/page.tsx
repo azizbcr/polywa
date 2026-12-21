@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { GLOSSARY, POLYMER_INDEX, PROCESS_DEFECTS, TEST_METHODS } from '@polywa/content';
 import { CALCULATORS } from '@polywa/calc';
 import { Link } from '@/i18n/navigation';
-import { SectionIndex } from '@/components/layout/SectionIndex';
+import { SiteIndex } from '@/components/brand/SiteIndex';
 import { pageMeta } from '@/lib/seo';
 import { HeroDsc, type HeroCopy } from '@/components/brand/HeroDsc';
 import { FieldLog, type LogEntry } from '@/components/brand/FieldLog';
@@ -125,7 +125,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <p className="max-w-[48ch] text-lead leading-relaxed text-fg-muted">{t('index.lead')}</p>
         </div>
         <div className="mt-10">
-          <SectionIndex variant="page" />
+          <SiteIndex />
         </div>
       </section>
 
