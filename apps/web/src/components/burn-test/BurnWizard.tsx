@@ -40,6 +40,7 @@ export function BurnWizard({ locale }: { locale: L }) {
 
   const progress = Math.round((Math.min(step, N) / N) * 100);
   const selected = answers[q.key];
+  const hasScenes = q.options.some((o) => o.scene);
 
   return (
     <div ref={top} className="scroll-mt-24 overflow-hidden rounded-md border border-border bg-surface">
@@ -61,14 +62,14 @@ export function BurnWizard({ locale }: { locale: L }) {
 
       {!done ? (
         <fieldset key={q.key} className="p-4 sm:p-6">
-          <legend className="float-left w-full">
+          <legend className="float-left w-full text-center">
             <span className="block font-display text-2xl font-bold sm:text-3xl">
               {q.title[locale]}
               {q.cite && <Cite n={q.cite} />}
             </span>
             {q.hint && <span className="mt-1 block text-fg-muted">{q.hint[locale]}</span>}
           </legend>
-          <div className={`clear-both grid gap-3 pt-5 ${q.options.some((o) => o.scene) ? 'grid-cols-2' : ''} ${q.options.length > 4 ? 'sm:grid-cols-2 lg:grid-cols-3' : q.options.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-2 lg:grid-cols-3'}`}>
+          <div className={`clear-both pt-6 ${hasScenes ? 'flex flex-wrap justify-center gap-3 sm:gap-4' : 'mx-auto grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-3'}`}>
             {q.options.map((o) => {
               const on = q.multi ? Array.isArray(selected) && selected.includes(o.key) : selected === o.key;
               return (
@@ -77,7 +78,7 @@ export function BurnWizard({ locale }: { locale: L }) {
                   type="button"
                   aria-pressed={on}
                   onClick={() => (q.multi ? toggle(o.key) : pick(o.key))}
-                  className={`group flex min-h-16 flex-col overflow-hidden rounded-sm border-2 text-left transition-colors ${on ? 'border-primary' : 'border-border hover:border-fg'}`}
+                  className={`group flex min-h-16 flex-col overflow-hidden rounded-sm border-2 text-left transition-colors ${hasScenes ? 'w-[calc(50%-0.375rem)] sm:w-60' : ''} ${on ? 'border-primary' : 'border-border hover:border-fg'}`}
                 >
                   {o.scene && <BurnSceneSvg scene={o.scene} className="block aspect-[3/2] w-full" />}
                   <span className="flex flex-1 items-center gap-3 px-3 py-3 text-sm font-semibold leading-snug sm:px-4 sm:text-base">
@@ -88,7 +89,7 @@ export function BurnWizard({ locale }: { locale: L }) {
               );
             })}
           </div>
-          <div className="mt-4 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap justify-center gap-3">
             {q.multi ? (
               <button type="button" onClick={() => go(step + 1)} className="min-h-11 rounded-sm bg-primary px-5 text-sm font-semibold text-on-primary hover:bg-accent">
                 {u.seeResult}
