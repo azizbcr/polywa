@@ -8,8 +8,11 @@ import { OVERVIEWS_EXTRA_6 } from './polymers-extra-6';
 
 const d = 'draft' as const;
 type P = Omit<PolymerOverview, 'review'>;
-/** Overviews an editor approved (aziz, 2026-12-11, approval list 1). */
-const REVIEWED = new Set(['pp', 'hdpe', 'abs', 'pa6', 'pc', 'pet', 'pom']);
+/** Overviews an editor approved (aziz): approval list 1 on 2026-12-11, list 2 on 2026-12-22. */
+const REVIEWED = new Set([
+  'pp', 'hdpe', 'abs', 'pa6', 'pc', 'pet', 'pom',
+  'ldpe', 'lldpe', 'pvc', 'ps', 'pa66', 'pmma', 'pbt', 'pur', 'epoxy',
+]);
 
 /** Qualitative overviews only. Every numeric property belongs in the database with a source. */
 const list: P[] = [
@@ -47,7 +50,7 @@ const list: P[] = [
   },
   {
     slug: 'lldpe',
-    summary: { en: 'Polyethylene with short, uniform branches from a co-monomer. Tougher and more puncture resistant than LDPE, often blended with it in film.', tr: 'Bir komonomerden gelen kısa ve düzenli dallara sahip polietilen. LDPE’den daha tok ve delinmeye dayanıklıdır; filmde sıklıkla onunla harmanlanır.' },
+    summary: { en: 'Linear polyethylene with short branches from a co-monomer. Tougher and more puncture resistant than LDPE, often blended with it in film.', tr: 'Bir komonomerden gelen kısa dallara sahip, doğrusal polietilen. LDPE’den daha tok ve delinmeye dayanıklıdır; filmde sıklıkla onunla harmanlanır.' },
     strengths: { en: ['Puncture and tear resistance', 'Good low-temperature toughness', 'Suitable for rotomoulding powders'], tr: ['Delinme ve yırtılma dayanımı', 'Düşük sıcaklıkta iyi tokluk', 'Rotasyonel kalıplama tozlarına uygun'] },
     limitations: { en: ['Lower melt strength than LDPE', 'Narrower processing window in film blowing'], tr: ['LDPE’den düşük eriyik mukavemeti', 'Film şişirmede daha dar işleme penceresi'] },
     applications: { en: ['Stretch and agricultural film', 'Rotomoulded tanks', 'Bag liners and geomembranes'], tr: ['Streç ve tarım filmi', 'Rotasyonel kalıplanmış tanklar', 'İç torbalar (liner) ve geomembranlar'] },
@@ -97,7 +100,7 @@ const list: P[] = [
     slug: 'pa66',
     summary: { en: 'A semi-crystalline polyamide closely related to PA6, generally with a higher melting point and stiffness. Shares PA6’s moisture sensitivity.', tr: 'PA6’ya yakın, genellikle daha yüksek erime noktası ve rijitliğe sahip yarı kristal bir poliamid. PA6’nın nem hassasiyetini paylaşır.' },
     strengths: { en: ['Higher heat resistance than PA6', 'Stiff and strong, especially glass-filled', 'Good wear and fatigue behaviour'], tr: ['PA6’dan daha yüksek ısı dayanımı', 'Özellikle cam dolgulu halde rijit ve güçlü', 'İyi aşınma ve yorulma davranışı'] },
-    limitations: { en: ['Moisture uptake', 'Narrower processing window than PA6', 'Must be dried'], tr: ['Nem çekme', 'PA6’dan daha dar işleme penceresi', 'Kurutulmalıdır'] },
+    limitations: { en: ['Moisture uptake', 'Narrower processing window than PA6', 'Must be dried if it has picked up moisture'], tr: ['Nem çekme', 'PA6’dan daha dar işleme penceresi', 'Nem aldıysa kurutulmalıdır'] },
     applications: { en: ['Engine covers and radiator end tanks', 'Electrical connectors', 'Industrial gears and fasteners'], tr: ['Motor kapakları ve radyatör yan depoları', 'Elektrik konnektörleri', 'Endüstriyel dişli ve bağlantı elemanları'] },
     processes: ['injection-molding', 'twin-screw-compounding', 'extrusion'],
   },

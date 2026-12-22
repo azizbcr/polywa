@@ -22,7 +22,7 @@ const tips = (en: string[], tr: string[]): Bi<string[]> => ({ en, tr });
 
 const PE_LIKE = (slug: string, extraEn: string, extraTr: string): PolymerProcessing => ({
   slug,
-  review: slug === 'hdpe' ? 'reviewed' : d, // hdpe approved by aziz 2026-12-11
+  review: ['hdpe', 'ldpe', 'lldpe'].includes(slug) ? 'reviewed' : d, // approved by aziz: hdpe 2026-12-11, ldpe and lldpe 2026-12-22
   drying: 'usually-not',
   dryingNote: {
     en: 'Polyethylene takes up almost no water, so it is normally run without drying. Damp regrind, wet fillers or condensation on cold pellets brought into a warm hall can still cause bubbles.',
@@ -81,7 +81,7 @@ export const POLYMER_PROCESSING: PolymerProcessing[] = [
   PE_LIKE('lldpe', 'LLDPE gives tougher, more puncture-resistant film than LDPE but is harder to run; it is often blended with LDPE.', 'LLDPE, LDPE’ye göre daha tok ve delinmeye dayanıklı film verir ama işlenmesi daha zordur; çoğunlukla LDPE ile harmanlanır.'),
   {
     slug: 'pvc',
-    review: d,
+    review: 'reviewed',
     drying: 'usually-not',
     dryingNote: {
       en: 'PVC compounds take up little water; drying is normally not needed, though dry blends are kept covered.',
@@ -109,7 +109,7 @@ export const POLYMER_PROCESSING: PolymerProcessing[] = [
   },
   {
     slug: 'ps',
-    review: d,
+    review: 'reviewed',
     drying: 'usually-not',
     dryingNote: {
       en: 'Polystyrene takes up very little water; a short drying only helps when pellets carry surface moisture.',
@@ -161,7 +161,7 @@ export const POLYMER_PROCESSING: PolymerProcessing[] = [
   ...(['pa6', 'pa66'] as const).map(
     (slug): PolymerProcessing => ({
       slug,
-      review: slug === 'pa6' ? 'reviewed' : d, // pa6 approved by aziz 2026-12-11
+      review: ['pa6', 'pa66'].includes(slug) ? 'reviewed' : d, // approved by aziz: pa6 2026-12-11, pa66 2026-12-22
       drying: 'must',
       dryingNote: {
         en: 'Polyamides are strongly hygroscopic. Pellets from a sealed bag can often be run directly; an opened bag or regrind must be dried. Over-drying in hot air yellows the material.',
@@ -240,7 +240,7 @@ export const POLYMER_PROCESSING: PolymerProcessing[] = [
   },
   {
     slug: 'pmma',
-    review: d,
+    review: 'reviewed',
     drying: 'recommended',
     dryingNote: {
       en: 'PMMA takes up some moisture; drying is recommended so clear parts stay free of bubbles and streaks.',
@@ -291,7 +291,7 @@ export const POLYMER_PROCESSING: PolymerProcessing[] = [
   },
   {
     slug: 'pbt',
-    review: d,
+    review: 'reviewed',
     drying: 'must',
     dryingNote: {
       en: 'PBT is a polyester and hydrolyses in the melt when wet, so it must be dried before moulding.',
