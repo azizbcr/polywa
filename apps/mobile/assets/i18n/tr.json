@@ -851,7 +851,7 @@
     "inReview": "Editör incelemesi sürüyor",
     "inReviewNote": "Genel mühendislik bilgisiyle yazılmış rehber metin; özellik değeri içermez.",
     "reviewed": "Editör incelemesinden geçti",
-    "reviewedNote": "Bu metin bir editör tarafından kaynaklara göre kontrol edildi.",
+    "reviewedNote": "Bu metin bir editör tarafından okunup onaylandı.",
     "howWeWork": "Nasıl çalışıyoruz"
   },
   "glossary": {
@@ -1927,8 +1927,8 @@
     "textTitle": "Rehberler ve açıklamalar",
     "text": [
       "Proses rehberleri, hata rehberleri, sözlük terimleri ve polimer özetleri niteliksel içeriktir: sayı ya da standart numarası vermeden nasıl ve nedenini anlatır.",
-      "Her sayfa editoryal durumunu gösterir. “Editör incelemesi sürüyor” yazan sayfalar genel mühendislik bilgisiyle yazılmıştır ve bir editörün kaynaklara göre kontrol etmesini bekler.",
-      "Bir editör sayfayı incelediğinde sayfa “Editör incelemesinden geçti” olarak işaretlenir."
+      "Her sayfa editoryal durumunu gösterir. “Editör incelemesi sürüyor” yazan sayfalar genel mühendislik bilgisiyle yazılmıştır ve bir editörün okuyup onaylamasını bekler.",
+      "Bir editör sayfayı okuyup onayladığında sayfa “Editör incelemesinden geçti” olarak işaretlenir."
     ],
     "useTitle": "Verileri kullanırken",
     "use": "Değerler yön göstermek ve erken malzeme seçimi içindir. Tasarlamadan ya da satın almadan önce kullanacağın kalitenin güncel veri sayfasını mutlaka kontrol et.",
@@ -1952,7 +1952,7 @@
       ],
       [
         "“Editör incelemesi sürüyor” ne anlama geliyor?",
-        "Sayfa genel mühendislik bilgisiyle yazıldı ve bir editörün kaynaklara göre kontrol etmesini bekliyor. Kontrol edilen sayfalar “Editör incelemesinden geçti” olarak işaretlenir."
+        "Sayfa genel mühendislik bilgisiyle yazıldı ve bir editörün okuyup onaylamasını bekliyor. Onaylanan sayfalar “Editör incelemesinden geçti” olarak işaretlenir."
       ],
       [
         "Malzeme önerici nasıl karar veriyor?",

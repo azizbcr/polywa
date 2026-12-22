@@ -851,7 +851,7 @@
     "inReview": "Editor review in progress",
     "inReviewNote": "Guidance text written from general engineering knowledge; it has no property values.",
     "reviewed": "Reviewed by an editor",
-    "reviewedNote": "An editor checked this text against sources.",
+    "reviewedNote": "An editor read and approved this text.",
     "howWeWork": "How we work"
   },
   "glossary": {
@@ -1927,8 +1927,8 @@
     "textTitle": "Guides and explanations",
     "text": [
       "Process guides, defect guides, glossary terms and polymer overviews are qualitative: they explain how and why, without numbers or standard references.",
-      "Each page shows its editorial status. Pages marked “Editor review in progress” are written from general engineering knowledge and wait for an editor to check them against sources.",
-      "When an editor reviews a page, it is marked “Reviewed by an editor”."
+      "Each page shows its editorial status. Pages marked “Editor review in progress” are written from general engineering knowledge and wait for an editor to read and approve them.",
+      "When an editor has read and approved a page, it is marked “Reviewed by an editor”."
     ],
     "useTitle": "Using the data",
     "use": "Values are for orientation and early material selection. Before you design or buy, check the current datasheet of the exact grade you will use.",
@@ -1952,7 +1952,7 @@
       ],
       [
         "What does “Editor review in progress” mean?",
-        "The page was written from general engineering knowledge and is waiting for an editor to check it against sources. Checked pages are marked “Reviewed by an editor”."
+        "The page was written from general engineering knowledge and is waiting for an editor to read and approve it. Approved pages are marked “Reviewed by an editor”."
       ],
       [
         "How does the material recommender decide?",
