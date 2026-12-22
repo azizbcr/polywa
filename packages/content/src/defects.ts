@@ -97,24 +97,24 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
     relatedTests: ['tensile'], relatedTerms: ['weld-line', 'gate', 'vent'], relatedCalculators: [],
   },
   {
-    slug: 'burn-marks', process: im, review: d,
+    slug: 'burn-marks', process: im, review: 'reviewed',
     name: { en: 'Burn marks (dieseling)', tr: 'Yanık izleri (dizel etkisi)' },
     symptoms: {
       en: ['Black or brown marks at the end of flow or in blind corners', 'Sometimes with a short shot in the same place'],
       tr: ['Akış sonunda veya kör köşelerde siyah ya da kahverengi izler', 'Bazen aynı yerde eksik baskı ile birlikte'],
     },
     causes: {
-      en: ['Air trapped and compressed so fast that it heats up and scorches the melt', 'Blocked or too few vents', 'Injection speed too high at the end of fill'],
-      tr: ['Hava hapsolup o kadar hızlı sıkışıyor ki ısınarak eriyiği yakıyor', 'Tıkalı veya yetersiz hava tahliyeleri', 'Dolumun sonunda enjeksiyon hızı çok yüksek'],
+      en: ['Air trapped and compressed so fast that it heats up and scorches the melt', 'Blocked or too few vents', 'Injection speed too high at the end of fill', 'Overheated melt or a long stay in the barrel: this burn can show up anywhere in the part, not only at the end of flow'],
+      tr: ['Hava hapsolup o kadar hızlı sıkışıyor ki ısınarak eriyiği yakıyor', 'Tıkalı veya yetersiz hava tahliyeleri', 'Dolumun sonunda enjeksiyon hızı çok yüksek', 'Aşırı ısınmış ya da kovanda uzun beklemiş eriyik: bu yanık yalnızca akış sonunda değil, parçanın her yerinde görülebilir'],
     },
     actions: {
-      en: ['Clean or add vents where the burn appears', 'Slow down the last stage of injection (speed profile)', 'Lower clamp force if it is far above what the part needs, since it can close vents'],
-      tr: ['Yanığın görüldüğü yerde hava tahliyelerini temizle veya ekle', 'Enjeksiyonun son kademesini yavaşlat (hız profili)', 'Kapama kuvveti gerekenden çok yüksekse düşür; tahliyeleri kapatabilir'],
+      en: ['Clean or add vents where the burn appears', 'Slow down the last stage of injection (speed profile)', 'Lower clamp force if it is far above what the part needs, since it can close vents', 'If the burn is not at the end of flow, lower melt temperature and residence time'],
+      tr: ['Yanığın görüldüğü yerde hava tahliyelerini temizle veya ekle', 'Enjeksiyonun son kademesini yavaşlat (hız profili)', 'Kapama kuvveti gerekenden çok yüksekse düşür; tahliyeleri kapatabilir', 'Yanık akış sonunda değilse eriyik sıcaklığını ve kalma süresini düşür'],
     },
-    relatedTests: [], relatedTerms: ['vent'], relatedCalculators: [],
+    relatedTests: [], relatedTerms: ['vent', 'thermal-degradation', 'residence-time'], relatedCalculators: [],
   },
   {
-    slug: 'splay', process: im, review: d,
+    slug: 'splay', process: im, review: 'reviewed',
     name: { en: 'Splay (silver streaks)', tr: 'Gümüş çizgiler (nem izi)' },
     symptoms: {
       en: ['Silver or white streaks on the surface pointing in the flow direction', 'Bubbles in purged melt; foamy drool from the nozzle'],
@@ -131,7 +131,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
     relatedTests: ['tga'], relatedTerms: ['hygroscopic', 'drying', 'residence-time', 'splay', 'hydrolysis', 'back-pressure'], relatedCalculators: ['moisture'],
   },
   {
-    slug: 'jetting-flow-marks', process: im, review: d,
+    slug: 'jetting-flow-marks', process: im, review: 'reviewed',
     name: { en: 'Jetting and flow marks', tr: 'Jetleme ve akış izleri' },
     symptoms: {
       en: ['A snake-like worm pattern starting at the gate (jetting)', 'Wavy rings or dull bands around the gate (flow marks, record grooves)'],
@@ -148,7 +148,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
     relatedTests: [], relatedTerms: ['gate', 'jetting'], relatedCalculators: [],
   },
   {
-    slug: 'brittle-parts', process: im, review: d,
+    slug: 'brittle-parts', process: im, review: 'reviewed',
     name: { en: 'Brittle parts', tr: 'Kırılgan parçalar' },
     symptoms: {
       en: ['Parts crack at assembly or break at low impact', 'Toughness lower than earlier batches of the same grade'],
@@ -165,7 +165,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
     relatedTests: ['mfi-mfr', 'izod', 'charpy', 'tensile'], relatedTerms: ['thermal-degradation', 'regrind', 'notch-sensitivity', 'residence-time', 'hydrolysis', 'residual-stress', 'toughness'], relatedCalculators: ['moisture'],
   },
   {
-    slug: 'black-specks-molding', process: im, review: d,
+    slug: 'black-specks-molding', process: im, review: 'reviewed',
     name: { en: 'Black specks and streaks', tr: 'Siyah noktalar ve çizgiler' },
     symptoms: {
       en: ['Small black or brown particles in the part, more visible in light colours and transparent parts'],
@@ -183,7 +183,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
   },
   // ── Extrusion ─────────────────────────────────────────────────────────
   {
-    slug: 'surging', process: ex, review: d,
+    slug: 'surging', process: ex, review: 'reviewed',
     name: { en: 'Surging (output fluctuation)', tr: 'Dalgalanma (çıkış oynaması)' },
     symptoms: {
       en: ['Melt pressure and output rise and fall periodically', 'Wall thickness or diameter varies along the product'],
@@ -200,7 +200,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
     relatedTests: ['mfi-mfr'], relatedTerms: ['extruder', 'screw-l-d', 'regrind', 'back-pressure'], relatedCalculators: [],
   },
   {
-    slug: 'melt-fracture', process: ex, review: d,
+    slug: 'melt-fracture', process: ex, review: 'reviewed',
     name: { en: 'Melt fracture and sharkskin', tr: 'Eriyik kırılması ve köpekbalığı derisi' },
     symptoms: {
       en: ['Fine, regular roughness on the surface (sharkskin)', 'At higher output: heavy, irregular distortion of the extrudate'],
@@ -217,7 +217,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
     relatedTests: ['rheology', 'mfi-mfr'], relatedTerms: ['viscosity', 'shear-thinning', 'polydispersity', 'melt-fracture', 'die-swell'], relatedCalculators: [],
   },
   {
-    slug: 'die-lines', process: ex, review: d,
+    slug: 'die-lines', process: ex, review: 'reviewed',
     name: { en: 'Die lines', tr: 'Kalıp çizgileri' },
     symptoms: {
       en: ['Continuous lines along the extrusion direction, always in the same position'],
@@ -234,7 +234,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
     relatedTests: [], relatedTerms: ['thermal-degradation', 'purging'], relatedCalculators: [],
   },
   {
-    slug: 'gels', process: ex, review: d,
+    slug: 'gels', process: ex, review: 'reviewed',
     name: { en: 'Gels and fish-eyes', tr: 'Jel ve balık gözü' },
     symptoms: {
       en: ['Small, clear or hazy lumps in film or sheet, often with a tail'],
@@ -251,7 +251,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
     relatedTests: ['ftir', 'mfi-mfr'], relatedTerms: ['cross-linking', 'carrier-resin', 'masterbatch', 'purging'], relatedCalculators: ['masterbatch'],
   },
   {
-    slug: 'bubbles-extrusion', process: ex, review: d,
+    slug: 'bubbles-extrusion', process: ex, review: 'reviewed',
     name: { en: 'Bubbles and voids', tr: 'Kabarcık ve boşluklar' },
     symptoms: {
       en: ['Bubbles on the surface or inside the profile', 'Voids in the centre of thick profiles or rods'],
@@ -268,7 +268,7 @@ export const PROCESS_DEFECTS: ProcessDefect[] = [
     relatedTests: ['tga'], relatedTerms: ['hygroscopic', 'drying', 'shrinkage'], relatedCalculators: ['moisture'],
   },
   {
-    slug: 'dimensions-off', process: ex, review: d,
+    slug: 'dimensions-off', process: ex, review: 'reviewed',
     name: { en: 'Dimensions out of tolerance', tr: 'Boyutların tolerans dışı olması' },
     symptoms: {
       en: ['Diameter, wall thickness or width out of tolerance', 'Ovality in pipes, uneven wall around the circumference'],
