@@ -88,6 +88,8 @@ export interface ResistanceSource {
   url: string;
   /** What the source says its ratings cover. */
   scope: Bi<string>;
+  /** The source's ratings carry no temperature; they count as room temperature and are labelled "not stated". */
+  noTemperature?: boolean;
   /** The source's own codes, in its own order, with the level each one is shown as. */
   codes: { code: string; level: ResistanceLevel; meaning: Bi<string> }[];
 }
@@ -143,9 +145,47 @@ export const RESISTANCE_SOURCES: ResistanceSource[] = [
       { code: 'NR', level: 'not', meaning: { en: 'not recommended', tr: 'önerilmez' } },
     ],
   },
+  {
+    id: 'ensinger',
+    publisher: 'Ensinger',
+    title: 'Chemical resistance',
+    url: 'https://www.ensingerplastics.com/-/media/ensinger/files/document-teaser-files/brochures/others/chemical-resistance-en.pdf?rev=-1',
+    scope: { en: 'Standard climate, 23 °C. The source says the rating also depends on concentration, time and temperature. PET and PBT share one column.', tr: 'Standart iklim, 23 °C. Kaynak, sonucun derişim, süre ve sıcaklığa da bağlı olduğunu belirtir. PET ve PBT tek sütundadır.' },
+    codes: [
+      { code: '+', level: 'resistant', meaning: { en: 'resistant', tr: 'dayanıklı' } },
+      { code: 'o', level: 'limited', meaning: { en: 'conditionally resistant', tr: 'koşullu dayanıklı' } },
+      { code: '–', level: 'not', meaning: { en: 'not resistant', tr: 'dayanıksız' } },
+    ],
+  },
+  {
+    id: 'ipex-pvc',
+    publisher: 'IPEX',
+    title: 'PVC Chemical Resistance Guide (2013)',
+    url: 'https://store.hipco.com/images/additional/Ipex_PVC_Chem_Guide.pdf',
+    scope: { en: 'Rigid PVC pipe, immersion of unstressed strips at 23 °C and 60 °C.', tr: 'Sert PVC boru; gerilmesiz şeritlerin 23 °C ve 60 °C’de daldırma sonucu.' },
+    codes: [
+      { code: 'R', level: 'resistant', meaning: { en: 'generally resistant', tr: 'genel olarak dayanıklı' } },
+      { code: 'C', level: 'limited', meaning: { en: 'less resistant, suitable for some conditions', tr: 'daha az dayanıklı, bazı koşullarda uygun' } },
+      { code: 'N', level: 'not', meaning: { en: 'not resistant', tr: 'dayanıksız' } },
+    ],
+  },
+  {
+    id: 'ipex-seals',
+    publisher: 'IPEX / Parker Hannifin',
+    title: 'EPDM & FKM Chemical Resistance Guide (2009)',
+    url: 'https://store.hipco.com/images/additional/Ipex_EPDM_FKM_Chem_Guide.pdf',
+    scope: { en: 'Seals (O-rings). The source gives no temperature for most rows.', tr: 'Sızdırmazlık elemanları (O-ring). Kaynak çoğu satırda sıcaklık vermez.' },
+    noTemperature: true,
+    codes: [
+      { code: '1', level: 'resistant', meaning: { en: 'satisfactory', tr: 'uygun' } },
+      { code: '2', level: 'limited', meaning: { en: 'fair, usually OK for a static seal', tr: 'orta, statik contada genellikle uygun' } },
+      { code: '3', level: 'limited', meaning: { en: 'doubtful, sometimes OK for a static seal', tr: 'şüpheli, statik contada bazen uygun' } },
+      { code: '4', level: 'not', meaning: { en: 'unsatisfactory', tr: 'uygun değil' } },
+    ],
+  },
 ];
 
-/** `tempC: null` = the source says "room temperature". */
+/** `tempC: null` = the source says "room temperature", or gives none (`noTemperature`). */
 interface Column { polymer: string; tempC: number | null }
 interface ResistanceTable { source: string; columns: Column[]; /** "chemical | concentration as printed | one code per column, '-' = blank" */ rows: string }
 
@@ -266,60 +306,62 @@ toluene |  | ••• ••• ••• ••• ••• ••• ••
 xylene |  | ••• ••• ••• ••• ••• ••• •••`,
   },
   {
-    // Two columns per resin (20 °C, 50 °C). Left out on purpose until checked against the printed table: the PETG column
-    // (good ratings read for THF and sulfuric acid look wrong for this resin) and PMMA in sulfuric acid.
+    // Two columns per resin (20 °C, 50 °C), read from the PDF by position. PVC = tubing (flexible, so PVC-P), TPE and
+    // silicone = gaskets, PUR = thermoplastic polyurethane per the guide's own key. Left out on purpose, because the printed
+    // rating contradicts well-known behaviour: PETG in THF, diethyl ether and strong sulfuric acid; PMMA in strong sulfuric acid.
     source: 'thermo',
-    columns: ['ldpe', 'lldpe', 'hdpe', 'pp', 'pmp', 'fep', 'pfa', 'etfe', 'pc', 'psu', 'ps', 'pmma'].flatMap((p) => [...c(20, p), ...c(50, p)]),
+    columns: ['ldpe', 'lldpe', 'hdpe', 'pp', 'pmp', 'fep', 'pfa', 'etfe', 'petg', 'pc', 'psu', 'ps', 'pmma', 'tpe', 'vmq', 'pvc-p', 'tpu'].flatMap((p) => [...c(20, p), ...c(50, p)]),
     rows: `
-acetic-acid | <5% | E E E E E E E E E E E E E E E E E G E E E G E G
-acetic-acid | 20% | G F G F E G E E E E E E E E E E G F E E E G F N
-acetic-acid | glacial | G N G N E G E G E G E E E E E G N N G F F N N N
-acetone | pure | G N G F F N F N E G E E E E G N N N F N N N N N
-ammonia | 10% | E E E E E E E E E E E E E E E E N N E G E F E G
-ammonia | conc. | E G E G E E E G E G E E E E E E N N G G G F E F
-citric-acid | pure | G F G F E G E E E E E E E E E E E E E E E E E G
-formic-acid | 10% | E G E G E E E E E G E E E E E E E E E E E E E G
-formic-acid | 85% | G G E G E E E G E F E E E E E E F N G F G F N N
-hydrochloric-acid | 1 N | E E E E E E E E E E E E E E E E E G E G E E G G
-hydrochloric-acid | 6 N | E E E E E E E G E E E E E E E E G F G F E G N N
-hydrochloric-acid | 37% | E E E E E E E G E E E E E E E E F N F N E G N N
-hydrofluoric-acid | pure | E G E E E E E G E G E E E E E G N N F N F N N N
-hydrogen-peroxide | 3% | E E E E E E E E E E E E E E E E E G E G E G E F
-hydrogen-peroxide | 30% | E G E G E E E F E G E E E E E E E G E G E G F N
-lactic-acid | 100% | E G E G E E E G E G E E E E E E E G E G E E E E
-nitric-acid | 10% | E E E E E E E E E E E E E E E E G G G G E G G N
-nitric-acid | 50% | G F G F F N F N F N E E E E E G F F F F F N N N
-nitric-acid | 70% | F N F N F N N N F N E E E E F N F N F N N N N N
-phosphoric-acid | 10% | E E E E E E E E E E E E E E E E E E E E E E E F
-phosphoric-acid | 88% | E G E E E G E G E G E E E E E E E G E E E G N N
-potassium-hydroxide | 5% | E E E E E E E E E E E E E E E E N N E G E E E E
-potassium-hydroxide | conc. | G G G G E G E F E E E E E E E G N N G F E E E G
-sodium-hydroxide | 10% | E E E E E E E E E E E E E E E E N N G F E E E E
-sodium-hydroxide | 50% | G G G G E E E E E G E E E E E G N N G F E G E N
-sodium-hypochlorite | 12.5% | E F E E E G G N E E E E E E E E G F G F E G E E
-sulfuric-acid | 10% | E E E E E E E G E E E E E E E E E G E G E G - -
-sulfuric-acid | 50% | E G E G E G G F E G E E E E E E G F G G E G - -
-sulfuric-acid | 98% | F N F N F N F N N N E E E E E G N N N N F F - -
-chloroform | pure | N N N N N N N N N N E E E E E G N N N N N N N N
-diethyl-ether | pure | N N N N F N N N N N E E E E E G N N N N N N N N
-dmf | pure | E E E E E E E E E E E E E E E G N N N N N N N N
-ethanol | 50% | E G E G E E E E E E E E E E E E G G E G G G N N
-ethanol | 100% | E G E G E G E E E G E E E E E E G F E G G F N N
-ethyl-acetate | pure | E E E E E E E G E G E E E E E G N N N N N N N N
-ethylene-glycol | pure | E G E E E E E E E E E E E E E E E G E E E E G F
-glycerol | pure | E E E E E E E E E E E E E E E E E E E E E E E E
-hexane | pure | N N N N G F G F F N E E E E E E F N E G N N E G
-heptane | pure | F N F N G F F F F F E E E E E E F N G G N N E E
-isopropanol | 100% | E E E E E E E E E E E E E E E E G F E G E G N N
-methanol | 100% | E E E E E E E E E E E E E E E E G F E G F F N N
-mek | pure | G F E G F N G F F N E E E E E E N N N N N N N N
-dichloromethane | pure | N N F N F N F N F N E E E E G F N N N N N N N N
-mineral-oil |  | G N G N E E G F E G E E E E E E E E E E E E E N
-sodium-chloride | pure | E E E E E E E E E E E E E E E E E E E E E E E E
-thf | pure | N N F N F N G F F N E E E E F F N N N N N N N N
-toluene | pure | F N F N N N N N F F E E E E E E N N N N N N N N
-trichloroethylene | pure | N N N N N N N N F N E E E E F F N N N N N N N N
-xylene | pure | N N G N F N F N F N E E E E E G N N N N N N N N`,
+acetic-acid | <5% | E E E E E E E E E E E E E E E E F N E G E E E G E G E G E G E G G F
+acetic-acid | 20% | G F G F E G E E E E E E E E E E N N G F E E E G F N E G F F G N F N
+acetic-acid | glacial | G N G N E G E G E G E E E E E G N N N N G F F N N N G F N N N N N N
+acetone | pure | G N G F F N F N E G E E E E G N N N N N F N N N N N N N N N N N N N
+ammonia | 10% | E E E E E E E E E E E E E E E E F N N N E G E F E G E G E G G F G F
+ammonia | conc. | E G E G E E E G E G E E E E E E N N N N G G G F E F E G E G G F F N
+citric-acid | pure | G F G F E G E E E E E E E E E E G F E E E E E E E G E E E G F N G F
+formic-acid | 10% | E G E G E E E E E G E E E E E E - - E E E E E E E G E G F F E G F N
+formic-acid | 85% | G G E G E E E G E F E E E E E E - - F N G F G F N N G F F F N N N N
+hydrochloric-acid | 1 N | E E E E E E E E E E E E E E E E G F E G E G E E G G E G E G G F F N
+hydrochloric-acid | 6 N | E E E E E E E G E E E E E E E E G F G F G F E G N N G F N N F N N N
+hydrochloric-acid | 37% | E E E E E E E G E E E E E E E E F N F N F N E G N N G F N N F N N N
+hydrofluoric-acid | pure | E G E E E E E G E G E E E E E G N N N N F N F N N N N N N N N N N N
+hydrogen-peroxide | 3% | E E E E E E E E E E E E E E E E G - E G E G E G E F E G E G E G E G
+hydrogen-peroxide | 30% | E G E G E E E F E G E E E E E E G - E G E G E G F N G F E G G N F N
+lactic-acid | 100% | E G E G E E E G E G E E E E E E N N E G E G E E E E G F E E G F N N
+nitric-acid | 10% | E E E E E E E E E E E E E E E E F N G G G G E G G N N N F F E F N N
+nitric-acid | 50% | G F G F F N F N F N E E E E E G N N F F F F F N N N N N N N F N N N
+nitric-acid | 70% | F N F N F N N N F N E E E E F N N N F N F N N N N N N N N N N N N N
+phosphoric-acid | 10% | E E E E E E E E E E E E E E E E - - E E E E E E E F E G E G E G E G
+phosphoric-acid | 88% | E G E E E G E G E G E E E E E E N N E G E E E G N N E G N N G F N N
+potassium-hydroxide | 5% | E E E E E E E E E E E E E E E E F F N N E G E E E E E G E G E G N N
+potassium-hydroxide | conc. | G G G G E G E F E E E E E E E G N N N N G F E E E G E G N N G N N N
+sodium-hydroxide | 10% | E E E E E E E E E E E E E E E E F N N N G F E E E E E G F F G N N N
+sodium-hydroxide | 50% | G G G G E E E E E G E E E E E G N N N N G F E G E N E G N N F N N N
+sodium-hypochlorite | 12.5% | E F E E E G G N E E E E E E E E F N G F G F E G E E G F F F F N G F
+sulfuric-acid | 10% | E E E E E E E G E E E E E E E E E - E G E G E G E E G F N N E G N N
+sulfuric-acid | 50% | E G E G E G G F E G E E E E E E - - G F G G E G - - N N N N F N N N
+sulfuric-acid | 98% | F N F N F N F N N N E E E E E G - - N N N N F F - - N N N N N N N N
+chloroform | pure | N N N N N N N N N N E E E E E G N N N N N N N N N N N N N N N N N N
+diethyl-ether | pure | N N N N F N N N N N E E E E E G - - N N N N N N N N F N N N N N N N
+dmf | pure | E E E E E E E E E E E E E E E G N N N N N N N N N N N N F N N N N N
+ethanol | 50% | E G E G E E E E E E E E E E E E F N G G E G G G N N E G E F G F F N
+ethanol | 100% | E G E G E G E E E G E E E E E E F N G F E G G F N N E G E F F N N N
+ethyl-acetate | pure | E E E E E E E G E G E E E E E G N N N N N N N N N N G F F F N N N N
+ethylene-glycol | pure | E G E E E E E E E E E E E E E E E - E G E E E E G F E E E G F N E G
+glycerol | pure | E E E E E E E E E E E E E E E E G G E E E E E E E E E G E G F G E G
+hexane | pure | N N N N G F G F F N E E E E E E G - F N E G N N E G N N N N N N E E
+heptane | pure | F N F N G F F F F F E E E E E E E - F N G G N N E E N N N N N N E E
+isopropanol | 100% | E E E G E E E E E E E E E E E E F N G F E G E G N N G F E G G N N N
+methanol | 100% | E E E E E E E E E E E E E E E E N N G F E G F F N N E E E G F N N N
+mek | pure | G F E G F N G F F N E E E E E E F N N N N N N N N N N N N N N N N N
+dichloromethane | pure | N N F N F N F N F N E E E E G F N N N N N N N N N N F N N N N N N N
+mineral-oil |  | G N G N E E G F E G E E E E E E G N E E E E E E E N N N E G F N E G
+sodium-chloride | pure | E E E E E E E E E E E E E E E E E E E E E E E E E E E G E G E G E G
+thf | pure | N N F N F N G F F N E E E E F F - - N N N N N N N N N N N N N N N N
+toluene | pure | F N F N N N N N F F E E E E E E N N N N N N N N N N N N N N N N N N
+trichloroethylene | pure | N N N N N N N N F N E E E E F F N N N N N N N N N N F N N N N N N N
+xylene | pure | N N G N F N F N F N E E E E E G - - N N N N N N N N N N N N N N N N
+water | pure | E E E E E E E E E E E E E E E E E E E E E E E E E E E G E E E G G F`,
   },
   {
     // "Caustic soda & potash" is one row in the source, entered under both hydroxides.
@@ -360,6 +402,171 @@ trichloroethylene |  | R R R R R R R R NR
 vegetable-oil |  | R R R R R R R R R
 water |  | R R R R R R R R R`,
   },
+  {
+    // Read from the PDF by position. Skipped: "Benzine", "Petroleum" and "Glycol" (unclear which liquid), "Water, warm" (no temperature).
+    source: 'ensinger',
+    columns: c(23, 'peek', 'pps', 'pei', 'pesu', 'ppsu', 'psu', 'ptfe', 'pvdf', 'pa6', 'pa66', 'pa12', 'pc', 'pet', 'pbt', 'pom-c', 'pom-h', 'pp', 'pe', 'abs', 'ppe'),
+    rows: `
+acetic-acid | 5% | + + + + + + + + + + o + + + + o + + + +
+acetic-acid | 10% | + + + + + + + + – – o + o o + o + + + +
+acetic-acid | conc. | o + – + + – + o – – – – – – – – o o – +
+acetone |  | + + – – – – + o + + o – o o + + + + – –
+ammonia | 10% | + + – o - o + + o o o – – – + o + + + +
+benzene |  | + o – + – – + o + + + – o o + + – – – –
+chloroform |  | + + – – – – + + – – – – – – – – o – – –
+citric-acid | 10% | + - + + + o + + o o o + + + o – + + + +
+cyclohexane |  | + + + + + o + + + + + – + + + + + + + +
+cyclohexanone |  | + + - – – – + o + + + – – – + + + + – +
+dichloromethane |  | + o - – – – + + o o – – – – o o – o – -
+diesel |  | + + + + + + + + + + + o + + + + o + + +
+diethyl-ether |  | + + + + + + + + + + + – + + + + + + - -
+dmf |  | + + - – – – + – + + o – + + + o + + – -
+ethanol | 96% | + + + + + + + + o o o o + + + + + + + +
+ethyl-acetate |  | + + o – o – + o + + + – o o + + + + - +
+formic-acid | 10% | + + + + + + + + – – – – o o – – + + + +
+glycerol |  | + + + + + + + + + + + – + + + + + + + +
+heptane |  | + + + + + + + + + + + + + + + + + – + +
+hexane |  | + + + + + + + + + + + + + + + + + – + +
+hydrochloric-acid | 2% | + + + + + + + + – – o + + + – – + + + +
+hydrochloric-acid | 36% | + o + + + o - + – – – o – – – – + + + +
+hydrofluoric-acid | 40% | – o – – – – o + – – – – – – – – + + o +
+hydrogen-peroxide | 0.5% | + + - + + + + + – – – + + + + o + + + +
+hydrogen-peroxide | 30% | - o - + + + + o – – – + + + – – + + - +
+isopropanol |  | + + + + + o + + + + o – o o + + + + o +
+lactic-acid | 10% | + + + + + + + + + + + + + + + o + + + +
+lactic-acid | 90% | + + + o - - + + – – o + - - + – + + – –
+mek |  | + + – – o – + o + + + – o o o o o o – –
+methanol |  | + + o + o o + o + + o – + + + + + + o +
+nitric-acid | 2% | + + + + + + + + – – – o + + – – + + + –
+phosphoric-acid | 10% | + + + - + + + + – – – + + + o – + + + +
+phosphoric-acid | conc. | + + - - - + + + – – – - + + - - + + + -
+potassium-hydroxide | 10% | + + o + + + + o + + + – – – + – + + + +
+potassium-hydroxide | 50% | + + - + + o + o o o o – – – + – + + + +
+sodium-chloride | 10% | + + + + + + + + + + + + + + + + + + + +
+sodium-hydroxide | 5% | + + o + + + + o + + + – o o + – + + - +
+sodium-hydroxide | 50% | + + – + + + o o o o o – – – + – + + + +
+sulfuric-acid | 2% | + + + + + + + + – – – + + + + – + + + +
+sulfuric-acid | 98% | – + – – – – + o – – – – – – – – + o – –
+thf |  | + + + – – - + o + + + – o o o o o o – -
+toluene |  | + o – – o – + + + + + – o o + o + o – -
+trichloroethylene |  | + o – – – – + + o o o – – – – – o o – –
+vegetable-oil |  | + + + + + o + + + + + + + + + + + + - +
+water |  | + + + + + + + + + + + + + + + + + + + +
+xylene |  | + + – o o – + + + + o – o o + + – – – –`,
+  },
+  {
+    // Left out: "Diethyl ether", which the source also lists as "Ether" with a different rating.
+    source: 'ipex-pvc',
+    columns: [...c(23, 'pvc-u'), ...c(60, 'pvc-u')],
+    rows: `
+acetic-acid | 25% | R R
+acetic-acid | 60% | R N
+acetic-acid | 85% | R N
+acetic-acid | glacial | R N
+acetone |  | N N
+benzene |  | N N
+chloroform |  | N N
+citric-acid |  | R R
+cyclohexane |  | N N
+cyclohexanone |  | N N
+dichloromethane |  | N N
+diesel |  | R R
+dmf |  | N N
+ethanol |  | R R
+ethylene-glycol |  | R R
+formic-acid |  | R N
+glycerol |  | R R
+heptane |  | R R
+hexane |  | R N
+hydrochloric-acid |  | R R
+hydrofluoric-acid | 30% | R N
+hydrofluoric-acid | 50% | R N
+hydrofluoric-acid | 100% | N N
+hydrogen-peroxide | 50% | R R
+hydrogen-peroxide | 90% | R R
+isopropanol |  | R R
+kerosene |  | R R
+lactic-acid | 25% | R R
+lactic-acid | 80% | R N
+mek |  | N N
+methanol |  | R R
+mineral-oil |  | R R
+motor-oil |  | R R
+nitric-acid | 0–40% | R R
+nitric-acid | 50% | R C
+nitric-acid | 70% | R N
+nitric-acid | 100% | N N
+petrol |  | C C
+phosphoric-acid |  | R R
+potassium-hydroxide | 50% | R R
+sodium-hydroxide | <40% | R R
+sulfuric-acid | ≤80% | R R
+sulfuric-acid | 90–93% | R N
+sulfuric-acid | 94–100% | N N
+thf |  | N N
+toluene |  | N N
+trichloroethylene |  | N N
+vegetable-oil |  | R R
+water |  | R R
+xylene |  | N N`,
+  },
+  {
+    // Rows for hot liquid are skipped. EPDM in hexane is left blank: the printed 1 contradicts heptane and cyclohexane (4).
+    source: 'ipex-seals',
+    columns: c(null, 'epdm', 'fkm'),
+    rows: `
+acetic-acid | 5% | 1 1
+acetic-acid | 30% | 1 -
+acetic-acid | glacial | 1 2
+acetone |  | 1 4
+ammonia | 3 M | 1 3
+ammonia | conc. | 1 4
+benzene |  | 4 1
+brake-fluid | DOT 3 | 1 4
+chloroform |  | 4 1
+citric-acid |  | 1 1
+cyclohexane |  | 4 1
+cyclohexanone |  | 2 4
+dichloromethane |  | 4 2
+diesel |  | 4 1
+diethyl-ether |  | 4 4
+dmf |  | 1 4
+ethanol |  | 1 3
+ethyl-acetate |  | 2 4
+ethylene-glycol |  | 1 1
+formic-acid |  | 1 4
+glycerol |  | 1 1
+heptane |  | 4 1
+hexane |  | - 1
+hydrochloric-acid | 37% | 3 1
+hydrochloric-acid | conc. | 2 1
+hydrogen-peroxide |  | 1 1
+hydrogen-peroxide | 90% | 3 1
+isopropanol |  | 1 1
+kerosene |  | 4 1
+lactic-acid |  | 1 1
+mek |  | 1 4
+methanol |  | 1 4
+mineral-oil |  | 3 1
+motor-oil |  | 4 1
+nitric-acid | 0–50% | 2 1
+nitric-acid | conc. | 4 2
+petrol |  | 4 1
+phosphoric-acid | conc. | 1 1
+potassium-hydroxide | 50% | 1 4
+sea-water |  | 1 1
+sodium-chloride |  | 1 1
+sodium-hydroxide |  | 1 3
+sodium-hydroxide | 3 M | 1 2
+sodium-hypochlorite |  | 1 1
+sulfuric-acid | conc. | 3 1
+thf |  | 2 4
+toluene |  | 4 1
+trichloroethylene |  | 4 1
+vegetable-oil |  | 3 1
+water |  | 1 2
+xylene |  | 4 1`,
+  },
 ];
 
 export interface ResistanceRecord {
@@ -395,8 +602,13 @@ export const RESISTANCE_RECORDS: ResistanceRecord[] = TABLES.flatMap(parseResist
 /** Room temperature in the sense of these tables: 20–25 °C, or the source's own "room temperature". */
 export const isRoomTemp = (r: Pick<ResistanceRecord, 'tempC'>) => r.tempC === null || r.tempC <= 25;
 
-export const resistanceFor = (polymer: string, chemical: string, records = RESISTANCE_RECORDS) =>
-  records.filter((r) => r.polymer === polymer && r.chemical === chemical);
+/** Sources rate the types, not the family: "POM" and "PVC" answer with the records of their types, each named in the table. */
+export const RESISTANCE_FAMILIES: Record<string, string[]> = { pom: ['pom-c', 'pom-h'], pvc: ['pvc-u', 'pvc-p'] };
+
+export const resistanceFor = (polymer: string, chemical: string, records = RESISTANCE_RECORDS) => {
+  const types = [polymer, ...(RESISTANCE_FAMILIES[polymer] ?? [])];
+  return records.filter((r) => types.includes(r.polymer) && r.chemical === chemical);
+};
 
 /** One word for a set of records: the shared level, or `depends` when they disagree. Never averages. */
 export function resistanceVerdict(records: ResistanceRecord[]): ResistanceVerdict {
@@ -414,4 +626,8 @@ export function dropsWithHeat(records: ResistanceRecord[]): boolean {
 }
 
 /** Polymers with at least one published rating. */
-export const RESISTANCE_POLYMERS: string[] = [...new Set(RESISTANCE_RECORDS.map((r) => r.polymer))];
+export const RESISTANCE_POLYMERS: string[] = (() => {
+  const rated = new Set(RESISTANCE_RECORDS.map((r) => r.polymer));
+  const families = Object.keys(RESISTANCE_FAMILIES).filter((f) => RESISTANCE_FAMILIES[f]!.some((t) => rated.has(t)));
+  return [...new Set([...rated, ...families])];
+})();

@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
-import { CHEMICALS, POLYMER_CATEGORIES, POLYMER_INDEX, RESISTANCE_POLYMERS, RESISTANCE_SOURCES, usageRank, usageTier } from '@polywa/content';
+import { CHEMICALS, POLYMER_CATEGORIES, POLYMER_INDEX, RESISTANCE_FAMILIES, RESISTANCE_POLYMERS, RESISTANCE_SOURCES, usageRank, usageTier } from '@polywa/content';
 import { pageMeta } from '@/lib/seo';
 import { asLocale } from '@/lib/content/locale';
 import { PageHero } from '@/components/layout/PageHero';
@@ -25,6 +25,7 @@ export default async function ChemicalResistancePage({ params }: { params: Promi
 
   // Everything with data, plus the commonly used polymers, so a missing one is answered with "no data" instead of being absent.
   const withData = new Set(RESISTANCE_POLYMERS);
+  const rated = RESISTANCE_POLYMERS.filter((p) => !(p in RESISTANCE_FAMILIES)).length;
   const polymers: PolymerOption[] = POLYMER_INDEX
     .filter((p) => withData.has(p.slug) || usageTier(p.slug) < 3)
     .sort((a, b) => usageRank(a.slug) - usageRank(b.slug))
@@ -68,7 +69,7 @@ export default async function ChemicalResistancePage({ params }: { params: Promi
           ))}
         </ol>
         <p className="border-t border-border pt-4 text-sm text-fg-muted">
-          {tr ? `${CHEMICALS.length} kimyasal, ${RESISTANCE_POLYMERS.length} polimer. Her değerlendirme kaynağın kendi tablosundan alınmıştır.` : `${CHEMICALS.length} chemicals, ${RESISTANCE_POLYMERS.length} polymers. Every rating is taken from the source’s own table.`}
+          {tr ? `${CHEMICALS.length} kimyasal, ${rated} polimer. Her değerlendirme kaynağın kendi tablosundan alınmıştır.` : `${CHEMICALS.length} chemicals, ${rated} polymers. Every rating is taken from the source’s own table.`}
         </p>
       </section>
     </div>
