@@ -72,7 +72,7 @@ export interface Copy {
   learning: Learning[];
   learnUi: { process: string; kind: string; state: string; running: string; next: string; milestones: string; note: string };
   mail: { to: string; subject: string; body: string; name: string; send: string; sendNote: string; copy: string; copied: string; elsewhere: string; open: string };
-  preview: { download: string; open: string; page: string; dl: { title: string; intro: string; name: string; company: string; kvkk: string; go: string; cancel: string; busy: string } };
+  preview: { download: string; open: string; page: string; dl: { title: string; intro: string; name: string; company: string; kvkk: string; privacy: string; privacyHref: string; go: string; cancel: string; busy: string } };
   polywaApp: { lead: string; points: string[]; stack: string; visit: string; shots: string };
   trash: { folder: string; intro: string; empty: string };
   lessons: Lesson[];
@@ -244,7 +244,7 @@ const tr: Copy = {
   },
   preview: {
     download: 'PDF indir', open: 'Yeni sekmede aç', page: 'Sayfa',
-    dl: { title: 'Özgeçmişi indir', intro: 'İndirmeden önce adını yazar mısın? Kimlerin indirdiğini görmek istiyorum.', name: 'Ad Soyad', company: 'Şirket (isteğe bağlı)', kvkk: 'Adın ve şirketin yalnızca özgeçmişimi kimin indirdiğini görmem için saklanır; başka amaçla kullanılmaz, kimseyle paylaşılmaz (KVKK).', go: 'İndir', cancel: 'Vazgeç', busy: 'Hazırlanıyor…' },
+    dl: { title: 'Özgeçmişi indir', intro: 'İndirmeden önce adını yazar mısın? Kimlerin indirdiğini görmek istiyorum.', name: 'Ad Soyad', company: 'Şirket (isteğe bağlı)', kvkk: 'Adın, yazdıysan şirketin ve tarayıcı bilgin yalnızca özgeçmişimi kimin indirdiğini görmem için saklanır.', privacy: 'KVKK aydınlatma metni', privacyHref: '/tr/privacy', go: 'İndir', cancel: 'Vazgeç', busy: 'Hazırlanıyor…' },
   },
   polywaApp: {
     lead: 'Polimerlerle çalışan mühendisler ve teknisyenler için iki dilli bir polimer mühendisliği platformu. Fabrikada aradığım ama bulamadığım şeyi yapıyorum.',
@@ -432,7 +432,7 @@ const en: Copy = {
   },
   preview: {
     download: 'Download PDF', open: 'Open in new tab', page: 'Page',
-    dl: { title: 'Download my résumé', intro: 'Before you download, could you tell me your name? I’d like to know who downloads it.', name: 'Full name', company: 'Company (optional)', kvkk: 'Your name and company are stored only so I can see who downloaded my résumé. They are not used for anything else or shared (KVKK / GDPR).', go: 'Download', cancel: 'Cancel', busy: 'Preparing…' },
+    dl: { title: 'Download my résumé', intro: 'Before you download, could you tell me your name? I’d like to know who downloads it.', name: 'Full name', company: 'Company (optional)', kvkk: 'Your name, company (if given) and browser details are stored only so I can see who downloaded my résumé.', privacy: 'Privacy notice', privacyHref: '/en/privacy', go: 'Download', cancel: 'Cancel', busy: 'Preparing…' },
   },
   polywaApp: {
     lead: 'A bilingual polymer engineering platform for engineers and technicians who work with plastics. I am building what I looked for on the shop floor and could not find.',

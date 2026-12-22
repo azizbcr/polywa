@@ -40,7 +40,7 @@ export function CvDialog({ c, lang, onClose }: { c: Copy; lang: Lang; onClose: (
         <p>{d.intro}</p>
         <label className="ab-field"><span>{d.name}</span><input required minLength={2} maxLength={120} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" autoFocus /></label>
         <label className="ab-field"><span>{d.company}</span><input maxLength={160} value={company} onChange={(e) => setCompany(e.target.value)} autoComplete="organization" /></label>
-        <p className="ab-sub">{d.kvkk}</p>
+        <p className="ab-sub">{d.kvkk} <a href={d.privacyHref} target="_blank" rel="noopener">{d.privacy}</a></p>
         <div className="ab-row is-end">
           <button type="button" className="ab-btn is-quiet" onClick={onClose}>{d.cancel}</button>
           <button type="submit" className="ab-btn is-signal" disabled={busy}>{busy ? d.busy : d.go}</button>
