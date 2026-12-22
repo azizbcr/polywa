@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
-import { CHEMICALS, CHEMICAL_GROUPS, RESISTANCE_RECORDS, RESISTANCE_SOURCES, dropsWithHeat, foldSearch, isRoomTemp, resistanceFor, resistanceVerdict, type Locale, type ResistanceRecord, type ResistanceVerdict } from '@polywa/content';
+import { CHEMICALS, CHEMICAL_GROUPS, RESISTANCE_SOURCES, dropsWithHeat, foldSearch, resistanceFor, resistanceVerdict, type Locale, type ResistanceVerdict } from '@polywa/content';
 import { Link } from '@/i18n/navigation';
 import { LevelMark } from './LevelMark';
 
@@ -19,12 +19,12 @@ const TEXT = {
     explain: {
       resistant: 'Oda sıcaklığındaki tüm kaynak değerlendirmeleri olumlu.',
       limited: 'Kaynaklar oda sıcaklığında sınırlı dayanım veriyor: kullanmadan önce dene.',
-      depends: 'Değerlendirme derişime veya kaynağa göre değişiyor. Kendi koşuluna uyan satırı oku.',
+      depends: 'Değerlendirme türe, derişime veya kaynağa göre değişiyor. Kendi koşuluna uyan satırı oku.',
       not: 'Kaynaklar oda sıcaklığında bile önermiyor.',
       none: 'Listedeki kaynaklarda bu eşleşme için oda sıcaklığı değerlendirmesi yok. Tahmin yazmıyoruz.',
     },
     heat: 'Sıcakta dayanım düşüyor: aşağıdaki sıcaklık satırlarına bak.',
-    conc: 'Derişim', temp: 'Sıcaklık', rating: 'Değerlendirme', code: 'Kaynaktaki işaret', source: 'Kaynak',
+    type: 'Tür', conc: 'Derişim', temp: 'Sıcaklık', rating: 'Değerlendirme', code: 'Kaynaktaki işaret', source: 'Kaynak',
     room: 'oda sıcaklığı', notGiven: 'belirtilmemiş', polymerPage: 'Malzeme sayfası',
     table: 'Tüm tablo', tableLead: 'Oda sıcaklığındaki değerlendirmeler. Ayrıntı için bir hücreye dokun.',
     filter: 'Kimyasal ara', filterPh: 'aseton, benzin, HCl…', noMatch: 'Bu adla bir kimyasal yok.',
@@ -35,12 +35,12 @@ const TEXT = {
     explain: {
       resistant: 'Every source rating at room temperature is favourable.',
       limited: 'Sources give limited resistance at room temperature: test before use.',
-      depends: 'The rating changes with concentration or source. Read the row that matches your conditions.',
+      depends: 'The rating changes with type, concentration or source. Read the row that matches your conditions.',
       not: 'Sources advise against it even at room temperature.',
       none: 'The listed sources have no room-temperature rating for this pair. We do not write a guess.',
     },
     heat: 'Resistance drops with heat: see the temperature rows below.',
-    conc: 'Concentration', temp: 'Temperature', rating: 'Rating', code: 'Code in source', source: 'Source',
+    type: 'Type', conc: 'Concentration', temp: 'Temperature', rating: 'Rating', code: 'Code in source', source: 'Source',
     room: 'room temperature', notGiven: 'not stated', polymerPage: 'Material page',
     table: 'Full table', tableLead: 'Ratings at room temperature. Tap a cell for details.',
     filter: 'Find a chemical', filterPh: 'acetone, petrol, HCl…', noMatch: 'No chemical with that name.',
@@ -84,19 +84,17 @@ export function ResistanceExplorer({ locale, polymers }: { locale: Locale; polym
     window.history.replaceState(window.history.state, '', url);
   };
 
-  const byPair = useMemo(() => {
-    const m = new Map<string, ResistanceRecord[]>();
-    for (const r of RESISTANCE_RECORDS) {
-      const k = `${r.polymer}|${r.chemical}`;
-      m.set(k, [...(m.get(k) ?? []), r]);
-    }
+  const verdicts = useMemo(() => {
+    const m = new Map<string, ResistanceVerdict>();
+    for (const p of polymers) if (p.hasData) for (const c of CHEMICALS) m.set(`${p.slug}|${c.slug}`, resistanceVerdict(resistanceFor(p.slug, c.slug)));
     return m;
-  }, []);
+  }, [polymers]);
 
   const chosenPolymer = polymers.find((p) => p.slug === polymer)!;
   const chosenChemical = CHEMICALS.find((c) => c.slug === chemical)!;
   const records = resistanceFor(polymer, chemical);
   const verdict = resistanceVerdict(records);
+  const isFamily = records.some((r) => r.polymer !== polymer);
   const columns = polymers.filter((p) => p.hasData);
   const groups = [...new Set(polymers.map((p) => p.group))];
 
@@ -147,13 +145,14 @@ export function ResistanceExplorer({ locale, polymers }: { locale: Locale; polym
             <div className="mt-6 overflow-x-auto">
               <table className="w-full min-w-[34rem] text-left text-sm">
                 <thead className="border-b-2 border-fg text-fg-muted">
-                  <tr>{[t.conc, t.temp, t.rating, t.code, t.source].map((h) => <th key={h} scope="col" className="py-2 pr-4 font-medium">{h}</th>)}</tr>
+                  <tr>{[...(isFamily ? [t.type] : []), t.conc, t.temp, t.rating, t.code, t.source].map((h) => <th key={h} scope="col" className="py-2 pr-4 font-medium">{h}</th>)}</tr>
                 </thead>
                 <tbody>
                   {records.map((r, i) => (
                     <tr key={i} className="border-b border-border">
+                      {isFamily && <td className="py-2 pr-4 font-semibold text-fg">{polymers.find((p) => p.slug === r.polymer)?.abbreviation}</td>}
                       <td className="tnum py-2 pr-4 text-fg">{r.concentration ? concLabel(r.concentration, locale) : <span className="text-fg-muted">{t.notGiven}</span>}</td>
-                      <td className="tnum py-2 pr-4 text-fg">{r.tempC === null ? t.room : `${r.tempC} °C`}</td>
+                      <td className="tnum py-2 pr-4 text-fg">{r.tempC === null ? (RESISTANCE_SOURCES[sourceNo(r.source) - 1]!.noTemperature ? <span className="text-fg-muted">{t.notGiven}</span> : t.room) : `${r.tempC} °C`}</td>
                       <td className="py-2 pr-4"><span className="inline-flex items-center gap-2 text-fg"><LevelMark verdict={r.level} />{t.verdict[r.level]}</span></td>
                       <td className="py-2 pr-4 font-mono text-fg">{r.code}</td>
                       <td className="py-2"><a href={`#kaynak-${sourceNo(r.source)}`} className="text-primary hover:underline">[{sourceNo(r.source)}] {RESISTANCE_SOURCES[sourceNo(r.source) - 1]!.publisher}</a></td>
@@ -201,8 +200,7 @@ export function ResistanceExplorer({ locale, polymers }: { locale: Locale; polym
                       <tr key={c.slug}>
                         <th scope="row" className={`sticky left-0 z-10 border-b border-r border-border bg-surface px-3 py-1 text-left font-medium ${c.slug === chemical ? 'text-primary' : 'text-fg'}`}>{c.name[locale]}</th>
                         {columns.map((p) => {
-                          const cell = (byPair.get(`${p.slug}|${c.slug}`) ?? []).filter(isRoomTemp);
-                          const v = resistanceVerdict(cell);
+                          const v = verdicts.get(`${p.slug}|${c.slug}`) ?? 'none';
                           const on = p.slug === polymer && c.slug === chemical;
                           return (
                             <td key={p.slug} className="border-b border-border p-0 text-center">

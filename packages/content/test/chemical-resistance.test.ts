@@ -35,6 +35,10 @@ describe('chemical resistance', () => {
     // A rating published only for a hot liquid says nothing about room temperature.
     expect(resistanceVerdict([{ ...r, tempC: 60, level: 'not' }])).toBe('none');
   });
+  it('answers a family with the records of its types', () => {
+    expect(new Set(resistanceFor('pvc', 'acetone').map((r) => r.polymer))).toEqual(new Set(['pvc-u', 'pvc-p']));
+    expect(new Set(resistanceFor('pom', 'acetone').map((r) => r.polymer))).toEqual(new Set(['pom-c', 'pom-h']));
+  });
   it('flags ratings that drop with heat', () => {
     expect(dropsWithHeat(resistanceFor('pp', 'nitric-acid'))).toBe(true);
     expect(dropsWithHeat(resistanceFor('pp', 'water'))).toBe(false);
