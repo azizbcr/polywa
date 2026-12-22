@@ -6,7 +6,7 @@ type P = Omit<PolymerOverview, 'review'>;
 export const OVERVIEWS_EXTRA_3: P[] = [
   {
     slug: 'pur',
-    summary: { en: 'Cross-linked polyurethanes made by reacting polyols with isocyanates. Range from rigid insulation foam to tough coatings.', tr: 'Poliollerin izosiyanatlarla reaksiyonuyla yapılan çapraz bağlı poliüretanlar. Sert yalıtım köpüğünden tok kaplamalara kadar uzanır.' },
+    summary: { en: 'Cross-linked polyurethanes made by reacting polyols with isocyanates. Range from rigid insulation foam to tough coatings. Mostly processed by foaming, casting or reaction injection moulding (RIM).', tr: 'Poliollerin izosiyanatlarla reaksiyonuyla yapılan çapraz bağlı poliüretanlar. Sert yalıtım köpüğünden tok kaplamalara kadar uzanır. Çoğunlukla köpürtme, döküm veya reaksiyon enjeksiyon kalıplama (RIM) ile işlenir.' },
     strengths: { en: ['Very wide range of hardness and density', 'Rigid foams insulate very well', 'Good abrasion resistance in coatings'], tr: ['Çok geniş sertlik ve yoğunluk aralığı', 'Sert köpükler çok iyi yalıtır', 'Kaplamalarda iyi aşınma dayanımı'] },
     limitations: { en: ['Isocyanates need careful handling', 'Cannot be remelted'], tr: ['İzosiyanatlar dikkatli kullanım gerektirir', 'Yeniden eritilemez'] },
     applications: { en: ['Insulation panels and spray foam', 'Mattress and seat foam', 'Coatings, adhesives and cast parts'], tr: ['Yalıtım panelleri ve sprey köpük', 'Yatak ve koltuk köpüğü', 'Kaplama, yapıştırıcı ve döküm parçalar'] },

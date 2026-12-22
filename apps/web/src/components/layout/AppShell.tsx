@@ -148,6 +148,7 @@ export async function AppShell({ children }: { children: React.ReactNode }) {
               <Link href="/download" className="inline-block py-1.5 font-semibold text-[#F7782A] hover:underline">{tsec('items.download.title')}</Link>
               <Link href="/editorial" className="inline-block py-1.5 font-semibold text-[#F7782A] hover:underline">{tf('editorial')}</Link>
               <Link href="/editorial#faq" className="inline-block py-1.5 font-semibold text-[#F7782A] hover:underline">{tf('faq')}</Link>
+              <Link href="/privacy" className="inline-block py-1.5 font-semibold text-[#F7782A] hover:underline">{tf('privacy')}</Link>
             </p>
           </div>
           {SECTION_GROUPS.map((g) => (

@@ -8,8 +8,11 @@ import { OVERVIEWS_EXTRA_6 } from './polymers-extra-6';
 
 const d = 'draft' as const;
 type P = Omit<PolymerOverview, 'review'>;
-/** Overviews an editor approved (aziz, 2026-12-11, approval list 1). */
-const REVIEWED = new Set(['pp', 'hdpe', 'abs', 'pa6', 'pc', 'pet', 'pom']);
+/** Overviews an editor approved (aziz): approval list 1 on 2026-12-11, list 2 on 2026-12-22. */
+const REVIEWED = new Set([
+  'pp', 'hdpe', 'abs', 'pa6', 'pc', 'pet', 'pom',
+  'ldpe', 'lldpe', 'pvc', 'ps', 'pa66', 'pmma', 'pbt', 'pur', 'epoxy',
+]);
 
 /** Qualitative overviews only. Every numeric property belongs in the database with a source. */
 const list: P[] = [
@@ -47,10 +50,10 @@ const list: P[] = [
   },
   {
     slug: 'lldpe',
-    summary: { en: 'Polyethylene with short, uniform branches from a co-monomer. Tougher and more puncture resistant than LDPE, often blended with it in film.', tr: 'Bir komonomerden gelen kısa ve düzenli dallara sahip polietilen. LDPE’den daha tok ve delinmeye dayanıklıdır; filmde sıklıkla onunla harmanlanır.' },
+    summary: { en: 'Linear polyethylene with short branches from a co-monomer. Tougher and more puncture resistant than LDPE, often blended with it in film.', tr: 'Bir komonomerden gelen kısa dallara sahip, doğrusal polietilen. LDPE’den daha tok ve delinmeye dayanıklıdır; filmde sıklıkla onunla harmanlanır.' },
     strengths: { en: ['Puncture and tear resistance', 'Good low-temperature toughness', 'Suitable for rotomoulding powders'], tr: ['Delinme ve yırtılma dayanımı', 'Düşük sıcaklıkta iyi tokluk', 'Rotasyonel kalıplama tozlarına uygun'] },
     limitations: { en: ['Lower melt strength than LDPE', 'Narrower processing window in film blowing'], tr: ['LDPE’den düşük eriyik mukavemeti', 'Film şişirmede daha dar işleme penceresi'] },
-    applications: { en: ['Stretch and agricultural film', 'Rotomoulded tanks', 'Liners'], tr: ['Streç ve tarım filmi', 'Rotasyonel kalıplanmış tanklar', 'Astar ve kaplamalar'] },
+    applications: { en: ['Stretch and agricultural film', 'Rotomoulded tanks', 'Bag liners and geomembranes'], tr: ['Streç ve tarım filmi', 'Rotasyonel kalıplanmış tanklar', 'İç torbalar (liner) ve geomembranlar'] },
     processes: ['extrusion', 'rotational-molding', 'injection-molding'],
   },
   {
@@ -97,7 +100,7 @@ const list: P[] = [
     slug: 'pa66',
     summary: { en: 'A semi-crystalline polyamide closely related to PA6, generally with a higher melting point and stiffness. Shares PA6’s moisture sensitivity.', tr: 'PA6’ya yakın, genellikle daha yüksek erime noktası ve rijitliğe sahip yarı kristal bir poliamid. PA6’nın nem hassasiyetini paylaşır.' },
     strengths: { en: ['Higher heat resistance than PA6', 'Stiff and strong, especially glass-filled', 'Good wear and fatigue behaviour'], tr: ['PA6’dan daha yüksek ısı dayanımı', 'Özellikle cam dolgulu halde rijit ve güçlü', 'İyi aşınma ve yorulma davranışı'] },
-    limitations: { en: ['Moisture uptake', 'Narrower processing window than PA6', 'Must be dried'], tr: ['Nem çekme', 'PA6’dan daha dar işleme penceresi', 'Kurutulmalıdır'] },
+    limitations: { en: ['Moisture uptake', 'Narrower processing window than PA6', 'Must be dried if it has picked up moisture'], tr: ['Nem çekme', 'PA6’dan daha dar işleme penceresi', 'Nem aldıysa kurutulmalıdır'] },
     applications: { en: ['Engine covers and radiator end tanks', 'Electrical connectors', 'Industrial gears and fasteners'], tr: ['Motor kapakları ve radyatör yan depoları', 'Elektrik konnektörleri', 'Endüstriyel dişli ve bağlantı elemanları'] },
     processes: ['injection-molding', 'twin-screw-compounding', 'extrusion'],
   },
@@ -122,7 +125,7 @@ const list: P[] = [
     summary: { en: 'An amorphous acrylic with excellent optical clarity and outdoor weathering. Stiffer and more scratch resistant than PC but much more brittle.', tr: 'Mükemmel optik berraklık ve dış ortam dayanımına sahip amorf bir akrilik. PC’den daha rijit ve çizilmeye dayanıklıdır ama çok daha gevrektir.' },
     strengths: { en: ['Excellent clarity and light transmission', 'Very good UV and weathering resistance', 'Hard, glossy surface'], tr: ['Mükemmel berraklık ve ışık geçirgenliği', 'Çok iyi UV ve hava dayanımı', 'Sert, parlak yüzey'] },
     limitations: { en: ['Brittle and notch sensitive', 'Attacked by many solvents', 'Moderate heat resistance'], tr: ['Gevrek ve çentik hassasiyeti yüksek', 'Birçok çözücüden etkilenir', 'Orta düzey ısı dayanımı'] },
-    applications: { en: ['Signs and displays', 'Automotive rear lamps', 'Light guides and lenses', 'Sanitary ware'], tr: ['Tabela ve teşhir ürünleri', 'Otomotiv arka stop lambaları', 'Işık kılavuzları ve lensler', 'Vitrifiye ürünler'] },
+    applications: { en: ['Signs and displays', 'Automotive rear lamps', 'Light guides and lenses', 'Acrylic baths and shower trays'], tr: ['Tabela ve teşhir ürünleri', 'Otomotiv arka stop lambaları', 'Işık kılavuzları ve lensler', 'Akrilik küvet ve duş tekneleri'] },
     processes: ['injection-molding', 'extrusion', 'thermoforming'],
   },
   {
@@ -185,7 +188,7 @@ const list: P[] = [
     slug: 'epoxy',
     summary: { en: 'A thermoset resin cured with a hardener into a rigid network. Properties depend on the resin, hardener and cure schedule. The standard matrix for high-performance composites and structural adhesives.', tr: 'Bir sertleştirici ile kürlenerek rijit bir ağ yapısı oluşturan termoset reçine. Özellikler reçineye, sertleştiriciye ve kür programına bağlıdır. Yüksek performanslı kompozitler ve yapısal yapıştırıcılar için standart matris.' },
     strengths: { en: ['Excellent adhesion', 'Low cure shrinkage', 'Good chemical and electrical properties'], tr: ['Mükemmel yapışma', 'Düşük kür çekmesi', 'İyi kimyasal ve elektriksel özellikler'] },
-    limitations: { en: ['Brittle unless toughened', 'Mixing ratio and cure must be controlled', 'Some hardeners are skin sensitisers'], tr: ['Toklaştırılmazsa gevrek', 'Karışım oranı ve kür kontrol edilmeli', 'Bazı sertleştiriciler cilt hassasiyeti yapar'] },
+    limitations: { en: ['Brittle unless toughened', 'Mixing ratio and cure must be controlled', 'Uncured resin and many hardeners are skin sensitisers'], tr: ['Toklaştırılmazsa gevrek', 'Karışım oranı ve kür kontrol edilmeli', 'Kürlenmemiş reçine ve birçok sertleştirici ciltte alerjik duyarlılık yapabilir'] },
     applications: { en: ['Carbon and glass fibre composites', 'Structural adhesives', 'Coatings and floorings', 'Electronic encapsulation'], tr: ['Karbon ve cam elyaf kompozitler', 'Yapısal yapıştırıcılar', 'Kaplama ve zemin', 'Elektronik kapsülleme'] },
     processes: ['composite-processing', 'transfer-molding', 'compression-molding'],
   },

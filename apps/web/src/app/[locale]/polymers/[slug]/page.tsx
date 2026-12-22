@@ -6,12 +6,13 @@ import { Notice } from '@/components/content/Notice';
 import { ProvenanceBadge } from '@/components/content/ProvenanceBadge';
 import { DraftNote } from '@/components/content/DraftNote';
 import { ChipLinks } from '@/components/content/ChipLinks';
-import { FAMILY_PHOTOS, POLYMER_INDEX, PROCESS_DEFECTS, additivesForPolymer, getMarket, getPolymerOverview, getPolymerProcessing, getProcess, polymerInProcesses, polymerInScenes, recyclingForPolymer, tradeNamesFor } from '@polywa/content';
+import { FAMILY_PHOTOS, POLYMER_INDEX, PROCESS_DEFECTS, additivesForPolymer, getMarket, getPolymerOverview, getPolymerProcessing, getProcess, getProcessingData, polymerInProcesses, polymerInScenes, recyclingForPolymer, tradeNamesFor, RESISTANCE_POLYMERS } from '@polywa/content';
 import { TermText } from '@/components/content/TermText';
 import { MorphologyViz, type MorphKind } from '@/components/polymers/MorphologyViz';
 import { routing } from '@/i18n/routing';
 import { GROUP_ORDER } from '@/lib/compare/compare';
 import { pick } from '@/lib/content/locale';
+import { ProcessingTable } from '@/components/polymers/ProcessingTable';
 import { Plaque } from '@/components/polymers/Plaque';
 import { pageMeta } from '@/lib/seo';
 import { UnitNote, Val } from '@/components/units/Val';
@@ -59,10 +60,12 @@ export default async function PolymerPage({ params }: Params) {
   const overview = getPolymerOverview(slug);
   const tadd = await getTranslations('additives');
   const trec = await getTranslations('recycling');
+  const ts = await getTranslations('sections');
   const recycled = recyclingForPolymer(slug);
   const loc = locale === 'tr' ? 'tr' : 'en';
   const entry = POLYMER_INDEX.find((x) => x.slug === slug);
   const processing = getPolymerProcessing(slug);
+  const values = getProcessingData(slug);
   const scenes = polymerInScenes(slug);
   const made = polymerInProcesses(slug);
   const profile = await getPolymerProfile(slug, locale);
@@ -87,6 +90,7 @@ export default async function PolymerPage({ params }: Params) {
     ? [
         { label: tx('processes'), items: overview.processes.map((s) => ({ href: `/processes/${s}`, text: getProcess(s) ? pick(getProcess(s)!.name, locale) : s })) },
         { label: tadd('forPolymer'), items: additivesForPolymer(slug).map((a) => ({ href: `/additives/${a.slug}`, text: pick(a.name, locale) })) },
+        ...(RESISTANCE_POLYMERS.includes(slug) ? [{ label: ts('items.chemicalResistance.title'), items: [{ href: `/chemical-resistance?p=${slug}`, text: `${polymer.abbreviation} · ${ts('items.chemicalResistance.title')}` }] }] : []),
         ...(recycled ? [{ label: trec('forPolymer'), items: [{ href: `/recycling/${recycled.slug}`, text: pick(recycled.name, locale) }] }] : []),
       ].filter((r) => r.items.length > 0)
     : [];
@@ -103,6 +107,7 @@ export default async function PolymerPage({ params }: Params) {
 
   const toc = [
     ...(overview ? [{ id: 'overview', label: tx('overview') }] : []),
+    ...(values ? [{ id: 'values', label: t('sheet.title') }] : []),
     ...(kind ? [{ id: 'inside', label: t('morph.title') }] : []),
     ...(scenes.length ? [{ id: 'where', label: t('deep.whereUsed') }] : []),
     ...(made.length ? [{ id: 'made', label: t('deep.processedBy') }] : []),
@@ -174,6 +179,8 @@ export default async function PolymerPage({ params }: Params) {
           </div>
         </section>
       )}
+
+      {values && <ProcessingTable data={values} locale={locale} />}
 
       {kind && (
         <section id="inside" className="scroll-mt-24">

@@ -1,5 +1,5 @@
 /** The MVP calculators. UI metadata (titles, help) lives in i18n under `calc.<key>.*`. */
-export type CalculatorGroup = 'mixtures' | 'color' | 'production' | 'process_qc' | 'units';
+export type CalculatorGroup = 'mixtures' | 'color' | 'production' | 'injection' | 'process_qc' | 'units';
 
 export interface CalculatorMeta {
   key: string;
@@ -21,8 +21,11 @@ export const CALCULATORS: CalculatorMeta[] = [
   { key: 'mass-volume', group: 'production', engine: ['massVolume'] },
   { key: 'percentage', group: 'production', engine: ['percentage'] },
   { key: 'scrap', group: 'production', engine: ['scrapRate'] },
-  { key: 'part-weight', group: 'production', engine: ['partWeight'] },
   { key: 'shape-weight', group: 'production', engine: ['shapeMass'] },
+  { key: 'clamp-force', group: 'injection', engine: ['clampForce'] },
+  { key: 'cooling-time', group: 'injection', engine: ['coolingTime'] },
+  { key: 'part-cost', group: 'injection', engine: ['partCost'] },
+  { key: 'part-weight', group: 'injection', engine: ['partWeight'] },
   { key: 'moisture', group: 'process_qc', engine: ['moisture', 'waterToRemove'] },
   { key: 'shrinkage', group: 'process_qc', engine: ['shrinkage'] },
   { key: 'mfr', group: 'process_qc', engine: ['mfr'] },

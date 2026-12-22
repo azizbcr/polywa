@@ -6,6 +6,7 @@ import '../../core/i18n/strings.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/tokens.g.dart';
 import '../common/ui.dart';
+import 'processing_sheets.dart';
 
 /// Qualitative overview of one polymer (draft editorial text, no property values), plus where it is used,
 /// how it is processed and shop-floor processing notes (same content as the web polymer page).
@@ -65,6 +66,7 @@ class PolymerDetailScreen extends StatelessWidget {
                 ]),
               ),
           ],
+          if (c.processingData[slug] case final d?) ProcessingSheets(d),
           if (c.tradeNamesFor(slug) case final brands when brands.isNotEmpty) ...[
             SectionTitle(s('polymers.tradeNames')),
             Padding(

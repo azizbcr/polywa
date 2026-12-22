@@ -7,25 +7,34 @@ import '../../core/calc/engine.dart';
 const calculatorGroups = <String, List<String>>{
   'mixtures': ['density', 'formulation', 'filler', 'glass-fiber', 'talc', 'calcium-carbonate'],
   'color': ['masterbatch', 'color'],
-  'production': ['batch', 'mass-volume', 'percentage', 'scrap', 'part-weight', 'shape-weight'],
+  'production': ['batch', 'mass-volume', 'percentage', 'scrap', 'shape-weight'],
+  'injection': ['clamp-force', 'cooling-time', 'part-cost', 'part-weight'],
   'process_qc': ['moisture', 'shrinkage', 'mfr'],
   'units': ['units'],
 };
 
+/// Calculators whose limits are explained under the formula (`calc.items.<key>.note`).
+const calculatorsWithNote = {'clamp-force', 'cooling-time', 'part-cost'};
+
 sealed class FieldDef {
-  const FieldDef(this.name, {this.modes});
+  const FieldDef(this.name, {this.modes, this.when});
   final String name;
   final List<String>? modes;
-  bool visibleIn(String mode) => modes == null || modes!.contains(mode);
+  /// (field, value): show only while another field holds this value
+  final (String, String)? when;
+  bool visibleIn(String mode, Map<String, String> values) =>
+      (modes == null || modes!.contains(mode)) && (when == null || values[when!.$1] == when!.$2);
 }
 
 class NumberField extends FieldDef {
-  const NumberField(super.name, this.label, {super.modes, this.unit, this.unitFrom, this.optional = false, this.isText = false});
+  const NumberField(super.name, this.label, {super.modes, super.when, this.unit, this.unitFrom, this.unitSuffix = '', this.optional = false, this.isText = false});
   final String label;
   /// free text (e.g. a list of numbers) instead of a single decimal
   final bool isText;
   final String? unit;
   final String? unitFrom;
+  /// appended to the unit taken from [unitFrom], e.g. "/kg"
+  final String unitSuffix;
   final bool optional;
 }
 
@@ -293,6 +302,110 @@ final Map<String, CalculatorForm> mobileForms = {
               OutputRow('calc.outputs.volume', _d(r['volume']), 'cm³'),
               OutputRow('calc.outputs.pieceMass', _d(r['mass']) / 1000, 'kg'),
               if (r['totalMass'] != null) OutputRow('calc.outputs.totalMass', _d(r['totalMass']) / 1000, 'kg'),
+            ]),
+      );
+    },
+  ),
+  'clamp-force': CalculatorForm(
+    key: 'clamp-force',
+    modes: const ['required_force', 'max_area'],
+    fields: [
+      const NumberField('clampForce', 'calc.fields.machineClampForce', unit: 'kN', modes: ['max_area']),
+      const NumberField('partArea', 'calc.fields.partArea', unit: 'cm²', modes: ['required_force']),
+      const NumberField('partArea', 'calc.fields.partArea', unit: 'cm²', optional: true, modes: ['max_area']),
+      const NumberField('cavities', 'calc.fields.cavities', modes: ['required_force']),
+      const NumberField('runnerArea', 'calc.fields.runnerArea', unit: 'cm²', optional: true),
+      SelectField('pressureUnit', 'calc.fields.pressureUnit', (_) => [for (final u in ['bar', 'MPa', 'psi']) SelectOption(u, u, raw: true)]),
+      const NumberField('cavityPressure', 'calc.fields.cavityPressure', unitFrom: 'pressureUnit'),
+      const NumberField('marginPercent', 'calc.fields.marginPercent', unit: '%', optional: true),
+    ],
+    defaults: const {'cavities': '1', 'pressureUnit': 'bar'},
+    run: (v, mode) {
+      final p = parseNum(v['cavityPressure']);
+      return CalcRun(
+        clampForce({
+          'mode': mode,
+          ..._nums(v, ['clampForce', 'partArea', 'cavities', 'runnerArea', 'marginPercent'], optional: ['runnerArea', 'marginPercent', if (mode == 'max_area') 'partArea']),
+          'cavityPressure': p == null || p.isNaN ? p : convertValue('pressure', p, v['pressureUnit']!, 'MPa'),
+        }),
+        _map((r) => mode == 'required_force'
+            ? [
+                OutputRow('calc.outputs.clampForce', r['clampForce'], 'kN'),
+                OutputRow('calc.outputs.clampForceTonnes', r['clampForceTonnes'], 'tf'),
+                OutputRow('calc.outputs.projectedArea', r['totalArea'], 'cm²'),
+              ]
+            : [
+                OutputRow('calc.outputs.maxProjectedArea', r['totalArea'], 'cm²'),
+                if (r['maxCavities'] != null) OutputRow('calc.outputs.maxCavities', r['maxCavities']),
+              ]),
+      );
+    },
+  ),
+  'cooling-time': CalculatorForm(
+    key: 'cooling-time',
+    modes: const ['plate', 'cylinder'],
+    fields: [
+      const NumberField('thickness', 'calc.fields.wallThickness', unit: 'mm', modes: ['plate']),
+      const NumberField('diameter', 'calc.fields.diameter', unit: 'mm', modes: ['cylinder']),
+      const NumberField('meltTemp', 'calc.fields.meltTemp', unit: '°C'),
+      const NumberField('mouldTemp', 'calc.fields.mouldTemp', unit: '°C'),
+      const NumberField('ejectionTemp', 'calc.fields.ejectionTemp', unit: '°C'),
+      SelectField('criterion', 'calc.fields.criterion',
+          (_) => const [SelectOption('centre', 'calc.fields.criterionCentre'), SelectOption('average', 'calc.fields.criterionAverage')]),
+      SelectField('alphaSource', 'calc.fields.alphaSource',
+          (_) => const [SelectOption('direct', 'calc.fields.alphaDirect'), SelectOption('from_k', 'calc.fields.alphaFromK')]),
+      const NumberField('diffusivity', 'calc.fields.diffusivity', unit: 'mm²/s', when: ('alphaSource', 'direct')),
+      const NumberField('conductivity', 'calc.fields.conductivity', unit: 'W/(m·K)', when: ('alphaSource', 'from_k')),
+      const NumberField('meltDensity', 'calc.fields.processDensity', unit: 'g/cm³', when: ('alphaSource', 'from_k')),
+      const NumberField('specificHeat', 'calc.fields.specificHeat', unit: 'kJ/(kg·K)', when: ('alphaSource', 'from_k')),
+    ],
+    defaults: const {'criterion': 'centre', 'alphaSource': 'direct'},
+    run: (v, mode) => CalcRun(
+      coolingTime({
+        'shape': mode,
+        'criterion': v['criterion'],
+        'alphaSource': v['alphaSource'],
+        ..._nums(v, ['thickness', 'diameter', 'meltTemp', 'mouldTemp', 'ejectionTemp', 'diffusivity', 'conductivity', 'meltDensity', 'specificHeat']),
+      }),
+      _map((r) => [
+            OutputRow('calc.outputs.coolingTime', r['coolingTime'], 's'),
+            if (v['alphaSource'] == 'from_k') OutputRow('calc.outputs.diffusivity', r['diffusivity'], 'mm²/s'),
+          ]),
+    ),
+  ),
+  'part-cost': CalculatorForm(
+    key: 'part-cost',
+    fields: [
+      SelectField('currency', 'calc.fields.currency', (_) => [for (final u in ['TRY', 'EUR', 'USD']) SelectOption(u, u, raw: true)]),
+      const NumberField('partMass', 'calc.fields.partMass', unit: 'g'),
+      const NumberField('cavities', 'calc.fields.cavities'),
+      const NumberField('materialPrice', 'calc.fields.materialPrice', unitFrom: 'currency', unitSuffix: '/kg'),
+      const NumberField('cycleTime', 'calc.fields.cycleTime', unit: 's'),
+      const NumberField('machineRate', 'calc.fields.machineRate', unitFrom: 'currency', unitSuffix: '/h'),
+      const NumberField('labourRate', 'calc.fields.labourRate', unitFrom: 'currency', unitSuffix: '/h', optional: true),
+      const NumberField('runnerMass', 'calc.fields.runnerMass', unit: 'g', optional: true),
+      const NumberField('runnerReusePercent', 'calc.fields.runnerReusePercent', unit: '%', optional: true),
+      const NumberField('scrapPercent', 'calc.fields.scrapPercent', unit: '%', optional: true),
+      const NumberField('mouldCost', 'calc.fields.mouldCost', unitFrom: 'currency', optional: true),
+      const NumberField('quantity', 'calc.fields.goodQuantity', optional: true),
+      const NumberField('otherCost', 'calc.fields.otherCost', unitFrom: 'currency', optional: true),
+    ],
+    defaults: const {'currency': 'TRY', 'cavities': '1'},
+    run: (v, _) {
+      final cur = v['currency'];
+      const optional = ['labourRate', 'runnerMass', 'runnerReusePercent', 'scrapPercent', 'mouldCost', 'quantity', 'otherCost'];
+      return CalcRun(
+        partCost(_nums(v, ['partMass', 'cavities', 'materialPrice', 'cycleTime', 'machineRate', ...optional], optional: optional)),
+        _map((r) => [
+              OutputRow('calc.outputs.costTotal', r['total'], cur),
+              OutputRow('calc.outputs.costMaterial', r['material'], cur),
+              OutputRow('calc.outputs.costProcess', r['process'], cur),
+              if (_d(r['scrap']) > 0) OutputRow('calc.outputs.costScrap', r['scrap'], cur),
+              if (_d(r['mould']) > 0) OutputRow('calc.outputs.costMould', r['mould'], cur),
+              if (_d(r['other']) > 0) OutputRow('calc.outputs.costOther', r['other'], cur),
+              OutputRow('calc.outputs.goodPartsPerHour', r['goodPartsPerHour']),
+              if (r['machineHours'] != null) OutputRow('calc.outputs.machineHours', r['machineHours'], 'h'),
+              if (r['orderTotal'] != null) OutputRow('calc.outputs.orderTotal', r['orderTotal'], cur),
             ]),
       );
     },

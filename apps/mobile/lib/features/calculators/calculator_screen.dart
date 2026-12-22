@@ -79,7 +79,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     if (submitted && result is CalcFail) {
       for (final e in result.errors) {
         final id = e.field == 'known.mass' ? 'knownMass' : e.field.startsWith('cutMasses') ? 'cutMasses' : e.field;
-        if (f.fields.any((x) => x.name == id && x.visibleIn(mode))) {
+        if (f.fields.any((x) => x.name == id && x.visibleIn(mode, values))) {
           errors.putIfAbsent(id, () => s('errors.${e.code}'));
         } else {
           general.add(s('errors.${e.code}'));
@@ -110,7 +110,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
             ]),
             const SizedBox(height: Space.s4),
           ],
-          for (final field in f.fields.where((x) => x.visibleIn(mode)))
+          for (final field in f.fields.where((x) => x.visibleIn(mode, values)))
             Padding(padding: const EdgeInsets.only(bottom: Space.s3), child: _field(context, field, errors[field.name])),
           for (final g in general) Text(g, style: TextStyle(color: theme.colorScheme.error)),
           const SizedBox(height: Space.s2),
@@ -183,6 +183,10 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                 Text(s('common.formula'), style: theme.textTheme.titleMedium),
                 const SizedBox(height: Space.s1),
                 Text(s('calc.items.${f.key}.formula')),
+                if (calculatorsWithNote.contains(f.key)) ...[
+                  const SizedBox(height: Space.s2),
+                  Text(s('calc.items.${f.key}.note'), style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                ],
               ]),
             ),
           ),
@@ -220,7 +224,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
           onChanged: (v) => _set(field.name, v ?? ''),
         );
       case NumberField():
-        final unit = field.unit ?? (field.unitFrom != null ? values[field.unitFrom!] : null);
+        final unit = field.unit ?? (field.unitFrom != null ? '${values[field.unitFrom!] ?? ''}${field.unitSuffix}' : null);
         return TextField(
           controller: _ctl(field.name),
           keyboardType: field.isText ? TextInputType.text : const TextInputType.numberWithOptions(decimal: true, signed: true),

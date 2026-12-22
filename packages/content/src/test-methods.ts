@@ -17,7 +17,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Test temperature and load', 'Moisture state (dried or not)', 'MFR or MVR'], tr: ['Test sıcaklığı ve yük', 'Nem durumu (kurutuldu mu)', 'MFR mi MVR mi'] },
   },
   {
-    slug: 'density', review: d, category: 'physical',
+    slug: 'density', review: 'reviewed', category: 'physical',
     instrument: { en: 'Analytical balance with density kit, or gas pycnometer', tr: 'Yoğunluk kitli hassas terazi veya gaz piknometresi' },
     name: { en: 'Density', tr: 'Yoğunluk' },
     measures: { en: 'Mass per unit volume of a solid sample.', tr: 'Katı bir numunenin birim hacim başına kütlesi.' },
@@ -35,7 +35,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Specimen type and how it was made', 'Test speed', 'Conditioning (temperature, humidity)', 'Yield or break values'], tr: ['Numune tipi ve nasıl üretildiği', 'Test hızı', 'Kondisyonlama (sıcaklık, nem)', 'Akma mı kopma mı değerleri'] },
   },
   {
-    slug: 'flexural', review: d, category: 'mechanical',
+    slug: 'flexural', review: 'reviewed', category: 'mechanical',
     instrument: { en: 'Universal testing machine with a three-point bending fixture', tr: 'Üç nokta eğme aparatlı universal test cihazı' },
     name: { en: 'Flexural test', tr: 'Eğilme testi' },
     measures: { en: 'Stiffness and strength in bending.', tr: 'Eğilmedeki rijitlik ve mukavemet.' },
@@ -62,16 +62,16 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Notch type', 'Test temperature', 'Edgewise or flatwise impact'], tr: ['Çentik tipi', 'Test sıcaklığı', 'Kenardan mı yüzeyden mi darbe'] },
   },
   {
-    slug: 'shore-a', review: d, category: 'mechanical',
+    slug: 'shore-a', review: 'reviewed', category: 'mechanical',
     instrument: { en: 'Shore A durometer, ideally on a test stand', tr: 'Shore A durometresi, tercihen test standında' },
     name: { en: 'Shore A hardness', tr: 'Shore A sertliği' },
     measures: { en: 'Indentation hardness of soft materials such as rubbers, soft TPEs and flexible PVC.', tr: 'Kauçuk, yumuşak TPE ve esnek PVC gibi yumuşak malzemelerin batma sertliği.' },
-    principle: { en: 'A spring-loaded blunt indenter is pressed into the sample; the depth of penetration is read on a 0–100 scale.', tr: 'Yaylı, küt uçlu bir batıcı numuneye bastırılır; batma derinliği 0–100 skalasında okunur.' },
+    principle: { en: 'A spring-loaded blunt indenter is pressed into the sample; the depth of penetration is read on a 0–100 scale. Near the top of the scale the reading loses resolution, so harder materials are measured with Shore D.', tr: 'Yaylı, küt uçlu bir batıcı numuneye bastırılır; batma derinliği 0–100 skalasında okunur. Skalanın üst ucunda okuma ayırt ediciliğini kaybeder; daha sert malzemeler Shore D ile ölçülür.' },
     useItFor: { en: ['Quick incoming and production checks', 'Specifying seals, grips and soft-touch parts'], tr: ['Hızlı giriş ve üretim kontrolleri', 'Conta, tutamak ve yumuşak dokunuşlu parçaların tanımlanması'] },
     report: { en: ['Reading time after contact', 'Sample thickness (stacked or single)', 'Temperature'], tr: ['Temastan sonra okuma süresi', 'Numune kalınlığı (üst üste mi tek mi)', 'Sıcaklık'] },
   },
   {
-    slug: 'shore-d', review: d, category: 'mechanical',
+    slug: 'shore-d', review: 'reviewed', category: 'mechanical',
     instrument: { en: 'Shore D durometer, ideally on a test stand', tr: 'Shore D durometresi, tercihen test standında' },
     name: { en: 'Shore D hardness', tr: 'Shore D sertliği' },
     measures: { en: 'Indentation hardness of harder plastics and hard elastomers.', tr: 'Daha sert plastiklerin ve sert elastomerlerin batma sertliği.' },
@@ -89,7 +89,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Heating and cooling rate', 'First or second heating', 'Atmosphere (nitrogen or air)', 'Sample mass'], tr: ['Isıtma ve soğutma hızı', 'Birinci mi ikinci mi ısıtma', 'Atmosfer (azot veya hava)', 'Numune kütlesi'] },
   },
   {
-    slug: 'tga', review: d, category: 'thermal',
+    slug: 'tga', review: 'reviewed', category: 'thermal',
     instrument: { en: 'Thermogravimetric analyser', tr: 'Termogravimetrik analiz cihazı' },
     name: { en: 'Thermogravimetric analysis (TGA)', tr: 'Termogravimetrik analiz (TGA)' },
     measures: { en: 'Mass change of a sample as temperature increases.', tr: 'Sıcaklık arttıkça numunenin kütlesindeki değişim.' },
@@ -98,7 +98,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Heating rate', 'Atmosphere and any gas switch', 'Temperature range'], tr: ['Isıtma hızı', 'Atmosfer ve varsa gaz değişimi', 'Sıcaklık aralığı'] },
   },
   {
-    slug: 'ftir', review: d, category: 'analytical',
+    slug: 'ftir', review: 'reviewed', category: 'analytical',
     instrument: { en: 'FTIR spectrometer, usually with an ATR accessory', tr: 'FTIR spektrometresi, genellikle ATR aparatlı' },
     name: { en: 'FTIR spectroscopy', tr: 'FTIR spektroskopisi' },
     measures: { en: 'Infrared absorption spectrum, a chemical fingerprint of the material.', tr: 'Malzemenin kimyasal parmak izi olan kızılötesi soğurma spektrumu.' },
@@ -107,7 +107,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Technique (ATR or transmission)', 'Spectral range and resolution', 'Library used for matching'], tr: ['Teknik (ATR veya geçirgenlik)', 'Spektral aralık ve çözünürlük', 'Eşleştirmede kullanılan kütüphane'] },
   },
   {
-    slug: 'sem', review: d, category: 'analytical',
+    slug: 'sem', review: 'reviewed', category: 'analytical',
     instrument: { en: 'Scanning electron microscope with sputter coater', tr: 'Taramalı elektron mikroskobu ve kaplama (sputter) cihazı' },
     name: { en: 'Scanning electron microscopy (SEM)', tr: 'Taramalı elektron mikroskobu (SEM)' },
     measures: { en: 'High-magnification images of surfaces and fracture faces; with EDS, elemental composition.', tr: 'Yüzeylerin ve kırılma yüzeylerinin yüksek büyütmeli görüntüleri; EDS ile elementel bileşim.' },
@@ -116,7 +116,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Magnification and scale bar', 'Coating', 'Sample preparation (cryo-fracture, etching)'], tr: ['Büyütme ve ölçek çubuğu', 'Kaplama', 'Numune hazırlama (kriyo-kırma, dağlama)'] },
   },
   {
-    slug: 'ash-content', review: d, category: 'physical',
+    slug: 'ash-content', review: 'reviewed', category: 'physical',
     instrument: { en: 'Muffle furnace, crucibles and analytical balance', tr: 'Kül fırını, krozeler ve hassas terazi' },
     name: { en: 'Ash content', tr: 'Kül içeriği' },
     measures: { en: 'Inorganic residue left after the polymer is burned off.', tr: 'Polimer yakıldıktan sonra kalan inorganik kalıntı.' },
@@ -125,7 +125,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Furnace temperature and time', 'Whether some fillers (e.g. carbonates) partly decompose at that temperature'], tr: ['Fırın sıcaklığı ve süresi', 'Bazı dolguların (örn. karbonatlar) o sıcaklıkta kısmen bozunup bozunmadığı'] },
   },
   {
-    slug: 'color-measurement', review: d, category: 'optical',
+    slug: 'color-measurement', review: 'reviewed', category: 'optical',
     instrument: { en: 'Spectrophotometer (colorimeter) with a light booth for visual checks', tr: 'Spektrofotometre (kolorimetre) ve görsel kontrol için ışık kabini' },
     name: { en: 'Colour measurement', tr: 'Renk ölçümü' },
     measures: { en: 'Colour coordinates of a sample (commonly CIELAB L*, a*, b*) and the difference ΔE from a standard.', tr: 'Numunenin renk koordinatları (genellikle CIELAB L*, a*, b*) ve bir standarttan farkı ΔE.' },
@@ -134,7 +134,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Illuminant and observer', 'Geometry (with or without specular)', 'Sample thickness and background'], tr: ['Aydınlatıcı ve gözlemci', 'Geometri (parlaklık dahil mi hariç mi)', 'Numune kalınlığı ve arka plan'] },
   },
   {
-    slug: 'rheology', review: d, category: 'rheological',
+    slug: 'rheology', review: 'reviewed', category: 'rheological',
     instrument: { en: 'Capillary rheometer and rotational (plate–plate) rheometer', tr: 'Kapiler reometre ve dönel (plaka–plaka) reometre' },
     name: { en: 'Rheology (capillary and rotational)', tr: 'Reoloji (kapiler ve dönel)' },
     measures: { en: 'Viscosity across a range of shear rates and temperatures, and viscoelastic behaviour.', tr: 'Bir kayma hızı ve sıcaklık aralığında viskozite ile viskoelastik davranış.' },
@@ -143,7 +143,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Temperatures', 'Shear rate range', 'Corrections applied (Bagley, Rabinowitsch)'], tr: ['Sıcaklıklar', 'Kayma hızı aralığı', 'Uygulanan düzeltmeler (Bagley, Rabinowitsch)'] },
   },
   {
-    slug: 'hdt', review: d, category: 'thermal',
+    slug: 'hdt', review: 'reviewed', category: 'thermal',
     instrument: { en: 'HDT/Vicat tester: heated oil bath or chamber with loading frames and deflection gauges', tr: 'HDT/Vicat cihazı: yükleme çerçeveli ve sehim ölçerli ısıtmalı yağ banyosu veya kabin' },
     name: { en: 'Heat deflection temperature (HDT)', tr: 'Isıl eğilme sıcaklığı (HDT)' },
     measures: { en: 'The temperature at which a loaded bar bends by a set amount as it is heated.', tr: 'Yüklü bir çubuğun ısıtılırken belirli bir miktar eğildiği sıcaklık.' },
@@ -152,7 +152,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Method (stress level)', 'Flatwise or edgewise bar', 'Annealed or as moulded', 'Heating medium'], tr: ['Yöntem (gerilme seviyesi)', 'Çubuk yüzeyden mi kenardan mı', 'Tavlanmış mı kalıptan çıktığı gibi mi', 'Isıtma ortamı'] },
   },
   {
-    slug: 'vicat', review: d, category: 'thermal',
+    slug: 'vicat', review: 'reviewed', category: 'thermal',
     instrument: { en: 'HDT/Vicat tester with flat-ended needle indenters', tr: 'Düz uçlu iğne batıcılı HDT/Vicat cihazı' },
     name: { en: 'Vicat softening temperature (VST)', tr: 'Vicat yumuşama sıcaklığı (VST)' },
     measures: { en: 'The temperature at which a flat-ended needle sinks a set depth into a heated thermoplastic.', tr: 'Düz uçlu bir iğnenin ısıtılan bir termoplastiğe belirli bir derinlik battığı sıcaklık.' },
@@ -161,7 +161,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Method code (force and heating rate)', 'Specimen thickness', 'Heating medium'], tr: ['Yöntem kodu (kuvvet ve ısıtma hızı)', 'Numune kalınlığı', 'Isıtma ortamı'] },
   },
   {
-    slug: 'water-absorption', review: d, category: 'physical',
+    slug: 'water-absorption', review: 'reviewed', category: 'physical',
     instrument: { en: 'Analytical balance, drying oven and water bath or humidity chamber', tr: 'Hassas terazi, kurutma fırını ve su banyosu veya nem kabini' },
     name: { en: 'Water absorption', tr: 'Su emme' },
     measures: { en: 'How much water a plastic takes up when immersed or kept in humid air.', tr: 'Bir plastiğin suya daldırıldığında veya nemli havada tutulduğunda ne kadar su aldığı.' },
@@ -170,7 +170,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Immersion or humid air', 'Time or saturation', 'Specimen size', 'Water temperature'], tr: ['Daldırma mı nemli hava mı', 'Süre mi doygunluk mu', 'Numune boyutu', 'Su sıcaklığı'] },
   },
   {
-    slug: 'moisture-content', review: d, category: 'physical',
+    slug: 'moisture-content', review: 'reviewed', category: 'physical',
     instrument: { en: 'Karl Fischer titrator with oven, or moisture analyser (loss on heating)', tr: 'Fırınlı Karl Fischer titratörü veya nem analiz cihazı (ısıtmada kütle kaybı)' },
     name: { en: 'Moisture content of granules', tr: 'Granül nem içeriği' },
     measures: { en: 'How much water is in the granules just before processing.', tr: 'İşlemeden hemen önce granülde ne kadar su olduğu.' },
@@ -179,7 +179,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Method (Karl Fischer or loss on heating)', 'Oven temperature', 'Where and when the sample was taken'], tr: ['Yöntem (Karl Fischer veya ısıtmada kütle kaybı)', 'Fırın sıcaklığı', 'Numunenin nereden ve ne zaman alındığı'] },
   },
   {
-    slug: 'flammability-ul94', review: d, category: 'flammability',
+    slug: 'flammability-ul94', review: 'reviewed', category: 'flammability',
     instrument: { en: 'Flame chamber with calibrated burner, timer and specimen holders', tr: 'Kalibre brülörlü, zamanlayıcılı ve numune tutuculu alev kabini' },
     name: { en: 'Flammability (UL 94)', tr: 'Yanabilirlik (UL 94)' },
     measures: { en: 'How a plastic burns and self-extinguishes after a small flame is applied, expressed as a class such as HB or V-0.', tr: 'Küçük bir alev uygulandıktan sonra plastiğin nasıl yandığı ve kendiliğinden söndüğü; HB veya V-0 gibi bir sınıfla ifade edilir.' },
@@ -188,7 +188,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Class and the thickness it applies to', 'Colour', 'Conditioning sets'], tr: ['Sınıf ve geçerli olduğu kalınlık', 'Renk', 'Kondisyonlama setleri'] },
   },
   {
-    slug: 'dma', review: d, category: 'thermal',
+    slug: 'dma', review: 'reviewed', category: 'thermal',
     instrument: { en: 'Dynamic mechanical analyser with bending, tension and shear clamps', tr: 'Eğme, çekme ve kayma bağlantılı dinamik mekanik analiz cihazı' },
     name: { en: 'Dynamic mechanical analysis (DMA)', tr: 'Dinamik mekanik analiz (DMA)' },
     measures: { en: 'Stiffness and damping of a solid as temperature or frequency changes: storage modulus, loss modulus and tan δ.', tr: 'Sıcaklık veya frekans değiştikçe bir katının rijitliği ve sönümü: depolama modülü, kayıp modülü ve tan δ.' },
@@ -197,7 +197,7 @@ export const TEST_METHODS: TestMethodGuide[] = [
     report: { en: ['Clamp type and mode', 'Frequency and heating rate', 'Which signal defines Tg'], tr: ['Bağlantı tipi ve modu', 'Frekans ve ısıtma hızı', 'Tg’yi hangi sinyalin tanımladığı'] },
   },
   {
-    slug: 'puncture-impact', review: d, category: 'mechanical',
+    slug: 'puncture-impact', review: 'reviewed', category: 'mechanical',
     instrument: { en: 'Instrumented falling-weight (drop tower) impact tester', tr: 'Enstrümanlı düşen ağırlık (düşme kulesi) darbe cihazı' },
     name: { en: 'Puncture impact (falling weight)', tr: 'Delme darbe (düşen ağırlık)' },
     measures: { en: 'Force and energy needed to puncture a plate with a falling striker, and whether it fails in a ductile or brittle way.', tr: 'Düşen bir vurucuyla bir plakayı delmek için gereken kuvvet ve enerji; kırılmanın sünek mi gevrek mi olduğu.' },

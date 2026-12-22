@@ -123,7 +123,9 @@
     "unit_mismatch": "Üç değerden tam olarak ikisini girin",
     "unknown_unit": "Bilinmeyen birim",
     "must_be_integer": "Tam sayı olmalı",
-    "inner_exceeds_outer": "İç çap dış çaptan küçük olmalı"
+    "inner_exceeds_outer": "İç çap dış çaptan küçük olmalı",
+    "ejection_not_between": "Kalıp ve eriyik sıcaklığının arasında olmalı",
+    "outside_formula_range": "Eriyik sıcaklığına çok yakın: formül bu aralıkta güvenilir değil"
   },
   "calc": {
     "title": "Mühendislik hesaplayıcıları",
@@ -133,7 +135,8 @@
       "color": "Renk ve masterbatch",
       "production": "Üretim",
       "process_qc": "Proses ve kalite kontrol",
-      "units": "Birimler"
+      "units": "Birimler",
+      "injection": "Enjeksiyon"
     },
     "fields": {
       "batchMass": "Parti kütlesi",
@@ -198,7 +201,36 @@
       "diameter": "Çap",
       "outerDiameter": "Dış çap",
       "innerDiameter": "İç çap",
-      "pieces": "Adet"
+      "pieces": "Adet",
+      "machineClampForce": "Makinenin kapama kuvveti",
+      "partArea": "Bir parçanın izdüşüm alanı",
+      "runnerArea": "Yolluğun izdüşüm alanı",
+      "pressureUnit": "Basınç birimi",
+      "cavityPressure": "Ortalama göz içi basıncı",
+      "marginPercent": "Emniyet payı",
+      "wallThickness": "En kalın et kalınlığı",
+      "meltTemp": "Eriyik sıcaklığı",
+      "mouldTemp": "Kalıp yüzey sıcaklığı",
+      "ejectionTemp": "Çıkarma sıcaklığı",
+      "criterion": "Çıkarma sıcaklığına inmesi gereken yer",
+      "criterionCentre": "Et kalınlığının ortası (daha uzun, daha güvenli)",
+      "criterionAverage": "Kesit ortalaması",
+      "alphaSource": "Isıl yayınım katsayısı",
+      "alphaDirect": "Değeri biliyorum",
+      "alphaFromK": "Isı iletkenliği, yoğunluk ve özgül ısıdan hesapla",
+      "diffusivity": "Isıl yayınım katsayısı α",
+      "conductivity": "Isı iletkenliği",
+      "processDensity": "Eriyik yoğunluğu",
+      "specificHeat": "Özgül ısı",
+      "currency": "Para birimi",
+      "materialPrice": "Malzeme fiyatı",
+      "cycleTime": "Çevrim süresi",
+      "machineRate": "Makine saat ücreti",
+      "labourRate": "Bu makineye düşen işçilik saat ücreti",
+      "runnerReusePercent": "Kırılıp geri kullanılan yolluk",
+      "mouldCost": "Kalıp maliyeti",
+      "goodQuantity": "Üretilecek sağlam parça adedi",
+      "otherCost": "Parça başına diğer gider (ambalaj, insert…)"
     },
     "modes": {
       "analyse": "Kütleleri analiz et",
@@ -219,7 +251,11 @@
       "from_volume": "Hacim × yoğunluktan",
       "sheet": "Levha / plaka",
       "rod": "Çubuk",
-      "tube": "Boru"
+      "tube": "Boru",
+      "required_force": "Kalıp için gereken kuvvet",
+      "max_area": "Makinenin taşıyabileceği alan",
+      "plate": "Düz et",
+      "cylinder": "Dolu silindir (bos, pim, yolluk)"
     },
     "outputs": {
       "density": "Teorik yoğunluk",
@@ -264,7 +300,23 @@
       "runnerPercent": "Yolluğun baskıdaki payı",
       "shots": "Gereken baskı sayısı",
       "materialMass": "Gereken malzeme (fire hariç)",
-      "pieceMass": "Adet başına kütle"
+      "pieceMass": "Adet başına kütle",
+      "clampForce": "Gereken kapama kuvveti",
+      "clampForceTonnes": "Ton cinsinden",
+      "projectedArea": "Toplam izdüşüm alanı",
+      "maxProjectedArea": "En büyük toplam izdüşüm alanı",
+      "maxCavities": "Sığan göz sayısı",
+      "coolingTime": "Soğuma süresi",
+      "diffusivity": "Isıl yayınım katsayısı α",
+      "costTotal": "Sağlam parça başına maliyet",
+      "costMaterial": "Malzeme",
+      "costProcess": "Makine ve işçilik",
+      "costScrap": "Fire",
+      "costMould": "Kalıp payı",
+      "costOther": "Diğer",
+      "goodPartsPerHour": "Saatte sağlam parça",
+      "machineHours": "Sipariş için makine süresi",
+      "orderTotal": "Siparişin toplam maliyeti"
     },
     "steps": {
       "mix": {
@@ -380,6 +432,36 @@
           "mass": "Kütle = V × ρ",
           "total": "Toplam = kütle × adet"
         }
+      },
+      "clamp": {
+        "step": {
+          "total_area": "Toplam alan = parça × göz + yolluk",
+          "opening_force": "Açma kuvveti = basınç (MPa) × alan (cm²) / 10",
+          "with_margin": "Emniyet payıyla",
+          "tonnes": "kN → ton-kuvvet",
+          "usable_force": "Emniyet payından sonra kullanılabilir kuvvet",
+          "max_area": "Alan = kuvvet (kN) × 10 / basınç (MPa)",
+          "max_cavities": "Göz = ⌊(alan − yolluk) / parça⌋"
+        }
+      },
+      "cooling": {
+        "step": {
+          "diffusivity": "α = k / (ρ × cp)",
+          "ratio": "θ = (T_çıkarma − T_kalıp) / (T_eriyik − T_kalıp)",
+          "plate": "t = s² / (π² α) × ln(C / θ)",
+          "cylinder": "t = D² / (23,13 α) × ln(C / θ)"
+        }
+      },
+      "cost": {
+        "step": {
+          "mass_per_part": "Kaybolan yolluk dahil parça başına malzeme",
+          "material": "Malzeme maliyeti",
+          "process": "Makine ve işçilik maliyeti",
+          "scrap": "Fire parçaların maliyeti",
+          "mould": "Kalıp payı = kalıp / adet",
+          "total": "Toplam = malzeme + işleme + fire + kalıp + diğer",
+          "parts_per_hour": "Saatte sağlam parça"
+        }
       }
     },
     "quantities": {
@@ -484,6 +566,24 @@
         "title": "Levha, çubuk ve boru ağırlığı",
         "description": "Ölçüleri ve yoğunluğundan levha, çubuk veya borunun kütlesi.",
         "formula": "Levha V = U × G × K; çubuk V = π/4 × D² × U; boru V = π/4 × (D² − d²) × U; m = V × ρ. Nominal ölçüler, tolerans yok."
+      },
+      "clamp-force": {
+        "title": "Kapama kuvveti",
+        "description": "Bir kalıbın istediği kapama kuvveti veya makinenin kapalı tutabileceği izdüşüm alanı.",
+        "formula": "F = p × A; A = parça × göz + yolluk, kalıp ayrım yüzeyine izdüşüm. 1 MPa × 1 cm² = 0,1 kN.",
+        "note": "Makinedeki enjeksiyon basıncını değil, göz içindeki basıncı girin. Bu değer malzemeye, et kalınlığına ve akış yoluna göre değişir; dolum analizinden, göz içi basınç sensöründen veya malzeme tedarikçinizden alın. Sonuç alan üzerinde ortalamadır, maça kuvvetlerini içermez."
+      },
+      "cooling-time": {
+        "title": "Soğuma süresi",
+        "description": "Dolumun bitişinden parçanın kalıptan çıkacak kadar sertleşmesine kadar geçen süre.",
+        "formula": "t = s² / (π² α) × ln(C / θ); orta için C = 4/π, ortalama için 8/π². Silindir: t = D² / (23,13 α) × ln(C / θ); orta için C = 1,602, ortalama için 0,692. θ = (T_çıkarma − T_kalıp) / (T_eriyik − T_kalıp).",
+        "note": "İki yüzü sabit kalıp sıcaklığında olan tek boyutlu ısı iletiminin ilk terim çözümüdür. Kristalleşme ısısını ayrı bir terim olarak almaz, dengesiz soğumayı ve hava boşluğunu hesaba katmaz; ilk tahmin olarak kullanın, gerçek süreyi makinede ayarlayın. θ 0,5’in üzerindeyse hesap yapılmaz. α değerini, eriyik, kalıp ve çıkarma sıcaklıklarını kullandığınız malzemenin veri sayfasından alın. İleri okuma: “Calculating cooling times for polymer injection moulding”, Proc. IMechE Part B 217(5), 2003, 709–713."
+      },
+      "part-cost": {
+        "title": "Parça maliyeti",
+        "description": "Sağlam enjeksiyon parçası başına maliyet: malzeme, makine, işçilik, fire ve kalıp payı.",
+        "formula": "Maliyet = (malzeme + makine ve işçilik) / (1 − fire) + kalıp / adet + diğer; malzeme = (parça + kaybolan yolluk / göz) × fiyat; makine ve işçilik = saat ücretleri × çevrim / 3600 / göz.",
+        "note": "Yalnızca doğrudan üretim maliyetidir: genel gider, kâr, vergi, kalıp bağlama ve ilk ayar malzemesi dahil değildir. Fire parçaların malzemesiyle birlikte atıldığı varsayılır. Tüm fiyatları aynı para biriminde girin; kur çevrimi yapılmaz."
       }
     }
   },
@@ -611,7 +711,31 @@
         "density": "Yoğunluk"
       }
     },
-    "tradeNames": "Ticari adlar"
+    "tradeNames": "Ticari adlar",
+    "sheet": {
+      "title": "İşleme değerleri",
+      "lead": "Her kaynağın verdiği başlangıç değerleri yan yana. Makinendeki tipin teknik föyü her zaman önce gelir.",
+      "reactiveLead": "Bu malzeme termoplastik gibi eritilip dondurulmaz, kalıpta kürlenir. Değerler aşağıdaki örnek ürünler içindir.",
+      "melt": "Eriyik sıcaklığı",
+      "materialTemp": "Malzeme sıcaklığı",
+      "mould": "Kalıp sıcaklığı",
+      "dryTemp": "Kurutma sıcaklığı",
+      "dryTime": "Kurutma süresi",
+      "moisture": "İşleme öncesi nem",
+      "shrinkage": "Kalıp çekmesi",
+      "need": {
+        "if-damp": "Yalnızca nemlendiyse",
+        "no": "Genellikle gerekmez"
+      },
+      "grade": "Örnek tip",
+      "guide": "Genel rehber",
+      "hours": "sa",
+      "notGiven": "Verilmemiş",
+      "source": "Kaynak",
+      "converted": "°F’tan çevrildi",
+      "checked": "Kaynaklar {date} tarihinde okundu.",
+      "unreviewed": "Bu değerler henüz editör onayından geçmedi."
+    }
   },
   "auth": {
     "signIn": "Giriş yap",
@@ -627,7 +751,8 @@
     "haveAccount": "Zaten hesabınız var mı?",
     "or": "veya",
     "error": "Giriş başarısız: {message}",
-    "passwordHint": "En az 8 karakter"
+    "passwordHint": "En az 8 karakter",
+    "privacyNote": "Hesap açtığınızda e-posta adresiniz ve yazdığınız ad saklanır. Ayrıntılar: <link>Gizlilik ve KVKK aydınlatma metni</link>."
   },
   "admin": {
     "title": "Yönetim",
@@ -726,7 +851,7 @@
     "inReview": "Editör incelemesi sürüyor",
     "inReviewNote": "Genel mühendislik bilgisiyle yazılmış rehber metin; özellik değeri içermez.",
     "reviewed": "Editör incelemesinden geçti",
-    "reviewedNote": "Bu metin bir editör tarafından kaynaklara göre kontrol edildi.",
+    "reviewedNote": "Bu metin bir editör tarafından okunup onaylandı.",
     "howWeWork": "Nasıl çalışıyoruz"
   },
   "glossary": {
@@ -1353,6 +1478,7 @@
     "none": "“{q}” için sonuç yok.",
     "more": "ve {count} sonuç daha",
     "kinds": {
+      "chemical": "Kimyasal dayanım",
       "polymer": "Polimerler",
       "calculator": "Hesaplayıcılar",
       "test": "Test cihazları",
@@ -1439,7 +1565,8 @@
     "note": "Değerler yön göstermek içindir. Satın aldığınız kalitenin güncel veri sayfasıyla mutlaka doğrulayın.",
     "markets": "Uygulama alanları",
     "editorial": "Nasıl çalışıyoruz",
-    "faq": "Sık sorulan sorular"
+    "faq": "Sık sorulan sorular",
+    "privacy": "Gizlilik ve KVKK"
   },
   "markets": {
     "title": "Uygulama alanları",
@@ -1517,11 +1644,11 @@
       "tag": "Gümüş çizgi"
     },
     "jetting-flow-marks": {
-      "title": "Jetting nasıl oluşur",
+      "title": "Jetleme nasıl oluşur",
       "defect": "Küçük bir girişten yüksek hızla gelen eriyik, düzgün bir cephe gibi yayılmak yerine yılan gibi fışkırır",
       "cool": "Eriyiğin geri kalanı soğumuş yılanın etrafını doldurur ama onunla tam kaynaşamaz",
       "eject": "Girişin yakınında yüzeyde dalgalı, solucan gibi bir iz kalır",
-      "tag": "Jetting"
+      "tag": "Jetleme"
     },
     "brittle-parts": {
       "title": "Kırılgan parça nasıl oluşur",
@@ -1800,8 +1927,8 @@
     "textTitle": "Rehberler ve açıklamalar",
     "text": [
       "Proses rehberleri, hata rehberleri, sözlük terimleri ve polimer özetleri niteliksel içeriktir: sayı ya da standart numarası vermeden nasıl ve nedenini anlatır.",
-      "Her sayfa editoryal durumunu gösterir. “Editör incelemesi sürüyor” yazan sayfalar genel mühendislik bilgisiyle yazılmıştır ve bir editörün kaynaklara göre kontrol etmesini bekler.",
-      "Bir editör sayfayı incelediğinde sayfa “Editör incelemesinden geçti” olarak işaretlenir."
+      "Her sayfa editoryal durumunu gösterir. “Editör incelemesi sürüyor” yazan sayfalar genel mühendislik bilgisiyle yazılmıştır ve bir editörün okuyup onaylamasını bekler.",
+      "Bir editör sayfayı okuyup onayladığında sayfa “Editör incelemesinden geçti” olarak işaretlenir."
     ],
     "useTitle": "Verileri kullanırken",
     "use": "Değerler yön göstermek ve erken malzeme seçimi içindir. Tasarlamadan ya da satın almadan önce kullanacağın kalitenin güncel veri sayfasını mutlaka kontrol et.",
@@ -1825,7 +1952,7 @@
       ],
       [
         "“Editör incelemesi sürüyor” ne anlama geliyor?",
-        "Sayfa genel mühendislik bilgisiyle yazıldı ve bir editörün kaynaklara göre kontrol etmesini bekliyor. Kontrol edilen sayfalar “Editör incelemesinden geçti” olarak işaretlenir."
+        "Sayfa genel mühendislik bilgisiyle yazıldı ve bir editörün okuyup onaylamasını bekliyor. Onaylanan sayfalar “Editör incelemesinden geçti” olarak işaretlenir."
       ],
       [
         "Malzeme önerici nasıl karar veriyor?",
@@ -2168,6 +2295,10 @@
       "testing": {
         "title": "Test cihazları",
         "body": "{count} test: cihaz, standart, numune ve koşullandırma"
+      },
+      "chemicalResistance": {
+        "title": "Kimyasal dayanım",
+        "body": "Polimeri ve kimyasalı seç: aseton, benzin, asit ya da kostiğe dayanır mı, kaynağıyla gör"
       },
       "burnTest": {
         "title": "Plastik Tanıma",
@@ -2891,6 +3022,150 @@
       "high": "Uyumsuz",
       "where": "Kalibrasyon, soğutma ve çekici",
       "whereText": "Çekici debiye uymazsa ürün incelir veya kalınlaşır; kalibratörde dengesiz soğutma ovallik yapar."
+    }
+  },
+  "privacy": {
+    "title": "Gizlilik ve KVKK",
+    "lead": "Polywa’nın hangi kişisel veriyi, neden ve nerede tuttuğu. 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 10. maddesi kapsamında aydınlatma metnidir.",
+    "metaDesc": "Polywa’nın topladığı kişisel veriler, işleme amaçları, hukuki sebepleri, yurt dışı aktarımı, çerezler ve KVKK 11. madde haklarınız.",
+    "updated": "Son güncelleme: 22 Aralık 2026",
+    "facts": [
+      [
+        "Hesapsız kullanım",
+        "Kütüphane, hesaplayıcılar, karşılaştırma ve önerici hesap istemez."
+      ],
+      [
+        "Reklam ve izleme yok",
+        "Sitede reklam, ziyaret analizi veya izleme çerezi bulunmaz."
+      ],
+      [
+        "Veriniz satılmaz",
+        "Veriler yalnızca siteyi çalıştıran hizmet sağlayıcılara gider."
+      ]
+    ],
+    "controller": {
+      "title": "Veri sorumlusu",
+      "text": "Bu sitede işlenen kişisel verilerin veri sorumlusu aşağıdaki kişidir. Verilerinizle ilgili her soru ve başvuru için bu adrese yazabilirsiniz.",
+      "name": "Ad",
+      "mail": "E-posta"
+    },
+    "data": {
+      "title": "Hangi veriyi, neden işliyoruz",
+      "lead": "Verileri siz bir form doldurduğunuzda veya tarayıcınız siteye bağlandığında elektronik ortamda alıyoruz.",
+      "what": "Veri",
+      "why": "Amaç",
+      "basis": "Hukuki sebep",
+      "keep": "Saklama",
+      "items": [
+        {
+          "title": "Üye hesabı",
+          "what": "E-posta adresi, şifrenin geri döndürülemeyen özeti, isterseniz yazdığınız görünen ad, dil tercihi, kayıt ve giriş zamanları. Oturum kaydında IP adresi ve tarayıcı bilgisi de bulunur.",
+          "why": "Hesabı açmak, e-postanızı doğrulamak, giriş yapmanızı sağlamak ve hesabı korumak.",
+          "basis": "Üyelik sözleşmesinin kurulması ve ifası (KVKK m. 5/2‑c); hesap güvenliği için meşru menfaat (m. 5/2‑f).",
+          "keep": "Hesabınız silinene kadar."
+        },
+        {
+          "title": "Hesabınıza kaydettiğiniz formülasyonlar",
+          "what": "Formülasyonun adı, açıklaması, bileşenleri, oranları, notları ve önceki sürümleri.",
+          "why": "Çalışmanızı saklamak ve başka bir cihazdan açabilmeniz.",
+          "basis": "Üyelik sözleşmesinin ifası (m. 5/2‑c).",
+          "keep": "Siz formülasyonu silene veya hesabınız silinene kadar."
+        },
+        {
+          "title": "CV indirme formu",
+          "what": "Geliştiricinin /azizbicer sayfasında CV’yi indirirken yazdığınız ad, isterseniz şirket adı, seçilen dil, tarayıcı bilgisi ve indirme zamanı.",
+          "why": "CV’yi kimlerin indirdiğini görmek.",
+          "basis": "Veri sorumlusunun meşru menfaati (m. 5/2‑f).",
+          "keep": "Kayıt silinene kadar. Otomatik silme süresi yoktur; isterseniz kaydınızı sildirebilirsiniz."
+        },
+        {
+          "title": "Bağlantı kayıtları",
+          "what": "IP adresi, tarayıcı bilgisi, açılan sayfanın adresi ve zamanı. Arama kutusuna yazdığınız sözcük de sayfa adresinde yer alır.",
+          "why": "Sayfayı size iletmek, hataları bulmak ve siteyi kötüye kullanıma karşı korumak.",
+          "basis": "Veri sorumlusunun meşru menfaati (m. 5/2‑f).",
+          "keep": "Barındırma sağlayıcısı Vercel’in kayıt süresi kadar. Ayrı bir kopya tutmuyoruz."
+        },
+        {
+          "title": "Bize yazdığınız e-postalar",
+          "what": "Adınız, e-posta adresiniz ve mesajınız. İletişim formu mesajı sitede saklamaz, kendi e-posta uygulamanızda açar.",
+          "why": "Mesajınızı yanıtlamak ve bildirdiğiniz hatayı düzeltmek.",
+          "basis": "Veri sorumlusunun meşru menfaati (m. 5/2‑f); KVKK başvurularında hukuki yükümlülük (m. 5/2‑ç).",
+          "keep": "Konu kapanana kadar; başvuru kayıtları, yasal süreler boyunca."
+        }
+      ]
+    },
+    "device": {
+      "title": "Çerezler ve cihazınızda kalanlar",
+      "lead": "Sitede yalnızca çalışması için gereken çerezler var. Yerel depolamadaki bilgiler tarayıcınızda durur ve bize gönderilmez; tarayıcınızın site verilerini temizleyerek hepsini silebilirsiniz.",
+      "items": [
+        [
+          "Oturum çerezi (sb-…-auth-token)",
+          "Yalnızca üye girişi yaptığınızda oluşur ve oturumunuzu açık tutar. Çıkış yaptığınızda silinir; çıkış yapmazsanız en fazla 400 gün kalır."
+        ],
+        [
+          "Dil çerezi (NEXT_LOCALE)",
+          "Seçtiğiniz dili hatırlar. Tarayıcıyı kapattığınızda silinir."
+        ],
+        [
+          "Yerel depolama: tercihler",
+          "Açık veya koyu tema, birim sistemi; /azizbicer sayfasında dil, duvar kâğıdı ve CV formuna yazdığınız ad."
+        ],
+        [
+          "Yerel depolama: çalışmalarınız",
+          "Giriş yapmadan kaydettiğiniz formülasyonlar ve kalite kontrol formu. Tarayıcı verisini silerseniz bunlar da silinir."
+        ]
+      ]
+    },
+    "transfer": {
+      "title": "Kimlere ve nereye aktarılıyor",
+      "lead": "Site aşağıdaki hizmet sağlayıcılarla çalışır. Sunucuları yurt dışında olduğu için verileriniz Türkiye dışında işlenir. Bunların dışında, yetkili kurumların hukuka uygun talepleri hariç kimseyle veri paylaşmıyoruz.",
+      "items": [
+        [
+          "Vercel",
+          "Siteyi barındırır. Sunucu işlemleri ABD’de (Washington, D.C.) çalışır. Bağlantı kayıtlarını ve formlardan geçen verileri işler."
+        ],
+        [
+          "Supabase",
+          "Veritabanı ve üyelik sistemi. Hesap bilgilerini, kayıtlı formülasyonları ve CV indirme kayıtlarını saklar; doğrulama ve giriş e-postalarını gönderir."
+        ],
+        [
+          "Unsplash ve Pexels",
+          "Fotoğrafların bir kısmı doğrudan bu sitelerden yüklenir. Tarayıcınız bağlandığı için IP adresinizi ve tarayıcı bilginizi görürler."
+        ],
+        [
+          "Google",
+          "/azizbicer sayfasındaki yazı tipi Google Fonts’tan yüklenir. Bize gönderdiğiniz e-postalar da Gmail’e ulaşır."
+        ]
+      ]
+    },
+    "rights": {
+      "title": "Haklarınız",
+      "lead": "KVKK’nın 11. maddesine göre veri sorumlusuna başvurarak şunları isteyebilirsiniz:",
+      "items": [
+        "Kişisel verinizin işlenip işlenmediğini öğrenmek ve işlendiyse bilgi almak",
+        "İşlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek",
+        "Yurt içinde veya yurt dışında verinin aktarıldığı üçüncü kişileri bilmek",
+        "Eksik veya yanlış verinin düzeltilmesini istemek",
+        "Kanundaki şartlar çerçevesinde verinin silinmesini veya yok edilmesini istemek",
+        "Düzeltme ve silme işlemlerinin, verinin aktarıldığı üçüncü kişilere bildirilmesini istemek",
+        "Yalnızca otomatik sistemlerle yapılan analiz sonucu aleyhinize çıkan bir sonuca itiraz etmek",
+        "Kanuna aykırı işleme nedeniyle zarara uğradıysanız zararın giderilmesini istemek"
+      ]
+    },
+    "apply": {
+      "title": "Nasıl başvurursunuz",
+      "steps": [
+        "Hesabınız varsa kayıtlı e-posta adresinizden yazın. Hesabınızı ve ona bağlı bütün kayıtları sildirmek için de aynı adrese yazmanız yeterli.",
+        "Resmî KVKK başvurusunda adınız, soyadınız, T.C. kimlik numaranız (yabancıysanız uyruğunuz ve pasaport numaranız), tebligat adresiniz ve talebiniz bulunmalıdır. Kimlik fotokopisi göndermeyin.",
+        "Başvurunuz en geç 30 gün içinde, kural olarak ücretsiz sonuçlandırılır.",
+        "Yanıt gelmezse, yetersiz kalırsa veya talebiniz reddedilirse, yanıtı öğrendiğiniz günden itibaren 30 gün, her durumda başvurudan itibaren 60 gün içinde Kişisel Verileri Koruma Kurulu’na şikâyette bulunabilirsiniz."
+      ],
+      "write": "E-posta yazın",
+      "board": "Kişisel Verileri Koruma Kurumu"
+    },
+    "changes": {
+      "title": "Değişiklikler",
+      "text": "Sitenin topladığı veri değiştiğinde bu metin de güncellenir ve üstteki tarih değişir."
     }
   }
 }

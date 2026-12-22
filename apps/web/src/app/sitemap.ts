@@ -22,6 +22,7 @@ export function sitemapPaths(): PagePath[] {
     '/markets',
     ...MARKETS.map((m) => `/markets/${m.slug}` as const),
     ...PROCESS_DEFECTS.map((d) => `/processes/troubleshooting/${d.slug}` as const),
+    '/chemical-resistance',
     '/compare',
     '/recommend',
     '/calculators',
@@ -43,6 +44,7 @@ export function sitemapPaths(): PagePath[] {
     ...QUALITY_CASES.map((c) => `/quality/cases/${c.slug}` as const),
     '/glossary',
     '/editorial',
+    '/privacy',
     '/trade-names',
     ...GLOSSARY.map((g) => `/glossary/${g.slug}` as const),
   ];
