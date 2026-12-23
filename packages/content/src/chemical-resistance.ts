@@ -160,9 +160,9 @@ export const RESISTANCE_SOURCES: ResistanceSource[] = [
   {
     id: 'ipex-pvc',
     publisher: 'IPEX',
-    title: 'PVC Chemical Resistance Guide (2013)',
-    url: 'https://store.hipco.com/images/additional/Ipex_PVC_Chem_Guide.pdf',
-    scope: { en: 'Rigid PVC pipe, immersion of unstressed strips at 23 °C and 60 °C.', tr: 'Sert PVC boru; gerilmesiz şeritlerin 23 °C ve 60 °C’de daldırma sonucu.' },
+    title: 'PVC Chemical Resistance Guide, 2nd edition (2022)',
+    url: 'https://ipexna.com/wp-content/uploads/2022/08/Chemical-Guide-usen-IPEX-PVC.pdf',
+    scope: { en: 'Rigid PVC pipe, short immersion of unstressed strips at 23 °C and 60 °C.', tr: 'Sert PVC boru; gerilmesiz şeritlerin 23 °C ve 60 °C’de kısa süreli daldırma sonucu.' },
     codes: [
       { code: 'R', level: 'resistant', meaning: { en: 'generally resistant', tr: 'genel olarak dayanıklı' } },
       { code: 'C', level: 'limited', meaning: { en: 'less resistant, suitable for some conditions', tr: 'daha az dayanıklı, bazı koşullarda uygun' } },
@@ -171,16 +171,57 @@ export const RESISTANCE_SOURCES: ResistanceSource[] = [
   },
   {
     id: 'ipex-seals',
-    publisher: 'IPEX / Parker Hannifin',
-    title: 'EPDM & FKM Chemical Resistance Guide (2009)',
-    url: 'https://store.hipco.com/images/additional/Ipex_EPDM_FKM_Chem_Guide.pdf',
-    scope: { en: 'Seals (O-rings). The source gives no temperature for most rows.', tr: 'Sızdırmazlık elemanları (O-ring). Kaynak çoğu satırda sıcaklık vermez.' },
+    publisher: 'IPEX / FIP',
+    title: 'EPDM & FKM Chemical Resistance Guide, 2nd edition',
+    url: 'https://ipexna.com/wp-content/uploads/2023/12/chemical-guide-usen-ipex-epdm-fkm.pdf',
+    scope: { en: 'EPDM and FKM seals in valves and fittings, at 20, 60 and 100 °C.', tr: 'Vana ve bağlantı parçalarındaki EPDM ve FKM contalar; 20, 60 ve 100 °C.' },
+    codes: [
+      { code: '1', level: 'resistant', meaning: { en: 'high resistance', tr: 'yüksek dayanım' } },
+      { code: '2', level: 'limited', meaning: { en: 'limited resistance, shorter life', tr: 'sınırlı dayanım, ömür kısalır' } },
+      { code: '3', level: 'not', meaning: { en: 'no resistance', tr: 'dayanıksız' } },
+    ],
+  },
+  {
+    id: 'trelleborg',
+    publisher: 'Trelleborg Sealing Solutions',
+    title: 'Materials Chemical Compatibility Guide (August 2012)',
+    url: 'https://www.trelleborg.com/medical/-/media/tss-media-repository/healthcare-and-medical/pdfs/mat_chem_comp_gb_en.pdf?rev=-1',
+    scope: { en: 'Rubber seals. Most rows give no temperature. The PUR column is polyester urethane rubber (AU).', tr: 'Kauçuk contalar. Çoğu satırda sıcaklık verilmez. PUR sütunu polyester üretan kauçuğudur (AU).' },
+    noTemperature: true,
+    codes: [
+      { code: 'A', level: 'resistant', meaning: { en: 'very good, little or no effect', tr: 'çok iyi, etki yok veya çok az' } },
+      { code: 'B', level: 'resistant', meaning: { en: 'good, some swelling and loss of properties', tr: 'iyi, bir miktar şişme ve özellik kaybı' } },
+      { code: 'A/B', level: 'resistant', meaning: { en: 'between A and B', tr: 'A ile B arası' } },
+      { code: 'B/C', level: 'limited', meaning: { en: 'between B and C', tr: 'B ile C arası' } },
+      { code: 'C', level: 'limited', meaning: { en: 'limited, significant swelling', tr: 'sınırlı, belirgin şişme' } },
+      { code: 'U', level: 'not', meaning: { en: 'unsuitable', tr: 'uygun değil' } },
+    ],
+  },
+  {
+    id: 'global-o-ring',
+    publisher: 'Global O-Ring and Seal',
+    title: 'Generic Chemical Compatibility Chart',
+    url: 'https://www.globaloring.com/wp-content/uploads/2016/08/Generic_Chemical_Compatibility_Guide.pdf',
+    scope: { en: 'O-rings. A general guide; the source asks for testing in the application and gives no temperature for most rows.', tr: 'O-ringler. Genel bir rehberdir; kaynak uygulamada deneme yapılmasını ister, çoğu satırda sıcaklık vermez.' },
     noTemperature: true,
     codes: [
       { code: '1', level: 'resistant', meaning: { en: 'satisfactory', tr: 'uygun' } },
-      { code: '2', level: 'limited', meaning: { en: 'fair, usually OK for a static seal', tr: 'orta, statik contada genellikle uygun' } },
-      { code: '3', level: 'limited', meaning: { en: 'doubtful, sometimes OK for a static seal', tr: 'şüpheli, statik contada bazen uygun' } },
+      { code: '2', level: 'limited', meaning: { en: 'fair', tr: 'orta' } },
+      { code: '3', level: 'not', meaning: { en: 'poor', tr: 'zayıf' } },
       { code: '4', level: 'not', meaning: { en: 'unsatisfactory', tr: 'uygun değil' } },
+    ],
+  },
+  {
+    id: 'sika',
+    publisher: 'Sika Deutschland',
+    title: 'Chemical Resistance List (2019), column Sika Permacor-2807 HS A',
+    url: 'https://lva.sika.com/content/dam/dms/lv01/p/Chemical%20Resistance%20List_Version%202019.pdf',
+    scope: { en: 'One two-component epoxy tank lining on steel, immersed for up to 60 months. Another epoxy or hardener can behave differently.', tr: 'Çelik üzerinde tek bir iki bileşenli epoksi tank kaplaması, 60 aya kadar daldırma. Başka bir epoksi veya sertleştirici farklı davranabilir.' },
+    codes: [
+      { code: '++', level: 'resistant', meaning: { en: 'resistant for at least 60 months', tr: 'en az 60 ay dayanıklı' } },
+      ...[48, 12].map((n) => ({ code: `${n}+`, level: 'resistant' as const, meaning: { en: `passed a ${n}-month test`, tr: `${n} aylık deneyi geçti` } })),
+      ...[48, 36, 24, 12, 6, 1].map((n) => ({ code: `${n}-`, level: 'limited' as const, meaning: { en: `held for ${n} months, not after`, tr: `${n} ay dayandı, sonra dayanmadı` } })),
+      { code: '0', level: 'not', meaning: { en: 'not resistant', tr: 'dayanıksız' } },
     ],
   },
 ];
@@ -455,7 +496,8 @@ water |  | + + + + + + + + + + + + + + + + + + + +
 xylene |  | + + – o o – + + + + o – o o + + – – – –`,
   },
   {
-    // Left out: "Diethyl ether", which the source also lists as "Ether" with a different rating.
+    // Every row read from the PDF by position. Left out: "Diethyl ether" (R), which the source also lists as "Ether" (N);
+    // petrol, C in the first edition and R in the second; bleach at 60 °C, which the source rates both R and N.
     source: 'ipex-pvc',
     columns: [...c(23, 'pvc-u'), ...c(60, 'pvc-u')],
     rows: `
@@ -496,10 +538,12 @@ nitric-acid | 0–40% | R R
 nitric-acid | 50% | R C
 nitric-acid | 70% | R N
 nitric-acid | 100% | N N
-petrol |  | C C
 phosphoric-acid |  | R R
 potassium-hydroxide | 50% | R R
+sodium-chloride |  | R R
 sodium-hydroxide | <40% | R R
+sodium-hypochlorite | 5% Cl₂ | R -
+sodium-hypochlorite | 12% Cl₂ | R -
 sulfuric-acid | ≤80% | R R
 sulfuric-acid | 90–93% | R N
 sulfuric-acid | 94–100% | N N
@@ -511,61 +555,258 @@ water |  | R R
 xylene |  | N N`,
   },
   {
-    // Rows for hot liquid are skipped. EPDM in hexane is left blank: the printed 1 contradicts heptane and cyclohexane (4).
+    // The source also gives 40, 80 and 120 °C. Left blank: saturated ammonia on EPDM (rated 1 and 2 in the same table)
+    // and EPDM in pure formic acid at 100 °C, printed better than at 80 °C.
     source: 'ipex-seals',
-    columns: c(null, 'epdm', 'fkm'),
+    columns: ['epdm', 'fkm'].flatMap((p) => [...c(20, p), ...c(60, p), ...c(100, p)]),
     rows: `
-acetic-acid | 5% | 1 1
-acetic-acid | 30% | 1 -
-acetic-acid | glacial | 1 2
-acetone |  | 1 4
-ammonia | 3 M | 1 3
-ammonia | conc. | 1 4
-benzene |  | 4 1
-brake-fluid | DOT 3 | 1 4
-chloroform |  | 4 1
-citric-acid |  | 1 1
-cyclohexane |  | 4 1
-cyclohexanone |  | 2 4
-dichloromethane |  | 4 2
-diesel |  | 4 1
-diethyl-ether |  | 4 4
-dmf |  | 1 4
-ethanol |  | 1 3
-ethyl-acetate |  | 2 4
-ethylene-glycol |  | 1 1
-formic-acid |  | 1 4
-glycerol |  | 1 1
-heptane |  | 4 1
-hexane |  | - 1
-hydrochloric-acid | 37% | 3 1
-hydrochloric-acid | conc. | 2 1
-hydrogen-peroxide |  | 1 1
-hydrogen-peroxide | 90% | 3 1
-isopropanol |  | 1 1
-kerosene |  | 4 1
-lactic-acid |  | 1 1
-mek |  | 1 4
-methanol |  | 1 4
-mineral-oil |  | 3 1
-motor-oil |  | 4 1
-nitric-acid | 0–50% | 2 1
-nitric-acid | conc. | 4 2
-petrol |  | 4 1
-phosphoric-acid | conc. | 1 1
-potassium-hydroxide | 50% | 1 4
-sea-water |  | 1 1
-sodium-chloride |  | 1 1
-sodium-hydroxide |  | 1 3
-sodium-hydroxide | 3 M | 1 2
-sodium-hypochlorite |  | 1 1
-sulfuric-acid | conc. | 3 1
-thf |  | 2 4
-toluene |  | 4 1
-trichloroethylene |  | 4 1
-vegetable-oil |  | 3 1
-water |  | 1 2
-xylene |  | 4 1`,
+acetic-acid | 10% | 1 2 3 2 2 -
+acetic-acid | 30% | 1 2 - 2 2 3
+acetic-acid | 60% | 1 3 3 3 - -
+acetic-acid | 80% | 2 3 3 3 - -
+acetic-acid | glacial | 3 - - 3 - -
+acetone | 10% | 1 2 3 3 3 -
+acetone | 100% | 1 2 3 3 3 -
+ammonia | dil. | 1 1 3 2 - -
+ammonia | sat. | - - 3 2 3 -
+benzene | 100% | 3 - - 1 2 2
+chloroform | 100% | 3 - - 1 - -
+citric-acid | 50% | 1 1 3 1 1 2
+cyclohexane | 100% | 3 - - 1 1 3
+cyclohexanone | 100% | 2 3 - 3 - -
+dichloromethane |  | 3 - - 1 - -
+diesel |  | 3 - - 1 - -
+diethyl-ether | 100% | 3 - - 3 - -
+dmf | 100% | 1 - - 3 - -
+ethanol | 96% | 1 1 3 1 1 -
+ethyl-acetate | 100% | 2 2 - 3 3 -
+ethylene-glycol | 100% | 1 1 3 1 1 2
+formic-acid | 50% | 1 2 3 1 2 -
+formic-acid | 100% | 1 1 - 3 - -
+glycerol |  | 1 1 - 1 1 2
+heptane | 100% | 3 - - 1 1 3
+hexane | 100% | 3 - - 1 2 3
+hydrochloric-acid | 5% | 1 2 - 1 1 2
+hydrochloric-acid | 10% | 1 2 - 1 1 2
+hydrochloric-acid | 30% | 2 3 - 1 1 2
+hydrochloric-acid | sat. | 2 3 - 1 2 -
+hydrofluoric-acid | 10% | 1 1 2 1 1 1
+hydrofluoric-acid | 40% | 1 2 - 1 1 -
+hydrofluoric-acid | 70% | 2 - - 1 2 -
+hydrogen-peroxide | 10% | 1 2 - 1 2 -
+hydrogen-peroxide | 50% | 3 - - 1 2 -
+hydrogen-peroxide | 90% | 3 - - 1 - -
+isopropanol | 100% | 1 2 - 1 1 2
+kerosene |  | 3 - - 1 2 -
+lactic-acid | ≤28% | 1 1 - 1 1 2
+mek |  | 1 2 - 3 - -
+methanol | 100% | 1 1 - 2 3 3
+mineral-oil |  | 3 - - 1 1 1
+motor-oil |  | 3 - - 1 - -
+nitric-acid | 20% | 3 - - 1 2 -
+nitric-acid | 40% | 3 3 - 1 2 3
+nitric-acid | 70% | 3 - - 2 3 -
+nitric-acid | 100% | 3 - - 2 - -
+phosphoric-acid | 25% | 1 1 2 1 1 1
+phosphoric-acid | 50% | 1 2 - 1 1 1
+phosphoric-acid | 85% | 1 1 - 1 1 2
+potassium-hydroxide | ≤60% | 1 1 - 3 - -
+sea-water |  | 1 1 2 1 1 1
+sodium-chloride | dil. | 1 1 2 1 1 1
+sodium-chloride | sat. | 1 1 - 1 1 1
+sodium-hydroxide | 10% | 1 1 - 2 3 -
+sodium-hydroxide | 30% | 1 1 - 3 - -
+sodium-hydroxide | 50% | 1 1 - 3 - -
+sodium-hypochlorite | 3% | 1 3 - 1 2 -
+sodium-hypochlorite | 12.5% | 2 - - 1 2 -
+sulfuric-acid | 10% | 1 1 - 1 1 1
+sulfuric-acid | 50% | 2 2 - 1 1 1
+sulfuric-acid | 80% | 3 - - 1 1 2
+sulfuric-acid | 90% | 3 - - 1 1 2
+sulfuric-acid | 96% | 3 3 - 2 2 -
+sulfuric-acid | 98% | 3 3 - 3 - -
+sulfuric-acid | 100% | 3 3 3 3 3 3
+thf |  | 2 - - 3 - -
+toluene | 100% | 3 - - 1 2 -
+trichloroethylene | 100% | 3 - - 1 1 -
+vegetable-oil |  | 3 - - 1 1 2
+water |  | 1 1 1 1 1 1
+xylene |  | 3 - - 2 3 -`,
+  },
+  {
+    // Read from the PDF by position. A cell is blank where the source lists the same liquid twice with different ratings.
+    source: 'trelleborg',
+    columns: c(null, 'acm', 'pur', 'cr', 'epdm', 'ffkm', 'fkm', 'fvmq', 'hnbr', 'nbr', 'vmq'),
+    rows: `
+acetic-acid |  | C U B A A C C C C B
+acetic-acid | glacial | U U U B A U U U U B
+acetone |  | U U U A A U U U U U
+ammonia |  | U U A A A U U - - C
+benzene |  | U U U U A A B U U U
+brake-fluid | glycol ether | U U B A A U U U U U
+chloroform |  | U U U U A B C U U U
+citric-acid |  | U U A A A A A A A A
+cyclohexane |  | B A C U A A A A A U
+cyclohexanone |  | U U U U A U U U U U
+dichloromethane |  | U U U U A B C U U U
+diesel |  | - B U U A A A A A U
+diethyl-ether |  | U - U B/C A U U U U U
+dmf |  | U U U A/B A/B U U U U U
+ethanol |  | U U A A A U A A A B
+ethyl-acetate |  | U U U B/C A U U U U U
+ethylene-glycol |  | C B B A A A A A A C
+formic-acid |  | U U B B A U U U U U
+glycerol |  | U U A A A A A A A A
+heptane |  | A B B U A A A A A C
+hexane |  | A B B U A A A A A C
+hydrochloric-acid | 37% | U U U B A A U U U U
+hydrochloric-acid | dil. | U U B A A A - B B B
+hydrofluoric-acid |  | U U U B A B U U U U
+hydrogen-peroxide | conc. | U U U U A - B U U B
+isopropanol |  | U U B A A A A B B A
+kerosene |  | C B U U A A B A A U
+lactic-acid |  | U B A B A A A B B B
+mek |  | U U U B A U U U U U
+methanol |  | C U B A A C A B B B
+mineral-oil |  | A A B U A A A A/B A/B B
+nitric-acid | conc. | U U U U A B U U U U
+petrol |  | - B U U A A A A A U
+phosphoric-acid |  | - U U B A A C U U C
+phosphoric-acid | 45% | C U B A A A A B B B
+potassium-hydroxide |  | U U B A A U U B B U
+potassium-hydroxide | 50% | U U B A A C C B B C
+sea-water |  | U U B A A B A A A B
+sodium-chloride |  | U U A A A A A A A A
+sodium-hydroxide |  | - - B A A - - B B -
+sodium-hypochlorite |  | U U - A A A B - - -
+sulfuric-acid | 0–50% | U U U A/B A A/B U U U U
+thf |  | U U U U A U U U U U
+toluene |  | U U U U A B B U U U
+trichloroethylene |  | U U U B/C A B B U U U
+vegetable-oil |  | B - B U A A A A A B
+xylene |  | U U U U A B U U U U`,
+  },
+  {
+    // Printed as "water to +80 °C".
+    source: 'trelleborg',
+    columns: c(80, 'acm', 'pur', 'cr', 'epdm', 'ffkm', 'fkm', 'fvmq', 'hnbr', 'nbr', 'vmq'),
+    rows: `
+water |  | U U B A A B A A B B`,
+  },
+  {
+    // Only the rubbers the other sources do not rate. The publisher's site refuses downloads, so this one was read twice as text.
+    source: 'global-o-ring',
+    columns: c(null, 'sbr', 'iir', 'nr', 'csm'),
+    rows: `
+acetic-acid | 5% | 2 1 2 1
+acetic-acid | glacial | 2 2 2 3
+acetone |  | 4 1 4 3
+ammonia | 3 M | 2 1 2 1
+ammonia | conc. | 3 1 3 1
+benzene |  | 4 4 4 4
+brake-fluid | DOT 3 | 1 2 - 2
+chloroform |  | 4 4 4 4
+citric-acid |  | 1 1 1 1
+cyclohexane |  | 4 4 4 4
+cyclohexanone |  | 4 2 4 4
+dichloromethane |  | 4 4 4 4
+diesel |  | 4 4 4 3
+dmf |  | 4 2 4 4
+ethanol |  | 1 1 1 1
+ethyl-acetate |  | 4 2 4 4
+ethylene-glycol |  | 1 1 1 1
+glycerol |  | 1 1 1 1
+heptane |  | 4 4 4 2
+hexane |  | 4 4 4 2
+hydrogen-peroxide |  | 2 1 2 2
+hydrogen-peroxide | 90% | 4 3 4 3
+isopropanol |  | 2 1 1 1
+kerosene |  | 4 4 4 4
+lactic-acid |  | 1 1 1 1
+mek |  | 4 1 4 4
+methanol |  | 1 1 1 1
+mineral-oil |  | 4 3 4 2
+motor-oil |  | 4 4 4 2
+petrol |  | 4 4 4 4
+phosphoric-acid | conc. | 1 1 - 1
+potassium-hydroxide | 50% | 2 1 2 1
+sea-water |  | 1 1 1 1
+sodium-chloride |  | 1 1 1 1
+sodium-hydroxide |  | 1 1 1 1
+sodium-hydroxide | 3 M | 2 1 1 1
+sodium-hypochlorite |  | 2 1 2 1
+thf |  | 4 2 4 4
+toluene |  | 4 4 4 4
+trichloroethylene |  | 4 4 4 4
+vegetable-oil |  | 4 3 4 -
+water |  | 1 1 1 1
+xylene |  | 4 4 4 4`,
+  },
+  {
+    // Printed as "to 158 °F".
+    source: 'global-o-ring',
+    columns: c(70, 'sbr', 'iir', 'nr', 'csm'),
+    rows: `
+hydrochloric-acid | 3 M | 3 1 3 1
+nitric-acid | 3 M | 3 2 - 2
+phosphoric-acid | 3 M | 2 1 - 1
+sulfuric-acid | 3 M | 3 1 - 1
+sulfuric-acid | conc. | 4 4 - -`,
+  },
+  {
+    // One product column of six. 96% ethanol is listed three times (0, 1-, 1-): the lowest is kept.
+    source: 'sika',
+    columns: [...c(20, 'epoxy'), ...c(50, 'epoxy'), ...c(70, 'epoxy')],
+    rows: `
+acetic-acid | 1% | ++ - -
+acetic-acid | 2% | 48+ - -
+acetic-acid | 5% | 6- - -
+acetic-acid | 10% | 0 - -
+acetic-acid | 96% | 0 - -
+acetone |  | 0 - -
+ammonia | 1% | 36- 1- -
+ammonia | 5% | 24- 1- -
+ammonia | 10% | 24- 0 -
+benzene |  | 0 - -
+chloroform |  | 0 - -
+cyclohexane |  | ++ - -
+cyclohexanone |  | 0 - -
+dichloromethane |  | 0 - -
+diesel |  | ++ - -
+ethanol | 15% | ++ - -
+ethanol | 50% | ++ - -
+ethanol | 96% | 0 - -
+ethylene-glycol |  | ++ ++ -
+formic-acid | 1% | 6- - -
+glycerol |  | ++ - -
+heptane |  | ++ - -
+hexane |  | ++ - -
+hydrochloric-acid | 1% | ++ - -
+hydrochloric-acid | 10% | 36- - -
+hydrochloric-acid | 33% | 1- - -
+kerosene |  | ++ - -
+lactic-acid | 90% | 0 - -
+mek |  | 0 - -
+methanol |  | 0 - -
+motor-oil |  | ++ - -
+nitric-acid | 1% | ++ - -
+nitric-acid | 5% | 36- - -
+petrol |  | ++ - -
+phosphoric-acid | 5% | ++ - -
+phosphoric-acid | 10% | 12+ - -
+phosphoric-acid | 52% | 1- - -
+potassium-hydroxide | 10% | ++ ++ 24-
+potassium-hydroxide | 50% | ++ ++ 12-
+sea-water |  | ++ - -
+sodium-chloride | 3% | ++ ++ 48+
+sodium-hydroxide | 10% | ++ ++ 24-
+sodium-hydroxide | 50% | ++ ++ 24-
+sulfuric-acid | 2% | 48- - -
+sulfuric-acid | 10% | 36- - -
+sulfuric-acid | 20% | 0 - -
+toluene |  | ++ - -
+water |  | ++ ++ 12-
+xylene |  | ++ - -`,
   },
 ];
 
