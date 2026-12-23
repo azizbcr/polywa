@@ -162,6 +162,7 @@ export const BURN_QUESTIONS: BurnQuestion[] = [
  * Cells carry inline source markers like "[2]"; the web UI turns them into links. Where the listed sources
  * disagree, the cell shows both readings with their numbers (aziz, 2026-12-23: correct to the sources, show
  * disagreements instead of picking one). Ignition and Tm/Tg are aziz's values; the listed sources give neither.
+ * Boedeker [2] checked against the page's HTML table on 2026-12-23.
  */
 const PE_CELLS = {
   ignite: { tr: 'Kolay', en: 'Easy' },
@@ -224,12 +225,12 @@ export const BURN_POLYMERS: BurnPolymer[] = [
     slug: 'abs', abbr: 'ABS', page: 'abs', name: { tr: 'Akrilonitril bütadien stiren', en: 'Acrylonitrile butadiene styrene' },
     density: { min: 1.03, max: 1.07 }, thermal: { kind: 'tg', text: '~105' },
     cells: {
-      ignite: { tr: 'Kolay', en: 'Easy' }, remove: { tr: 'Devam eder [4]', en: 'Keeps burning [4]' }, drip: { tr: 'Kararıp bozunur [4]', en: 'Turns black and decomposes [4]' },
-      flame: { tr: 'Sarı, mavi kenarlı [2]; PS gibi parlak ve isli [4]', en: 'Yellow, blue edges [2]; bright and sooty like PS [4]' }, smoke: { tr: 'Siyah, isli [2]', en: 'Black, sooty [2]' },
+      ignite: { tr: 'Kolay', en: 'Easy' }, remove: { tr: 'Söner ya da devam eder [2]; devam eder [4]', en: 'Goes out or keeps burning [2]; keeps burning [4]' }, drip: { tr: 'Sönerse damlamaz, yanmaya devam ederse damlar [2]; kararıp bozunur [4]', en: 'No drips if it goes out, drips if it keeps burning [2]; turns black and decomposes [4]' },
+      flame: { tr: 'Sarı, mavi kenarlı [2]; PS gibi parlak ve isli [4]', en: 'Yellow, blue edges [2]; bright and sooty like PS [4]' }, smoke: { tr: 'Siyah, isli, havada is [2]', en: 'Black, sooty, soot in the air [2]' },
       smell: { tr: 'Keskin, yakıcı [2]; PS + tarçın benzeri [4]', en: 'Acrid [2]; like PS plus cinnamon [4]' },
     },
     expect: {
-      float: { full: ['sinks'] }, ignite: { full: ['easy'] }, remove: { full: ['continues'] },
+      float: { full: ['sinks'] }, ignite: { full: ['easy'] }, remove: { full: ['continues', 'selfExt'] }, drip: { full: ['burningDrips', 'dullDrips'], partial: ['chars'] },
       flame: { full: ['brightSooty'] }, smoke: { full: ['blackSoot'] }, smell: { full: ['rubber'], partial: ['styrene'] },
     },
     sources: [2, 4, 5],
@@ -252,7 +253,7 @@ export const BURN_POLYMERS: BurnPolymer[] = [
     slug: 'pa', abbr: 'PA6 / PA66', page: 'pa6', name: { tr: 'Poliamid (naylon)', en: 'Polyamide (nylon)' },
     density: { min: 1.13, max: 1.14 }, thermal: { kind: 'tm', text: '~220 / ~260' },
     cells: {
-      ignite: { tr: 'Zor tutuşur [4]', en: 'Hard to ignite [4]' }, remove: { tr: 'Söner [3], kısmen söner [4]; devam eder [2]', en: 'Goes out [3], partly goes out [4]; keeps burning [2]' },
+      ignite: { tr: 'Zor tutuşur [4]', en: 'Hard to ignite [4]' }, remove: { tr: 'PA6 devam eder, PA66 söner [2]; söner [3]; kısmen söner [4]', en: 'PA6 keeps burning, PA66 goes out [2]; goes out [3]; partly goes out [4]' },
       drip: { tr: 'Damlar [2][3][4], çıtırdar ve lif çeker [4]', en: 'Drips [2][3][4], crackles and strings [4]' },
       flame: { tr: 'Mavi tabanlı sarı [2][3][4]', en: 'Yellow, blue base [2][3][4]' }, smoke: { tr: 'Az', en: 'Little' }, smell: { tr: 'Yanık yün / saç / boynuz [2][3][4]', en: 'Burnt wool / hair / horn [2][3][4]' },
     },
@@ -268,7 +269,7 @@ export const BURN_POLYMERS: BurnPolymer[] = [
     cells: {
       ignite: { tr: 'Zor', en: 'Difficult' }, remove: { tr: 'Kendiliğinden söner [2][3][4]', en: 'Goes out by itself [2][3][4]' },
       drip: { tr: 'Damlar [2][3]; kabarcıklanıp kömürleşir [4]', en: 'Drips [2][3]; bubbles and chars [4]' },
-      flame: { tr: 'Turuncu [2][3]; parlak, isli [4]', en: 'Orange [2][3]; bright, sooty [4]' }, smoke: { tr: 'Siyah, isli [3]', en: 'Black, sooty [3]' },
+      flame: { tr: 'Turuncu [2][3]; parlak, isli [4]', en: 'Orange [2][3]; bright, sooty [4]' }, smoke: { tr: 'Siyah, isli [2][3]', en: 'Black, sooty [2][3]' },
       smell: { tr: 'Hafif tatlı, aromatik [2][3]; önce hafif, sonra fenol [4]', en: 'Faintly sweet, aromatic [2][3]; slight at first, then phenol [4]' },
     },
     expect: {
@@ -295,7 +296,7 @@ export const BURN_POLYMERS: BurnPolymer[] = [
     slug: 'pom', abbr: 'POM', page: 'pom', name: { tr: 'Polioksimetilen (asetal)', en: 'Polyoxymethylene (acetal)' },
     density: { min: 1.41, max: 1.41 }, thermal: { kind: 'tm', text: '~165–175' },
     cells: {
-      ignite: { tr: 'Kolay', en: 'Easy' }, remove: { tr: 'Devam eder [4]', en: 'Keeps burning [4]' }, drip: { tr: 'Damlar [2]', en: 'Drips [2]' },
+      ignite: { tr: 'Kolay', en: 'Easy' }, remove: { tr: 'Devam eder, yavaş yanar [2][4]', en: 'Keeps burning, slowly [2][4]' }, drip: { tr: 'Damlar [2]', en: 'Drips [2]' },
       flame: { tr: 'Mavi, neredeyse renksiz [2][4]', en: 'Blue, almost colourless [2][4]' }, smoke: { tr: 'Dumansız [2]', en: 'No smoke [2]' }, smell: { tr: 'Formaldehit [2][4]', en: 'Formaldehyde [2][4]' },
     },
     expect: {
