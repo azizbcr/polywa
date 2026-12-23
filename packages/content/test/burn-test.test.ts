@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BURN_POLYMERS, BURN_QUESTIONS, BURN_SOURCES, scoreBurnTest, POLYMER_OVERVIEWS } from '../src';
 
-const pe = { float: 'floats', ignite: 'easy', remove: 'continues', drip: 'burningDrips', flame: 'blueYellow', smoke: 'whiteLittle', smell: 'candle' } as const;
+const pe = { float: 'floats', ignite: 'easy', remove: 'continues', drip: 'burningDrips', flame: 'blueYellow', smoke: 'little', smell: 'candle' } as const;
 
 describe('burn test guide', () => {
   it('every expected answer is a real option, every source number exists, every page resolves', () => {
