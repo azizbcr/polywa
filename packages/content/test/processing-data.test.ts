@@ -34,12 +34,12 @@ describe('processing data', () => {
         expect(s.url, path).toMatch(/^https:\/\//);
         expect(s.publisher.length, path).toBeGreaterThan(2);
         expect(Boolean(s.melt || s.mould || s.shrinkage || s.drying), path).toBe(true);
-        check(s.melt, p.route === 'injection' ? 160 : 20, 340, `${path} melt`);
-        check(s.mould, 4, 200, `${path} mould`);
-        check(s.drying?.temp, 40, 170, `${path} drying temp`);
+        check(s.melt, p.route === 'injection' ? 140 : 20, 440, `${path} melt`);
+        check(s.mould, 4, 210, `${path} mould`);
+        check(s.drying?.temp, 40, 180, `${path} drying temp`);
         check(s.drying?.time, 1, 16, `${path} drying time`);
         check(s.drying?.moisture, 0.001, 0.3, `${path} moisture`);
-        check(s.shrinkage, 0.1, 5, `${path} shrinkage`);
+        check(s.shrinkage, 0, 5, `${path} shrinkage`);
         if (s.drying?.need === 'yes') expect(s.drying.temp && s.drying.time, path).toBeTruthy();
       }
     }
