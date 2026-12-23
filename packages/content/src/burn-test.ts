@@ -137,14 +137,14 @@ export const BURN_QUESTIONS: BurnQuestion[] = [
     hint: { tr: 'Alev tamamen söndükten sonra dumanı elinle kendine doğru yelpazele; doğrudan koklama.', en: 'Once the flame is fully out, waft the fumes towards you with your hand; never sniff directly.' },
     options: [
       { key: 'candle', label: { tr: 'Mum / parafin', en: 'Candle / paraffin' } },
-      { key: 'oilyCandle', label: { tr: 'Yağımsı, keskin mum', en: 'Oily, sharper candle' } },
-      { key: 'styrene', label: { tr: 'Tatlımsı, çiçeksi (stiren)', en: 'Sweetish, floral (styrene)' } },
-      { key: 'rubber', label: { tr: 'Yanık lastik', en: 'Burnt rubber' } },
-      { key: 'chlorine', label: { tr: 'Keskin klor / asit', en: 'Sharp chlorine / acid' } },
-      { key: 'hair', label: { tr: 'Yanık saç / boynuz', en: 'Burnt hair / horn' } },
-      { key: 'fruity', label: { tr: 'Meyvemsi, tatlı', en: 'Fruity, sweet' } },
+      { key: 'oilyCandle', label: { tr: 'Mum ya da dizel', en: 'Candle or diesel' } },
+      { key: 'styrene', label: { tr: 'Havagazı benzeri (stiren)', en: 'Like town gas (styrene)' } },
+      { key: 'rubber', label: { tr: 'Keskin, yakıcı ya da tarçınımsı', en: 'Acrid or cinnamon-like' } },
+      { key: 'chlorine', label: { tr: 'Hidroklorik asit / klor', en: 'Hydrochloric acid / chlorine' } },
+      { key: 'hair', label: { tr: 'Yanık yün / saç / boynuz', en: 'Burnt wool / hair / horn' } },
+      { key: 'fruity', label: { tr: 'Meyvemsi ya da tatlımsı', en: 'Fruity or sweetish' } },
       { key: 'formaldehyde', label: { tr: 'Keskin, göz yakan (formaldehit)', en: 'Sharp, stings the eyes (formaldehyde)' } },
-      { key: 'phenolic', label: { tr: 'Fenolik / ilaç kokusu', en: 'Phenolic / medicinal' } },
+      { key: 'phenolic', label: { tr: 'Fenol benzeri', en: 'Phenol-like' } },
     ],
   },
   {
@@ -158,21 +158,26 @@ export const BURN_QUESTIONS: BurnQuestion[] = [
   },
 ];
 
+/*
+ * Cells carry inline source markers like "[2]"; the web UI turns them into links. Where the listed sources
+ * disagree, the cell shows both readings with their numbers (aziz, 2026-12-23: correct to the sources, show
+ * disagreements instead of picking one). Ignition and Tm/Tg are aziz's values; the listed sources give neither.
+ */
 const PE_CELLS = {
   ignite: { tr: 'Kolay', en: 'Easy' },
-  remove: { tr: 'Yanmaya devam eder', en: 'Keeps burning' },
-  drip: { tr: 'Yanarak damlar', en: 'Drips while burning' },
-  flame: { tr: 'Mavi tabanlı sarı', en: 'Yellow, blue base' },
-  smoke: { tr: 'Söndürünce beyaz duman', en: 'White smoke once put out' },
-  smell: { tr: 'Mum / parafin', en: 'Candle / paraffin' },
+  remove: { tr: 'Yanmaya devam eder [1][2][3][4]', en: 'Keeps burning [1][2][3][4]' },
+  drip: { tr: 'Damlar [2][3]; damlalar yanarak düşer [4], genelde yere varmadan söner [1]', en: 'Drips [2][3]; drops fall burning [4], usually go out before reaching the floor [1]' },
+  flame: { tr: 'Mavi tabanlı sarı [1][2][3][4]', en: 'Yellow, blue base [1][2][3][4]' },
+  smoke: { tr: 'Az duman [1]; buharı zor görülür [4]', en: 'Little smoke [1]; fumes barely visible [4]' },
+  smell: { tr: 'Mum / parafin [1][2][3][4]', en: 'Candle / paraffin [1][2][3][4]' },
 };
 const PE_EXPECT: BurnPolymer['expect'] = {
   float: { full: ['floats'] },
   ignite: { full: ['easy'] },
   remove: { full: ['continues'] },
-  drip: { full: ['burningDrips'] },
+  drip: { full: ['burningDrips', 'dullDrips'] },
   flame: { full: ['blueYellow'] },
-  smoke: { full: ['whiteLittle'] },
+  smoke: { full: ['little'], partial: ['whiteLittle'] },
   smell: { full: ['candle'], partial: ['oilyCandle'] },
 };
 
@@ -180,125 +185,138 @@ export const BURN_POLYMERS: BurnPolymer[] = [
   {
     slug: 'ldpe', abbr: 'LDPE', page: 'ldpe', name: { tr: 'Alçak yoğunluklu polietilen', en: 'Low-density polyethylene' },
     density: { min: 0.91, max: 0.93 }, thermal: { kind: 'tm', text: '~105–115' },
-    cells: PE_CELLS, expect: PE_EXPECT, sources: [1, 2, 4, 5],
+    cells: PE_CELLS, expect: PE_EXPECT, sources: [1, 2, 3, 4, 5],
   },
   {
     slug: 'hdpe', abbr: 'HDPE', page: 'hdpe', name: { tr: 'Yüksek yoğunluklu polietilen', en: 'High-density polyethylene' },
     density: { min: 0.94, max: 0.97 }, thermal: { kind: 'tm', text: '~125–135' },
-    cells: PE_CELLS, expect: PE_EXPECT, sources: [1, 2, 4, 5],
+    cells: PE_CELLS, expect: PE_EXPECT, sources: [1, 2, 3, 4, 5],
   },
   {
     slug: 'pp', abbr: 'PP', page: 'pp', name: { tr: 'Polipropilen', en: 'Polypropylene' },
     density: { min: 0.9, max: 0.91 }, thermal: { kind: 'tm', text: '~160–170' },
-    cells: { ...PE_CELLS, smoke: { tr: 'Beyaz duman', en: 'White smoke' }, smell: { tr: 'Yağımsı, daha keskin mum', en: 'Oily, sharper candle' } },
-    expect: { ...PE_EXPECT, smell: { full: ['oilyCandle'], partial: ['candle'] } },
-    sources: [1, 2, 4, 5],
+    cells: {
+      ...PE_CELLS,
+      remove: { tr: 'Yanmaya devam eder [1][2][3]', en: 'Keeps burning [1][2][3]' },
+      drip: { tr: 'Damlar [2][3]; damlalar genelde yere varmadan söner [1]', en: 'Drips [2][3]; drops usually go out before reaching the floor [1]' },
+      flame: { tr: 'Mavi tabanlı sarı [2][3]; çoğunlukla sarı, altta biraz mavi [1]', en: 'Yellow, blue base [2][3]; mostly yellow, a trace of blue at the bottom [1]' },
+      smoke: { tr: 'Kaynaklarda belirtilmemiş', en: 'Not stated in the sources' },
+      smell: { tr: 'Mum veya dizel [1]; tatlımsı [2][3]', en: 'Candle or diesel [1]; sweet [2][3]' },
+    },
+    expect: { float: PE_EXPECT.float, ignite: PE_EXPECT.ignite, remove: PE_EXPECT.remove, drip: PE_EXPECT.drip, flame: PE_EXPECT.flame, smell: { full: ['oilyCandle', 'candle'], partial: ['fruity'] } },
+    sources: [1, 2, 3, 4, 5],
   },
   {
     slug: 'ps', abbr: 'PS', page: 'ps', name: { tr: 'Polistiren', en: 'Polystyrene' },
     density: { min: 1.04, max: 1.06 }, thermal: { kind: 'tg', text: '~100' },
     cells: {
-      ignite: { tr: 'Kolay', en: 'Easy' }, remove: { tr: 'Devam eder', en: 'Keeps burning' }, drip: { tr: 'Damlayabilir', en: 'May drip' },
-      flame: { tr: 'Parlak sarı, isli', en: 'Bright yellow, sooty' }, smoke: { tr: 'Yoğun siyah duman, uçuşan is parçaları', en: 'Dense black smoke, floating soot flakes' },
-      smell: { tr: 'Tatlımsı, çiçeksi stiren', en: 'Sweetish, floral styrene' },
+      ignite: { tr: 'Kolay', en: 'Easy' }, remove: { tr: 'Devam eder, hızlı yanar [2][3][4]', en: 'Keeps burning, burns fast [2][3][4]' }, drip: { tr: 'Damlar [2]', en: 'Drips [2]' },
+      flame: { tr: 'Parlak sarı, isli, titrek [2][3][4]', en: 'Bright yellow, sooty, flickering [2][3][4]' }, smoke: { tr: 'Yoğun siyah, isli duman [2][3][4]', en: 'Dense black sooty smoke [2][3][4]' },
+      smell: { tr: 'Havagazı benzeri [2][4]', en: 'Like illuminating / city gas [2][4]' },
     },
     expect: {
-      float: { full: ['sinks'] }, ignite: { full: ['easy'] }, remove: { full: ['continues'] }, drip: { full: [], partial: ['burningDrips', 'dullDrips'] },
+      float: { full: ['sinks'] }, ignite: { full: ['easy'] }, remove: { full: ['continues'] }, drip: { full: ['burningDrips', 'dullDrips'] },
       flame: { full: ['brightSooty'] }, smoke: { full: ['blackSoot'] }, smell: { full: ['styrene'] },
     },
-    sources: [1, 2, 4, 5],
+    sources: [2, 3, 4, 5],
   },
   {
     slug: 'abs', abbr: 'ABS', page: 'abs', name: { tr: 'Akrilonitril bütadien stiren', en: 'Acrylonitrile butadiene styrene' },
     density: { min: 1.03, max: 1.07 }, thermal: { kind: 'tg', text: '~105' },
     cells: {
-      ignite: { tr: 'Kolay', en: 'Easy' }, remove: { tr: 'Devam eder', en: 'Keeps burning' }, drip: { tr: 'Yumuşar', en: 'Softens' },
-      flame: { tr: 'Sarı, isli', en: 'Yellow, sooty' }, smoke: { tr: 'Siyah, isli, parçalı', en: 'Black, sooty, flaky' },
-      smell: { tr: 'Yanık lastik ve stiren karışımı', en: 'Burnt rubber mixed with styrene' },
+      ignite: { tr: 'Kolay', en: 'Easy' }, remove: { tr: 'Devam eder [4]', en: 'Keeps burning [4]' }, drip: { tr: 'Kararıp bozunur [4]', en: 'Turns black and decomposes [4]' },
+      flame: { tr: 'Sarı, mavi kenarlı [2]; PS gibi parlak ve isli [4]', en: 'Yellow, blue edges [2]; bright and sooty like PS [4]' }, smoke: { tr: 'Siyah, isli [2]', en: 'Black, sooty [2]' },
+      smell: { tr: 'Keskin, yakıcı [2]; PS + tarçın benzeri [4]', en: 'Acrid [2]; like PS plus cinnamon [4]' },
     },
     expect: {
       float: { full: ['sinks'] }, ignite: { full: ['easy'] }, remove: { full: ['continues'] },
-      flame: { full: ['brightSooty'] }, smoke: { full: ['blackSoot'] }, smell: { full: ['rubber'], partial: ['styrene'] }, extra: { full: ['softens'] },
+      flame: { full: ['brightSooty'] }, smoke: { full: ['blackSoot'] }, smell: { full: ['rubber'], partial: ['styrene'] },
     },
-    sources: [1, 2, 4],
+    sources: [2, 4, 5],
   },
   {
     slug: 'pvc', abbr: 'PVC', page: 'pvc', name: { tr: 'Polivinil klorür (sert)', en: 'Polyvinyl chloride (rigid)' },
     density: { min: 1.3, max: 1.45 }, thermal: { kind: 'tg', text: '~80' },
     cells: {
-      ignite: { tr: 'Zor', en: 'Difficult' }, remove: { tr: 'Kendiliğinden söner', en: 'Goes out by itself' }, drip: { tr: 'Damlamaz, kömürleşir', en: 'No drips, chars' },
-      flame: { tr: 'Yeşil kenarlı sarı', en: 'Yellow, green edges' }, smoke: { tr: 'Beyaz, keskin', en: 'White, pungent' }, smell: { tr: 'Klor / asit', en: 'Chlorine / acid' },
+      ignite: { tr: 'Zor [1]', en: 'Difficult [1]' }, remove: { tr: 'Kendiliğinden söner [1][3][4]', en: 'Goes out by itself [1][3][4]' }, drip: { tr: 'Damlamaz, kömürleşir [2][3]', en: 'No drips, chars [2][3]' },
+      flame: { tr: 'Sarı, altı mavi-yeşil kenarlı [1]; yeşil fışkırmalı [2]', en: 'Yellow, blue-green bottom edges [1]; green spurts [2]' }, smoke: { tr: 'Kaynaklarda belirtilmemiş', en: 'Not stated in the sources' },
+      smell: { tr: 'Keskin, hidroklorik asit [1][2][3]', en: 'Acrid, hydrochloric acid [1][2][3]' },
     },
     expect: {
       float: { full: ['sinks'] }, ignite: { full: ['hard'], partial: ['none'] }, remove: { full: ['selfExt'] }, drip: { full: ['chars'] },
-      flame: { full: ['greenEdge'] }, smoke: { full: ['whiteSharp'] }, smell: { full: ['chlorine'] },
+      flame: { full: ['greenEdge'] }, smell: { full: ['chlorine'] },
     },
-    sources: [1, 2, 4, 5],
+    sources: [1, 2, 3, 4, 5],
   },
   {
     slug: 'pa', abbr: 'PA6 / PA66', page: 'pa6', name: { tr: 'Poliamid (naylon)', en: 'Polyamide (nylon)' },
     density: { min: 1.13, max: 1.14 }, thermal: { kind: 'tm', text: '~220 / ~260' },
     cells: {
-      ignite: { tr: 'Orta', en: 'Moderate' }, remove: { tr: 'Genelde kendiliğinden söner', en: 'Usually goes out by itself' }, drip: { tr: 'Damlar, ucu köpürür', en: 'Drips, tip froths' },
-      flame: { tr: 'Mavi tabanlı sarı', en: 'Yellow, blue base' }, smoke: { tr: 'Az', en: 'Little' }, smell: { tr: 'Yanık saç / boynuz', en: 'Burnt hair / horn' },
+      ignite: { tr: 'Zor tutuşur [4]', en: 'Hard to ignite [4]' }, remove: { tr: 'Söner [3], kısmen söner [4]; devam eder [2]', en: 'Goes out [3], partly goes out [4]; keeps burning [2]' },
+      drip: { tr: 'Damlar [2][3][4], çıtırdar ve lif çeker [4]', en: 'Drips [2][3][4], crackles and strings [4]' },
+      flame: { tr: 'Mavi tabanlı sarı [2][3][4]', en: 'Yellow, blue base [2][3][4]' }, smoke: { tr: 'Az', en: 'Little' }, smell: { tr: 'Yanık yün / saç / boynuz [2][3][4]', en: 'Burnt wool / hair / horn [2][3][4]' },
     },
     expect: {
-      float: { full: ['sinks'] }, ignite: { full: [], partial: ['easy', 'hard'] }, remove: { full: ['selfExt'], partial: ['continues'] },
-      drip: { full: ['burningDrips', 'dullDrips'] }, flame: { full: ['blueYellow'] }, smoke: { full: ['little'] }, smell: { full: ['hair'] },
+      float: { full: ['sinks'] }, ignite: { full: ['hard'], partial: ['easy'] }, remove: { full: ['selfExt', 'continues'] },
+      drip: { full: ['burningDrips', 'dullDrips'] }, flame: { full: ['blueYellow'] }, smoke: { full: ['little'] }, smell: { full: ['hair'] }, extra: { partial: ['crackle'], full: [] },
     },
-    sources: [1, 2, 4],
+    sources: [2, 3, 4, 5],
   },
   {
     slug: 'pc', abbr: 'PC', page: 'pc', name: { tr: 'Polikarbonat', en: 'Polycarbonate' },
     density: { min: 1.2, max: 1.2 }, thermal: { kind: 'tg', text: '~145–150' },
     cells: {
-      ignite: { tr: 'Zor', en: 'Difficult' }, remove: { tr: 'Kendiliğinden söner', en: 'Goes out by itself' }, drip: { tr: 'Kömürleşir', en: 'Chars' },
-      flame: { tr: 'Sarı, isli', en: 'Yellow, sooty' }, smoke: { tr: 'Siyah', en: 'Black' }, smell: { tr: 'Fenolik', en: 'Phenolic' },
+      ignite: { tr: 'Zor', en: 'Difficult' }, remove: { tr: 'Kendiliğinden söner [2][3][4]', en: 'Goes out by itself [2][3][4]' },
+      drip: { tr: 'Damlar [2][3]; kabarcıklanıp kömürleşir [4]', en: 'Drips [2][3]; bubbles and chars [4]' },
+      flame: { tr: 'Turuncu [2][3]; parlak, isli [4]', en: 'Orange [2][3]; bright, sooty [4]' }, smoke: { tr: 'Siyah, isli [3]', en: 'Black, sooty [3]' },
+      smell: { tr: 'Hafif tatlı, aromatik [2][3]; önce hafif, sonra fenol [4]', en: 'Faintly sweet, aromatic [2][3]; slight at first, then phenol [4]' },
     },
     expect: {
-      float: { full: ['sinks'] }, ignite: { full: ['hard'] }, remove: { full: ['selfExt'] }, drip: { full: ['chars'] },
-      flame: { full: ['brightSooty'] }, smoke: { full: ['blackSoot'] }, smell: { full: ['phenolic'] },
+      float: { full: ['sinks'] }, ignite: { full: ['hard'] }, remove: { full: ['selfExt'] }, drip: { full: ['chars', 'dullDrips', 'burningDrips'] },
+      flame: { full: ['brightSooty'] }, smoke: { full: ['blackSoot'] }, smell: { full: ['phenolic'], partial: ['fruity'] },
     },
-    sources: [1, 2, 4],
+    sources: [2, 3, 4, 5],
   },
   {
     slug: 'pmma', abbr: 'PMMA', page: 'pmma', name: { tr: 'Polimetil metakrilat (akrilik)', en: 'Polymethyl methacrylate (acrylic)' },
     density: { min: 1.18, max: 1.18 }, thermal: { kind: 'tg', text: '~105' },
     cells: {
-      ignite: { tr: 'Kolay', en: 'Easy' }, remove: { tr: 'Devam eder', en: 'Keeps burning' }, drip: { tr: 'Çıtırdar', en: 'Crackles' },
-      flame: { tr: 'Parlak', en: 'Bright' }, smoke: { tr: 'Az', en: 'Little' }, smell: { tr: 'Meyvemsi, tatlı', en: 'Fruity, sweet' },
+      ignite: { tr: 'Kolay', en: 'Easy' }, remove: { tr: 'Devam eder, yavaş yanar [2][4]', en: 'Keeps burning, slowly [2][4]' },
+      drip: { tr: 'Çıtırdar ve damlar [4]; döküm levha damlamaz, kalıp ürün damlar [2]', en: 'Crackles and drips [4]; cast sheet does not drip, moulded parts do [2]' },
+      flame: { tr: 'Mavi tabanlı sarı [2]; parlak [4]', en: 'Yellow, blue base [2]; bright [4]' }, smoke: { tr: 'Az', en: 'Little' }, smell: { tr: 'Meyvemsi [2][4]', en: 'Fruity [2][4]' },
     },
     expect: {
-      float: { full: ['sinks'] }, ignite: { full: ['easy'] }, remove: { full: ['continues'] },
-      flame: { full: [], partial: ['brightSooty'] }, smoke: { full: ['little'] }, smell: { full: ['fruity'] }, extra: { full: ['crackle'] },
+      float: { full: ['sinks'] }, ignite: { full: ['easy'] }, remove: { full: ['continues'] }, drip: { full: ['burningDrips', 'dullDrips'] },
+      flame: { full: ['blueYellow'], partial: ['brightSooty'] }, smoke: { full: ['little'] }, smell: { full: ['fruity'] }, extra: { full: ['crackle'], partial: ['softens'] },
     },
-    sources: [1, 2, 4],
+    sources: [2, 4],
   },
   {
     slug: 'pom', abbr: 'POM', page: 'pom', name: { tr: 'Polioksimetilen (asetal)', en: 'Polyoxymethylene (acetal)' },
     density: { min: 1.41, max: 1.41 }, thermal: { kind: 'tm', text: '~165–175' },
     cells: {
-      ignite: { tr: 'Kolay', en: 'Easy' }, remove: { tr: 'Devam eder', en: 'Keeps burning' }, drip: { tr: 'Damlar', en: 'Drips' },
-      flame: { tr: 'Neredeyse görünmez mavi', en: 'Almost invisible blue' }, smoke: { tr: 'Az', en: 'Little' }, smell: { tr: 'Keskin formaldehit', en: 'Sharp formaldehyde' },
+      ignite: { tr: 'Kolay', en: 'Easy' }, remove: { tr: 'Devam eder [4]', en: 'Keeps burning [4]' }, drip: { tr: 'Damlar [2]', en: 'Drips [2]' },
+      flame: { tr: 'Mavi, neredeyse renksiz [2][4]', en: 'Blue, almost colourless [2][4]' }, smoke: { tr: 'Dumansız [2]', en: 'No smoke [2]' }, smell: { tr: 'Formaldehit [2][4]', en: 'Formaldehyde [2][4]' },
     },
     expect: {
       float: { full: ['sinks'] }, ignite: { full: ['easy'] }, remove: { full: ['continues'] }, drip: { full: ['burningDrips', 'dullDrips'] },
       flame: { full: ['invisibleBlue'] }, smoke: { full: ['little'] }, smell: { full: ['formaldehyde'] },
     },
-    sources: [1, 2, 4],
+    sources: [2, 4],
   },
   {
     slug: 'pet', abbr: 'PET', page: 'pet', name: { tr: 'Polietilen tereftalat', en: 'Polyethylene terephthalate' },
     density: { min: 1.34, max: 1.39 }, thermal: { kind: 'tm', text: '~250–260' },
     cells: {
-      ignite: { tr: 'Orta', en: 'Moderate' }, remove: { tr: 'Yavaşça devam eder / söner', en: 'Burns on slowly / goes out' }, drip: { tr: 'Damlar', en: 'Drips' },
-      flame: { tr: 'Sarı, isli', en: 'Yellow, sooty' }, smoke: { tr: 'Siyah', en: 'Black' }, smell: { tr: 'Tatlımsı', en: 'Sweetish' },
+      ignite: { tr: 'Orta', en: 'Moderate' }, remove: { tr: 'Söner, bazen devam eder [4]; yavaşça yanmaya devam edebilir [3]', en: 'Goes out, sometimes keeps burning [4]; may keep burning slowly [3]' },
+      drip: { tr: 'Çıtırdar, damlar [4]; damlamaz, alevden çekilir, koyu sert boncuk yapar [3]', en: 'Crackles, drips [4]; does not drip, shrinks from the flame, forms hard dark beads [3]' },
+      flame: { tr: 'Parlak sarı, isli [3][4]', en: 'Bright yellow, sooty [3][4]' }, smoke: { tr: 'Siyah [3]', en: 'Black [3]' }, smell: { tr: 'Tatlımsı [3][4], tahriş edici [4]', en: 'Sweetish [3][4], irritating [4]' },
     },
     expect: {
-      float: { full: ['sinks'] }, ignite: { full: [], partial: ['easy', 'hard'] }, remove: { full: ['continues', 'selfExt'] }, drip: { full: ['burningDrips', 'dullDrips'] },
-      flame: { full: ['brightSooty'] }, smoke: { full: ['blackSoot'] }, smell: { full: [], partial: ['fruity', 'styrene'] },
+      float: { full: ['sinks'] }, ignite: { full: [], partial: ['easy', 'hard'] }, remove: { full: ['continues', 'selfExt'] }, drip: { full: ['burningDrips', 'dullDrips', 'chars'] },
+      flame: { full: ['brightSooty'] }, smoke: { full: ['blackSoot'] }, smell: { full: ['fruity'] }, extra: { full: [], partial: ['crackle'] },
     },
-    sources: [1, 2, 4, 5],
+    sources: [3, 4, 5],
   },
 ];
 

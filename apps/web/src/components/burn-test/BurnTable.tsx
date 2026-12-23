@@ -1,7 +1,7 @@
 'use client';
 import { Fragment, useState } from 'react';
 import { BURN_POLYMERS } from '@polywa/content';
-import { Cite } from './Cite';
+import { Cite, CitedText } from './Cite';
 import { PolymerCard, fmtDensity } from './PolymerCard';
 
 type L = 'en' | 'tr';
@@ -10,6 +10,7 @@ const HEAD = {
   tr: ['Malzeme', 'Yoğunluk (g/cm³)', 'Tutuşma', 'Alevden çekince', 'Damlama', 'Alev', 'Duman', 'Koku', 'Tm / Tg (°C)', 'Kaynak'],
   en: ['Material', 'Density (g/cm³)', 'Ignition', 'Out of the flame', 'Dripping', 'Flame', 'Smoke', 'Smell', 'Tm / Tg (°C)', 'Source'],
 };
+const strip = (t: string) => t.replace(/\s*(?:\[\d\])+/g, '');
 const CELLS = ['ignite', 'remove', 'drip', 'flame', 'smoke', 'smell'] as const;
 
 /** Quick-reference table of every polymer; rows open the detail card. Cards on phones. */
@@ -39,7 +40,7 @@ export function BurnTable({ locale }: { locale: L }) {
                     </button>
                   </th>
                   <td className="px-2 py-3 font-mono tnum whitespace-nowrap">{fmtDensity(p, locale)}</td>
-                  {CELLS.map((c) => <td key={c} className="px-2 py-3">{p.cells[c][locale]}</td>)}
+                  {CELLS.map((c) => <td key={c} className="px-2 py-3"><CitedText text={p.cells[c][locale]} /></td>)}
                   <td className="px-2 py-3 font-mono tnum whitespace-nowrap">{thermal(p)}</td>
                   <td className="px-2 py-3" onClick={(e) => e.stopPropagation()}><Cite n={p.sources} className="ml-0" /></td>
                 </tr>
@@ -61,7 +62,7 @@ export function BurnTable({ locale }: { locale: L }) {
             <button type="button" aria-expanded={open === p.slug} onClick={() => toggle(p.slug)} className="flex w-full items-baseline justify-between gap-3 py-4 text-left">
               <span>
                 <span className="block font-display text-xl font-bold">{p.abbr}</span>
-                <span className="text-sm text-fg-muted">{p.cells.smell[locale]} · {p.cells.flame[locale]}</span>
+                <span className="text-sm text-fg-muted">{strip(p.cells.smell[locale])} · {strip(p.cells.flame[locale])}</span>
               </span>
               <span className="flex shrink-0 items-center gap-2 font-mono text-sm tnum text-fg-muted">
                 {fmtDensity(p, locale)}
@@ -72,7 +73,7 @@ export function BurnTable({ locale }: { locale: L }) {
               {CELLS.map((c, i) => (
                 <div key={c}>
                   <dt className="text-fg-muted">{h[i + 2]}</dt>
-                  <dd>{p.cells[c][locale]}</dd>
+                  <dd><CitedText text={p.cells[c][locale]} /></dd>
                 </div>
               ))}
               <div>
