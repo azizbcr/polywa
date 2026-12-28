@@ -139,6 +139,10 @@ const polyntBmc: ProcessingSheet = {
   ...grade('', 'Polynt', 'https://polynt.com/wp-content/uploads/tds/BMC_580_EN.PDF', { mould: r(140, 160), shrinkage: one(0.3, 'ISO 2577', 'ISO 2577') }),
   name: { en: 'BMC 580 (natural fibre)', tr: 'BMC 580 (doğal elyaf)' },
 };
+const polyntBmcGlass: ProcessingSheet = {
+  ...grade('', 'Polynt', 'https://polynt.com/wp-content/uploads/tds/BMC_A_1000-22_EN.PDF', { mould: r(140, 160), shrinkage: one(0.1, 'ISO 2577', 'ISO 2577') }),
+  name: { en: 'BMC A 1000/22 (22% glass fibre)', tr: 'BMC A 1000/22 (%22 cam elyaf)' },
+};
 
 export const PROCESSING_DATA: ProcessingData[] = [
   data('pp', [
@@ -666,7 +670,18 @@ export const PROCESSING_DATA: ProcessingData[] = [
       drying: { need: 'yes', temp: r(65, 85), time: r(2, 3, 'Longer after long storage', 'Uzun depolamadan sonra daha uzun') },
     }),
   ]),
-  data('ionomer', [grade('Surlyn 8940', 'Dow', 'https://sushengpolymer.com/media/pdf/GLGOFH_Surlyn-8940-E.pdf', { melt: r(185, 285) })]),
+  data('sps', [
+    {
+      ...grade('', 'Idemitsu', 'https://www.sushengpolymer.com/plasmain/R4KtLS_XAREC-S131', {
+        melt: r(280, 310),
+        mould: r(50, 80),
+        drying: { need: 'yes', temp: one(120), time: r(3, 5) },
+        shrinkage: r(0.1, 0.8, '0.10–0.40 along flow, 0.30–0.80 across', 'Akışa paralel 0,10–0,40, dik 0,30–0,80'),
+      }),
+      name: { en: 'XAREC S131 (30% glass fibre)', tr: 'XAREC S131 (%30 cam elyaf)' },
+    },
+  ]),
+  data('ionomer', [grade('Surlyn 8940', 'DuPont', 'https://sushengpolymer.com/media/pdf/GLGOFH_Surlyn-8940-E.pdf', { melt: r(185, 285) })]),
   data('pbs', [
     grade('BioPBS FZ71', 'PTT MCC Biochem', 'https://www.pttmcc.com/file_upload/tds/TDS-FZ71PM_PB.pdf', {
       melt: r(180, 200, 'Barrel temperature; nozzle 190 °C', 'Kovan sıcaklığı; meme 190 °C'),
@@ -915,8 +930,20 @@ export const PROCESSING_DATA: ProcessingData[] = [
   data('uf', [
     grade('Urochem 162', 'BI-QEM', 'https://knowde.com/stores/bi-qem/products/urochem-moulding-compound-162', { shrinkage: r(0.6, 0.8, 'Compression moulding, ISO 2577', 'Basınçlı kalıplama, ISO 2577') }),
   ], 'thermoset-moulding'),
-  data('unsaturated-polyester', [polyntBmc], 'thermoset-moulding'),
-  data('bmc', [polyntBmc], 'thermoset-moulding'),
+  data('unsaturated-polyester', [polyntBmcGlass, polyntBmc], 'thermoset-moulding'),
+  data('bmc', [polyntBmcGlass, polyntBmc], 'thermoset-moulding'),
+  data('smc', [
+    {
+      ...grade('', 'Polynt', 'https://polynt.com/wp-content/uploads/tds/SMC_4200_R23_EN.PDF', { mould: r(140, 160), shrinkage: one(0.1, 'ISO 2577', 'ISO 2577') }),
+      name: { en: 'SMC 4200 R23 (polyester, 23% glass fibre)', tr: 'SMC 4200 R23 (polyester, %23 cam elyaf)' },
+    },
+  ], 'thermoset-moulding'),
+  data('vinyl-ester', [
+    {
+      ...grade('', 'Polynt', 'https://polynt.com/wp-content/uploads/tds/SMC_VE_3700_EN.PDF', { mould: r(140, 160), shrinkage: one(0, 'ISO 2577', 'ISO 2577') }),
+      name: { en: 'SMC VE 3700 (sheet compound, 25% glass fibre)', tr: 'SMC VE 3700 (levha bileşik, %25 cam elyaf)' },
+    },
+  ], 'thermoset-moulding'),
   data('dap', [
     {
       ...grade('', 'Cosmic Plastics', 'https://files.elfsightcdn.com/ed815d9f-fbd1-40b2-b741-a91f91476f52/d838c599-6fa0-470b-a12e-08d08a8e6232.pdf', { mould: r(135, 190), shrinkage: r(0.1, 0.4) }),
