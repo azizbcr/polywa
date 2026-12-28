@@ -30,7 +30,7 @@ GRADES = [
    src("Mitsubishi Chemical Advanced Materials", "Duratron CU60 PBI – data sheet", "https://knowde.com/stores/mitsubishi-chemical/products/duratron-cu60-pbi", HOSTED.format("Knowde")),
    "Data sheet › mechanical, thermal, electrical, miscellaneous", [
     ("rho", 1.3, "ISO 1183-1"), ("tb", 130, f"ISO 527-1/-2; {TS}"), ("eb", 3, "ISO 527-1/-2"), ("e", 6000, "ISO 527-1/-2"), ("fs", 160, ISO178),
-    ("ch", 2.5, "ISO 179-1/1eA"), ("rock", "M 125", "ISO 2039-2"), ("tg", 415, "DMA, tan delta"), ("tc", 0.4, "23 °C"), ("cte", 2.5, "23–100 °C, printed in µm/(m·K)"),
+    ("ch", 2.5, "ISO 179-1/1eA"), ("rock", "M 125", "ISO 2039-2"), ("tg", 415, "DMA, tan delta"), ("tc", 0.4, "23 °C"), ("cte", 2.5, "23–60 °C, printed in µm/(m·K)"),
     ("ha", 425, "ISO 75-1/-2, method A"), ("cut", 310, "continuous allowable service temperature in air, 20,000 h"), ("ul", "V-0", "UL 94, 3 mm"),
     ("ds", 28, "IEC 60243-1"), ("vr", 1e14, "IEC 62631-3-1"), ("wa", 0.74, "ISO 62, 24 h in water at 23 °C"), ("wsat", 14, "in water at 23 °C")]),
   ("pekk", "Arkema", "Kepstan", "Kepstan 6002", "Unfilled PEKK, slow-crystallising (amorphous when moulded normally)",
@@ -39,7 +39,7 @@ GRADES = [
     ("rho", 1.27, "ISO 1183-1, 23 °C"), ("ty", 88, "ISO 527-1/-2, 1BA, 23 °C"), ("eb", MIN(80), "ISO 527-1/-2, nominal strain, printed as '>80'"), ("e", 2900, "ISO 527-1/-2, 1BA, 23 °C"),
     ("fs", 128, ISO178), ("fm", 3000, ISO178), ("ch", 5.5, "ISO 179 1eA, 23 °C"), ("tg", 158, "DSC, 20 °C/min"), ("ha", 139, "ISO 75-1/-2, 1.8 MPa"),
     ("cte", 2.65, "-100 °C to Tg, DMA tension"), ("ul", "V-0", "IEC 60695-11-10, 0.8 mm"), ("ds", 84, "IEC 60243-1, 100 µm film"), ("vr", 1e17, "ASTM D257, printed in Ω·m"),
-    ("wa", 0.2, "ISO 62, 24 h in water, 23 °C"), ("wsat", 1.07, "ISO 62, immersion at 23 °C")]),
+    ("wsat", 1.07, "ISO 62, immersion at 23 °C")]),
   ("pek", "Victrex", "Victrex HT", "Victrex HT G22", "Unfilled PEK for injection moulding",
    src("Victrex", "Victrex HT G22 – datasheet", "https://victrex.com/en/downloads/datasheets/victrex-ht-g22", TDS),
    "Datasheet", [
@@ -80,7 +80,7 @@ GRADES = [
    src("SABIC", "NORYL GTX Resin GTX964 – data sheet", "https://knowde.com/stores/sabic-specialties/products/sabic-specialties-noryl-gtx-resin-gtx964", HOSTED.format("Knowde")),
    "Data sheet", [
     ("rho", 1.08, ISO1183), ("e", 2000, "ISO 527, 1 mm/min"), ("ty", 50, "ISO 527, 50 mm/min"), ("tb", 45, "ISO 527, 50 mm/min"), ("eb", 50, "ISO 527, 50 mm/min"), ("fs", 70, "ISO 178, at yield"), ("fm", 1800, ISO178),
-    ("ch", 45, "ISO 179/1eA, 23 °C"), ("izk", 50, "ISO 180/1A, 23 °C"), ("tc", 0.23, "ISO 8302"), ("cte", 9.1, "ISO 11359-2, 23–60 °C"), ("vic", 180, "ISO 306, B/120"), ("hb", 175, "ISO 75/Be"), ("wsat", 3.5, "ISO 62-1, 23 °C")]),
+    ("ch", 45, "ISO 179/1eA, 23 °C"), ("izk", 50, "ISO 180/1A, 23 °C"), ("tc", 0.23, "ISO 8302"), ("cte", 9.1, "ISO 11359-2, 23–60 °C"), ("hb", 175, "ISO 75/Be"), ("wsat", 3.5, "ISO 62-1, 23 °C")]),
   ("ppe-pp", "SABIC", "NORYL PPX", "NORYL PPX630", "PPE/PP blend with 30 % glass fibre",
    src("SABIC", "NORYL PPX630 – data sheet", "https://static.datasheets.com/doc/29582655-saudi-basic-industries-ppx630-ds.pdf", HOSTED.format("Datasheets.com")),
    "Data sheet", [
@@ -162,7 +162,7 @@ GRADES = [
    src("Kureha", "Kuredux – data sheet", "https://www.kureha.co.jp/en/business/material/pdf/Kuredux_en.pdf", "Manufacturer data; laboratory results, not guaranteed. Temperatures are printed in °F and converted exactly."),
    "Table of physical properties", [
     ("rho", (1.50, 1.60), "ISO 1183-1, specific gravity"), ("e", 7400, "ISO 527-1/2"), ("tb", 117, f"ISO 527-1/2; {TS}"), ("eb", 13, "ISO 527-1/2, printed as 'tensile elongation'"), ("fm", 7600, ISO178), ("fs", 195, ISO178), ("ch", 2.2, "ISO 179, notched"),
-    ("izk", 2.9, "ISO 180, notched"), ("rock", "M 111", "ISO 2039-2"), ("tm", 220, "ISO 11357, printed as 428 °F"), ("tg", 40, "ISO 11357, printed as 104 °F"), ("cte", 5.4, "ISO 11359"), ("tc", 0.35, "ISO 8302"), ("vr", 1e14, "IEC 60093")]),
+    ("izk", 2.9, "ISO 180, notched"), ("rock", "M 111", "ISO 2039-2"), ("tm", 220, "ISO 11357, printed as 428 °F"), ("tg", 40, "ISO 11357, printed as 104 °F"), ("cte", 5.4, "ISO 11359"), ("vr", 1e14, "IEC 60093")]),
   ("thermoplastic-starch", "Biotec", "BIOPLAST", "BIOPLAST GF 106/02", "Plasticiser-free thermoplastic from potato starch and biodegradable polymers, blown film",
    src("Biotec", "BIOPLAST GF 106/02 – data sheet", "https://sushengpolymer.com/media/pdf/0wbc25_BIOPLAST-GF-106-02.pdf", HOSTED.format("Susheng Polymer")),
    "Data sheet", [
@@ -264,7 +264,7 @@ GRADES = [
    src("DuPont", "Vespel SP-1 – data sheet", "https://www.curbellplastics.com/wp-content/uploads/2022/11/DuPont-Vespel-SP-1-Data-Sheet.pdf", HOSTED.format("Curbell Plastics")),
    "Data sheet › typical properties, SI units", [
     ("rho", 1.43, "ASTM D792, specific gravity"), ("tb", 86.2, f"ASTM D1708 or E8, 23 °C; {TS}"), ("eb", 7.5, "ASTM D1708 or E8, 23 °C"), ("fs", 110.3, "ASTM D790, 23 °C"), ("fm", 3102, "ASTM D790, 23 °C"),
-    ("iz", 42.7, "ASTM D256, 23 °C"), ("cte", 5.4, "ASTM D696, 23–260 °C, printed in µm/(m·°C)"), ("tc", 0.35, "40 °C"), ("ha", 360, "ASTM D648, 2 MPa, printed as '~360'"), ("ds", 22, "ASTM D149, 2 mm, printed in MV/m"),
+    ("iz", 42.7, "ASTM D256, 23 °C"), ("tc", 0.35, "40 °C"), ("ha", 360, "ASTM D648, 2 MPa, printed as '~360'"), ("ds", 22, "ASTM D149, 2 mm, printed in MV/m"),
     ("vr", (1e16, 1e17), "ASTM D257, 23 °C, printed in Ω·m"), ("wa", 0.24, "ASTM D570, 24 h")]),
   ("pbo", "Toyobo", "Zylon", "Zylon AS", "PBO fibre, standard (as-spun) type",
    src("Avient (Fiber-Line)", "Zylon PBO – data sheet", "https://automotive.polyone.com/sites/default/files/2021-06/fl.us-.datasheet-zylonr-pbo.pdf", "Data sheet of a fibre converter; informational values. Tenacity and modulus are printed in g/d only and are not stored."),
