@@ -232,14 +232,14 @@ GRADES = [
    src("Synthos", "SPRINTAN SLR 3402 – product page", "https://resinex.com/en-GB/products/2793-sprintan-slr-3402", HOSTED.format("Resinex")),
    "Product page", [("tg", -60, None)]),
   ("epp", "—", "EPP foam", "EPP bead foam 30 g/l (1.9 pcf)", "Moulded expanded polypropylene foam, 30 g/l",
-   src("RDC", "EPP physical properties – data table", "https://rapidwebsite.s3.amazonaws.com/Closed+Cell+Foam/EPP+Physical+Properties_RDC.pdf", "Foam converter's property table; tensile and compressive strengths are printed in psi only and are not stored."),
-   "Column 1.9 pcf (30 g/l)", [("rho", 0.030, "printed as 30 g/l"), ("eb", 18, "elongation, method not stated for the row")]),
+   src("Rapid Die Cut (RDC)", "EPP physical properties – data table", "https://rapidwebsite.s3.amazonaws.com/Closed+Cell+Foam/EPP+Physical+Properties_RDC.pdf", "Foam converter's property table; tensile and compressive strengths are printed in psi only and are not stored."),
+   "Column 1.9 pcf (30 g/l)", [("rho", 0.030, "printed as 30 g/l"), ("eb", 18, "ASTM D3575, tensile elongation")]),
   ("evm", "ARLANXEO", "Levapren", "Levapren 500", "Raw ethylene vinyl acetate rubber, 50 % vinyl acetate",
    src("ARLANXEO", "EVM products – product finder", "https://www.arlanxeo.com/en/products/finder?q=%3Aname-asc%3AproductFamilyCategory%3Aevm", TDS),
    "Product finder, raw rubber", [("rho", 1.00, "raw rubber")]),
   ("alkyd", "—", "Alkyd moulding compound", "Alkyd, mineral and glass fibre reinforced, fire retardant", "Mineral and glass fibre reinforced alkyd moulding compound, reference values",
    src("AZoM", "Alkyd – mineral and glass fibre reinforced; fire retardant: properties", "https://www.azom.com/properties.aspx?ArticleID=695", "Materials information site; table without test standards, minimum values only.", "industry_document"),
-   "Property table, minimum values", [("rho", MIN(2.3), "minimum value"), ("tb", MIN(68), f"minimum value; {TS}"), ("ds", MIN(12), "minimum value, printed in MV/m"), ("vr", MIN(1e13), "minimum value, printed in 10⁻⁸ Ω·m")]),
+   "Property table, minimum values", [("tb", MIN(68), f"minimum value; {TS}"), ("ds", MIN(12), "minimum value, printed in MV/m"), ("vr", MIN(1e13), "minimum value, printed in 10⁻⁸ Ω·m")]),
   ("pa6t", "Mitsui Chemicals", "ARLEN", "ARLEN (modified PA6T)", "Modified PA6T resin, values given for the product family",
    src("Mitsui Chemicals", "ARLEN – polymer structure and positioning", "https://jp.mitsuichemicals.com/en/special/arlen/about/", TDS),
    "Product page", [("tg", 125, "printed as 'about 125'"), ("tm", (310, 330), None)]),
@@ -255,6 +255,33 @@ GRADES = [
    "Data sheet", [
     ("mfr", 28, "265 °C / 5 kg, ASTM D1238"), ("rho", 1.33, ISO1183), ("wsat", 0.42, "ISO 62-1, 23 °C"), ("ty", 53, "ISO 527, 5 mm/min"), ("tb", 34, "ISO 527, 5 mm/min"), ("eb", 21, "ISO 527, 5 mm/min"), ("e", 3990, "ISO 527, 1 mm/min"), ("fs", 90, "ISO 178, at yield"), ("fm", 3810, ISO178),
     ("izk", 8, "ISO 180/1A, 23 °C"), ("ch", 14, "ISO 179/1eA, 23 °C"), ("cte", 4.5, "ISO 11359-2, flow, -30…80 °C"), ("vic", 137, "ISO 306, B/50"), ("ha", 100, "ISO 75/Af")]),
+  ("gpps", "INEOS Styrolution", "Styrolution PS", "Styrolution PS 158N/L", "General purpose polystyrene, heat resistant",
+   src("INEOS Styrolution", "Styrolution PS 158N/L – data sheet", "https://www.sushengpolymer.com/media/pdf/6F389a_Styrolution-PS-158N-L.pdf", HOSTED.format("Susheng Polymer")),
+   "Data sheet", [
+    ("rho", 1.04, ISO1183), ("e", 3300, "ISO 527-2"), ("ty", 55, "ISO 527-2, 23 °C"), ("eb", 3, "ISO 527-2, 23 °C"), ("fs", 103, ISO178), ("hb", 98, "ISO 75-2/B, annealed"), ("ha", 86, "ISO 75-2/A, annealed"), ("vic", 101, "ASTM D1525, rate B, 50 N"),
+    ("cte", 8, "ISO 11359-2, flow"), ("tc", 0.17, "DIN 52612"), ("vr", MIN(1e18), "IEC 60093")]),
+  ("hips", "INEOS Styrolution", "Styrolution PS", "Styrolution PS 495N", "High impact polystyrene",
+   src("INEOS Styrolution", "Styrolution PS 495N – data sheet", "https://www.sushengpolymer.com/media/pdf/tTAnus_Styrolution-PS-495N.pdf", HOSTED.format("Susheng Polymer")),
+   "Data sheet", [
+    ("rho", 1.04, ISO1183), ("e", 2000, "ISO 527-2"), ("ty", 26, "ISO 527-2, 23 °C"), ("fm", 2100, ISO178), ("fs", 40, ISO178), ("hb", 89, "ISO 75-2/B, annealed"), ("ha", 85, "ISO 75-2/A, annealed"), ("vic", 89, "ASTM D1525, rate B, 50 N"),
+    ("cte", 8, "ISO 11359-2, flow"), ("tc", 0.17, "DIN 52612"), ("vr", MIN(1e18), "IEC 60093"), ("ul", "HB", "UL 94, thickness not stated")]),
+  ("sbs", "INEOS Styrolution", "Styroflex", "Styroflex 2G66", "Styrene-butadiene block copolymer, thermoplastic elastomer",
+   src("INEOS Styrolution", "Styroflex 2G66 – product page", "https://eshop.ineos-styrolution.com/Product/Styroflex_Styroflex-2G66_SKU400900250546.html?SelectedRegion=Region_EMEA", TDS),
+   "Product page › properties", [
+    ("rho", 0.998, "ISO 1183, printed as 998 kg/m³"), ("e", 70, ISO527), ("ty", 3, "ISO 527, 23 °C"), ("tb", 9, "ISO 527, 23 °C"), ("eb", 450, "ISO 527, 23 °C"), ("fm", 60, "ISO 178, 23 °C"), ("fs", 2, "ISO 178, 23 °C"),
+    ("sa", 86, ISO868), ("sd", 30, ISO868), ("vic", 39, "ISO 306, VST/A/50"), ("wsat", 0.07, "ISO 62, 23 °C")]),
+  ("ldpe", "Borealis", "Borealis PE", "Borealis PE FT5230", "Low density polyethylene, blown film grade",
+   src("Borealis", "Borealis PE FT5230 – data sheet", "https://sushengpolymer.com/media/pdf/kuF05W_Borealis-PE-FT5230.pdf", HOSTED.format("Susheng Polymer")),
+   "Data sheet; strengths are measured on 40 µm film and are not stored", [("rho", 0.923, ISO1183), ("mfr", 0.75, "ISO 1133, 190 °C / 2.16 kg"), ("tm", 112, "ISO 11357-3")]),
+  ("eva", "ExxonMobil", "ExxonMobil EVA", "ExxonMobil EVA 7028.EL", "Ethylene vinyl acetate copolymer, 27.5 % vinyl acetate",
+   src("ExxonMobil", "ExxonMobil EVA 7028.EL – data sheet", "https://www.exxonmobilchemical.com/en/chemicals/webapi/dps/v1/datasheets/150000100891/0/en", TDS),
+   "Data sheet", [
+    ("rho", 0.951, "ASTM D1505"), ("mfr", 7, "ASTM D1238, 190 °C / 2.16 kg, manufacturer's estimate"), ("tm", 71, "ExxonMobil method, peak"), ("vic", 43, "ASTM D1525"), ("e", 16, "ASTM D638, 5 mm/min"), ("tb", 12, "ASTM D638, 500 mm/min"), ("eb", 890, "ASTM D638, 500 mm/min"),
+    ("sa", 80, "ASTM D2240, 15 s"), ("sd", 25, "ASTM D2240, 15 s")]),
+  ("unsaturated-polyester", "Polynt", "DISTITRON", "DISTITRON 3501 S", "Orthophthalic polyester resin, cured",
+   src("Polynt", "DISTITRON 3501 S – product page", "https://knowde.com/stores/polynt-group/products/distitron-3501-s", HOSTED.format("Knowde")),
+   "Cured resin properties; cure 24 h at 23 °C, then 2 h and 1 h at 100 °C", [
+    ("tb", 65, f"ISO 527; {TS}"), ("e", 4100, ISO527), ("eb", 2, ISO527), ("fs", 110, "ISO 178/B"), ("fm", 4000, "ISO 178/B"), ("ha", 55, "ISO 75-2/A")]),
   # ---------------------------------------------------------------- high-performance polymers, continued
   ("pmi-foam", "Evonik", "ROHACELL", "ROHACELL 71 IG-F", "Closed-cell rigid PMI foam core, nominal density 75 kg/m³",
    src("Evonik", "ROHACELL IG-F – technical data sheet", "https://media.easycomposites.eu/datasheets/Rohacell-IG-F-TDS.pdf", HOSTED.format("Easy Composites")),
@@ -343,8 +370,7 @@ GRADES = [
    src("Arkema", "Kynar Flex 2801-00 – technical data sheet", "https://hpp.arkema.com/assets/arkema/TDS_KYNAR FLEX® 2801-00 POWDER_en_WW.pdf", TDS),
    "Technical data sheet", [
     ("mfr", (3, 8), "230 °C / 5 kg, ASTM D1238"), ("ty", (20, 34.5), "ASTM D638, 23 °C"), ("tb", (17.2, 34.5), "ASTM D638, 23 °C"), ("e", 700, "ASTM D638, 23 °C"), ("eb", MIN(50), "ISO 527-1/-2, nominal strain, printed as '>50'"),
-    ("fm", (483, 758), "ASTM D790, 23 °C"), ("sd", (60, 70), "ASTM D2240"), ("tg", -40, "ISO 11357-1/-2"), ("tm", 143, "ISO 11357-1/-3"), ("vic", 79, "ISO 306, 50 N"), ("hb", (60, 75), "ASTM D648"), ("ha", 48, "ISO 75-1/-2"),
-    ("cte", (12.6, 18.5), "ASTM D696"), ("tc", (0.144, 0.18), "ASTM D433"), ("rho", (1.77, 1.80), "ISO 1183-1, 23 °C"), ("ul", "V-0", "IEC 60695-11-10, 1.5 mm"), ("wsat", 0.03, "ISO 62, immersion at 23 °C")]),
+    ("fm", (483, 758), "ASTM D790, 23 °C"), ("sd", (60, 70), "ASTM D2240"), ("tg", -40, "ISO 11357-1/-2"), ("tm", 143, "ISO 11357-1/-3"), ("vic", 79, "ISO 306, 50 N"), ("hb", (60, 75), "ASTM D648"), ("cte", (12.6, 18.5), "ASTM D696"), ("tc", (0.144, 0.18), "ASTM D433"), ("rho", (1.77, 1.80), "ISO 1183-1, 23 °C"), ("ul", "V-0", "IEC 60695-11-10, 1.5 mm"), ("wsat", 0.03, "ISO 62, immersion at 23 °C")]),
   ("pef", "Avantium", "PEF", "Avantium PEF", "Polyethylene furanoate",
    src("Avantium", "PEF – product page", "https://www.knowde.com/stores/avantium/products/avantium-pef", HOSTED.format("Knowde")),
    "Product page", [("tg", 86, None), ("tm", 235, None)]),
@@ -374,7 +400,7 @@ GRADES = [
   ("phbv", "Goodfellow", "PHB92/PHV8", "PHB92/PHV8", "PHBV copolymer with 8 % valerate, supplier summary values",
    src("Goodfellow (AZoM)", "Polyhydroxybutyrate / polyhydroxyvalerate 8 % – supplier data", "https://www.azom.com/article.aspx?ArticleID=1954", "Supplier table without test standards; indicative values."),
    "Supplier table", [("rho", 1.25, None), ("tb", 28, TS), ("e", 900, None), ("eb", 15, None), ("iz", 100, "notch not stated"), ("tc", 0.15, "23 °C"), ("vr", 1e16, None)]),
-  ("cap", "Eastman", "Tenite", "Tenite Propionate 360-12", "Plasticized cellulose acetate propionate, flow H2 formula",
+  ("cap", "Eastman", "Tenite", "Tenite Propionate 360-12", "Cellulose acetate propionate with 12 % plasticizer",
    src("Eastman", "Tenite cellulosic plastics – brochure PPC-100", "https://www.eastman.com/content/dam/eastman/corporate/en/literature/p/ppc100.pdf", TDS),
    "Table 2, SI units", [
     ("ty", 31.7, "ASTM D638, 50 mm/min"), ("eb", 45, "ASTM D638"), ("fm", 1400, "ASTM D790"), ("iz", 416, "ASTM D256, 23 °C"), ("ha", 75, "ASTM D648, 1.82 MPa"), ("hb", 83, "ASTM D648, 0.455 MPa"), ("cte", (11, 17), "ASTM D696"), ("ds", 15.9, "ASTM D149")]),
@@ -387,7 +413,7 @@ GRADES = [
   ("mlldpe", "ExxonMobil", "Exceed", "Exceed m 4518.PA", "Metallocene ethylene copolymer for cast film",
    src("ExxonMobil", "Exceed m 4518.PA – data sheet", "https://www.exxonmobilchemical.com/en/chemicals/webapi/dps/v1/datasheets/150000100611/0/en", TDS),
    "Data sheet, film values in machine direction", [
-    ("rho", 0.918, "ASTM D792"), ("mfr", 4.5, "190 °C / 2.16 kg, ASTM D1238"), ("tm", 114, "ExxonMobil method"), ("ty", 8.3, f"ASTM D882, {FILM}, MD"), ("tb", 70, f"ASTM D882, {FILM}, MD"), ("eb", 500, f"ASTM D882, {FILM}, MD")]),
+    ("rho", 0.918, "ASTM D792"), ("mfr", 4.5, "190 °C / 2.16 kg, ASTM D1238"), ("tm", 114, "ExxonMobil method"), ("ty", 8.3, f"ASTM D882, {FILM}"), ("tb", 70, f"ASTM D882, {FILM}"), ("eb", 500, f"ASTM D882, {FILM}")]),
   ("sbc", "INEOS Styrolution", "K-Resin", "K-Resin KR03", "Clear styrene butadiene copolymer",
    src("INEOS Styrolution", "K-Resin KR03 – product page", "https://ineos-styrolution.com/Product/K-Resin_K-Resin-KR03_SKU400900481370.html", TDS),
    "Product page; stress values are printed in psi only and are not stored", [
@@ -515,6 +541,17 @@ GENERIC = [
 
 SKIPPED = """
 Left out on purpose:
+  * Strengths and moduli printed only in psi: no exact MPa value, not stored.
+  * Rows whose two reads differed: Kepstan 24 h water absorption, NORYL GTX964 Vicat, Vespel CTE, Kuredux thermal conductivity,
+    Kynar Flex HDT at 1.8 MPa.
+  * Alkyd compound density: the unit is misprinted on the sheet.
+  * Sigma-Aldrich cis-butadiene Tg: sign error in the table (see batch 008), no value stored.
+  * Film-only strengths (Borealis FT5230) and melt volume rates: they are not comparable with the stored properties.
+  * Polymers still without any value, because no readable source with an identified grade was found: aem, afrp, benzoxazine, biir,
+    bio-pet, bio-pp, bmi, casein-formaldehyde, cellophane, chitosan, cm, cpet, eba, enr, eot, epoxy-novolac, furan, gmt, lignin,
+    mbs, nbr-pvc, pa1012, pa10t, pa1212, pa4t, paek, pbt-pet, pc-pmma, pe, pec, peekk, pf-novolac, pir, pmmi, pps-hi, pvmq, sibs,
+    silicone-resin, thv, vldpe, wpc, xnbr.
+  * Melt and mould temperatures, drying and shrinkage: handled with the processing data, not here.
 """
 
 if __name__ == "__main__":
