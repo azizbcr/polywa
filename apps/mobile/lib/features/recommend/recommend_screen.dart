@@ -22,7 +22,6 @@ class _RecommendScreenState extends State<RecommendScreen> {
   List<String>? _needs;
   List<String>? _nice;
   final Set<RecGroup> _expanded = {};
-  static const _limit = 8;
 
   /// Catalogue order first, then chemical needs in the order they were added (same as sortNeeds on the web).
   List<String> _sorted(Content c, Iterable<String> keys) {
@@ -48,38 +47,53 @@ class _RecommendScreenState extends State<RecommendScreen> {
     _parse(c, text);
   }
 
-  Future<void> _pickChemical(Content c, String locale) async {
+  /// All needs and chemicals in one sheet; ticking adds a need as "must", unticking removes it.
+  Future<void> _pickNeeds(Content c, String locale) async {
     final s = context.s;
-    final picked = await showModalBottomSheet<String>(
+    void toggle(String key, bool on) => setState(() {
+          if (on) {
+            _needs = _sorted(c, [..._needs!, key]);
+          } else {
+            _needs = _needs!.where((x) => x != key).toList();
+            _nice = _nice!.where((x) => x != key).toList();
+          }
+        });
+    await showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (ctx) => DraggableScrollableSheet(
-        expand: false,
-        initialChildSize: 0.7,
-        maxChildSize: 0.95,
-        builder: (ctx, scroll) => ListView(controller: scroll, children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s2),
-            child: Text(s('recommend.chemTitle'), style: Theme.of(ctx).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
-          ),
-          for (final g in c.chemGroups) ...[
-            Padding(
-              padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, Space.s1),
-              child: Text(g.name.of(locale), style: Theme.of(ctx).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
-            ),
-            for (final ch in c.chemicals.where((ch) => ch.group == g.slug))
-              ListTile(
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setSheet) {
+          Widget tile(String key, String title) => CheckboxListTile(
                 dense: true,
-                title: Text(ch.name.of(locale)),
-                enabled: !_needs!.contains('${Content.chemPrefix}${ch.slug}'),
-                onTap: () => Navigator.pop(ctx, ch.slug),
+                value: _needs!.contains(key),
+                title: Text(title),
+                onChanged: (v) {
+                  toggle(key, v ?? false);
+                  setSheet(() {});
+                },
+              );
+          final head = Theme.of(ctx).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700);
+          return DraggableScrollableSheet(
+            expand: false,
+            initialChildSize: 0.75,
+            maxChildSize: 0.95,
+            builder: (ctx, scroll) => ListView(controller: scroll, children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s2),
+                child: Text(s('recommend.addNeed'), style: Theme.of(ctx).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
               ),
-          ],
-        ]),
+              for (final n in c.needs) tile(n.key, n.label.of(locale)),
+              Padding(padding: const EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, 0), child: Text(s('recommend.chemTitle'), style: Theme.of(ctx).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800))),
+              for (final g in c.chemGroups) ...[
+                Padding(padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, 0), child: Text(g.name.of(locale), style: head)),
+                for (final ch in c.chemicals.where((ch) => ch.group == g.slug)) tile('${Content.chemPrefix}${ch.slug}', ch.name.of(locale)),
+              ],
+            ]),
+          );
+        },
       ),
     );
-    if (picked != null && mounted) setState(() => _needs = _sorted(c, [..._needs!, '${Content.chemPrefix}$picked']));
   }
 
   void _parse(Content c, String text) {
@@ -121,11 +135,14 @@ class _RecommendScreenState extends State<RecommendScreen> {
         final nice = _nice!;
         final parsed = c.parseQuery(_ctrl.text);
         final results = c.recommend(needs, nice: nice);
-        var openWhy = 3;
         final groups = [(RecGroup.all, s('recommend.groupAll')), (RecGroup.grades, s('recommend.groupGrades')), (RecGroup.partial, s('recommend.groupPartial')), (RecGroup.conflict, s('recommend.groupConflict'))];
-        final firstGroup = results.isEmpty ? null : results.first.group;
         final compare = results.take(4).map((r) => r.slug).toList();
         String label(String k) => c.needLabel(k).of(locale);
+        String fitShort(String k, Fit? f) {
+          final lv = f?.name ?? 'none';
+          if (Content.isChemNeed(k)) return s('recommend.chemFit.$lv');
+          return s(k == 'no_drying' ? 'recommend.dryFit.$lv' : 'recommend.fitShort.$lv');
+        }
         final chemNeeds = needs.where(Content.isChemNeed).toList();
         Widget needChip(String key, String text) => FilterChip(
               label: Text(needs.contains(key) ? '$text · ${nice.contains(key) ? s('recommend.niceLabel') : s('recommend.mustLabel')}' : text),
@@ -193,138 +210,122 @@ class _RecommendScreenState extends State<RecommendScreen> {
               ),
             ]),
           ),
+          // Picked needs only; the full list opens in a sheet.
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Space.s4),
-            child: Text(s('recommend.needsHint'), style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-          ),
-          SizedBox(
-            height: 48,
-            child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: Space.s4, vertical: Space.s1), children: [
-              for (final n in c.needs)
-                Padding(
-                  padding: const EdgeInsets.only(right: Space.s2),
-                  child: needChip(n.key, n.label.of(locale)),
-                ),
+            child: Wrap(spacing: Space.s2, runSpacing: Space.s2, crossAxisAlignment: WrapCrossAlignment.center, children: [
+              if (needs.isNotEmpty) Text(s('recommend.picked'), style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+              for (final k in needs) needChip(k, label(k)),
+              ActionChip(avatar: const Icon(Icons.add, size: 18), label: Text(s('recommend.addNeed')), onPressed: () => _pickNeeds(c, locale)),
             ]),
           ),
-          SizedBox(
-            height: 48,
-            child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: Space.s4, vertical: Space.s1), children: [
-              for (final k in chemNeeds) Padding(padding: const EdgeInsets.only(right: Space.s2), child: needChip(k, label(k))),
-              ActionChip(
-                avatar: const Icon(Icons.science_outlined, size: 18),
-                label: Text(s('recommend.chemAdd')),
-                onPressed: () => _pickChemical(c, locale),
-              ),
-              if (needs.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.only(left: Space.s2),
-                  child: TextButton(
-                    onPressed: () => setState(() {
-                      _ctrl.clear();
-                      _needs = [];
-                      _nice = [];
-                    }),
-                    child: Text(s('recommend.clear')),
-                  ),
+          if (needs.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Space.s4),
+              child: Row(children: [
+                Expanded(child: Text(s('recommend.chipHelp'), style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant))),
+                TextButton(
+                  onPressed: () => setState(() {
+                    _ctrl.clear();
+                    _needs = [];
+                    _nice = [];
+                  }),
+                  child: Text(s('recommend.clear')),
                 ),
-            ]),
-          ),
+              ]),
+            ),
           if (needs.isEmpty)
             _Start(c: c, locale: locale, onPreset: (text) => setState(() => _setQuery(c, text)), onChemical: (slug) => setState(() => _needs = _sorted(c, [...needs, '${Content.chemPrefix}$slug'])))
+          else if (results.isEmpty)
+            Padding(padding: const EdgeInsets.all(Space.s8), child: Text(s('recommend.none'), textAlign: TextAlign.center))
           else ...[
             Padding(
               padding: const EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, Space.s2),
               child: Row(children: [
-                Expanded(child: Text('${s('recommend.results')} (${results.length})', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800))),
+                Expanded(child: Text(s('recommend.topTitle'), style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800))),
                 if (compare.length >= 2) FilledButton.tonal(onPressed: () => context.go('/compare?p=${compare.join(',')}'), child: Text(s('recommend.compareTop'))),
               ]),
             ),
-            if (c.unmatchedWords(_ctrl.text).isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s2),
-                child: Text(s('recommend.unknownWords', {'words': c.unmatchedWords(_ctrl.text).join(', ')}), style: theme.textTheme.bodySmall),
-              ),
-            for (final n in c.needs.where((n) => needs.contains(n.key) && n.caveat != null))
+            for (final (i, r) in results.take(3).indexed)
               Container(
-                margin: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s2),
-                padding: const EdgeInsets.all(Space.s3),
-                decoration: BoxDecoration(color: LightColors.warning.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(Radii.md)),
-                child: Text('${n.label.of(locale)}: ${n.caveat!.of(locale)}', style: theme.textTheme.bodySmall),
-              ),
-            if (chemNeeds.isNotEmpty && c.chemCaveat != null)
-              Container(
-                margin: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s2),
-                padding: const EdgeInsets.all(Space.s3),
-                decoration: BoxDecoration(color: LightColors.warning.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(Radii.md)),
-                child: Text('${s('recommend.chemTitle')}: ${c.chemCaveat!.of(locale)}', style: theme.textTheme.bodySmall),
-              ),
-            for (final (g, title) in groups)
-              if (results.any((r) => r.group == g))
-                ExpansionTile(
-                  initiallyExpanded: g == firstGroup || (g == RecGroup.grades && firstGroup == RecGroup.all),
-                  title: Text('$title (${results.where((r) => r.group == g).length})', style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
-                  children: [
-                    for (final r in results.where((r) => r.group == g).take(_expanded.contains(g) ? 1 << 20 : _limit))
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s2),
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(border: Border(bottom: BorderSide(color: theme.colorScheme.outline))),
-                          child: InkWell(
-                            borderRadius: BorderRadius.circular(Radii.md),
-                            onTap: () => context.go('/materials/${r.slug}'),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: Space.s3),
-                              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                PolymerBadge(polymer: c.polymer(r.slug)!, size: 46),
-                                const SizedBox(width: Space.s3),
-                                Expanded(
-                                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                    Text(c.polymer(r.slug)!.name.of(locale), style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
-                                    Text(s('recommend.metOf', {'met': r.met, 'total': needs.length}), style: theme.textTheme.labelSmall),
-                                    const SizedBox(height: Space.s1),
-                                    Wrap(spacing: 4, runSpacing: 4, children: [
-                                      for (final k in needs)
-                                        Pill('${r.fits[k] == null ? '–' : fitMark[r.fits[k]]} ${label(k)}', color: r.fits[k] == null ? theme.colorScheme.onSurfaceVariant : fitColor[r.fits[k]]!),
-                                    ]),
-                                    _Why(
-                                      c: c,
-                                      slug: r.slug,
-                                      needs: needs,
-                                      nice: nice,
-                                      label: label,
-                                      initiallyOpen: g == firstGroup && openWhy-- > 0,
-                                      fitColor: fitColor,
-                                      fitMark: fitMark,
-                                    ),
-                                  ]),
-                                ),
-                              ]),
-                            ),
-                          ),
+                margin: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s3),
+                padding: const EdgeInsets.fromLTRB(Space.s3, Space.s3, Space.s3, 0),
+                decoration: BoxDecoration(color: theme.colorScheme.surface, border: Border.all(color: theme.colorScheme.outline), borderRadius: BorderRadius.circular(Radii.md)),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  InkWell(
+                    onTap: () => context.go('/materials/${r.slug}'),
+                    child: Row(children: [
+                      PolymerBadge(polymer: c.polymer(r.slug)!, size: 42),
+                      const SizedBox(width: Space.s3),
+                      Expanded(
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text('0${i + 1}', style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.primary, fontWeight: FontWeight.w700)),
+                          Text(c.polymer(r.slug)!.name.of(locale), style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+                          Text(groups.firstWhere((g) => g.$1 == r.group).$2, style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                        ]),
+                      ),
+                    ]),
+                  ),
+                  const SizedBox(height: Space.s2),
+                  for (final k in needs)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 4),
+                      child: Row(children: [
+                        SizedBox(width: 20, child: Text(r.fits[k] == null ? '–' : fitMark[r.fits[k]]!, style: TextStyle(color: r.fits[k] == null ? theme.colorScheme.onSurfaceVariant : fitColor[r.fits[k]]))),
+                        Expanded(
+                          child: Text.rich(TextSpan(children: [
+                            TextSpan(text: label(k)),
+                            TextSpan(text: ' · ${fitShort(k, r.fits[k])}', style: TextStyle(color: theme.colorScheme.onSurfaceVariant)),
+                          ]), style: theme.textTheme.bodySmall),
                         ),
-                      ),
-                    if (!_expanded.contains(g) && results.where((r) => r.group == g).length > _limit)
-                      TextButton(
-                        onPressed: () => setState(() => _expanded.add(g)),
-                        child: Text(s('recommend.showMore', {'n': results.where((r) => r.group == g).length - _limit})),
-                      ),
-                  ],
-                ),
+                      ]),
+                    ),
+                  _Why(c: c, slug: r.slug, needs: needs, nice: nice, label: label, initiallyOpen: false, fitColor: fitColor, fitMark: fitMark),
+                ]),
+              ),
+            if (results.length > 3)
+              ExpansionTile(
+                title: Text('${s('recommend.othersTitle')} (${results.length - 3})', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+                children: [
+                  for (final r in results.skip(3).take(_expanded.isEmpty ? 20 : 1 << 20))
+                    ListTile(
+                      dense: true,
+                      onTap: () => context.go('/materials/${r.slug}'),
+                      title: Text.rich(TextSpan(children: [
+                        TextSpan(text: c.polymer(r.slug)!.abbreviation, style: const TextStyle(fontWeight: FontWeight.w700)),
+                        TextSpan(text: '  ${c.polymer(r.slug)!.name.of(locale)}', style: TextStyle(color: theme.colorScheme.onSurfaceVariant)),
+                      ])),
+                      subtitle: Wrap(spacing: 4, runSpacing: 4, children: [
+                        for (final k in needs)
+                          Pill('${r.fits[k] == null ? '–' : fitMark[r.fits[k]]} ${label(k)}', color: r.fits[k] == null ? theme.colorScheme.onSurfaceVariant : fitColor[r.fits[k]]!),
+                      ]),
+                    ),
+                  if (_expanded.isEmpty && results.length - 3 > 20)
+                    TextButton(onPressed: () => setState(() => _expanded.add(RecGroup.partial)), child: Text(s('recommend.showMore', {'n': results.length - 23}))),
+                ],
+              ),
           ],
           Container(
             margin: const EdgeInsets.all(Space.s4),
-            padding: const EdgeInsets.all(Space.s4),
             decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(Radii.md)),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(s('recommend.how'), style: const TextStyle(fontWeight: FontWeight.w800)),
-              const SizedBox(height: 4),
-              Text(s('recommend.howBody'), style: theme.textTheme.bodySmall),
-              const SizedBox(height: Space.s2),
-              Text(s('recommend.numericNote'), style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
-              const SizedBox(height: Space.s2),
-              Text(s('recommend.draft'), style: theme.textTheme.labelSmall),
-            ]),
+            child: ExpansionTile(
+              shape: const Border(),
+              collapsedShape: const Border(),
+              title: Text(s('recommend.notesTitle'), style: const TextStyle(fontWeight: FontWeight.w800)),
+              childrenPadding: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s4),
+              expandedCrossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final n in c.needs.where((n) => needs.contains(n.key) && n.caveat != null))
+                  Padding(padding: const EdgeInsets.only(bottom: Space.s2), child: Text('${n.label.of(locale)}: ${n.caveat!.of(locale)}', style: theme.textTheme.bodySmall)),
+                if (chemNeeds.isNotEmpty && c.chemCaveat != null)
+                  Padding(padding: const EdgeInsets.only(bottom: Space.s2), child: Text('${s('recommend.chemTitle')}: ${c.chemCaveat!.of(locale)}', style: theme.textTheme.bodySmall)),
+                Text(s('recommend.howBody'), style: theme.textTheme.bodySmall),
+                const SizedBox(height: Space.s2),
+                Text(s('recommend.numericNote'), style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
+                const SizedBox(height: Space.s2),
+                Text(s('recommend.draft'), style: theme.textTheme.labelSmall),
+              ],
+            ),
           ),
         ]);
       }),
