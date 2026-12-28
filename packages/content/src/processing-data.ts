@@ -12,7 +12,7 @@ import type { Bi, ReviewState } from './types';
  * - A sheet that fits a parent polymer and its type (PP and PP-H) is one constant used by both.
  * - Left out on purpose: Moldflow's PC shrinkage (the page prints 0.1-0.2 mm/mm, clearly a typo).
  */
-export const PROCESSING_CHECKED_ON = '2026-12-23';
+export const PROCESSING_CHECKED_ON = '2026-12-28';
 
 /** A range, or a single figure when only `min` or `max` / `typical` is printed. */
 export interface SheetValue {
@@ -114,6 +114,34 @@ const geon: ProcessingSheet = {
   melt: r(199, 207),
   mould: r(4, 49),
   drying: { need: 'if-damp', temp: r(49, 66), time: one(2) },
+};
+const elastollan: ProcessingSheet = {
+  kind: 'guide',
+  name: { en: 'Elastollan, all grades', tr: 'Elastollan, tüm tipler' },
+  publisher: 'BASF',
+  url: 'https://download.basf.com/p1/8a8081c57fd4b609017fd648bf3150e4/en/Elastollan%3Csup%3E%C2%AE%3Csup%3E_-_Thermoplastic_Polyurethane_Elastomers_%28TPU%29_-_Processing_Recommendations_Brochure_English.pdf',
+  melt: r(190, 235, '60–80 Shore A: 190–205 °C, 85–95 Shore A: 205–220 °C, harder: 215–235 °C', '60–80 Shore A: 190–205 °C, 85–95 Shore A: 205–220 °C, daha sert: 215–235 °C'),
+  mould: r(15, 70),
+  drying: { need: 'yes', temp: r(90, 100, '70–90 Shore A, dehumidified air; harder grades up to 120 °C', '70–90 Shore A, kuru hava; daha sert tiplerde en çok 120 °C'), time: r(3, 4), moisture: upTo(0.02) },
+};
+const topasUrl = 'https://topas.com/wp-content/uploads/2023/05/TOPAS_Product-Brochure.pdf';
+const teniteUrl = 'https://www.eastman.com/content/dam/eastman/corporate/en/literature/s/sptrs10303.pdf';
+const zytelHtn: ProcessingSheet = {
+  ...grade('', 'DuPont', 'https://protolabs.com/media/y2xh4wf5/zytel-htn-51g35hsl.pdf', {
+    melt: r(320, 330, 'Optimum: 325 °C', 'En uygun: 325 °C'),
+    mould: r(140, 160, 'Optimum: 150 °C', 'En uygun: 150 °C'),
+    drying: { need: 'yes', temp: one(100), time: r(6, 8), moisture: upTo(0.1) },
+    shrinkage: r(0.2, 0.9, '0.2–0.3 along flow, 0.9 across', 'Akışa paralel 0,2–0,3, dik 0,9'),
+  }),
+  name: { en: 'Zytel HTN 51G35HSL (PA6T/XT, 35% glass fibre)', tr: 'Zytel HTN 51G35HSL (PA6T/XT, %35 cam elyaf)' },
+};
+const polyntBmc: ProcessingSheet = {
+  ...grade('', 'Polynt', 'https://polynt.com/wp-content/uploads/tds/BMC_580_EN.PDF', { mould: r(140, 160), shrinkage: one(0.3, 'ISO 2577', 'ISO 2577') }),
+  name: { en: 'BMC 580 (natural fibre)', tr: 'BMC 580 (doğal elyaf)' },
+};
+const polyntBmcGlass: ProcessingSheet = {
+  ...grade('', 'Polynt', 'https://polynt.com/wp-content/uploads/tds/BMC_A_1000-22_EN.PDF', { mould: r(140, 160), shrinkage: one(0.1, 'ISO 2577', 'ISO 2577') }),
+  name: { en: 'BMC A 1000/22 (22% glass fibre)', tr: 'BMC A 1000/22 (%22 cam elyaf)' },
 };
 
 export const PROCESSING_DATA: ProcessingData[] = [
@@ -352,6 +380,15 @@ export const PROCESSING_DATA: ProcessingData[] = [
       drying: { need: 'yes', temp: one(40), time: one(4), moisture: upTo(0.025) },
       shrinkage: r(0.3, 0.5),
     }),
+    {
+      kind: 'guide',
+      name: { en: 'Ingeo 3001D, start-up settings', tr: 'Ingeo 3001D, başlangıç ayarları' },
+      publisher: 'NatureWorks',
+      url: 'https://natureworksllc.com/getContentAsset/65678305-5cfe-4bc2-99bd-4ae066d803aa/53ffd608-340f-457b-b656-6b8cc0000bd4/TechnicalDataSheet_3001D_injection-molding.pdf?language=en',
+      melt: one(200, 'Up to 232 °C for thin walls', 'İnce cidarda 232 °C’ye kadar'),
+      mould: one(25),
+      shrinkage: r(0.3, 0.5),
+    },
   ]),
   data('eva', [chase('EVA', 'EVA', { melt: r(149, 204), mould: r(10, 21), drying: { need: 'yes', temp: r(49, 66), time: one(3), moisture: upTo(0.05) }, shrinkage: r(0.2, 0.7) })]),
   data('pom-c', [hostaform]),
@@ -376,6 +413,15 @@ export const PROCESSING_DATA: ProcessingData[] = [
       drying: { need: 'if-damp', temp: r(80, 90), time: r(4, 6, 'If the bag was open for more than 2 h', 'Torba 2 saatten uzun açık kaldıysa') },
       shrinkage: r(0.9, 1.1, '1.1 along flow, 0.9 across, ISO 294-4', 'Akışa paralel 1,1, dik 0,9; ISO 294-4'),
     }),
+    {
+      kind: 'guide',
+      name: { en: 'Rilsan BMN grades', tr: 'Rilsan BMN tipleri' },
+      publisher: 'Arkema',
+      url: 'https://hpp.arkema.com/en/product-families/rilsan-polyamide-11-resins/processing-guidelines/',
+      melt: r(210, 240, 'Barrel temperature; nozzle 230 °C', 'Kovan sıcaklığı; meme 230 °C'),
+      mould: r(30, 40, 'Without glass fibre', 'Cam elyafsız'),
+      drying: { need: 'if-damp', temp: r(80, 90), time: r(4, 8) },
+    },
   ]),
   data('pa612', [
     grade('VESTAMID D16, D18', 'Evonik', 'https://products.evonik.com/assets/32/28/VESTAMID_Processing_EN_EN_243228.pdf', {
@@ -392,7 +438,7 @@ export const PROCESSING_DATA: ProcessingData[] = [
     }),
     chase('PA46, unreinforced', 'PA46, takviyesiz', { melt: r(310, 321), mould: r(79, 121), drying: { need: 'yes', temp: one(82), time: r(2, 4), moisture: upTo(0.05) }, shrinkage: r(1.9, 2.1) }),
   ]),
-  data('ppa', [chase('PPA, unreinforced', 'PPA, takviyesiz', { melt: r(321, 343), mould: r(79, 177), drying: { need: 'yes', temp: one(121), time: r(3, 4), moisture: upTo(0.15) }, shrinkage: r(1, 2.1) })]),
+  data('ppa', [zytelHtn, chase('PPA, unreinforced', 'PPA, takviyesiz', { melt: r(321, 343), mould: r(79, 177), drying: { need: 'yes', temp: one(121), time: r(3, 4), moisture: upTo(0.15) }, shrinkage: r(1, 2.1) })]),
   data('pc-abs', [
     grade('Bayblend T65 XF', 'Covestro', 'https://protolabs.com/media/k3ej31tv/bayblend-t65-xf.pdf', {
       melt: r(240, 270),
@@ -404,10 +450,22 @@ export const PROCESSING_DATA: ProcessingData[] = [
     chase('PC/ABS, unreinforced', 'PC/ABS, takviyesiz', { melt: r(229, 260), mould: r(49, 71), drying: { need: 'yes', temp: r(60, 80), time: r(4, 6), moisture: upTo(0.05) }, shrinkage: r(0.4, 0.6) }),
   ]),
   data('pc-pbt', [
+    grade('XENOY 5220U', 'SABIC', 'https://quickparts.com/wp-content/uploads/2023/04/XENOY%E2%84%A2-Resin-5220U-Americas.pdf', {
+      melt: r(260, 275),
+      mould: r(65, 90),
+      drying: { need: 'yes', temp: one(110), time: r(4, 6), moisture: upTo(0.02) },
+      shrinkage: r(0.8, 1.1, 'SABIC method', 'SABIC yöntemi'),
+    }),
     moldflow('PC+PBT', '987AD723-99D0-4D56-9EE7-A703419C1C17', { melt: r(250, 280), mould: r(40, 85), drying: { need: 'yes', temp: r(110, 135), time: one(4) } }),
     chase('PC/polyester', 'PC/polyester', { melt: r(241, 249), mould: r(27, 82), drying: { need: 'yes', temp: one(121), time: r(4, 5), moisture: upTo(0.03) }, shrinkage: r(1.3, 1.5) }),
   ]),
   data('mppe', [
+    grade('NORYL 731S', 'SABIC', 'https://protolabs.com/media/55plxdm1/noryl-731s.pdf', {
+      melt: r(280, 310),
+      mould: r(70, 95),
+      drying: { need: 'yes', temp: r(105, 110), time: r(2, 4) },
+      shrinkage: r(0.5, 0.7, 'Along flow, 3.2 mm', 'Akışa paralel, 3,2 mm'),
+    }),
     moldflow('PPE/PPO', '05EAE953-C5EF-4945-BD71-B7F6C270E42D', { melt: r(240, 320), mould: r(60, 105), drying: { need: 'yes', temp: one(100), time: r(2, 4) } }),
     chase('Modified PPO, unreinforced', 'Modifiye PPO, takviyesiz', {
       melt: r(282, 321),
@@ -493,15 +551,7 @@ export const PROCESSING_DATA: ProcessingData[] = [
     }),
   ]),
   data('tpu', [
-    {
-      kind: 'guide',
-      name: { en: 'Elastollan, all grades', tr: 'Elastollan, tüm tipler' },
-      publisher: 'BASF',
-      url: 'https://download.basf.com/p1/8a8081c57fd4b609017fd648bf3150e4/en/Elastollan%3Csup%3E%C2%AE%3Csup%3E_-_Thermoplastic_Polyurethane_Elastomers_%28TPU%29_-_Processing_Recommendations_Brochure_English.pdf',
-      melt: r(190, 235, '60–80 Shore A: 190–205 °C, 85–95 Shore A: 205–220 °C, harder: 215–235 °C', '60–80 Shore A: 190–205 °C, 85–95 Shore A: 205–220 °C, daha sert: 215–235 °C'),
-      mould: r(15, 70),
-      drying: { need: 'yes', temp: r(90, 100, '70–90 Shore A, dehumidified air; harder grades up to 120 °C', '70–90 Shore A, kuru hava; daha sert tiplerde en çok 120 °C'), time: r(3, 4), moisture: upTo(0.02) },
-    },
+    elastollan,
     chase('TPU', 'TPU', {
       melt: r(188, 210),
       mould: r(21, 71),
@@ -509,7 +559,14 @@ export const PROCESSING_DATA: ProcessingData[] = [
       shrinkage: r(0.8, 2.5),
     }),
   ]),
-  data('tpe', [chase('TPE-S (styrenic)', 'TPE-S (stirenik)', { melt: r(204, 249), mould: r(4, 66), drying: { need: 'yes', temp: one(66), time: r(2, 4), moisture: upTo(0.1) }, shrinkage: r(0.8, 1.5) })]),
+  data('tpe', [
+    grade('THERMOLAST K TF6ADN', 'KRAIBURG TPE', 'https://pdb.kraiburg-tpe.com/?cid=1245', {
+      melt: r(180, 200, 'Barrel temperature; at most 235 °C', 'Kovan sıcaklığı; en çok 235 °C'),
+      mould: r(25, 40),
+      drying: { need: 'if-damp', temp: one(60), time: r(2, 4) },
+    }),
+    chase('TPE-S (styrenic)', 'TPE-S (stirenik)', { melt: r(204, 249), mould: r(4, 66), drying: { need: 'yes', temp: one(66), time: r(2, 4), moisture: upTo(0.1) }, shrinkage: r(0.8, 1.5) }),
+  ]),
   data('tpv', [
     grade('Santoprene 201-73', 'Celanese', 'https://quickparts.com/wp-content/uploads/2023/04/santoprene%C2%AE201-73-gb.pdf', {
       melt: r(175, 230),
@@ -520,9 +577,388 @@ export const PROCESSING_DATA: ProcessingData[] = [
   ]),
   data('tpo', [chase('TPO', 'TPO', { melt: r(199, 232), mould: r(16, 49), drying: { need: 'yes', temp: r(66, 82), time: r(1, 2), moisture: upTo(0.15) }, shrinkage: r(0.8, 1.6) })]),
   data('tpc', [
-    grade('Hytrel 5526', 'DuPont', 'https://sushengpolymer.com/media/pdf/lqiyf6_Hytrel-5526.pdf', { shrinkage: one(1.4, 'Along and across flow, ISO 294-4', 'Akışa paralel ve dik, ISO 294-4') }),
+    grade('Hytrel 5526', 'DuPont', 'https://dupont.materialdatacenter.com/links/processing/Hytrel.pdf', {
+      melt: r(220, 250, 'Optimum: 230 °C', 'En uygun: 230 °C'),
+      mould: one(45),
+      drying: { need: 'yes', temp: one(100, 'Dehumidified air', 'Kuru hava'), time: r(2, 3), moisture: upTo(0.1) },
+      shrinkage: one(1.4, '3.2 mm, ASTM D955', '3,2 mm, ASTM D955'),
+    }),
     chase('TPC (COPE)', 'TPC (COPE)', { melt: r(210, 241), mould: r(20, 41), drying: { need: 'yes', temp: r(88, 99), time: r(3, 4), moisture: upTo(0.02) }, shrinkage: r(1.3, 1.7) }),
   ]),
+
+  // Third batch: the remaining mouldable materials with a readable source.
+  data('pe', [chasePe]),
+  data('mdpe', [chasePe]),
+  data('pmp', [
+    grade('TPX RT18', 'Mitsui Chemicals', 'https://ap.mitsuichemicals.com/sites/default/files/media/document/2018/tpx_e.pdf', {
+      melt: r(270, 300, 'For all TPX grades', 'Tüm TPX tipleri için'),
+      mould: r(20, 60),
+      drying: { need: 'no' },
+      shrinkage: r(1.3, 1.6, '1.6 along flow, 1.3 across, 2 mm', 'Akışa paralel 1,6, dik 1,3; 2 mm'),
+    }),
+  ]),
+  data('coc', [
+    grade('TOPAS 5013, 6013', 'TOPAS Advanced Polymers', topasUrl, {
+      melt: r(240, 300),
+      drying: { need: 'if-damp', temp: one(80, 'Over 100 °C for 4–6 h when high surface quality is needed', 'Yüksek yüzey kalitesi için 100 °C üstünde 4–6 sa') },
+      shrinkage: r(0.4, 0.7),
+    }),
+    grade('TOPAS 8007', 'TOPAS Advanced Polymers', `${topasUrl}#8007`, {
+      melt: r(190, 250),
+      drying: { need: 'if-damp', temp: upTo(60) },
+      shrinkage: r(0.1, 0.5),
+    }),
+  ]),
+  data('cop', [
+    grade('ZEONEX 480R', 'Zeon', 'https://sushengpolymer.com/plasmain/ufHyIv_ZEONEX-480R', {
+      melt: r(260, 290, 'Barrel temperature', 'Kovan sıcaklığı'),
+      mould: r(90, 135),
+      drying: { need: 'yes', temp: r(100, 110), time: r(4, 10) },
+    }),
+  ]),
+  data('sbc', [
+    grade('Styrolux 684D', 'INEOS Styrolution', 'https://sushengpolymer.com/media/pdf/Ocelsl_Styrolux-684D.pdf', { melt: r(180, 250), mould: r(30, 50), shrinkage: r(0.3, 1, 'ISO 294-4', 'ISO 294-4') }),
+  ]),
+  data('mbs', [
+    grade('Zylar 960', 'INEOS Styrolution', 'https://sushengpolymer.com/media/pdf/Od12pK_ZYLAR-960.pdf', {
+      melt: r(200, 240),
+      mould: r(30, 55),
+      drying: { need: 'yes', temp: one(65), time: one(2) },
+      shrinkage: r(0.2, 0.6, 'Along flow, ASTM D955 and ISO 294-4', 'Akışa paralel, ASTM D955 ve ISO 294-4'),
+    }),
+  ]),
+  data('mabs', [
+    grade('Terlux 2802', 'INEOS Styrolution', 'https://ineos-styrolution.com/Product/Terlux_Terlux-2802_SKU401500230853.html', {
+      melt: r(230, 260),
+      mould: r(50, 75),
+      drying: { need: 'yes', temp: one(70), time: one(2) },
+      shrinkage: r(0.4, 0.7),
+    }),
+  ]),
+  data('sma', [
+    grade('XIRAN SM200', 'Polyscope', 'https://sushengpolymer.com/media/pdf/a1wnal_XIRAN-SM200.pdf', {
+      melt: r(245, 275, 'Nozzle temperature; melt below 285 °C', 'Meme sıcaklığı; eriyik 285 °C altında'),
+      drying: { need: 'yes', temp: r(80, 90), time: r(2, 3) },
+      shrinkage: r(0.25, 0.61, '0.25 along flow, 0.61 across', 'Akışa paralel 0,25, dik 0,61'),
+    }),
+  ]),
+  data('pmma-hi', [
+    grade('PLEXIGLAS Resist zk6BR', 'Evonik', 'https://sushengpolymer.com/media/pdf/XBX1SH_Plexiglas-Resist-zk6BR.pdf', {
+      melt: r(220, 260),
+      mould: r(50, 70),
+      drying: { need: 'yes', temp: upTo(85), time: r(2, 3) },
+    }),
+  ]),
+  data('ca', [
+    grade('Tenite Acetate', 'Eastman', `${teniteUrl}#acetate`, {
+      melt: r(175, 250, 'Barrel temperature: soft flow S3 to hard flow H4', 'Kovan sıcaklığı: yumuşak S3 tipinden sert H4 tipine'),
+      mould: r(25, 85, 'Soft flow S3 to hard flow H4', 'Yumuşak S3 tipinden sert H4 tipine'),
+      drying: { need: 'yes', temp: r(65, 85, 'Soft flows: about 55 °C', 'Yumuşak tipler: yaklaşık 55 °C'), time: r(2.5, 3.5, 'Longer after long storage', 'Uzun depolamadan sonra daha uzun') },
+    }),
+  ]),
+  data('cab', [
+    grade('Tenite Butyrate', 'Eastman', `${teniteUrl}#butyrate`, {
+      melt: r(175, 250, 'Barrel temperature: soft flow S3 to hard flow H4', 'Kovan sıcaklığı: yumuşak S3 tipinden sert H4 tipine'),
+      mould: r(25, 85, 'Soft flow S3 to hard flow H4', 'Yumuşak S3 tipinden sert H4 tipine'),
+      drying: { need: 'yes', temp: r(65, 85, 'Soft flows: about 55 °C', 'Yumuşak tipler: yaklaşık 55 °C'), time: r(2, 3, 'Longer after long storage', 'Uzun depolamadan sonra daha uzun') },
+    }),
+  ]),
+  data('cp', [
+    grade('Tenite Propionate', 'Eastman', `${teniteUrl}#propionate`, {
+      melt: r(195, 245, 'Barrel temperature: medium flow M to hard flow H4', 'Kovan sıcaklığı: orta M tipinden sert H4 tipine'),
+      mould: r(40, 75, 'Medium flow M to hard flow H4', 'Orta M tipinden sert H4 tipine'),
+      drying: { need: 'yes', temp: r(65, 85), time: r(2, 3, 'Longer after long storage', 'Uzun depolamadan sonra daha uzun') },
+    }),
+  ]),
+  data('sps', [
+    {
+      ...grade('', 'Idemitsu', 'https://www.sushengpolymer.com/plasmain/R4KtLS_XAREC-S131', {
+        melt: r(280, 310),
+        mould: r(50, 80),
+        drying: { need: 'yes', temp: one(120), time: r(3, 5) },
+        shrinkage: r(0.1, 0.8, '0.10–0.40 along flow, 0.30–0.80 across', 'Akışa paralel 0,10–0,40, dik 0,30–0,80'),
+      }),
+      name: { en: 'XAREC S131 (30% glass fibre)', tr: 'XAREC S131 (%30 cam elyaf)' },
+    },
+  ]),
+  data('ionomer', [grade('Surlyn 8940', 'DuPont', 'https://sushengpolymer.com/media/pdf/GLGOFH_Surlyn-8940-E.pdf', { melt: r(185, 285) })]),
+  data('pbs', [
+    grade('BioPBS FZ71', 'PTT MCC Biochem', 'https://www.pttmcc.com/file_upload/tds/TDS-FZ71PM_PB.pdf', {
+      melt: r(180, 200, 'Barrel temperature; nozzle 190 °C', 'Kovan sıcaklığı; meme 190 °C'),
+      mould: r(25, 40),
+      drying: { need: 'if-damp', temp: one(80), time: { min: 5, note: { en: 'Not needed for an unopened bag', tr: 'Açılmamış torbada gerekmez' } }, moisture: upTo(0.1) },
+      shrinkage: one(1.4),
+    }),
+  ]),
+  data('pha', [
+    grade('Mirel P1004', 'Metabolix', 'https://www.lookpolymers.com/pdf/Metabolix-Mirel-P1004-Injection-Molding-Grade-PHA-Bioplastic.pdf', {
+      melt: r(160, 165),
+      mould: r(55, 65),
+      drying: { need: 'yes', temp: one(80), time: r(2, 4) },
+      shrinkage: r(1.25, 1.55, 'ASTM D955', 'ASTM D955'),
+    }),
+    {
+      kind: 'guide',
+      name: { en: 'PHA, general', tr: 'PHA, genel' },
+      publisher: 'Plastics Technology',
+      url: 'https://ptonline.com/articles/how-to-optimize-injection-molding-of-pha-and-phapla-blends',
+      melt: r(155, 180, 'Nozzle temperature; breaks down quickly above 204 °C', 'Meme sıcaklığı; 204 °C üstünde hızla bozunur'),
+      mould: r(40, 60),
+      drying: { need: 'yes', temp: upTo(80), time: one(4), moisture: upTo(0.04) },
+    },
+  ]),
+  data('pa610', [
+    grade('Ultramid S3K Balance', 'BASF', 'https://sushengpolymer.com/media/pdf/eMAdRh_Ultramid-S3K-Balance.pdf', {
+      melt: r(250, 270),
+      mould: r(40, 60),
+      shrinkage: r(1.6, 1.9, '1.6 along flow, 1.9 across, ISO 294-4', 'Akışa paralel 1,6, dik 1,9; ISO 294-4'),
+    }),
+  ]),
+  data('pa6-66', [
+    grade('Ultramid C3U', 'BASF', 'https://download.basf.com/p1/8a8081c57fd4b609017fd632ff877f8a/en/ULTRAMID%253Csup%253E%25C2%25AE%253Csup%253E_C3U', {
+      melt: r(250, 270, 'Flame-retardant, unfilled grade', 'Alev geciktiricili, dolgusuz tip'),
+      mould: r(60, 80),
+      shrinkage: r(1.25, 1.27, '1.25 along flow, 1.27 across, ISO 294-4', 'Akışa paralel 1,25, dik 1,27; ISO 294-4'),
+    }),
+  ]),
+  data('pa6t', [zytelHtn]),
+  data('pa9t', [
+    {
+      kind: 'guide',
+      name: { en: 'Genestar PA9T', tr: 'Genestar PA9T' },
+      publisher: 'Kuraray',
+      url: 'https://www.genestar.kuraray.com/en/molding/pdf/ta112.pdf',
+      melt: r(310, 345),
+      mould: { min: 140 },
+      drying: { need: 'yes', temp: one(120, 'At most 140 °C', 'En çok 140 °C'), time: one(5), moisture: upTo(0.1) },
+    },
+  ]),
+  data('pa4t', [
+    {
+      ...grade('', 'Envalior', 'https://plasticsfinder.envalior.com/api/document/proc/ForTii%C2%AE%20T11/RPC5u10YK/en', {
+        melt: r(330, 340),
+        mould: r(80, 150, 'Recommended: 140 °C', 'Önerilen: 140 °C'),
+        drying: { need: 'yes', temp: one(100), time: r(2, 8, 'Depends on moisture: 2 h at 0.1–0.2%, 4–8 h at 0.2–0.5%', 'Neme bağlı: %0,1–0,2’de 2 sa, %0,2–0,5’te 4–8 sa'), moisture: upTo(0.05) },
+      }),
+      name: { en: 'ForTii T11 (30% glass fibre)', tr: 'ForTii T11 (%30 cam elyaf)' },
+    },
+  ]),
+  data('pa-mxd6', [
+    {
+      ...grade('', 'Solvay', 'https://www.solvay.com/sites/g/files/srpend221/files/2018-11/Ixef-PARA-Processing-Guide_EN-v2.2_0.pdf', {
+        melt: one(280),
+        mould: { min: 120 },
+        drying: { need: 'if-damp', temp: one(80), time: one(12, 'Only when moisture is above 0.3%', 'Yalnızca nem %0,3’ün üstündeyse'), moisture: upTo(0.3) },
+      }),
+      name: { en: 'Ixef grades (30–60% glass fibre)', tr: 'Ixef tipleri (%30–60 cam elyaf)' },
+    },
+  ]),
+  data('pa-amorphous', [
+    grade('Grilamid TR 55', 'EMS-Grivory', 'https://protolabs.com/media/whjjw5ch/grilamid-tr55.pdf', { shrinkage: r(0.6, 0.7, '0.60 along flow, 0.70 across, ISO 294-4', 'Akışa paralel 0,60, dik 0,70; ISO 294-4') }),
+  ]),
+  data('ptt', [
+    grade('Sorona 3301', 'DuPont', 'https://sushengpolymer.com/media/pdf/HwbmSY_Sorona-3301-NC010.pdf', { shrinkage: r(1.3, 1.4, '1.3 along flow, 1.4 across, ISO 294-4', 'Akışa paralel 1,3, dik 1,4; ISO 294-4') }),
+  ]),
+  data('pct', [
+    {
+      ...grade('', 'Celanese', 'https://sushengpolymer.com/media/pdf/wSzChq_Thermx-CG033.pdf', {
+        melt: r(295, 310),
+        mould: r(80, 120),
+        drying: { need: 'yes', temp: one(95), time: r(4, 6) },
+        shrinkage: r(0.2, 0.8, '0.2 along flow, 0.8 across, ISO 294-4', 'Akışa paralel 0,2, dik 0,8; ISO 294-4'),
+      }),
+      name: { en: 'Thermx CG033 (30% glass fibre)', tr: 'Thermx CG033 (%30 cam elyaf)' },
+    },
+  ]),
+  data('par', [
+    grade('U-Polymer U-100', 'Unitika', 'https://sushengpolymer.com/media/pdf/TcEpwB_U-polymer-U-100.pdf', {
+      melt: one(360, 'Nozzle temperature', 'Meme sıcaklığı'),
+      mould: r(130, 140),
+      drying: { need: 'yes', temp: r(120, 140), time: r(6, 8) },
+      shrinkage: one(0.8, 'Along flow, 3 mm, ASTM D955', 'Akışa paralel, 3 mm, ASTM D955'),
+    }),
+  ]),
+  data('pk', [
+    grade('POKETONE M330A', 'Hyosung', 'https://www.hyosungchemical.com/upload/board/20231010/ded9e847-7053-4dc5-93a6-0ae782d03543.pdf', {
+      melt: r(235, 250),
+      mould: r(40, 80),
+      drying: { need: 'yes', temp: one(80), time: r(3, 4), moisture: upTo(0.2) },
+      shrinkage: r(1.6, 1.8, '3 mm', '3 mm'),
+    }),
+  ]),
+  data('pc-ht', [
+    grade('Apec 1895', 'Covestro', 'https://solutions.covestro.com/en/products/apec/apec-1895_000000000081567191', {
+      melt: one(335),
+      mould: r(120, 140),
+      drying: { need: 'yes', temp: one(130, 'Dry-air dryer', 'Kuru hava kurutucusu'), time: r(2, 3), moisture: upTo(0.02) },
+      shrinkage: one(0.85, 'Along and across flow, 2 mm plate', 'Akışa paralel ve dik, 2 mm plaka'),
+    }),
+  ]),
+  data('pc-si', [
+    grade('LEXAN EXL9330', 'SABIC', 'https://protolabs.com/media/jvuecwq5/lexan-exl9330.pdf', {
+      melt: r(255, 315),
+      mould: r(70, 95),
+      drying: { need: 'yes', temp: one(120), time: r(3, 4), moisture: upTo(0.02) },
+      shrinkage: r(0.4, 0.8, 'Along and across flow, 3.2 mm', 'Akışa paralel ve dik, 3,2 mm'),
+    }),
+  ]),
+  data('pc-asa', [
+    grade('GELOY XP4034', 'SABIC', 'https://static.datasheets.com/doc/5328576-saudi-basic-industries-xp4034-ds.pdf', {
+      melt: r(260, 275),
+      mould: r(55, 70),
+      drying: { need: 'yes', temp: r(95, 105), time: r(3, 4), moisture: upTo(0.04) },
+      shrinkage: r(0.5, 0.7, 'Along and across flow, 3.2 mm', 'Akışa paralel ve dik, 3,2 mm'),
+    }),
+  ]),
+  data('pc-pet', [
+    {
+      ...grade('', 'Covestro', 'https://solutions.covestro.com/en/products/makroblend/makroblend-ut235-m_000000000082070150', {
+        melt: r(260, 280, 'Standard: 270 °C', 'Standart: 270 °C'),
+        mould: r(70, 80),
+        drying: { need: 'yes', temp: one(110, 'Dry-air dryer', 'Kuru hava kurutucusu'), time: r(2, 4), moisture: upTo(0.01) },
+        shrinkage: r(0.33, 0.61, '0.33 at 650 bar; 0.50 along and 0.61 across flow at 350 bar', '650 bar’da 0,33; 350 bar’da akışa paralel 0,50, dik 0,61'),
+      }),
+      name: { en: 'Makroblend UT235 M (15% mineral)', tr: 'Makroblend UT235 M (%15 mineral)' },
+    },
+  ]),
+  data('abs-pa', [
+    grade('Terblend N NM-19XP', 'INEOS Styrolution', 'https://www.ineos-styrolution.com/Product/Terblend_Terblend-N-NM-19XP_SKU401600170789.html', {
+      melt: r(240, 270),
+      mould: r(60, 80),
+      drying: { need: 'yes', temp: r(80, 90), time: r(4, 8) },
+      shrinkage: one(0.7, 'Along flow', 'Akışa paralel'),
+    }),
+  ]),
+  data('ppe-pa', [
+    {
+      ...grade('', 'SABIC', 'https://sushengpolymer.com/media/pdf/NvpTdi_NORYL-GTX-GTX830-resin.pdf', {
+        melt: r(282, 304),
+        mould: r(77, 121),
+        drying: { need: 'yes', temp: r(93, 107), time: r(3, 4), moisture: upTo(0.07) },
+        shrinkage: r(0.2, 0.85, '0.20–0.30 along flow, 0.65–0.85 across, 3.2 mm', 'Akışa paralel 0,20–0,30, dik 0,65–0,85; 3,2 mm'),
+      }),
+      name: { en: 'NORYL GTX830 (30% glass fibre)', tr: 'NORYL GTX830 (%30 cam elyaf)' },
+    },
+  ]),
+  data('pbt-asa', [
+    {
+      ...grade('', 'BASF', 'https://download.basf.com/p1/8a8081c57fd4b609017fd63eed0b0726/en/ULTRADUR%25C2%25AE_S4090_G6', {
+        melt: r(250, 275, 'Optimum: 270 °C', 'En uygun: 270 °C'),
+        mould: r(60, 100, 'Optimum: 80 °C', 'En uygun: 80 °C'),
+        drying: { need: 'yes', temp: r(80, 120), time: one(4), moisture: upTo(0.04) },
+        shrinkage: r(0.29, 0.75, '0.29 along flow, 0.75 across, ISO 294-4', 'Akışa paralel 0,29, dik 0,75; ISO 294-4'),
+      }),
+      name: { en: 'Ultradur S 4090 G6 (PBT+ASA+PET, 30% glass fibre)', tr: 'Ultradur S 4090 G6 (PBT+ASA+PET, %30 cam elyaf)' },
+    },
+  ]),
+  data('pekk', [
+    grade('KEPSTAN 6002', 'Arkema', 'https://hpp.arkema.com/assets/arkema/TDS_KEPSTAN%C2%AE%206002_en_WW.pdf', {
+      melt: one(330, 'Nozzle temperature', 'Meme sıcaklığı'),
+      mould: r(80, 120, 'Always below Tg', 'Her durumda Tg altında'),
+      drying: { need: 'yes', temp: one(120), time: r(6, 8) },
+    }),
+    grade('KEPSTAN 8003', 'Arkema', 'https://hpp.arkema.com/assets/arkema/TDS_KEPSTAN%C2%AE%208003_en_WW.pdf', {
+      melt: one(385, 'Nozzle temperature', 'Meme sıcaklığı'),
+      mould: r(220, 240),
+      drying: { need: 'yes', temp: one(150), time: r(3, 4) },
+    }),
+  ]),
+  data('pai', [
+    grade('Torlon 4203L', 'Solvay', 'https://sushengpolymer.com/media/pdf/9trCt3_Torlon-4203L.pdf', {
+      melt: one(371, 'Nozzle temperature', 'Meme sıcaklığı'),
+      mould: r(199, 216),
+      drying: { need: 'yes', temp: one(177), time: one(3), moisture: upTo(0.05) },
+      shrinkage: r(0.6, 0.85, 'Along flow, ASTM D955', 'Akışa paralel, ASTM D955'),
+    }),
+  ]),
+  data('etfe', [
+    grade('Fluon ETFE', 'AGC', 'https://agcce.com/wp-content/uploads/2023/10/FluonETFE.pdf', {
+      melt: r(290, 320, 'Nozzle temperature, unfilled grades', 'Meme sıcaklığı, dolgusuz tipler'),
+      mould: r(60, 120),
+      drying: { need: 'no' },
+      shrinkage: r(1.5, 4.5, '1.5–2.0 along flow, 3.5–4.5 across', 'Akışa paralel 1,5–2,0, dik 3,5–4,5'),
+    }),
+  ]),
+  data('ectfe', [
+    grade('Halar ECTFE', 'Solvay', 'https://www.lesker.com/polymer-coatings/pdf/Halar_ECTFE_Design_and_Processing_Guide_EN_v2.8.pdf', {
+      melt: r(255, 265, 'Nozzle temperature; never above 287 °C', 'Meme sıcaklığı; 287 °C’nin üstüne çıkma'),
+      mould: r(100, 110, '90–150 °C for good surfaces', 'İyi yüzey için 90–150 °C'),
+      drying: { need: 'no' },
+    }),
+  ]),
+  data('pfa', [
+    grade('Hyflon PFA M640', 'Solvay', 'https://www.nevicolor.it/prodotti/ricerca-polimero/solvay/hyflon-pfamfa/documenti/hyflon-pfa-processing-guide.pdf', {
+      melt: one(380, 'Not above 400 °C', '400 °C’nin üstüne çıkma'),
+      mould: r(200, 240),
+      drying: { need: 'no' },
+      shrinkage: r(4.39, 4.83, 'Falls as pressure rises', 'Basınç arttıkça azalır'),
+    }),
+  ]),
+  data('peba', [
+    grade('Pebax 5533 SP 01', 'Arkema', 'https://hpp.arkema.com/assets/arkema/TDS_PEBAX%C2%AE%205533%20SP%2001_en_WW.pdf', {
+      melt: r(210, 270, 'Recommended: 240 °C', 'Önerilen: 240 °C'),
+      mould: r(20, 60),
+      drying: { need: 'if-damp', temp: r(65, 75), time: r(4, 6, 'If the bag was open for more than 2 h', 'Torba 2 saatten uzun açık kaldıysa') },
+      shrinkage: r(0.8, 1, '0.8 along flow, 1.0 across', 'Akışa paralel 0,8, dik 1,0'),
+    }),
+  ]),
+  data('tpsiv', [
+    grade('TPSiV 4000-60A', 'Multibase', 'https://sushengpolymer.com/plasmain/4ctuSG_TPSiV-4000-60A/', {
+      melt: one(190),
+      mould: r(20, 40),
+      drying: { need: 'yes', temp: r(65, 80), time: r(2, 4) },
+      shrinkage: r(1, 3),
+    }),
+  ]),
+  data('tpu-es', [elastollan]),
+  data('tpu-et', [elastollan]),
+  data('phenolic', [
+    {
+      ...grade('', 'Hexion', 'https://www.gluespec.com/Materials/SpecSheet/70681205-e2ec-464d-89fd-9c0b1db6fcbd', {
+        melt: r(80, 100, 'Injection moulding', 'Enjeksiyon kalıplama'),
+        mould: r(160, 190),
+        shrinkage: r(0.45, 0.85, '0.85 injection, 0.45 compression, ISO 2577', 'Enjeksiyon 0,85, basınçlı kalıplama 0,45; ISO 2577'),
+      }),
+      name: { en: 'Bakelite PF 31 (organic filler)', tr: 'Bakelite PF 31 (organik dolgulu)' },
+    },
+  ], 'thermoset-moulding'),
+  data('mf', [
+    grade('MELOPAS MF 152.7', 'Raschig', 'https://www.raschig.de/downloads/buk/tdb/TDB%20-%20Melopas%20MF%20152-7.pdf', {
+      shrinkage: r(0.5, 1.3, '0.8–1.3 injection, 0.5–1.0 compression, ISO 2577', 'Enjeksiyon 0,8–1,3, basınçlı kalıplama 0,5–1,0; ISO 2577'),
+    }),
+  ], 'thermoset-moulding'),
+  data('uf', [
+    grade('Urochem 162', 'BI-QEM', 'https://knowde.com/stores/bi-qem/products/urochem-moulding-compound-162', { shrinkage: r(0.6, 0.8, 'Compression moulding, ISO 2577', 'Basınçlı kalıplama, ISO 2577') }),
+  ], 'thermoset-moulding'),
+  data('unsaturated-polyester', [polyntBmcGlass, polyntBmc], 'thermoset-moulding'),
+  data('bmc', [polyntBmcGlass, polyntBmc], 'thermoset-moulding'),
+  data('smc', [
+    {
+      ...grade('', 'Polynt', 'https://polynt.com/wp-content/uploads/tds/SMC_4200_R23_EN.PDF', { mould: r(140, 160), shrinkage: one(0.1, 'ISO 2577', 'ISO 2577') }),
+      name: { en: 'SMC 4200 R23 (polyester, 23% glass fibre)', tr: 'SMC 4200 R23 (polyester, %23 cam elyaf)' },
+    },
+  ], 'thermoset-moulding'),
+  data('vinyl-ester', [
+    {
+      ...grade('', 'Polynt', 'https://polynt.com/wp-content/uploads/tds/SMC_VE_3700_EN.PDF', { mould: r(140, 160), shrinkage: one(0, 'ISO 2577', 'ISO 2577') }),
+      name: { en: 'SMC VE 3700 (sheet compound, 25% glass fibre)', tr: 'SMC VE 3700 (levha bileşik, %25 cam elyaf)' },
+    },
+  ], 'thermoset-moulding'),
+  data('dap', [
+    {
+      ...grade('', 'Cosmic Plastics', 'https://files.elfsightcdn.com/ed815d9f-fbd1-40b2-b741-a91f91476f52/d838c599-6fa0-470b-a12e-08d08a8e6232.pdf', { mould: r(135, 190), shrinkage: r(0.1, 0.4) }),
+      name: { en: 'Cosmic DAP D72/6120F (glass fibre)', tr: 'Cosmic DAP D72/6120F (cam elyaf)' },
+    },
+  ], 'thermoset-moulding'),
+  data('lsr', [
+    {
+      kind: 'guide',
+      name: { en: 'ELASTOSIL LR', tr: 'ELASTOSIL LR' },
+      publisher: 'Wacker',
+      url: 'https://www.wacker.com/h/en-us/medias/6709-EN.pdf',
+      mould: r(150, 200, 'Curing temperature; post-cure often 4 h at 200 °C', 'Kürlenme sıcaklığı; son kürleme çoğunlukla 200 °C’de 4 sa'),
+    },
+  ], 'thermoset-moulding'),
 ];
 
 export const getProcessingData = (slug: string) => PROCESSING_DATA.find((p) => p.slug === slug);
