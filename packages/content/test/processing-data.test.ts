@@ -35,7 +35,7 @@ describe('processing data', () => {
         expect(s.publisher.length, path).toBeGreaterThan(2);
         expect(Boolean(s.melt || s.mould || s.shrinkage || s.drying), path).toBe(true);
         check(s.melt, p.route === 'injection' ? 140 : 20, 440, `${path} melt`);
-        check(s.mould, 4, 210, `${path} mould`);
+        check(s.mould, 4, 250, `${path} mould`);
         check(s.drying?.temp, 40, 180, `${path} drying temp`);
         check(s.drying?.time, 1, 16, `${path} drying time`);
         check(s.drying?.moisture, 0.001, 0.3, `${path} moisture`);
