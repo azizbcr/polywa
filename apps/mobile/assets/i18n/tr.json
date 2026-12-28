@@ -1426,7 +1426,22 @@
     },
     "openTable": "Tabloyu aç",
     "processingLink": "İşleme değerleri",
-    "sourcesTitle": "Veriler nereden geliyor"
+    "sourcesTitle": "Veriler nereden geliyor",
+    "picked": "Aradıkların",
+    "addNeed": "İhtiyaç ekle",
+    "closeNeeds": "Listeyi kapat",
+    "chipHelp": "Dokun: şart → tercih → çıkar",
+    "startOr": "Ya da hazır bir başlangıç seç",
+    "topTitle": "En uygun adaylar",
+    "othersTitle": "Diğer adaylar",
+    "details": "Gerekçe ve kaynaklar",
+    "notesTitle": "Bilmen gerekenler",
+    "fitShort": {
+      "strong": "Uygun",
+      "grades": "Doğru grade ile uygun",
+      "weak": "Zayıf",
+      "none": "Bilgi yok"
+    }
   },
   "compareMobile": {
     "pick": "2 ile 4 arasında polimer seç.",

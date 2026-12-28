@@ -1426,7 +1426,22 @@
     },
     "openTable": "Open the table",
     "processingLink": "Processing values",
-    "sourcesTitle": "Where the data comes from"
+    "sourcesTitle": "Where the data comes from",
+    "picked": "What you need",
+    "addNeed": "Add a need",
+    "closeNeeds": "Close list",
+    "chipHelp": "Tap: must → nice-to-have → remove",
+    "startOr": "Or start from a common case",
+    "topTitle": "Best candidates",
+    "othersTitle": "Other candidates",
+    "details": "Reasons and sources",
+    "notesTitle": "Good to know",
+    "fitShort": {
+      "strong": "Fits",
+      "grades": "Fits with the right grade",
+      "weak": "Weak",
+      "none": "No information"
+    }
   },
   "compareMobile": {
     "pick": "Pick 2 to 4 polymers.",
