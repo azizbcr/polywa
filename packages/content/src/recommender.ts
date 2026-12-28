@@ -2,6 +2,8 @@ import type { Bi, FitLevel, RecommenderNeed } from './types';
 import { POLYMER_OVERVIEWS } from './polymers';
 import { POLYMER_INDEX } from './polymer-index';
 import { deriveFits } from './recommender-derive';
+import { PROCESSING_DATA } from './processing-data';
+import { CHEMICALS, RESISTANCE_SOURCES, isRoomTemp, resistanceFor, resistanceVerdict } from './chemical-resistance';
 
 /**
  * Material recommender, qualitative edition (draft).
@@ -81,6 +83,15 @@ export const RECOMMENDER_NEEDS: RecommenderNeed[] = [
     caveat: {
       en: 'Means an established mechanical recycling stream exists for the family. Whether a part is recycled depends on local collection, colour, fillers and multi-material design.',
       tr: 'Aile için yerleşik bir mekanik geri dönüşüm akışı olduğunu anlatır. Parçanın gerçekten geri dönüşmesi yerel toplamaya, renge, dolgulara ve çok malzemeli tasarıma bağlıdır.',
+    },
+  },
+  {
+    key: 'no_drying',
+    label: { en: 'No pre-drying needed', tr: 'Kurutmasız işleme' },
+    keywords: ['kurutma', 'kurutmasız', 'kurutmasiz', 'kurutmadan', 'nem almadan', 'drying', 'no drying', 'without drying', 'pre-dry'],
+    caveat: {
+      en: 'From the processing data sheets in the library: what each manufacturer or guide says about drying before moulding. Stored or damp material may still need drying.',
+      tr: 'Kütüphanedeki işleme föylerinden: her üretici veya rehberin kalıplama öncesi kurutma için söylediği. Açıkta bekleyen veya nemlenen malzeme yine de kurutma isteyebilir.',
     },
   },
 ];
@@ -223,8 +234,13 @@ const GRADE_HINTS: Record<string, Record<string, GradeHint>> = {
 
 export interface FitReason {
   level: FitLevel;
-  /** curated: editor's assessment; overview: read from the polymer overview; family: rule for the polymer class. */
-  source: 'curated' | 'overview' | 'family';
+  /**
+   * curated: editor's assessment; overview: read from the polymer overview; family: rule for the polymer class;
+   * table: a published table in the library (processing data sheets, chemical resistance tables).
+   */
+  source: 'curated' | 'overview' | 'family' | 'table';
+  /** Library page that holds the table rows behind a 'table' reason. */
+  link?: string;
   /** Overview lines that support (or qualify) the level. May be empty for curated fits. */
   why: Bi<string>[];
   hint?: GradeHint;
@@ -268,6 +284,25 @@ for (const [slug, r] of Object.entries(reasons)) {
   }
 }
 
+// Drying before moulding, as the processing data sheets in the library state it (one line per sheet, never merged).
+const DRYING_TEXT: Record<'yes' | 'if-damp' | 'no', Bi<string>> = {
+  yes: { en: 'drying required', tr: 'kurutma gerekir' },
+  'if-damp': { en: 'dry only if damp', tr: 'yalnızca nemlenmişse kurutulur' },
+  no: { en: 'no drying needed', tr: 'kurutma gerekmez' },
+};
+for (const d of PROCESSING_DATA) {
+  if (d.route !== 'injection') continue;
+  const sheets = d.sheets.filter((sh) => sh.drying);
+  if (!sheets.length) continue;
+  const needs = new Set(sheets.map((sh) => sh.drying!.need));
+  const level: FitLevel = needs.size === 1 && needs.has('no') ? 'strong' : needs.has('yes') && !needs.has('no') ? 'weak' : 'grades';
+  const why = sheets.map((sh) => ({
+    en: `${sh.publisher} (${sh.name.en}): ${DRYING_TEXT[sh.drying!.need].en}`,
+    tr: `${sh.publisher} (${sh.name.tr}): ${DRYING_TEXT[sh.drying!.need].tr}`,
+  }));
+  (reasons[d.slug] ??= {}).no_drying = { level, source: 'table', why, link: `/polymers/${d.slug}#values` };
+}
+
 /** Why each polymer fits (or not) each need: level, where the statement comes from, supporting overview lines, grade hint. */
 export const POLYMER_FIT_REASONS: Readonly<Record<string, Readonly<Record<string, FitReason>>>> = reasons;
 
@@ -275,6 +310,91 @@ export const POLYMER_FIT_REASONS: Readonly<Record<string, Readonly<Record<string
 export const POLYMER_FITS: Readonly<FitMap> = Object.fromEntries(
   Object.entries(reasons).map(([slug, r]) => [slug, Object.fromEntries(Object.entries(r).map(([k, v]) => [k, v.level]))]),
 );
+
+/* ---------- Chemical environment needs ("chem:<chemical slug>") ---------- */
+
+export const CHEM_PREFIX = 'chem:';
+export const isChemNeed = (k: string) => k.startsWith(CHEM_PREFIX);
+const chemOf = (k: string) => CHEMICALS.find((c) => `${CHEM_PREFIX}${c.slug}` === k);
+
+const VERDICT_FIT = { resistant: 'strong', limited: 'grades', depends: 'grades', not: 'weak' } as const;
+const LEVEL_TEXT: Record<'resistant' | 'limited' | 'not', Bi<string>> = {
+  resistant: { en: 'resistant', tr: 'dayanıklı' },
+  limited: { en: 'limited', tr: 'sınırlı' },
+  not: { en: 'not resistant', tr: 'dayanıksız' },
+};
+const publisherOf = (id: string) => RESISTANCE_SOURCES.find((x) => x.id === id)?.publisher ?? id;
+
+type ResistanceLevel = 'resistant' | 'limited' | 'not';
+/** Compact chemical fits for the mobile app: level + each source's own rating line (`who`, level). */
+export interface ChemRow { level: FitLevel; rows: [who: string, level: ResistanceLevel][] }
+const rowCache = new Map<string, Record<string, ChemRow>>();
+export function chemRows(chemical: string): Readonly<Record<string, ChemRow>> {
+  const hit = rowCache.get(chemical);
+  if (hit) return hit;
+  const out: Record<string, ChemRow> = {};
+  const c = CHEMICALS.find((x) => x.slug === chemical);
+  if (c) {
+    for (const p of POLYMER_INDEX) {
+      const recs = resistanceFor(p.slug, c.slug).filter(isRoomTemp);
+      const v = resistanceVerdict(recs);
+      if (v === 'none') continue;
+      const rows = new Map<string, [string, ResistanceLevel]>();
+      for (const r of recs) {
+        const who = `${publisherOf(r.source)}${r.polymer !== p.slug ? ` (${r.polymer.toUpperCase()})` : ''}${r.concentration ? `, ${r.concentration}` : ''}`;
+        rows.set(`${who}|${r.level}`, [who, r.level]);
+      }
+      out[p.slug] = { level: VERDICT_FIT[v], rows: [...rows.values()].slice(0, 4) };
+    }
+  }
+  rowCache.set(chemical, out);
+  return out;
+}
+
+/**
+ * Fit of every polymer in the index to one chemical in the resistance tables, at room temperature: the shared level
+ * of the published ratings, or 'grades' (shown as "limited / depends") when they are limited or disagree. Each reason
+ * line is one source's own rating, never averaged.
+ */
+const chemCache = new Map<string, Record<string, FitReason>>();
+export function chemReasons(chemical: string): Readonly<Record<string, FitReason>> {
+  const hit = chemCache.get(chemical);
+  if (hit) return hit;
+  const out: Record<string, FitReason> = {};
+  for (const [slug, r] of Object.entries(chemRows(chemical))) {
+    out[slug] = {
+      level: r.level,
+      source: 'table',
+      why: r.rows.map(([who, lv]) => ({ en: `${who}: ${LEVEL_TEXT[lv].en}`, tr: `${who}: ${LEVEL_TEXT[lv].tr}` })),
+      link: `/chemical-resistance?p=${slug}&c=${chemical}`,
+    };
+  }
+  chemCache.set(chemical, out);
+  return out;
+}
+
+/** Label of any need key, including chemical needs ("Aseton dayanımı"). */
+export function needLabel(key: string): Bi<string> {
+  const c = chemOf(key);
+  if (c) {
+    const short = (s: string) => s.split(' (')[0]!;
+    return { en: `Resistance to ${short(c.name.en).toLowerCase()}`, tr: `${short(c.name.tr)} dayanımı` };
+  }
+  return RECOMMENDER_NEEDS.find((n) => n.key === key)?.label ?? { en: key, tr: key };
+}
+
+export const CHEM_CAVEAT: Bi<string> = {
+  en: 'Chemical needs use the published resistance tables in the library, at room temperature. Ratings depend on concentration, temperature, stress and exposure time: check the table and test the part.',
+  tr: 'Kimyasal ihtiyaçlar kütüphanedeki yayımlanmış dayanım tablolarından, oda sıcaklığı için okunur. Sonuç derişime, sıcaklığa, gerilmeye ve temas süresine bağlıdır: tabloya bakın ve parçayı test edin.',
+};
+
+/** Fit of one polymer to one need key (static or chemical). */
+export const fitFor = (slug: string, need: string): FitLevel | null =>
+  (isChemNeed(need) ? chemReasons(need.slice(CHEM_PREFIX.length))[slug]?.level : POLYMER_FITS[slug]?.[need]) ?? null;
+
+/** Reason behind one fit (static or chemical). */
+export const reasonFor = (slug: string, need: string): FitReason | undefined =>
+  isChemNeed(need) ? chemReasons(need.slice(CHEM_PREFIX.length))[slug] : reasons[slug]?.[need];
 
 /** Polymers with hand-curated fits: the common families, listed first among equal matches. */
 export const CORE_POLYMERS: readonly string[] = Object.keys(curated).filter((s) => Object.keys(curated[s]!).some((k) => k !== 'high_flow'));
@@ -314,11 +434,10 @@ export function recommend(needs: string[], slugs: string[], nice: string[] = [])
   const mustSet = new Set(mustList);
   const out: (RecommendResult & { score: number })[] = [];
   for (const slug of slugs) {
-    const f = POLYMER_FITS[slug] ?? {};
     const row: Record<string, FitLevel | null> = {};
     let met = 0, strong = 0, weak = 0, mustMet = 0, mustStrong = 0, mustWeak = 0, score = 0;
     for (const n of needs) {
-      const lv = f[n] ?? null;
+      const lv = fitFor(slug, n);
       row[n] = lv;
       const m = mustSet.has(n);
       if (lv) score += W[lv] * (m ? 1 : 0.34);
@@ -340,7 +459,7 @@ export function recommend(needs: string[], slugs: string[], nice: string[] = [])
 export function tradeOffs(slug: string, needs: string[]): Bi<string>[] {
   const o = overviewBySlug.get(slug);
   if (!o) return [];
-  const shown = new Set(needs.flatMap((n) => (reasons[slug]?.[n]?.why ?? []).map((w) => w.en)));
+  const shown = new Set(needs.flatMap((n) => (reasonFor(slug, n)?.why ?? []).map((w) => w.en)));
   return o.limitations.en.map((en, i) => ({ en, tr: o.limitations.tr[i] ?? en })).filter((l) => !shown.has(l.en));
 }
 
@@ -387,12 +506,31 @@ const atWordStart = (t: string, k: string) => {
 };
 const hasAny = (t: string, words: string[]) => words.some((w) => atWordStart(t, norm(w)));
 
+/** Words that name each chemical: its names before any bracket, the bracketed everyday name, and its aliases. */
+const CHEM_STOP = new Set(['sulu', 'tuz', 'salt', 'distilled', 'aqueous']);
+export const CHEM_KEYWORDS: { slug: string; keywords: string[] }[] = CHEMICALS.map((c) => {
+  const words = new Set<string>();
+  for (const name of [c.name.tr, c.name.en]) {
+    words.add(name.split('(')[0]!.trim());
+    const inBrackets = /\(([^)]+)\)/.exec(name)?.[1];
+    for (const part of inBrackets?.split(/,\s*/) ?? []) if (!CHEM_STOP.has(norm(part))) words.add(part.trim());
+  }
+  for (const a of c.aliases ?? []) words.add(a);
+  const out = [...words].map(norm);
+  // Turkish consonant softening: "sülfürik asit" -> "sülfürik aside"
+  for (const w of [...out]) if (w.endsWith('asit')) out.push(`${w.slice(0, -1)}d`);
+  return { slug: c.slug, keywords: [...new Set(out)] };
+});
+
+/** Short chemical words (MEK, THF, IPA) must be whole words; longer ones may carry a suffix ("asetona"). */
+const chemHit = (t: string, k: string) => (k.length >= 4 ? atWordStart(t, k) : new RegExp(`(^|[^a-zçğöşü0-9])${k}($|[^a-zçğöşü0-9])`).test(t));
+
 export interface QueryTerm {
   need: string;
   /** The word or phrase of the query that produced the need. */
   term: string;
-  /** keyword: the word names the property; application: the word names a use (preset key). */
-  via: 'keyword' | string;
+  /** keyword: the word names the property; chemical: it names a chemical; otherwise the application preset key. */
+  via: 'keyword' | 'chemical' | string;
 }
 
 export interface ParsedQuery {
@@ -412,9 +550,11 @@ export interface ParsedQuery {
  * application words ("dişli", "motor altı", "konnektör") add the needs that use usually implies.
  */
 export function parseQuery(text: string): ParsedQuery {
-  const clauses = norm(text).split(/[,;.!?\n+/]|\b(?:ama|ancak|fakat|but|however)\b/);
+  // Explicit letter class: JS \b treats Turkish letters as non-word, so \bama\b would split "çamaşır".
+  const clauses = norm(text).split(/[,;.!?\n+/]|(?<![a-zçğöşü0-9])(?:ama|ancak|fakat|but|however)(?![a-zçğöşü0-9])/);
   const terms: QueryTerm[] = [];
   const must = new Set<string>(), nice = new Set<string>(), skip = new Set<string>();
+  const chemOrder: string[] = [];
   for (const c of clauses) {
     if (!c.trim()) continue;
     const found: QueryTerm[] = [];
@@ -426,11 +566,22 @@ export function parseQuery(text: string): ParsedQuery {
       const k = a.keywords.find((kw) => atWordStart(c, norm(kw)));
       if (k) for (const need of a.needs) if (!found.some((f) => f.need === need)) found.push({ need, term: k, via: a.key });
     }
+    const chemTerms: string[] = [];
+    for (const ck of CHEM_KEYWORDS) {
+      const k = ck.keywords.find((kw) => chemHit(c, kw));
+      if (!k) continue;
+      const key = `${CHEM_PREFIX}${ck.slug}`;
+      chemTerms.push(k);
+      if (!found.some((f) => f.need === key)) found.push({ need: key, term: k, via: 'chemical' });
+      if (!chemOrder.includes(key)) chemOrder.push(key);
+    }
+    // A named chemical is more precise than the general need its word also triggers ("benzin" -> petrol, not oil/fuel).
+    const kept = found.filter((f) => f.via !== 'keyword' || !chemTerms.some((ct) => ct.includes(norm(f.term))));
     const target = hasAny(c, SKIP_WORDS) ? skip : hasAny(c, NICE_WORDS) && !hasAny(c, MUST_WORDS) ? nice : must;
-    for (const f of found) target.add(f.need);
-    terms.push(...found);
+    for (const f of kept) target.add(f.need);
+    terms.push(...kept);
   }
-  const order = RECOMMENDER_NEEDS.map((n) => n.key);
+  const order = [...RECOMMENDER_NEEDS.map((n) => n.key), ...chemOrder];
   const needs = order.filter((k) => (must.has(k) || nice.has(k)) && !(skip.has(k) && !must.has(k)));
   return {
     needs,
@@ -468,6 +619,7 @@ export function unmatchedWords(text: string): string[] {
     ...MUST_WORDS,
     ...NICE_WORDS,
     ...SKIP_WORDS,
+    ...CHEM_KEYWORDS.flatMap((c) => c.keywords),
   ].map(norm);
   const words = norm(text).split(/[^a-zçğöşü0-9]+/).filter((w) => w.length >= 3);
   const used = (w: string, i: number, all: string[]) =>

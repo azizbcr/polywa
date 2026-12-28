@@ -10,3 +10,15 @@ export function Cite({ n, className = '' }: { n: number[]; className?: string })
     </sup>
   );
 }
+
+/** Text with inline markers like "Drips [2][3]": the markers become the same superscript links. */
+export function CitedText({ text }: { text: string }) {
+  const parts = text.split(/((?:\[\d\])+)/);
+  return (
+    <>
+      {parts.map((p, i) =>
+        /^\[\d\]/.test(p) ? <Cite key={i} n={[...p.matchAll(/\[(\d)\]/g)].map((m) => Number(m[1]))} /> : p,
+      )}
+    </>
+  );
+}

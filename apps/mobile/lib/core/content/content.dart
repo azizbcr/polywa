@@ -170,11 +170,36 @@ class FitReason {
         hint = j['hint'] == null ? null : Bi.from((j['hint'] as Map)['text']),
         hintSee = (j['hint'] as Map?)?['see'] as String?;
   final Fit level;
-  /// curated | overview | family
+  /// curated | overview | family | table
   final String source;
   final List<Bi> why;
   final Bi? hint;
   final String? hintSee;
+}
+
+/// A chemical of the resistance tables (same as CHEMICALS in packages/content), with its query keywords.
+class Chemical {
+  Chemical.fromJson(Map<String, dynamic> j)
+      : slug = j['slug'] as String,
+        group = j['group'] as String,
+        name = Bi.from(j['name']),
+        keywords = List<String>.from(j['keywords'] as List? ?? const []);
+  final String slug;
+  final String group;
+  final Bi name;
+  final List<String> keywords;
+  /// "Aseton" from "Aseton (propanon)".
+  Bi get short => Bi(name.en.split(' (').first, name.tr.split(' (').first);
+}
+
+/// Fit of a polymer to a chemical at room temperature (same as chemRows()): level + each source's own rating.
+class ChemFit {
+  ChemFit.fromJson(Map<String, dynamic> j)
+      : level = Fit.values.byName(j['level'] as String),
+        rows = [for (final r in j['rows'] as List) (who: (r as List)[0] as String, level: r[1] as String)];
+  final Fit level;
+  /// level: resistant | limited | not
+  final List<({String who, String level})> rows;
 }
 
 class AppPreset {
@@ -563,6 +588,13 @@ class Content {
         },
         presets = [for (final p in (j['presets'] as List? ?? const [])) AppPreset.fromJson(p as Map<String, dynamic>)],
         corePolymers = {...List<String>.from(j['corePolymers'] as List? ?? const [])},
+        chemGroups = [for (final g in (j['chemGroups'] as List? ?? const [])) (slug: g['slug'] as String, name: Bi.from(g['name']))],
+        chemicals = [for (final ch in (j['chemicals'] as List? ?? const [])) Chemical.fromJson(ch as Map<String, dynamic>)],
+        chemCaveat = j['chemCaveat'] == null ? null : Bi.from(j['chemCaveat']),
+        chemFits = {
+          for (final e in ((j['chemFits'] as Map<String, dynamic>?) ?? const {}).entries)
+            e.key: {for (final f in (e.value as Map<String, dynamic>).entries) f.key: ChemFit.fromJson(f.value as Map<String, dynamic>)},
+        },
         _mustWords = _words(j, 'must'),
         _niceWords = _words(j, 'nice'),
         _skipWords = _words(j, 'skip'),
@@ -609,6 +641,36 @@ class Content {
   final Map<String, Map<String, FitReason>> fitReasons;
   final List<AppPreset> presets;
   final Set<String> corePolymers;
+  final List<({String slug, Bi name})> chemGroups;
+  final List<Chemical> chemicals;
+  final Bi? chemCaveat;
+  /// chemical slug -> polymer slug -> fit.
+  final Map<String, Map<String, ChemFit>> chemFits;
+
+  static const chemPrefix = 'chem:';
+  static bool isChemNeed(String k) => k.startsWith(chemPrefix);
+  Chemical? chemOf(String k) => isChemNeed(k) ? chemicals.where((ch) => ch.slug == k.substring(chemPrefix.length)).firstOrNull : null;
+
+  /// Label of any need key, chemical needs included ("Aseton dayanımı"), same as needLabel().
+  Bi needLabel(String key) {
+    final ch = chemOf(key);
+    if (ch != null) return Bi('Resistance to ${ch.short.en.toLowerCase()}', '${ch.short.tr} dayanımı');
+    return needs.where((n) => n.key == key).firstOrNull?.label ?? Bi(key, key);
+  }
+
+  ChemFit? chemFit(String slug, String need) {
+    if (!isChemNeed(need)) return null;
+    return chemFits[need.substring(chemPrefix.length)]?[slug];
+  }
+
+  /// Fit of one polymer to one need key, static or chemical (same as fitFor()).
+  Fit? fitFor(String slug, String need) {
+    if (isChemNeed(need)) return chemFit(slug, need)?.level;
+    return fits[slug]?[need];
+  }
+
+  /// Short chemical words (MEK, THF) must be whole words; longer ones may carry a suffix ("asetona").
+  bool _chemHit(String t, String k) => k.length >= 4 ? _atWordStart(t, k) : RegExp('(^|[^a-zçğöşü0-9])${RegExp.escape(k)}(\$|[^a-zçğöşü0-9])').hasMatch(t);
   final List<String> _mustWords, _niceWords, _skipWords, _falseFriends;
   final Set<String> _stopwords;
   static List<String> _words(Map<String, dynamic> j, String k) => List<String>.from(((j['recommenderWords'] as Map?)?[k] as List?) ?? const []);
@@ -677,9 +739,11 @@ class Content {
   /// Same rules as parseQuery() in packages/content: clauses split at punctuation and "ama/but";
   /// "tercihen" makes a clause nice-to-have, "gerek yok" drops it, application words add their usual needs.
   ParsedQuery parseQuery(String text) {
-    final clauses = _norm(text).split(RegExp(r'[,;.!?\n+/]|\b(?:ama|ancak|fakat|but|however)\b'));
+    // Explicit letter class: \b treats Turkish letters as non-word, so \bama\b would split "çamaşır".
+    final clauses = _norm(text).split(RegExp(r'[,;.!?\n+/]|(?<![a-zçğöşü0-9])(?:ama|ancak|fakat|but|however)(?![a-zçğöşü0-9])'));
     final terms = <QueryTerm>[];
     final must = <String>{}, nice = <String>{}, skip = <String>{};
+    final chemOrder = <String>[];
     for (final c in clauses) {
       if (c.trim().isEmpty) continue;
       final found = <QueryTerm>[];
@@ -694,11 +758,22 @@ class Content {
           if (!found.any((f) => f.need == need)) found.add((need: need, term: k, via: a.key));
         }
       }
+      final chemTerms = <String>[];
+      for (final ch in chemicals) {
+        final k = ch.keywords.where((kw) => _chemHit(c, kw)).firstOrNull;
+        if (k == null) continue;
+        final key = '$chemPrefix${ch.slug}';
+        chemTerms.add(k);
+        if (!found.any((f) => f.need == key)) found.add((need: key, term: k, via: 'chemical'));
+        if (!chemOrder.contains(key)) chemOrder.add(key);
+      }
+      // A named chemical is more precise than the general need its word also triggers ("benzin" -> petrol, not oil/fuel).
+      final kept = found.where((f) => f.via != 'keyword' || !chemTerms.any((ct) => ct.contains(_norm(f.term)))).toList();
       final target = _hasAny(c, _skipWords) ? skip : (_hasAny(c, _niceWords) && !_hasAny(c, _mustWords) ? nice : must);
-      target.addAll(found.map((f) => f.need));
-      terms.addAll(found);
+      target.addAll(kept.map((f) => f.need));
+      terms.addAll(kept);
     }
-    final order = needs.map((n) => n.key).toList();
+    final order = [...needs.map((n) => n.key), ...chemOrder];
     final out = order.where((k) => (must.contains(k) || nice.contains(k)) && !(skip.contains(k) && !must.contains(k))).toList();
     final seen = <String>{};
     return ParsedQuery(
@@ -713,7 +788,7 @@ class Content {
 
   /// Same rules as unmatchedWords() in packages/content: words that matched no need and are not filler words.
   List<String> unmatchedWords(String text) {
-    final keys = [...needs.expand((n) => n.keywords), ...presets.expand((a) => a.keywords), ..._mustWords, ..._niceWords, ..._skipWords].map(_norm).toList();
+    final keys = [...needs.expand((n) => n.keywords), ...presets.expand((a) => a.keywords), ..._mustWords, ..._niceWords, ..._skipWords, ...chemicals.expand((ch) => ch.keywords)].map(_norm).toList();
     final words = _norm(text).split(RegExp('[^a-zçğöşü0-9]+')).where((w) => w.length >= 3).toList();
     bool used(int i) {
       final w = words[i];
@@ -742,12 +817,11 @@ class Content {
     const w = {Fit.strong: 3, Fit.grades: 2, Fit.weak: -3};
     final out = <RecResult>[];
     for (final p in polymers) {
-      final f = fits[p.slug] ?? const {};
       final row = <String, Fit?>{};
       var met = 0, strong = 0, weak = 0, mustMet = 0, mustStrong = 0, mustWeak = 0;
       var score = 0.0;
       for (final n in wanted) {
-        final lv = f[n];
+        final lv = fitFor(p.slug, n);
         row[n] = lv;
         final m = mustSet.contains(n);
         if (lv != null) score += w[lv]! * (m ? 1 : 0.34);

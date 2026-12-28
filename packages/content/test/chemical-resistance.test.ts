@@ -39,6 +39,17 @@ describe('chemical resistance', () => {
     expect(new Set(resistanceFor('pvc', 'acetone').map((r) => r.polymer))).toEqual(new Set(['pvc-u', 'pvc-p']));
     expect(new Set(resistanceFor('pom', 'acetone').map((r) => r.polymer))).toEqual(new Set(['pom-c', 'pom-h']));
   });
+  it('answers rubbers and epoxy from their sources', () => {
+    const v = (p: string, c: string) => resistanceVerdict(resistanceFor(p, c));
+    expect(v('nbr', 'petrol')).toBe('resistant');
+    expect(v('nbr', 'acetone')).toBe('not');
+    expect(v('epdm', 'petrol')).toBe('not');
+    expect(v('nr', 'toluene')).toBe('not');
+    expect(v('epoxy', 'acetone')).toBe('not');
+    expect(v('epoxy', 'sulfuric-acid')).toBe('depends');
+    // Listed by Trelleborg only as water at 80 °C.
+    expect(v('pur', 'water')).toBe('none');
+  });
   it('flags ratings that drop with heat', () => {
     expect(dropsWithHeat(resistanceFor('pp', 'nitric-acid'))).toBe(true);
     expect(dropsWithHeat(resistanceFor('pp', 'water'))).toBe(false);

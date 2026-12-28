@@ -13,6 +13,9 @@ generates. The SQL is run by hand in the Supabase SQL Editor after the migration
 - `property_batch_008.py` → `property_batch_008.sql` (2026-12-21): LLDPE, PUR, epoxy and other common polymers that had
   no values (thermoplastics, thermosets, composites, rubbers). Adds generic Tg/Tm rows from batch 001's Sigma-Aldrich
   table, so re-running batch 001 removes them: run batch 008 again afterwards.
+- `property_batch_009.py` → `property_batch_009.sql` (2026-12-28): specialist polymers that still had no values, plus a second
+  grade for some thin common ones (GPPS, HIPS, SBS, LDPE, EVA, polyester resin). Uses the builder of batch 008; every source was
+  read twice. Run after batch 008, and again after any re-run of batch 001.
 
 Rules: grade values stay on their grade; generic values only from sources that describe the polymer family;
 every value cites source URL and table; nothing is converted or rounded; ambiguous rows are listed as skipped

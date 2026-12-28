@@ -1367,14 +1367,81 @@
     "src": {
       "curated": "Editor's assessment",
       "overview": "From the polymer overview",
-      "family": "Polymer class rule"
+      "family": "Polymer class rule",
+      "table": "Sourced table"
     },
     "gradeHint": "Grade tip",
     "seeAlso": "See",
     "tradeOffs": "Things to check",
     "showMore": "Show {n} more",
     "sourceLink": "Source",
-    "noReason": "No reason sentence"
+    "noReason": "No reason sentence",
+    "readAsEmpty": "As you type, this shows which word I turned into which need.",
+    "statPolymers": "polymer families",
+    "statChemicals": "chemicals in the resistance tables",
+    "statProcessing": "polymers with processing sheets",
+    "groups": {
+      "mech": "Mechanical",
+      "env": "Heat and environment",
+      "func": "Function",
+      "proc": "Processing and cost"
+    },
+    "chemTitle": "Chemical environment",
+    "chemAdd": "Add a chemical…",
+    "chemHint": "From published resistance tables, at room temperature. You can also type it: \"resistant to acetone\".",
+    "clear": "Clear all",
+    "startTitle": "Start from a use",
+    "startLead": "Pick what the part is; I add its usual needs and list the candidates with reasons. Then narrow down by adding or removing needs.",
+    "firstCandidates": "First candidates",
+    "chemStartTitle": "By chemical environment",
+    "chemStartLead": "If the part will touch a chemical, pick it. Each candidate shows the rating from the source table and a link to it.",
+    "steps": {
+      "1": {
+        "title": "Type or pick",
+        "body": "Describe the need in your own words (\"under-hood, preferably low cost\") or pick needs and chemicals on the left. Each need can be a must or a nice-to-have."
+      },
+      "2": {
+        "title": "See the reason",
+        "body": "Each candidate says why it fits: the line from its overview, the editor's assessment or a sourced table row. Where it does not fit shows too."
+      },
+      "3": {
+        "title": "Compare and verify",
+        "body": "Open the first candidates side by side on the compare page, look at the sourced values, and make the final call with the grade's datasheet."
+      }
+    },
+    "matrixTitle": "At a glance",
+    "matrixLead": "The first {n} candidates, need by need. Details and reasons below.",
+    "matrixPolymer": "Polymer",
+    "chemFit": {
+      "strong": "Resistant",
+      "grades": "Limited or depends",
+      "weak": "Not resistant",
+      "none": "Not in the tables"
+    },
+    "dryFit": {
+      "strong": "No drying needed",
+      "grades": "Depends",
+      "weak": "Drying required",
+      "none": "No processing sheet"
+    },
+    "openTable": "Open the table",
+    "processingLink": "Processing values",
+    "sourcesTitle": "Where the data comes from",
+    "picked": "What you need",
+    "addNeed": "Add a need",
+    "closeNeeds": "Close list",
+    "chipHelp": "Tap: must → nice-to-have → remove",
+    "startOr": "Or start from a common case",
+    "topTitle": "Best candidates",
+    "othersTitle": "Other candidates",
+    "details": "Reasons and sources",
+    "notesTitle": "Good to know",
+    "fitShort": {
+      "strong": "Fits",
+      "grades": "Fits with the right grade",
+      "weak": "Weak",
+      "none": "No information"
+    }
   },
   "compareMobile": {
     "pick": "Pick 2 to 4 polymers.",
@@ -2830,7 +2897,7 @@
             "y": 2025,
             "m": 10,
             "label": "Quality engineer",
-            "body": "Four extrusion lines: lab, incoming QC, process monitoring; processes linked to IATF 16949."
+            "body": "Extrusion lines: lab, incoming QC, process monitoring; processes linked to IATF 16949."
           },
           {
             "y": 2026,

@@ -1,12 +1,30 @@
 'use client';
 import { useMemo, useState, type ReactNode } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { APPLICATION_PRESETS, EXAMPLE_QUERIES, NEED_PROPERTIES, POLYMER_FIT_REASONS, RECOMMENDER_NEEDS, parseQuery, recommend, tradeOffs, unmatchedWords, type FitLevel, type RecommendResult } from '@polywa/content';
+import {
+  APPLICATION_PRESETS,
+  CHEMICALS,
+  CHEMICAL_GROUPS,
+  CHEM_CAVEAT,
+  CHEM_PREFIX,
+  EXAMPLE_QUERIES,
+  NEED_PROPERTIES,
+  RECOMMENDER_NEEDS,
+  getProcessingData,
+  isChemNeed,
+  needLabel as needLabelOf,
+  parseQuery,
+  reasonFor,
+  recommend,
+  tradeOffs,
+  unmatchedWords,
+  type FitLevel,
+  type RecommendResult,
+} from '@polywa/content';
 import type { EvidenceItem } from '@/lib/content/evidence';
 import { Link } from '@/i18n/navigation';
 import { pick } from '@/lib/content/locale';
 import { Plaque } from '@/components/polymers/Plaque';
-import { IconRecommend } from '@/components/layout/Icons';
 import { Val } from '@/components/units/Val';
 
 export interface RecPolymer {
@@ -31,9 +49,19 @@ const STATUS_STYLE: Record<EvidenceItem['status'], string> = {
   disputed: 'text-danger',
 };
 
-const GROUP_LIMIT = 8;
+/** The needs, grouped the way an engineer reads a requirement sheet. */
+const NEED_GROUPS: { key: 'mech' | 'env' | 'func' | 'proc'; needs: string[] }[] = [
+  { key: 'mech', needs: ['impact', 'stiffness', 'wear', 'dimensional', 'flexibility'] },
+  { key: 'env', needs: ['heat', 'weathering', 'flame', 'chemical', 'oil_fuel', 'sterilization'] },
+  { key: 'func', needs: ['transparency', 'electrical', 'barrier', 'low_density', 'food_contact'] },
+  { key: 'proc', needs: ['high_flow', 'no_drying', 'low_cost', 'recyclable', 'bio'] },
+];
+/** Everyday chemicals offered as one-tap starters. */
+const STARTER_CHEMICALS = ['acetone', 'petrol', 'motor-oil', 'sulfuric-acid', 'sodium-hydroxide', 'sodium-hypochlorite', 'ethanol', 'sea-water'];
+
 const ORDER = RECOMMENDER_NEEDS.map((n) => n.key);
-const sortNeeds = (keys: string[]) => ORDER.filter((k) => keys.includes(k));
+/** Catalogue order for the fixed needs, then chemicals in the order they were added. */
+const sortNeeds = (keys: string[]) => [...ORDER.filter((k) => keys.includes(k)), ...keys.filter((k) => isChemNeed(k))];
 
 export function Recommender({ polymers, evidence = {}, initialQuery, initialNeeds = [] }: { polymers: RecPolymer[]; evidence?: Record<string, EvidenceItem[]>; initialQuery: string; initialNeeds?: string[] }) {
   const t = useTranslations('recommend');
@@ -44,15 +72,16 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
   const [needs, setNeeds] = useState<string[]>(() => sortNeeds([...new Set([...initialNeeds, ...parseQuery(initialQuery).needs])]));
   const [nice, setNice] = useState<string[]>(() => parseQuery(initialQuery).nice.filter((k) => !initialNeeds.includes(k)));
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
+  const [editing, setEditing] = useState(false);
   const parsed = useMemo(() => parseQuery(text), [text]);
   const bySlug = useMemo(() => new Map(polymers.map((p) => [p.slug, p])), [polymers]);
-  const results = useMemo(() => recommend(needs, polymers.map((p) => p.slug), nice), [needs, nice, polymers]);
-  const needLabel = (k: string) => {
-    const n = RECOMMENDER_NEEDS.find((x) => x.key === k);
-    return n ? pick(n.label, locale) : k;
-  };
+  const slugs = useMemo(() => polymers.map((p) => p.slug), [polymers]);
+  const results = useMemo(() => recommend(needs, slugs, nice), [needs, nice, slugs]);
+  const needLabel = (k: string) => pick(needLabelOf(k), locale);
+  /** Level words that fit the need: chemical ratings and drying advice read differently from family fits. */
+  const fitText = (k: string, lv: FitLevel | 'none') => (isChemNeed(k) ? t(`chemFit.${lv}`) : k === 'no_drying' ? t(`dryFit.${lv}`) : t(`fit.${lv}`));
 
-  const onText = (v: string) => {
+  const setQuery = (v: string) => {
     setText(v);
     const q = parseQuery(v);
     setNeeds(q.needs);
@@ -61,16 +90,22 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
     const url = new URL(window.location.href);
     if (v.trim()) url.searchParams.set('q', v);
     else url.searchParams.delete('q');
+    url.searchParams.delete('need');
     window.history.replaceState(null, '', url);
   };
-  // off -> must -> nice-to-have -> off
+  // off -> must -> nice to have -> off
   const cycle = (k: string) => {
     if (!needs.includes(k)) setNeeds((cur) => sortNeeds([...cur, k]));
     else if (!nice.includes(k)) setNice((cur) => [...cur, k]);
-    else {
-      setNeeds((cur) => cur.filter((x) => x !== k));
-      setNice((cur) => cur.filter((x) => x !== k));
-    }
+    else remove(k);
+  };
+  const remove = (k: string) => {
+    setNeeds((cur) => cur.filter((x) => x !== k));
+    setNice((cur) => cur.filter((x) => x !== k));
+  };
+  const addChemical = (slug: string) => {
+    const k = `${CHEM_PREFIX}${slug}`;
+    if (slug && !needs.includes(k)) setNeeds((cur) => sortNeeds([...cur, k]));
   };
 
   const groups: { key: RecommendResult['group']; title: string }[] = [
@@ -82,187 +117,323 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
   const compareSlugs = results.slice(0, 4).map((r) => r.slug);
   const wantedKeys = new Set(needs.flatMap((n) => NEED_PROPERTIES[n] ?? []));
   const evidenceFor = (slug: string) => (evidence[slug] ?? []).filter((e) => wantedKeys.has(e.key));
-  const caveats = RECOMMENDER_NEEDS.filter((n) => needs.includes(n.key) && n.caveat);
+  const caveats: { key: string; label: string; text: string }[] = [
+    ...RECOMMENDER_NEEDS.filter((n) => needs.includes(n.key) && n.caveat).map((n) => ({ key: n.key, label: pick(n.label, locale), text: pick(n.caveat!, locale) })),
+    ...(needs.some(isChemNeed) ? [{ key: 'chem', label: t('chemTitle'), text: pick(CHEM_CAVEAT, locale) }] : []),
+  ];
   const unknown = unmatchedWords(text);
   const presetLabel = (key: string) => APPLICATION_PRESETS.find((a) => a.key === key)?.label;
   // "How I read it": one chip per word of the query, with the needs it produced.
   const readAs = useMemo(() => {
     const m = new Map<string, { term: string; app?: string; needs: string[] }>();
     for (const x of parsed.terms) {
-      const e = m.get(x.term) ?? { term: x.term, app: x.via === 'keyword' ? undefined : x.via, needs: [] };
+      const e = m.get(x.term) ?? { term: x.term, app: x.via === 'keyword' || x.via === 'chemical' ? undefined : x.via, needs: [] };
       e.needs.push(x.need);
       m.set(x.term, e);
     }
     return [...m.values()];
   }, [parsed]);
-  let openWhy = 3; // reasons open for the first few candidates only
+  // Start screen: the first candidates of each use, computed live from the same matcher.
+  const presetPreview = useMemo(
+    () => APPLICATION_PRESETS.map((a) => ({ a, top: recommend(a.needs, slugs).slice(0, 3).map((r) => bySlug.get(r.slug)?.abbreviation ?? r.slug) })),
+    [slugs, bySlug],
+  );
+  const chemNeeds = needs.filter(isChemNeed);
+
+  const chip = (k: string) => {
+    const on = needs.includes(k);
+    const isNice = on && nice.includes(k);
+    return (
+      <button
+        key={k}
+        type="button"
+        aria-pressed={on}
+        onClick={() => cycle(k)}
+        className={`min-h-9 rounded-sm border px-2.5 py-1 text-left text-sm transition-colors ${
+          isNice ? 'border-dashed border-primary text-primary' : on ? 'border-ink bg-ink font-semibold text-paper dark:border-fg dark:bg-fg dark:text-bg' : 'border-border bg-surface text-fg hover:border-primary hover:text-primary'
+        }`}
+      >
+        {needLabel(k)}
+        {on && <span className="ml-1.5 text-xs font-normal opacity-80">{isNice ? t('niceLabel') : t('mustLabel')}</span>}
+      </button>
+    );
+  };
+
+  const fitShort = (k: string, lv: FitLevel | 'none') => (isChemNeed(k) ? t(`chemFit.${lv}`) : k === 'no_drying' ? t(`dryFit.${lv}`) : t(`fitShort.${lv}`));
+  const top = results.slice(0, 3);
+  const others = results.slice(3);
+  const groupTitle = (g: RecommendResult['group']) => groups.find((x) => x.key === g)?.title ?? '';
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[22rem_minmax(0,1fr)] lg:items-start">
-      {/* Input */}
-      <div className="min-w-0 space-y-4 lg:sticky lg:top-24">
-        <div className="rounded-xl bg-navy p-5 text-white ring-1 ring-inset ring-teal/30">
-          <label htmlFor="rec-q" className="text-sm font-semibold text-white/80">{t('inputLabel')}</label>
-          <textarea
-            id="rec-q"
-            rows={3}
-            value={text}
-            onChange={(e) => onText(e.target.value)}
-            placeholder={t('placeholder')}
-            className="mt-2 w-full resize-none rounded-lg bg-white/5 px-3.5 py-2.5 text-base text-white ring-1 ring-inset ring-white/15 placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-teal"
-          />
-          {readAs.length > 0 && (
-            <div className="mt-3">
-              <p className="text-xs font-semibold text-white/60">{t('readAs')}</p>
-              <ul className="mt-1.5 space-y-1 text-xs text-white/85">
+    <div className="mx-auto max-w-5xl space-y-8">
+      {/* Query band: type, and see what was understood */}
+      <section className="bg-navy text-white">
+        <div className="grid gap-6 p-5 sm:p-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:p-8">
+          <div className="min-w-0">
+            <label htmlFor="rec-q" className="font-display text-title font-bold">{t('inputLabel')}</label>
+            <textarea
+              id="rec-q"
+              rows={2}
+              value={text}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t('placeholder')}
+              className="mt-3 w-full resize-none rounded-sm bg-white/[0.06] px-4 py-3 text-lg text-white ring-1 ring-inset ring-white/20 placeholder:text-white/55 focus:outline-none focus:ring-2 focus:ring-teal"
+            />
+            <p className="mt-3 text-xs font-semibold text-white/70">{t('examples')}</p>
+            <div className="-mx-5 mt-1.5 flex gap-1.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
+              {EXAMPLE_QUERIES.slice(0, 4).map((q) => (
+                <button key={q.en} type="button" onClick={() => setQuery(pick(q, locale))} className="min-h-9 shrink-0 rounded-sm border border-white/25 px-2.5 py-1 text-left text-sm text-white/90 hover:border-white/60 hover:text-white">
+                  {pick(q, locale)}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="min-w-0 border-t border-white/15 pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
+            <p className="text-xs font-semibold text-white/70">{t('readAs')}</p>
+            {readAs.length > 0 ? (
+              <ul className="mt-2 space-y-1.5 text-sm text-white/90">
                 {readAs.map((r) => (
                   <li key={r.term} className="break-words">
                     <span className="rounded-sm bg-white/10 px-1.5 py-0.5 font-mono text-xs text-teal">{r.term}</span>
-                    {r.app && <span className="text-white/60"> ({pick(presetLabel(r.app)!, locale)})</span>}
+                    {r.app && <span className="text-white/65"> ({pick(presetLabel(r.app)!, locale)})</span>}
                     <span aria-hidden className="text-white/50"> → </span>
                     {r.needs.map((n) => `${needLabel(n)}${nice.includes(n) ? ` (${t('niceLabel')})` : ''}`).join(', ')}
                   </li>
                 ))}
               </ul>
-              {parsed.skipped.length > 0 && <p className="mt-1.5 text-xs text-white/60">{t('skipped', { needs: parsed.skipped.map(needLabel).join(', ') })}</p>}
-            </div>
-          )}
-          <p className="mt-3 text-xs font-semibold text-white/60">{t('examples')}</p>
-          <div className="-mx-5 mt-1.5 flex gap-1.5 overflow-x-auto px-5 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0">
-            {EXAMPLE_QUERIES.map((q) => (
-              <button key={q.en} type="button" onClick={() => onText(pick(q, locale))} className="shrink-0 rounded-sm border border-white/20 px-2.5 py-1 text-left text-xs text-white/85 hover:border-white/50 hover:text-white">
-                {pick(q, locale)}
-              </button>
-            ))}
+            ) : (
+              <p className="mt-2 text-sm text-white/65">{t('readAsEmpty')}</p>
+            )}
+            {parsed.skipped.length > 0 && <p className="mt-2 text-xs text-white/65">{t('skipped', { needs: parsed.skipped.map(needLabel).join(', ') })}</p>}
+            {unknown.length > 0 && <p className="mt-2 text-xs text-white/65">{t('unknownWords', { words: unknown.join(', ') })}</p>}
           </div>
         </div>
-        <div>
-          <h2 className="border-b border-fg/80 pb-2 font-display text-lg font-bold text-fg">{t('needsTitle')}</h2>
-          <p className="mt-2 text-xs text-fg-muted">{t('needsHint')}</p>
-          <div className="-mx-4 mt-3 flex gap-1.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] lg:mx-0 lg:flex-wrap lg:px-0">
-            {RECOMMENDER_NEEDS.map((n) => {
-              const on = needs.includes(n.key);
-              const isNice = on && nice.includes(n.key);
-              return (
-                <button
-                  key={n.key}
-                  type="button"
-                  aria-pressed={on}
-                  onClick={() => cycle(n.key)}
-                  className={`shrink-0 rounded-sm border px-3 py-1 text-sm transition-colors ${
-                    isNice ? 'border-dashed border-teal/60 text-teal' : on ? 'border-ink bg-ink font-semibold text-white dark:border-white dark:bg-white dark:text-ink' : 'border-border bg-surface text-fg hover:border-primary hover:text-primary'
-                  }`}
-                >
-                  {pick(n.label, locale)}
-                  {on && <span className="ml-1 text-xs font-normal opacity-75">{isNice ? t('niceLabel') : t('mustLabel')}</span>}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
+      </section>
 
-      {/* Results */}
-      <div className="min-w-0 space-y-5">
-        {needs.length === 0 ? (
-          <div className="flex flex-col items-start border-y border-border py-10 text-fg-muted">
-            <IconRecommend className="size-8 text-fg-muted" />
-            <p className="mt-3 max-w-md text-lg text-fg">{t('noNeeds')}</p>
-            {unknown.length > 0 && <p className="mt-2 max-w-sm text-sm">{t('unknownWords', { words: unknown.join(', ') })}</p>}
+      {/* Picked needs; the full list opens only on demand */}
+      <section aria-labelledby="rec-picked" className="space-y-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 id="rec-picked" className={needs.length ? 'mr-1 font-display text-lg font-bold text-fg' : 'sr-only'}>{t('picked')}</h2>
+          {needs.map(chip)}
+          <button
+            type="button"
+            aria-expanded={editing}
+            onClick={() => setEditing((v) => !v)}
+            className="min-h-9 rounded-sm border border-dashed border-border px-2.5 py-1 text-sm font-semibold text-primary hover:border-primary"
+          >
+            {editing ? t('closeNeeds') : `+ ${t('addNeed')}`}
+          </button>
+        </div>
+        {needs.length > 0 && (
+          <p className="flex flex-wrap items-center gap-x-3 text-xs text-fg-muted">
+            {t('chipHelp')}
+            <button type="button" onClick={() => setQuery('')} className="font-semibold text-primary hover:underline">{t('clear')}</button>
+          </p>
+        )}
+        {editing && (
+          <div className="grid gap-5 rounded-md border border-border bg-surface p-4 sm:grid-cols-2 lg:grid-cols-3">
+            {NEED_GROUPS.map((g) => (
+              <div key={g.key}>
+                <h3 className="text-xs font-semibold text-fg-muted">{t(`groups.${g.key}`)}</h3>
+                <div className="mt-2 flex flex-wrap gap-1.5">{g.needs.map(chip)}</div>
+              </div>
+            ))}
+            <div>
+              <h3 className="text-xs font-semibold text-fg-muted">{t('chemTitle')}</h3>
+              <label className="mt-2 block text-sm text-fg">
+                <span className="sr-only">{t('chemAdd')}</span>
+                <select value="" onChange={(e) => addChemical(e.target.value)} className="min-h-10 w-full rounded-sm border border-border bg-surface px-2.5 py-2 text-sm text-fg focus:border-primary focus:outline-none">
+                  <option value="">{t('chemAdd')}</option>
+                  {CHEMICAL_GROUPS.map((cg) => (
+                    <optgroup key={cg.slug} label={pick(cg.name, locale)}>
+                      {CHEMICALS.filter((c) => c.group === cg.slug).map((c) => (
+                        <option key={c.slug} value={c.slug} disabled={needs.includes(`${CHEM_PREFIX}${c.slug}`)}>{pick(c.name, locale)}</option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+              </label>
+              <p className="mt-1.5 text-xs text-fg-muted">{t('chemHint')}</p>
+            </div>
           </div>
-        ) : (
-          <>
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="font-display text-2xl font-bold text-fg">
-                {t('results')} <span className="text-fg-muted">({results.length})</span>
-              </h2>
+        )}
+      </section>
+
+      {needs.length === 0 ? (
+        <section aria-labelledby="rec-start" className="space-y-4">
+          <h2 id="rec-start" className="border-b-2 border-ink pb-2 font-display text-section font-bold text-fg dark:border-fg">{t('startOr')}</h2>
+          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {presetPreview.map(({ a, top: first }) => (
+              <li key={a.key}>
+                <button type="button" onClick={() => setQuery(pick(a.label, locale))} className="group flex h-full w-full flex-col rounded-md border border-border bg-surface p-4 text-left transition-colors hover:border-primary">
+                  <span className="font-display text-lg font-bold text-fg group-hover:text-primary">{pick(a.label, locale)}</span>
+                  <span className="mt-auto pt-2 text-xs text-fg-muted">
+                    {t('firstCandidates')}: <span className="font-mono font-semibold text-fg">{first.join(' · ')}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div>
+            <h3 className="font-semibold text-fg">{t('chemStartTitle')}</h3>
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {STARTER_CHEMICALS.map((slug) => {
+                const c = CHEMICALS.find((x) => x.slug === slug);
+                return c ? (
+                  <button key={slug} type="button" onClick={() => addChemical(slug)} className="min-h-9 rounded-sm border border-border bg-surface px-2.5 py-1 text-sm text-fg hover:border-primary hover:text-primary">
+                    {pick(c.name, locale).split(' (')[0]}
+                  </button>
+                ) : null;
+              })}
+            </div>
+          </div>
+        </section>
+      ) : results.length === 0 ? (
+        <p className="text-fg-muted">{t('none')}</p>
+      ) : (
+        <>
+          <section aria-labelledby="rec-top" className="space-y-4">
+            <div className="flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-2 dark:border-fg">
+              <h2 id="rec-top" className="font-display text-section font-bold text-fg">{t('topTitle')}</h2>
               {compareSlugs.length >= 2 && (
-                <Link href={{ pathname: '/compare', query: { p: compareSlugs.join(',') } }} className="max-w-full rounded-md bg-primary px-4 py-2 text-sm font-semibold text-on-primary hover:opacity-90">
-                  {t('compareTop')}: {compareSlugs.map((s) => bySlug.get(s)?.abbreviation ?? s).join(', ')}
+                <Link href={{ pathname: '/compare', query: { p: compareSlugs.join(',') } }} className="mb-1 rounded-sm bg-primary px-4 py-2 text-sm font-semibold text-on-primary hover:opacity-90">
+                  {t('compareTop')}
                 </Link>
               )}
             </div>
-            {unknown.length > 0 && (
-              <p className="rounded-sm border border-border bg-surface-muted/60 px-4 py-3 text-sm text-fg-muted">{t('unknownWords', { words: unknown.join(', ') })}</p>
-            )}
-            {caveats.map((n) => (
-              <p key={n.key} className="rounded-sm border border-warning/45 bg-warning/8 px-4 py-3 text-sm text-fg">
-                <span className="font-semibold">{pick(n.label, locale)}: </span>
-                {pick(n.caveat!, locale)}
+            <ol className="grid gap-4 lg:grid-cols-3">
+              {top.map((r, i) => {
+                const p = bySlug.get(r.slug);
+                return p ? (
+                  <li key={r.slug} className="flex min-w-0 flex-col rounded-md border border-border bg-surface p-4">
+                    {topCard(r, p, i + 1)}
+                  </li>
+                ) : null;
+              })}
+            </ol>
+          </section>
+
+          {others.length > 0 && (
+            <details className="group/o">
+              <summary className="flex cursor-pointer list-none items-center gap-2 border-b border-border pb-2 font-display text-lg font-bold text-fg [&::-webkit-details-marker]:hidden">
+                <span aria-hidden className="transition-transform group-open/o:rotate-90">›</span>
+                {t('othersTitle')} <span className="font-sans text-sm font-normal text-fg-muted">({others.length})</span>
+              </summary>
+              <ul>
+                {(expanded.others ? others : others.slice(0, 20)).map((r) => {
+                  const p = bySlug.get(r.slug);
+                  return p ? (
+                    <li key={r.slug} className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border py-2.5">
+                      <Link href={`/polymers/${r.slug}`} className="min-w-0 flex-1 basis-56 font-semibold text-fg hover:text-primary">
+                        <span className="font-mono">{p.abbreviation}</span> <span className="font-normal text-fg-muted">{p.name}</span>
+                      </Link>
+                      <span className="flex flex-wrap gap-1">
+                        {needs.map((k) => {
+                          const lv = r.fits[k] ?? 'none';
+                          return (
+                            <span key={k} title={`${needLabel(k)}: ${fitShort(k, lv)}`} className={`rounded-sm px-1.5 py-0.5 text-xs ${FIT_STYLE[lv]}`}>
+                              <span aria-hidden>{FIT_MARK[lv]}</span> {needLabel(k)}
+                              <span className="sr-only">: {fitShort(k, lv)}</span>
+                            </span>
+                          );
+                        })}
+                      </span>
+                    </li>
+                  ) : null;
+                })}
+              </ul>
+              {!expanded.others && others.length > 20 && (
+                <button type="button" onClick={() => setExpanded((e) => ({ ...e, others: true }))} className="mt-2 text-sm font-semibold text-primary hover:underline">
+                  {t('showMore', { n: others.length - 20 })}
+                </button>
+              )}
+            </details>
+          )}
+        </>
+      )}
+
+      <details className="rounded-md bg-surface-muted p-5 text-sm">
+        <summary className="cursor-pointer font-display font-bold text-fg">{t('notesTitle')}</summary>
+        <div className="mt-2 space-y-2">
+          {needs.length > 0 &&
+            caveats.map((c) => (
+              <p key={c.key} className="text-fg">
+                <span className="font-semibold">{c.label}: </span>
+                {c.text}
               </p>
             ))}
-            {results.length === 0 && <p className="text-fg-muted">{t('none')}</p>}
-            {groups.map((g) => {
-              const all = results.filter((r) => r.group === g.key);
-              if (!all.length) return null;
-              const rows = expanded[g.key] ? all : all.slice(0, GROUP_LIMIT);
-              // Open the best non-empty group (and 'grades' too when it directly follows 'all').
-              const firstGroup = results[0]?.group;
-              const open = g.key === firstGroup || (g.key === 'grades' && firstGroup === 'all');
-              return (
-                <details key={g.key} open={open} className="group/g space-y-2.5">
-                  <summary className="flex cursor-pointer list-none items-center gap-2 border-b border-fg/80 pb-2 font-display text-lg font-bold text-fg [&::-webkit-details-marker]:hidden">
-                    <span aria-hidden className="transition-transform group-open/g:rotate-90">›</span>
-                    {g.title} <span className="font-sans text-sm font-normal text-fg-muted">({all.length})</span>
-                  </summary>
-                  <ul className="grid xl:grid-cols-2 xl:gap-x-8">
-                    {rows.map((r) => {
-                      const p = bySlug.get(r.slug);
-                      if (!p) return null;
-                      const why = open && openWhy-- > 0;
-                      return (
-                        <li key={r.slug} className="min-w-0 border-b border-border">
-                          {candidate(r, p, why, evidenceFor(r.slug))}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  {all.length > rows.length && (
-                    <button type="button" onClick={() => setExpanded((e) => ({ ...e, [g.key]: true }))} className="text-sm font-semibold text-primary hover:underline">
-                      {t('showMore', { n: all.length - rows.length })}
-                    </button>
-                  )}
-                </details>
-              );
-            })}
-            <dl className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-fg-muted">
-              {(['strong', 'grades', 'weak', 'none'] as const).map((lv) => (
-                <div key={lv} className="flex items-center gap-1">
-                  <dt className={`rounded-md px-1.5 ${FIT_STYLE[lv]}`} aria-hidden>{FIT_MARK[lv]}</dt>
-                  <dd>{t(`fit.${lv}`)}</dd>
-                </div>
-              ))}
-            </dl>
-          </>
-        )}
-        <section className="rounded-lg bg-surface-muted p-5 text-sm">
-          <h3 className="font-display font-bold text-fg">{t('how')}</h3>
-          <p className="mt-1 max-w-[56ch] text-fg-muted">{t('howBody')}</p>
-          <p className="mt-2 max-w-[56ch] font-medium text-fg">{t('numericNote')}</p>
-          <p className="mt-2 text-xs text-fg-muted">{t('draft')}</p>
-        </section>
-      </div>
+          <p className="text-fg-muted">{t('howBody')}</p>
+          <p className="font-medium text-fg">{t('numericNote')}</p>
+          <p className="text-xs text-fg-muted">{t('draft')}</p>
+        </div>
+      </details>
     </div>
   );
 
+  function topCard(r: RecommendResult, p: RecPolymer, rank: number) {
+    const ev = evidenceFor(r.slug);
+    return (
+      <>
+        <div className="flex items-start gap-3">
+          <Link href={`/polymers/${r.slug}`} className="shrink-0" aria-hidden tabIndex={-1}>
+            <Plaque abbreviation={p.abbreviation} structureClass={p.structureClass} size="sm" />
+          </Link>
+          <div className="min-w-0">
+            <span className="tnum text-xs font-semibold text-primary">0{rank}</span>
+            <Link href={`/polymers/${r.slug}`} className="block font-display text-lg font-bold leading-tight text-fg hover:text-primary">{p.name}</Link>
+            <span className="text-xs text-fg-muted">{groupTitle(r.group)}</span>
+          </div>
+        </div>
+        <ul className="mt-3 space-y-1.5">
+          {needs.map((k) => {
+            const lv = r.fits[k] ?? 'none';
+            return (
+              <li key={k} className="flex items-start gap-2 text-sm">
+                <span aria-hidden className={`mt-0.5 shrink-0 rounded-sm px-1 text-xs ${FIT_STYLE[lv]}`}>{FIT_MARK[lv]}</span>
+                <span className="min-w-0">
+                  <span className="text-fg">{needLabel(k)}</span>
+                  <span className="text-fg-muted"> · {fitShort(k, lv)}</span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+        <details className="group/w mt-auto pt-3">
+          <summary className="cursor-pointer list-none text-sm font-semibold text-primary [&::-webkit-details-marker]:hidden">
+            <span aria-hidden className="mr-1 inline-block transition-transform group-open/w:rotate-90">›</span>
+            {t('details')}
+          </summary>
+          {candidate(r, ev)}
+        </details>
+      </>
+    );
+  }
+
   // A plain render helper (not a component) so open/closed state survives re-renders while typing.
-  function candidate(r: RecommendResult, p: RecPolymer, openWhy: boolean, evidence: EvidenceItem[]) {
-    const reasons = POLYMER_FIT_REASONS[r.slug] ?? {};
+  function candidate(r: RecommendResult, evidence: EvidenceItem[]) {
     const offs = tradeOffs(r.slug, needs).slice(0, 2);
+    const hasProcessing = !!getProcessingData(r.slug);
     const line = (k: string): ReactNode => {
-      const fr = reasons[k];
+      const fr = reasonFor(r.slug, k);
       const lv = fr?.level ?? 'none';
       return (
         <li key={k} className="flex items-start gap-2 text-xs leading-snug">
-          <span aria-hidden className={`mt-px shrink-0 rounded px-1 ${FIT_STYLE[lv]}`}>{FIT_MARK[lv]}</span>
+          <span aria-hidden className={`mt-px shrink-0 rounded-sm px-1 ${FIT_STYLE[lv]}`}>{FIT_MARK[lv]}</span>
           <span className="min-w-0">
             <span className="font-semibold text-fg">{needLabel(k)}{nice.includes(k) ? ` (${t('niceLabel')})` : ''}: </span>
             {fr ? (
               <>
-                <span className="text-fg">{fr.why.length ? fr.why.map((w) => pick(w, locale)).join(' · ') : t(`fit.${lv}`)}</span>
+                {fr.source === 'table' && <span className="font-semibold text-fg">{fitText(k, lv)}. </span>}
+                <span className="text-fg">{fr.why.length ? fr.why.map((w) => pick(w, locale)).join(' · ') : fitText(k, lv)}</span>
                 <span className="text-fg-muted"> · {t(`src.${fr.source}`)}</span>
+                {fr.link && (
+                  <>
+                    {' '}
+                    <Link href={fr.link} className="font-semibold text-primary underline-offset-2 hover:underline">{t('openTable')} →</Link>
+                  </>
+                )}
                 {fr.hint && (
-                  <span className="mt-0.5 block text-warning">
+                  <span className="mt-0.5 block text-primary">
                     {t('gradeHint')}: {pick(fr.hint.text, locale)}
                     {fr.hint.see && bySlug.get(fr.hint.see) && (
                       <>
@@ -276,39 +447,15 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
                 )}
               </>
             ) : (
-              <span className="text-fg-muted">{t('fit.none')}</span>
+              <span className="text-fg-muted">{fitText(k, 'none')}</span>
             )}
           </span>
         </li>
       );
     };
     return (
-      <div className="flex h-full gap-4 py-4">
-        <Link href={`/polymers/${r.slug}`} className="shrink-0" aria-hidden tabIndex={-1}>
-          <Plaque abbreviation={p.abbreviation} structureClass={p.structureClass} size="sm" className="mt-0.5" />
-        </Link>
-        <div className="min-w-0 flex-1">
-          <div className="flex items-baseline justify-between gap-2">
-            <Link href={`/polymers/${r.slug}`} className="font-display text-ui font-bold leading-tight text-fg hover:text-primary">{p.name}</Link>
-            <span className="shrink-0 text-xs text-fg-muted">{t('metOf', { met: r.met, total: needs.length })}</span>
-          </div>
-          <div className="mt-2 flex flex-wrap gap-1">
-            {needs.map((k) => {
-              const lv = r.fits[k] ?? 'none';
-              return (
-                <span key={k} title={t(`fit.${lv}`)} className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-xs font-medium ${FIT_STYLE[lv]} ${nice.includes(k) ? 'opacity-70' : ''}`}>
-                  <span aria-hidden>{FIT_MARK[lv]}</span>
-                  {needLabel(k)}
-                  <span className="sr-only">: {t(`fit.${lv}`)}</span>
-                </span>
-              );
-            })}
-          </div>
-          <details open={openWhy} className="group/w mt-2.5">
-            <summary className="cursor-pointer list-none text-xs font-semibold text-fg-muted hover:text-fg [&::-webkit-details-marker]:hidden">
-              <span aria-hidden className="mr-1 inline-block transition-transform group-open/w:rotate-90">›</span>
-              {t('why')}
-            </summary>
+      <div className="mt-2">
+        <div>
             <ul className="mt-1.5 space-y-1.5">{needs.map(line)}</ul>
             {offs.length > 0 && (
               <p className="mt-2 text-xs leading-snug text-fg-muted">
@@ -316,7 +463,6 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
                 {offs.map((o) => pick(o, locale)).join(' · ')}
               </p>
             )}
-          </details>
           {evidence.length > 0 && (
             <div className="mt-2.5 border-t border-border pt-2">
               <span className="block text-xs font-semibold text-fg-muted">{t('evidenceTitle')}</span>
@@ -344,6 +490,9 @@ export function Recommender({ polymers, evidence = {}, initialQuery, initialNeed
                 ))}
               </span>
             </div>
+          )}
+          {hasProcessing && (
+            <Link href={`/polymers/${r.slug}#values`} className="mt-2 inline-block text-xs font-semibold text-primary hover:underline">{t('processingLink')} →</Link>
           )}
         </div>
       </div>

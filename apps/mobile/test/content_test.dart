@@ -109,6 +109,18 @@ void main() {
     expect(c.parseQuery('yağda şişmesin').needs, ['oil_fuel']);
   });
 
+  test('chemical needs read from text and fit from the resistance tables (same as packages/content)', () {
+    final q = c.parseQuery('motor altı, asetona dayanıklı, benzin');
+    expect(q.needs, containsAll(['chem:acetone', 'chem:petrol']));
+    expect(q.terms.firstWhere((t) => t.need == 'chem:acetone').via, 'chemical');
+    expect(c.parseQuery('çamaşır suyu').needs, contains('chem:sodium-hypochlorite'));
+    expect(c.parseQuery('kurutmasız').needs, ['no_drying']);
+    expect(c.fitFor('ptfe', 'chem:acetone'), Fit.strong);
+    expect(c.chemFit('ptfe', 'chem:acetone')!.rows, isNotEmpty);
+    expect(c.needLabel('chem:acetone').tr, 'Aseton dayanımı');
+    expect(c.recommend(['chem:acetone']).first.fits['chem:acetone'], Fit.strong);
+  });
+
   test('nice-to-have needs order results but never decide the group', () {
     RecGroup? g(List<RecResult> r, String s) => r.where((x) => x.slug == s).firstOrNull?.group;
     expect(g(c.recommend(['transparency', 'low_cost'], nice: ['low_cost']), 'pc'), RecGroup.all);

@@ -56,6 +56,7 @@ const CONC_WORDS: Record<string, { en: string; tr: string }> = {
   'sat.': { en: 'saturated', tr: 'doygun' },
   pure: { en: 'pure', tr: 'saf' },
   glacial: { en: 'glacial', tr: 'susuz (glasiyel)' },
+  'glycol ether': { en: 'glycol ether based', tr: 'glikol eter bazlı' },
 };
 const concLabel = (c: string, locale: Locale) => CONC_WORDS[c]?.[locale] ?? (locale === 'tr' ? c.replace(/(\d[\d.–]*)%/, '%$1').replace('.', ',') : c);
 const plainFormula = (f = '') => f.replace(/[₀-₉]/g, (d) => String(d.charCodeAt(0) - 0x2080));
