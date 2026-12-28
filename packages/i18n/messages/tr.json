@@ -1367,14 +1367,66 @@
     "src": {
       "curated": "Editör değerlendirmesi",
       "overview": "Polimer özetinden",
-      "family": "Polimer sınıfı kuralı"
+      "family": "Polimer sınıfı kuralı",
+      "table": "Kaynaklı tablo"
     },
     "gradeHint": "Grade önerisi",
     "seeAlso": "Bakınız",
     "tradeOffs": "Dikkat edilecekler",
     "showMore": "{n} aday daha göster",
     "sourceLink": "Kaynak",
-    "noReason": "Gerekçe cümlesi yok"
+    "noReason": "Gerekçe cümlesi yok",
+    "readAsEmpty": "Yazdıkça burada hangi kelimeyi hangi ihtiyaca çevirdiğim görünür.",
+    "statPolymers": "polimer ailesi",
+    "statChemicals": "kimyasal, dayanım tablosunda",
+    "statProcessing": "polimerin işleme föyü",
+    "groups": {
+      "mech": "Mekanik",
+      "env": "Isı ve ortam",
+      "func": "İşlev",
+      "proc": "İşleme ve maliyet"
+    },
+    "chemTitle": "Kimyasal ortam",
+    "chemAdd": "Kimyasal ekle…",
+    "chemHint": "Yayımlanmış dayanım tablolarından, oda sıcaklığında. Yazarak da ekleyebilirsin: \"asetona dayanıklı\".",
+    "clear": "Hepsini temizle",
+    "startTitle": "Bir kullanım senaryosuyla başla",
+    "startLead": "Parçanın ne olduğunu seç; tipik ihtiyaçlarını ekleyip adayları gerekçeleriyle listelerim. Sonra ihtiyaçları ekleyip çıkararak daraltabilirsin.",
+    "firstCandidates": "İlk adaylar",
+    "chemStartTitle": "Kimyasal ortama göre",
+    "chemStartLead": "Parça bir kimyasalla temas edecekse seç. Her aday için kaynak tablodaki derece ve tabloya bağlantı gösterilir.",
+    "steps": {
+      "1": {
+        "title": "Yaz ya da seç",
+        "body": "İhtiyacını kendi kelimelerinle yaz (\"motor altı, tercihen ucuz\") ya da soldan ihtiyaç ve kimyasal seç. Her ihtiyaç şart ya da tercih olabilir."
+      },
+      "2": {
+        "title": "Gerekçeyi gör",
+        "body": "Her adayın altında neden uyduğu yazar: polimer özetindeki cümle, editör değerlendirmesi ya da kaynaklı tablo satırı. Uymadığı yerler de görünür."
+      },
+      "3": {
+        "title": "Karşılaştır ve doğrula",
+        "body": "İlk adayları karşılaştırma sayfasında yan yana aç, kaynaklı değerlere bak ve son kararı grade'in teknik föyüyle ver."
+      }
+    },
+    "matrixTitle": "Hızlı bakış",
+    "matrixLead": "İlk {n} aday, ihtiyaç ihtiyaç. Ayrıntı ve gerekçe aşağıda.",
+    "matrixPolymer": "Polimer",
+    "chemFit": {
+      "strong": "Dayanıklı",
+      "grades": "Sınırlı ya da koşula bağlı",
+      "weak": "Dayanıksız",
+      "none": "Tabloda yok"
+    },
+    "dryFit": {
+      "strong": "Kurutma gerekmez",
+      "grades": "Koşula bağlı",
+      "weak": "Kurutma gerekir",
+      "none": "İşleme föyü yok"
+    },
+    "openTable": "Tabloyu aç",
+    "processingLink": "İşleme değerleri",
+    "sourcesTitle": "Veriler nereden geliyor"
   },
   "compareMobile": {
     "pick": "2 ile 4 arasında polimer seç.",

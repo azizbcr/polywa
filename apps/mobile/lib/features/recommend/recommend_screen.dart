@@ -24,6 +24,64 @@ class _RecommendScreenState extends State<RecommendScreen> {
   final Set<RecGroup> _expanded = {};
   static const _limit = 8;
 
+  /// Catalogue order first, then chemical needs in the order they were added (same as sortNeeds on the web).
+  List<String> _sorted(Content c, Iterable<String> keys) {
+    final set = keys.toSet();
+    return [for (final n in c.needs) if (set.contains(n.key)) n.key, ...keys.where(Content.isChemNeed).toSet()];
+  }
+
+  /// off -> must -> nice to have -> off
+  void _cycle(Content c, String key) {
+    final needs = _needs!, nice = _nice!;
+    if (!needs.contains(key)) {
+      _needs = _sorted(c, [...needs, key]);
+    } else if (!nice.contains(key)) {
+      _nice = [...nice, key];
+    } else {
+      _needs = needs.where((x) => x != key).toList();
+      _nice = nice.where((x) => x != key).toList();
+    }
+  }
+
+  void _setQuery(Content c, String text) {
+    _ctrl.text = text;
+    _parse(c, text);
+  }
+
+  Future<void> _pickChemical(Content c, String locale) async {
+    final s = context.s;
+    final picked = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (ctx) => DraggableScrollableSheet(
+        expand: false,
+        initialChildSize: 0.7,
+        maxChildSize: 0.95,
+        builder: (ctx, scroll) => ListView(controller: scroll, children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s2),
+            child: Text(s('recommend.chemTitle'), style: Theme.of(ctx).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+          ),
+          for (final g in c.chemGroups) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(Space.s4, Space.s3, Space.s4, Space.s1),
+              child: Text(g.name.of(locale), style: Theme.of(ctx).textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
+            ),
+            for (final ch in c.chemicals.where((ch) => ch.group == g.slug))
+              ListTile(
+                dense: true,
+                title: Text(ch.name.of(locale)),
+                enabled: !_needs!.contains('${Content.chemPrefix}${ch.slug}'),
+                onTap: () => Navigator.pop(ctx, ch.slug),
+              ),
+          ],
+        ]),
+      ),
+    );
+    if (picked != null && mounted) setState(() => _needs = _sorted(c, [..._needs!, '${Content.chemPrefix}$picked']));
+  }
+
   void _parse(Content c, String text) {
     final q = c.parseQuery(text);
     _needs = q.needs;
@@ -56,7 +114,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
         if (_needs == null) {
           _parse(c, widget.initialQuery);
           final set = {...widget.initialNeeds, ..._needs!};
-          _needs = [for (final n in c.needs) if (set.contains(n.key)) n.key];
+          _needs = _sorted(c, set);
           _nice = _nice!.where((k) => !set.contains(k)).toList();
         }
         final needs = _needs!;
@@ -67,7 +125,14 @@ class _RecommendScreenState extends State<RecommendScreen> {
         final groups = [(RecGroup.all, s('recommend.groupAll')), (RecGroup.grades, s('recommend.groupGrades')), (RecGroup.partial, s('recommend.groupPartial')), (RecGroup.conflict, s('recommend.groupConflict'))];
         final firstGroup = results.isEmpty ? null : results.first.group;
         final compare = results.take(4).map((r) => r.slug).toList();
-        String label(String k) => c.needs.firstWhere((n) => n.key == k).label.of(locale);
+        String label(String k) => c.needLabel(k).of(locale);
+        final chemNeeds = needs.where(Content.isChemNeed).toList();
+        Widget needChip(String key, String text) => FilterChip(
+              label: Text(needs.contains(key) ? '$text · ${nice.contains(key) ? s('recommend.niceLabel') : s('recommend.mustLabel')}' : text),
+              selected: needs.contains(key) && !nice.contains(key),
+              side: nice.contains(key) ? BorderSide(color: theme.colorScheme.secondary) : null,
+              onSelected: (_) => setState(() => _cycle(c, key)),
+            );
 
         return ListView(padding: const EdgeInsets.only(bottom: Space.s8), children: [
           Container(
@@ -95,7 +160,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
                     child: Text.rich(
                       TextSpan(children: [
                         TextSpan(text: e.term, style: const TextStyle(color: BrandColors.teal, fontWeight: FontWeight.w600)),
-                        if (e.app != null) TextSpan(text: ' (${c.presets.firstWhere((a) => a.key == e.app).label.of(locale)})', style: TextStyle(color: Colors.white.withValues(alpha: 0.6))),
+                        if (e.app != null && e.app != 'chemical') TextSpan(text: ' (${c.presets.firstWhere((a) => a.key == e.app).label.of(locale)})', style: TextStyle(color: Colors.white.withValues(alpha: 0.6))),
                         TextSpan(text: '  →  ${e.needs.map((n) => nice.contains(n) ? '${label(n)} (${s('recommend.niceLabel')})' : label(n)).join(', ')}'),
                       ]),
                       style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 12),
@@ -116,10 +181,7 @@ class _RecommendScreenState extends State<RecommendScreen> {
                         shape: const StadiumBorder(),
                         child: InkWell(
                           customBorder: const StadiumBorder(),
-                          onTap: () => setState(() {
-                            _ctrl.text = e.of(locale);
-                            _parse(c, _ctrl.text);
-                          }),
+                          onTap: () => setState(() => _setQuery(c, e.of(locale))),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                             child: Text(e.of(locale), style: const TextStyle(color: Colors.white, fontSize: 12)),
@@ -141,27 +203,35 @@ class _RecommendScreenState extends State<RecommendScreen> {
               for (final n in c.needs)
                 Padding(
                   padding: const EdgeInsets.only(right: Space.s2),
-                  child: FilterChip(
-                    label: Text(needs.contains(n.key) ? '${n.label.of(locale)} · ${nice.contains(n.key) ? s('recommend.niceLabel') : s('recommend.mustLabel')}' : n.label.of(locale)),
-                    selected: needs.contains(n.key) && !nice.contains(n.key),
-                    side: nice.contains(n.key) ? BorderSide(color: theme.colorScheme.secondary) : null,
-                    // off -> must -> nice to have -> off
-                    onSelected: (_) => setState(() {
-                      if (!needs.contains(n.key)) {
-                        _needs = [for (final x in c.needs) if (needs.contains(x.key) || x.key == n.key) x.key];
-                      } else if (!nice.contains(n.key)) {
-                        _nice = [...nice, n.key];
-                      } else {
-                        _needs = needs.where((x) => x != n.key).toList();
-                        _nice = nice.where((x) => x != n.key).toList();
-                      }
+                  child: needChip(n.key, n.label.of(locale)),
+                ),
+            ]),
+          ),
+          SizedBox(
+            height: 48,
+            child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: Space.s4, vertical: Space.s1), children: [
+              for (final k in chemNeeds) Padding(padding: const EdgeInsets.only(right: Space.s2), child: needChip(k, label(k))),
+              ActionChip(
+                avatar: const Icon(Icons.science_outlined, size: 18),
+                label: Text(s('recommend.chemAdd')),
+                onPressed: () => _pickChemical(c, locale),
+              ),
+              if (needs.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(left: Space.s2),
+                  child: TextButton(
+                    onPressed: () => setState(() {
+                      _ctrl.clear();
+                      _needs = [];
+                      _nice = [];
                     }),
+                    child: Text(s('recommend.clear')),
                   ),
                 ),
             ]),
           ),
           if (needs.isEmpty)
-            Padding(padding: const EdgeInsets.all(Space.s8), child: Text(s('recommend.noNeeds'), textAlign: TextAlign.center))
+            _Start(c: c, locale: locale, onPreset: (text) => setState(() => _setQuery(c, text)), onChemical: (slug) => setState(() => _needs = _sorted(c, [...needs, '${Content.chemPrefix}$slug'])))
           else ...[
             Padding(
               padding: const EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, Space.s2),
@@ -181,6 +251,13 @@ class _RecommendScreenState extends State<RecommendScreen> {
                 padding: const EdgeInsets.all(Space.s3),
                 decoration: BoxDecoration(color: LightColors.warning.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(Radii.md)),
                 child: Text('${n.label.of(locale)}: ${n.caveat!.of(locale)}', style: theme.textTheme.bodySmall),
+              ),
+            if (chemNeeds.isNotEmpty && c.chemCaveat != null)
+              Container(
+                margin: const EdgeInsets.fromLTRB(Space.s4, 0, Space.s4, Space.s2),
+                padding: const EdgeInsets.all(Space.s3),
+                decoration: BoxDecoration(color: LightColors.warning.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(Radii.md)),
+                child: Text('${s('recommend.chemTitle')}: ${c.chemCaveat!.of(locale)}', style: theme.textTheme.bodySmall),
               ),
             for (final (g, title) in groups)
               if (results.any((r) => r.group == g))
@@ -284,6 +361,7 @@ class _Why extends StatelessWidget {
     final small = theme.textTheme.bodySmall;
     final muted = theme.colorScheme.onSurfaceVariant;
     final reasons = c.fitReasons[slug] ?? const {};
+    const verdict = {'resistant': 'strong', 'limited': 'grades', 'not': 'weak'};
     final offs = c.tradeOffs(slug, needs).take(2).toList();
     return Theme(
       data: theme.copyWith(dividerColor: Colors.transparent),
@@ -296,7 +374,32 @@ class _Why extends StatelessWidget {
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         title: Text(s('recommend.why'), style: theme.textTheme.labelMedium?.copyWith(color: muted, fontWeight: FontWeight.w700)),
         children: [
-          for (final k in needs)
+          for (final k in needs.where(Content.isChemNeed))
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                SizedBox(
+                  width: 18,
+                  child: Text(c.chemFit(slug, k) == null ? '–' : fitMark[c.chemFit(slug, k)!.level]!, style: small?.copyWith(color: c.chemFit(slug, k) == null ? muted : fitColor[c.chemFit(slug, k)!.level])),
+                ),
+                Expanded(
+                  child: Text.rich(
+                    TextSpan(children: [
+                      TextSpan(text: '${label(k)}${nice.contains(k) ? ' (${s('recommend.niceLabel')})' : ''}: ', style: const TextStyle(fontWeight: FontWeight.w700)),
+                      if (c.chemFit(slug, k) == null)
+                        TextSpan(text: s('recommend.chemFit.none'), style: TextStyle(color: muted))
+                      else ...[
+                        TextSpan(text: s('recommend.chemFit.${c.chemFit(slug, k)!.level.name}'), style: const TextStyle(fontWeight: FontWeight.w600)),
+                        TextSpan(text: '. ${c.chemFit(slug, k)!.rows.map((r) => '${r.who}: ${s('recommend.chemFit.${verdict[r.level]}').toLowerCase()}').join(' · ')}'),
+                        TextSpan(text: ' · ${s('recommend.src.table')}', style: TextStyle(color: muted)),
+                      ],
+                    ]),
+                    style: small,
+                  ),
+                ),
+              ]),
+            ),
+          for (final k in needs.where((k) => !Content.isChemNeed(k)))
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -309,7 +412,7 @@ class _Why extends StatelessWidget {
                     TextSpan(children: [
                       TextSpan(text: '${label(k)}${nice.contains(k) ? ' (${s('recommend.niceLabel')})' : ''}: ', style: const TextStyle(fontWeight: FontWeight.w700)),
                       if (reasons[k] == null)
-                        TextSpan(text: s('recommend.fit.none'), style: TextStyle(color: muted))
+                        TextSpan(text: s(k == 'no_drying' ? 'recommend.dryFit.none' : 'recommend.fit.none'), style: TextStyle(color: muted))
                       else ...[
                         TextSpan(text: reasons[k]!.why.isEmpty ? s('recommend.fit.${reasons[k]!.level.name}') : reasons[k]!.why.map((w) => w.of(locale)).join(' · ')),
                         TextSpan(text: ' · ${s('recommend.src.${reasons[k]!.source}')}', style: TextStyle(color: muted)),
@@ -336,6 +439,73 @@ class _Why extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Empty state: application presets with their first candidates, and common chemicals.
+class _Start extends StatelessWidget {
+  const _Start({required this.c, required this.locale, required this.onPreset, required this.onChemical});
+  final Content c;
+  final String locale;
+  final ValueChanged<String> onPreset;
+  final ValueChanged<String> onChemical;
+  static const _starters = ['acetone', 'petrol', 'motor-oil', 'sulfuric-acid', 'sodium-hydroxide', 'sodium-hypochlorite', 'ethanol', 'sea-water'];
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.s;
+    final theme = Theme.of(context);
+    final muted = theme.colorScheme.onSurfaceVariant;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(Space.s4, Space.s4, Space.s4, 0),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        SectionTitle(s('recommend.startTitle'), padding: const EdgeInsets.only(bottom: Space.s1)),
+        Text(s('recommend.startLead'), style: theme.textTheme.bodySmall?.copyWith(color: muted)),
+        const SizedBox(height: Space.s3),
+        for (final p in c.presets)
+          Container(
+            margin: const EdgeInsets.only(bottom: Space.s2),
+            decoration: BoxDecoration(color: theme.colorScheme.surface, border: Border.all(color: theme.colorScheme.outline), borderRadius: BorderRadius.circular(Radii.md)),
+            child: InkWell(
+              borderRadius: BorderRadius.circular(Radii.md),
+              onTap: () => onPreset(p.label.of(locale)),
+              child: Padding(
+                padding: const EdgeInsets.all(Space.s3),
+                child: Row(children: [
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(p.label.of(locale), style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w800)),
+                      const SizedBox(height: 2),
+                      Text(p.needs.map((n) => c.needLabel(n).of(locale)).join(' · '), style: theme.textTheme.bodySmall?.copyWith(color: muted)),
+                      const SizedBox(height: 4),
+                      Text.rich(
+                        TextSpan(children: [
+                          TextSpan(text: '${s('recommend.firstCandidates')}: ', style: TextStyle(color: muted)),
+                          TextSpan(
+                            text: c.recommend(p.needs).take(3).map((r) => c.polymer(r.slug)!.abbreviation).join(' · '),
+                            style: const TextStyle(fontWeight: FontWeight.w700, fontFamily: 'monospace'),
+                          ),
+                        ]),
+                        style: theme.textTheme.labelSmall,
+                      ),
+                    ]),
+                  ),
+                  Icon(Icons.chevron_right, color: muted),
+                ]),
+              ),
+            ),
+          ),
+        const SizedBox(height: Space.s4),
+        SectionTitle(s('recommend.chemStartTitle'), padding: const EdgeInsets.only(bottom: Space.s1)),
+        Text(s('recommend.chemStartLead'), style: theme.textTheme.bodySmall?.copyWith(color: muted)),
+        const SizedBox(height: Space.s2),
+        Wrap(spacing: Space.s2, runSpacing: Space.s2, children: [
+          for (final slug in _starters)
+            if (c.chemicals.any((ch) => ch.slug == slug))
+              ActionChip(label: Text(c.chemicals.firstWhere((ch) => ch.slug == slug).short.of(locale)), onPressed: () => onChemical(slug)),
+        ]),
+      ]),
     );
   }
 }

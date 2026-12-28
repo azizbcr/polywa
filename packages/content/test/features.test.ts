@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { GLOSSARY, PROCESSES, TEST_METHODS, POLYMER_INDEX, POLYMER_TIPS, RECOMMENDER_NEEDS, POLYMER_FITS, POLYMER_FIT_REASONS, POLYMER_OVERVIEWS, APPLICATION_PRESETS, EXAMPLE_QUERIES, recommend, parseNeeds, parseQuery, tradeOffs, unmatchedWords, POLYMER_ALIASES, matchesSearch, polymerSearchText } from '../src';
+import { GLOSSARY, PROCESSES, TEST_METHODS, POLYMER_INDEX, POLYMER_TIPS, RECOMMENDER_NEEDS, POLYMER_FITS, POLYMER_FIT_REASONS, POLYMER_OVERVIEWS, APPLICATION_PRESETS, EXAMPLE_QUERIES, recommend, parseNeeds, parseQuery, tradeOffs, unmatchedWords, POLYMER_ALIASES, matchesSearch, polymerSearchText, chemReasons, fitFor, reasonFor, needLabel } from '../src';
 
 const seed = readFileSync(new URL('../../../supabase/seed.sql', import.meta.url), 'utf8');
 const NUMERIC_WITH_UNIT = /\d+(?:[.,]\d+)?\s?(?:°C|°F|MPa|GPa|kJ|J\/m|g\/cm|kg\/m|%|g\/10)/;
@@ -155,7 +155,7 @@ describe('recommender: reasons, coverage and free-text priorities', () => {
       for (const [need, fr] of Object.entries(r)) {
         expect(needKeys.has(need), need).toBe(true);
         for (const w of fr.why) {
-          if (fr.source !== 'family') {
+          if (fr.source === 'curated' || fr.source === 'overview') {
             expect(lines.has(w.en), `${slug}.${need}: ${w.en}`).toBe(true);
             expect(lines.has(w.tr), `${slug}.${need}: ${w.tr}`).toBe(true);
           }
@@ -163,7 +163,9 @@ describe('recommender: reasons, coverage and free-text priorities', () => {
         if (fr.hint?.see) expect(slugs, fr.hint.see).toContain(fr.hint.see);
       }
     }
-    expect(JSON.stringify(POLYMER_FIT_REASONS)).not.toMatch(NUMERIC_WITH_UNIT);
+    // Only table reasons (sourced processing sheets) may carry figures; the editorial ones may not.
+    const editorial = Object.values(POLYMER_FIT_REASONS).flatMap((r) => Object.values(r).filter((f) => f.source !== 'table'));
+    expect(JSON.stringify(editorial)).not.toMatch(NUMERIC_WITH_UNIT);
   });
 
   it('overview strength and limitation lists are parallel in EN and TR', () => {
@@ -206,5 +208,32 @@ describe('recommender: reasons, coverage and free-text priorities', () => {
     expect(t.length).toBeGreaterThan(0);
     const shown = POLYMER_FIT_REASONS.pc!.impact!.why.map((w) => w.en);
     for (const x of t) expect(shown).not.toContain(x.en);
+  });
+});
+
+describe('recommender: chemical and drying needs', () => {
+  it('reads named chemicals into chem: needs and keeps the general need out', () => {
+    const q = parseQuery('motor altı, asetona dayanıklı, benzin');
+    expect(q.needs).toContain('chem:acetone');
+    expect(q.needs).toContain('chem:petrol');
+    expect(q.terms.find((t) => t.need === 'chem:acetone')?.via).toBe('chemical');
+  });
+  it('does not split "çamaşır suyu" at "ama"', () => {
+    expect(parseQuery('çamaşır suyu').needs).toContain('chem:sodium-hypochlorite');
+  });
+  it('chemical fits come from the tables with one line per source', () => {
+    const r = chemReasons('acetone');
+    expect(Object.keys(r).length).toBeGreaterThan(10);
+    for (const f of Object.values(r)) {
+      expect(f.source).toBe('table');
+      expect(f.why.length).toBeGreaterThan(0);
+      expect(f.link).toMatch(/^\/chemical-resistance\?p=/);
+    }
+    expect(fitFor('ptfe', 'chem:acetone')).toBe('strong');
+  });
+  it('no_drying comes from processing sheets', () => {
+    expect(parseQuery('kurutmasız').needs).toEqual(['no_drying']);
+    expect(reasonFor('pa6', 'no_drying')?.level).not.toBe('strong');
+    expect(needLabel('chem:acetone').tr).toBe('Aseton dayanımı');
   });
 });
